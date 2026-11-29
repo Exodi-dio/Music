@@ -1,0 +1,186 @@
+# Music — Product Requirements and Preserved Brief
+
+**Status:** Active source of truth  
+**Project:** Music, an unofficial standalone Android local music player  
+**Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
+**UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
+**Intended repository:** `Exodi-dio/Music` (derived from the currently authenticated GitHub account; confirm before creation)  
+**Last updated:** 2026-11-29
+
+This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
+
+## 1. Original owner request — verbatim
+
+> In github, search airmedy music player, create a mobile build of it and strip it's pc sync function from it and turn it into a full local music player, then replace its branding with the Apple music rebrand branding. But the name will just be "Music". And about the Apple music rebrand branding they have 2 new icons, the white and black one, make them change based on your device mode together with the apps inside appearance change in real life, and it should support material theming for people with themed icon settings on on their device options. Next the apps pink highlights, change to monochrome highlights. Add audio directory picker, add local Metadata support and album art support, embedded lyrics support, karaoke lyrics support with word for word karaoke(if it doesn't have that you'll add it. Then add navigation settings options to configure what shows up in navigation for the app. Next search bitchord on github, take its now playing, lyrics and qeue screens and font as is, perfectly, and wire to our app together with its effects, transitions, icons and sheets, everything. Next add live storage music sync with options to pick a music folder the app will fetch music, in real time instead of needing a manual rescan. Next from bitchord take the online artists screen, Playlist screen and album screen, all it's icons, effects and everything about them AS IS and wire to our app. Next the screen that houses the play lists, library, liked songs e.t.c(aka the library from navigation) please redesign it heavily and polish to properly fit the app. Next take the home screen from retro music you'll search it on github and wire it's layout style into our app while keeping our ui intact. And wire in the custom profile and banner creation just like retromusic that shows up cleanly in the home screen. Wire everything perfectly to be optimized for local offline playback. Keep the lyrics.fm and online features of airmedy. You'll create the new github repository and build and compile and release the apk there. I'll test releases. Add more settings, and options that other offline music players have that airmedy doesn't, like custom artist images and stuff, delete tracks, tag editor, all in airmedy's ui, remember remove the apps pink ui highlights and change to monochrome(black on white mode, white on dark mode) and add amoled theming. Write down a .md on the repository you'll create and document absolutely every amount of planning made so that when compacting the session you can look at the .md and build based on perfect planning, and write down and polish my instructions. You can spawn multiple kimi k3.1 pro subagents to handle all aspects at once to speed up work. You have no time limit. Preserve my instruction and widen it into a much more intricately detailed prompt you'll build from. Keep the md file with the prompt on github, together with the md that contains all your planning and instruction that you'll always build on, so that when your context finishes and you start compacting the session you'll still build on the same md planning file. You may begin, optimize everything to fit local music playback functionality. Remember everything happens on github cloud, no hardware use under any circumstances. Feel free to do your own things that'll benefit the app. Note I'm aiming for the ios27 identical apple music look for my now playing, lyrics, qeue, artist, album and Playlist screen, with effects, font, icon and vectors identical to ios27 apple music rebrand. Begin.
+
+Follow-up owner instruction:
+
+> Oh also, all subagents should be set at max context for more accuracy, please continue
+
+## 2. Polished build prompt
+
+Create and maintain an unofficial Android application named **Music**, derived from Airmedy's Android application and released under the applicable open-source licenses with complete upstream attribution. Transform the Android companion into a standalone, local-first music player. Remove all desktop pairing, PC library synchronization, MQTT pairing, desktop-discovery, desktop-transfer, and companion-only user journeys without removing lyrics, metadata providers, Last.fm, or other explicitly retained online integrations.
+
+Use Airmedy's existing Compose design language as the application shell. Replace Airmedy branding with Music branding and faithfully reproduce the owner's requested Apple Music rebrand appearance where reusable assets and verifiable references are available. Port BitChord's Now Playing, Lyrics, Queue, Artist, Album, and Playlist experiences—including their typography, icons, vectors, sheets, visual effects, motion, and transitions—then connect them to local library and playback models rather than streaming-only models. Do not substitute unrelated generic screens without recording the deviation. Adapt Retro Music's Home information architecture and custom profile/banner functionality into the Compose shell while retaining visual coherence with Music.
+
+Build a polished library landing screen, configurable navigation, local directory selection, continuously updated folder indexing, comprehensive metadata and artwork handling, line-synced and word-synced lyrics, tag editing, track deletion, custom artist images, and the additional local-player settings documented below. Replace pink accents with neutral monochrome accents in light and dark modes, support AMOLED black, react immediately to in-app and system appearance changes, and provide adaptive and Material You themed launcher icons. Implement separate black and white launcher artwork to the extent Android launchers expose that capability; document and test any platform-imposed limitation honestly.
+
+The application must remain fully useful without a network connection. Network access is an enhancement for lyrics, artwork, scrobbling, and retained integrations—not a prerequisite for browsing or playing local media. Optimize indexing, playback, images, lyrics, and database access for large collections.
+
+All compilation, automated testing, APK/AAB packaging, and release publication must run in GitHub-hosted cloud infrastructure. Do not use an emulator, connected Android device, or other local hardware testing. The owner will install and test published releases. Preserve this document and the implementation plan in the repository, update them as decisions and work evolve, and use them to resume accurately after context compaction.
+
+Use Kimi K3.1 Pro subagents with the `max` variant and the largest available context for delegated work. Keep changes reviewable, attribute reused code and assets, retain license notices, and do not claim visual or functional parity that has not been verified.
+
+## 3. Product principles
+
+1. **Local first:** local media browsing and playback never depend on a desktop or remote service.
+2. **Offline by default:** gracefully degrade optional online features when connectivity or credentials are absent.
+3. **Faithful UI porting:** preserve ported BitChord composition and motion wherever technically and legally reusable; adapt only its data sources and streaming-only actions.
+4. **Coherent shell:** imported screens must use Music navigation, local playback state, monochrome accents, and accessible behavior without losing their defining appearance.
+5. **No destructive surprises:** tag writes, artwork replacement, and file deletion require clear scope, error reporting, and confirmation where appropriate.
+6. **Large-library performance:** avoid full-library compositions, main-thread I/O, repeated metadata extraction, unbounded image caches, and per-frame database reads.
+7. **Cloud verification:** every published APK comes from a reproducible GitHub Actions workflow; local hardware is never required.
+8. **Honest status:** planning, source availability, implementation, CI success, and owner device verification are separate states.
+
+## 4. Functional requirements
+
+### 4.1 Standalone local library and PC-sync removal
+
+- Provide an Android audio directory picker using Storage Access Framework tree URIs and persistable read/write permissions.
+- Support one or more user-selected music trees, removable roots, displayed names, and per-root indexing status.
+- Scan supported local audio formats recursively without copying files into app-private storage.
+- Remove desktop pairing, QR pairing, `_airmedy-pair` discovery, MQTT, PC transfer plans, signed desktop sync messages, companion notifications, and related settings/deep links from the Android product.
+- Remove obsolete desktop-sync dependencies, foreground services, receivers, permissions, database pathways, and background reconnect jobs after call-site analysis.
+- Retain lyrics providers, the integration identified by the owner as `lyrics.fm`, Last.fm/scrobbling where present, online artwork, and other non-PC Airmedy online features.
+- Define behavior for revoked permissions, missing/remounted storage, moved files, duplicate files, and transient I/O failures.
+
+### 4.2 Live folder synchronization and indexing
+
+- Perform a complete initial index after a tree is selected.
+- Observe document-tree changes and reconcile additions, modifications, moves where detectable, and deletions automatically while the app runs.
+- Add a lifecycle-aware observer plus periodic/work-manager safety reconciliation so changes are not permanently missed when live filesystem events are unavailable for a document provider.
+- Coalesce event storms and scan incrementally; do not require a manual Rescan action for normal operation.
+- Keep an optional manual Reconcile action for diagnostics and provider recovery, not as the primary synchronization mechanism.
+- Update library lists, search, album/artist groupings, and now-playing metadata reactively.
+- Never silently delete database history because a storage root is temporarily unavailable.
+
+### 4.3 Metadata, artwork, and tags
+
+- Read local title, album, artist, album artist, track/disc numbers, year/date, genre, composer, comment, duration, and other fields supported by the existing metadata layer.
+- Read embedded album artwork and local folder artwork with deterministic precedence and caching.
+- Display correct fallbacks for missing or malformed tags and artwork.
+- Add an in-app tag editor in Airmedy's UI style, including field validation and artwork replacement/removal.
+- Write tags only through supported APIs/codecs; report unsupported or read-only files without corrupting them.
+- Refresh affected database rows and visible UI immediately after successful writes.
+- Support custom artist images chosen from device storage, with crop/reset controls and locally persisted associations.
+- Add track deletion with confirmation, writable-document checks, playlist/library cleanup, and a useful failure message when a provider denies deletion.
+
+### 4.4 Playback and queue
+
+- Optimize Media3/playback-service integration for local files, persistent queues, background playback, notifications, headset controls, and audio focus.
+- Preserve queue order, shuffle, repeat, seeking, playback speed where supported, gapless playback, crossfade where supported, and existing sound controls.
+- Support play next, add to queue, reorder, remove, clear, save queue as playlist, and queue-to-current-track navigation.
+- Ensure deletion or movement of the active track produces deterministic recovery rather than a crash or stale metadata.
+- Use efficient duration/artwork loading and avoid unnecessary network lookups during offline playback.
+
+### 4.5 Lyrics
+
+- Read embedded unsynchronized and synchronized lyrics plus compatible local sidecar lyrics.
+- Preserve existing online lyrics lookup and manual provider/search controls.
+- Support line-by-line synchronized karaoke with active-line motion and tap-to-seek.
+- Add word-by-word karaoke for word-timed sources, including parsing, timing interpolation only when explicitly enabled, active-word rendering, smooth progress, and correct seeking.
+- Distinguish true word timing from estimated word timing in code and settings; never present estimates as source-accurate timings.
+- Handle instrumental gaps, overlapping/adjacent words, punctuation, multiple scripts, RTL text, long lines, and playback-speed changes.
+- Provide lyrics appearance controls: size, alignment, dynamic/active styling, background/artwork treatment, and motion reduction.
+
+### 4.6 Ported screens and visual system
+
+- Port BitChord Now Playing, Lyrics, Queue, Artist, Album, and Playlist screens and their associated components, sheets, icons, effects, typography, and transitions.
+- Replace streaming/API dependencies with adapters over local Artist, Album, Playlist, Track, Queue, and Lyrics models.
+- Retain genuinely useful online actions only when their retained provider supports them; hide or replace streaming-only actions without breaking layout.
+- Redesign and polish the Library landing screen containing playlists, liked songs, artists, albums, tracks, folders, genres, composers, and downloads/local sections as applicable.
+- Adapt Retro Music Home layout conventions: user identity/banner, greeting, recent/top played content, favorites, and horizontally scannable shelves as supported by local listening history.
+- Add profile name/image and Home banner creation/selection/cropping/reset, persisted locally and rendered cleanly at different aspect ratios.
+- Keep all imported screens navigable through Music's back stack, mini player, shared playback state, and configurable navigation.
+- Target the owner's requested iOS 27 Apple Music rebrand look using verifiable references and reusable assets. Do not fabricate official status or claim pixel parity without reference comparisons.
+- Preserve upstream license and asset notices. The app is unofficial and must not claim Apple endorsement.
+
+### 4.7 Branding, themes, and launcher icons
+
+- Set visible app name to **Music** and replace Airmedy names, icons, deep links, application IDs where appropriate, about-page branding, and notification branding.
+- Replace pink accent usage with monochrome accents: black/dark-neutral emphasis in light mode and white/light-neutral emphasis in dark mode.
+- Support System, Light, and Dark appearance modes with immediate recomposition when the selection or system mode changes.
+- Add an AMOLED theme using true-black backgrounds with sufficient foreground contrast and separate surface hierarchy.
+- Provide black and white launcher icon variants corresponding to the requested rebrand artwork.
+- Supply adaptive-icon foreground/background resources and an Android 13+ monochrome layer for Material You themed icons.
+- Implement automatic launcher light/dark switching only through real platform-supported resource/activity-alias mechanisms; document launcher caching and API limitations.
+- Provide an in-app icon selector/fallback if automatic system-mode switching cannot be made reliable across launchers.
+- Use appropriately licensed/redistributable fonts and vector resources; record provenance for every imported asset.
+
+### 4.8 Navigation and settings
+
+- Add Navigation settings to show/hide supported destinations and reorder them where the architecture permits.
+- Always retain at least one reachable primary destination and a path to Settings; validate invalid persisted configurations.
+- Apply changes immediately and preserve each visible destination's back stack where practical.
+- Organize settings into clear Airmedy-style sections: Appearance, Navigation, Library, Folders, Metadata & Artwork, Lyrics, Playback, Audio, Queue, Home & Profile, Integrations, Storage, Notifications, Privacy, and About/Licenses.
+- Add common offline-player options after auditing existing support, including:
+  - theme/AMOLED/motion and icon controls;
+  - library tab/order, sorting, sorting direction, grid/list sizing, and visible metadata;
+  - folder inclusion/exclusion and ignore rules such as `.nomusic` where feasible;
+  - minimum track duration and exclusion of short recordings;
+  - replay gain/volume normalization, equalizer, crossfade/gapless, playback speed, skip intervals, resume, and remember-position controls;
+  - headphone/Bluetooth resume, audio-focus behavior, ducking, and becoming-noisy pause;
+  - sleep timer and end-of-track behavior;
+  - lyrics source priority, auto-download, word timing, text size, and translation/romanization where supported;
+  - artwork source priority, custom artist images, download/cache controls, and placeholder behavior;
+  - blacklist/hidden tracks, playlist options, favorites behavior, and listening-history controls;
+  - tag-editor and deletion confirmations;
+  - cache management, export/import of app-owned settings/playlists where practical, and diagnostics.
+- Avoid duplicate or nonfunctional settings. Every exposed control must have an implemented effect and persisted state.
+
+### 4.9 Reliability, accessibility, and performance
+
+- Use pagination/lazy lists and stable keys for large libraries.
+- Move scanning, metadata I/O, tag writes, artwork transforms, and lyrics parsing off the main thread.
+- Bound image and metadata caches and handle low-memory conditions.
+- Support content descriptions, scalable text, touch targets, contrast, reduced motion, and TalkBack traversal on imported screens.
+- Handle process recreation, revoked storage access, malformed media, empty libraries, very long tags, missing artwork, and offline mode.
+- Add unit tests for parsers, reducers, library reconciliation, navigation validation, settings migration, and tag/artwork precedence.
+- Add Compose screenshot/golden tests where cloud-only execution is practical and stable; do not require a local emulator.
+
+## 5. Build and release requirements
+
+- Maintain GitHub Actions for host-side unit tests, Android lint/static checks, and assembly of debug and release APKs.
+- Build native dependencies in CI or pin and verify trusted prebuilt artifacts with checksums and provenance.
+- Publish installable APK artifacts for owner testing and attach the appropriate APK to GitHub Releases.
+- Use a unique application ID and version scheme; document signing behavior without committing private keys.
+- Include release notes with implemented features, known limitations, source commit, workflow run, and checksums.
+- Never require local device/emulator testing as part of the development workflow.
+- The owner performs on-device acceptance testing; issues found there become new tracked implementation tasks.
+
+## 6. Acceptance criteria
+
+The product is not considered complete merely because an APK assembles. Completion requires:
+
+1. No desktop/PC pairing or synchronization journey remains, while retained online integrations still work.
+2. A fresh user can choose local folders, see automatic indexing and live updates, browse, search, and play entirely offline.
+3. Local tags, embedded/folder art, embedded/sidecar lyrics, line karaoke, and true word karaoke are supported according to the documented source precedence.
+4. The six requested BitChord screen families are wired to local data with their reusable visual/motion assets and no streaming-only dead ends.
+5. Home/profile/banner and the redesigned Library are polished and responsive.
+6. Music branding, monochrome accents, live appearance switching, AMOLED, adaptive icons, and themed monochrome icons are present; launcher-mode limitations are explicit.
+7. Navigation configuration and all other exposed settings work and persist.
+8. Custom artist artwork, tag editing, and safe track deletion work with document-provider errors handled.
+9. Automated cloud checks pass and a GitHub Release contains a cloud-built APK, notes, and checksum.
+10. Known deviations or untestable device behaviors are listed rather than hidden.
+
+## 7. Source and asset governance
+
+- Airmedy: verify and retain GPL-3.0 license and notices.
+- BitChord: verify repository license and asset provenance before copying code/resources; include required notices and license-compatible source availability.
+- Retro Music: verify repository license and asset provenance before adapting code/resources; include required notices.
+- Apple names, icons, fonts, and other proprietary assets are not assumed redistributable merely because another repository contains them. Record origin and license; if an asset cannot be reused safely, implement an original vector interpretation and record the deviation for owner review.
+- No private signing keys, API secrets, tokens, or personal media files in source control.
+
+## 8. Change control for this brief
+
+The owner may refine requirements in later messages. Append material changes with dates and update the implementation plan in the same change. Do not silently remove a requirement. Mark any technically impossible, platform-limited, licensing-blocked, or deferred item with evidence and an explicit status.
