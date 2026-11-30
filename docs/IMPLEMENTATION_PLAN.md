@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Exact Figma Music Default/Dark launcher and About artwork implemented; cloud verification pending
+**Status:** Exact Figma Music Default/Dark launcher and About artwork cloud-verified
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-11-30
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -27,8 +27,8 @@
 - Home profile images use the Android Photo Picker, `ImageDecoder` center-cropping (1:1 avatar, 21:10 banner), bounded WebP encoding, versioned app-private files, and DataStore metadata. The editor supports remove/reset and a compact-Home toggle; no broad storage permission is added.
 - Commit `a9faff7` adds `Music Signed APK` cloud workflow and Music `2.0.0` version `14`. GitHub Actions run `46462619673` passed APK signature/ARM64 verification and uploaded artifact `Music-signed-arm64-v8a`: https://github.com/Exodi-dio/Music/actions/artifacts/15399864048/zip .
 - The owner explicitly authorizes commits/pushes without repeated prompts and no local compilation or hardware testing.
-- New Figma correction in working tree: exact Default `2402:803` and Dark `2402:805` artwork for launcher/round/About, with a Figma-derived Material You mask and notification glyph. Old custom note resources are removed; source IDs/hashes are recorded in `PLATFORM_AND_BRANDING_RESEARCH.md`.
-- Next: cloud-verify the Figma correction, then redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
+- New Figma correction committed as `80d57bf` and cloud-verified in run `46522677964`: exact Default `2402:803` and Dark `2402:805` artwork for launcher/round/About, with a Figma-derived Material You mask and notification glyph. Old custom note resources are removed; source IDs/hashes are recorded in `PLATFORM_AND_BRANDING_RESEARCH.md`. CI compiled and tested the updated resources successfully.
+- Next: redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
 - The owner has explicitly authorized commits and pushes without repeated permission prompts; all builds/tests remain cloud-only.
 
 ## 2. Status vocabulary
