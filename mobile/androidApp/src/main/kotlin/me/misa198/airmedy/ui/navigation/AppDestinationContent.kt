@@ -42,7 +42,6 @@ import me.misa198.airmedy.AppDestinationModels
 import me.misa198.airmedy.AppIntent
 import me.misa198.airmedy.AppStackPage
 import me.misa198.airmedy.StackPageEntry
-import me.misa198.airmedy.SyncUiState
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.components.HomeContent
 import me.misa198.airmedy.ui.components.StackPageLayout
@@ -63,9 +62,8 @@ import me.misa198.airmedy.ui.screens.PlaybackSettingsContent
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
 import me.misa198.airmedy.ui.screens.EqualizerContent
-import me.misa198.airmedy.ui.screens.SyncContent
+import me.misa198.airmedy.ui.screens.LocalLibraryContent
 import me.misa198.airmedy.lastfm.LastFmStatus
-import me.misa198.airmedy.ui.screens.SyncScannerContent
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
 import me.misa198.airmedy.ui.screens.LibraryTracksContent
@@ -235,10 +233,6 @@ internal fun AppDestinationContent(
     val onArtistTrackContextBottomSheet = onTrackContextBottomSheet
     val onGenreTrackContextBottomSheet = onTrackContextBottomSheet
     val onComposerTrackContextBottomSheet = onTrackContextBottomSheet
-    val syncUiState = settings.syncState
-    val onPairingQrScanned = settings.onPairingQrScanned
-    val onUnpair = settings.onUnpair
-    val onSyncScreenVisible = settings.onSyncScreenVisible
     val lastFmStatus = settings.lastFmStatus
     val onLastFmConnect = settings.onLastFmConnect
     val onLastFmDisconnect = settings.onLastFmDisconnect
@@ -395,12 +389,11 @@ internal fun AppDestinationContent(
                                 },
                                 hazeState = hazeState,
                             )
-                            AppStackPage.SettingsSync -> SyncContent(
-                                syncUiState = syncUiState,
-                                onRequestLocalNetworkAccess = settings.onRequestLocalNetworkAccess,
-                                onUnpair = onUnpair,
-                                onOpenExternalUrl = { url -> onIntent(AppIntent.OpenExternalUrl(url)) },
-                                onScreenVisible = onSyncScreenVisible,
+                            AppStackPage.SettingsSync -> LocalLibraryContent(
+                                state = settings.localLibrary,
+                                onAddFolder = settings.onAddAudioFolder,
+                                onRemoveFolder = settings.onRemoveAudioFolder,
+                                onReconcile = settings.onReconcileLocalLibrary,
                                 modifier = settingsPageModifier,
                             )
                             AppStackPage.SettingsPlayback -> PlaybackSettingsContent(
@@ -446,14 +439,12 @@ internal fun AppDestinationContent(
                                 onBandChanged = onEqualizerBandChanged,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsSyncScanner -> if (syncUiState.localNetworkAccess != me.misa198.airmedy.LocalNetworkAccess.Granted) SyncContent(
-                                syncUiState = syncUiState,
-                                onUnpair = onUnpair,
-                                onRequestLocalNetworkAccess = settings.onRequestLocalNetworkAccess,
+                            AppStackPage.SettingsSyncScanner -> LocalLibraryContent(
+                                state = settings.localLibrary,
+                                onAddFolder = settings.onAddAudioFolder,
+                                onRemoveFolder = settings.onRemoveAudioFolder,
+                                onReconcile = settings.onReconcileLocalLibrary,
                                 modifier = settingsPageModifier,
-                            ) else SyncScannerContent(
-                                onQrScanned = onPairingQrScanned,
-                                modifier = Modifier.padding(contentPadding),
                             )
                             AppStackPage.SettingsIntegration -> IntegrationContent(
                                 onLastFmSelected = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsLastFm)) },
@@ -488,7 +479,7 @@ internal fun AppDestinationContent(
                                 onPlaybackSelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsPlayback))
                                 },
-                                onSyncSelected = {
+                                onLibrarySelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsSync))
                                 },
                                 onIntegrationSelected = {

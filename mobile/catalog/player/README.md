@@ -1,5 +1,7 @@
 # Android Player
 
+> **Music local-audio note (2026-11-30):** `PlaybackItem.audioPath` may now be either an app-private file path or a persisted `content://` document URI. `AndroidPlaybackRuntime` validates either source, and `FfmpegDecoder` opens a descriptor through `PlaybackAudioSource.kt` for initial playback, paused restoration, and next-track preloading. Native FFmpeg still owns the detached descriptor; local audio is not copied. Artwork remains an app-private cached file. SAF/provider behavior and real codec playback require owner device verification; only host tests and cloud compilation run here.
+
 This catalog maps Android playback ownership, command flow, and the invariants
 that must remain true. It does not describe the desktop or iOS player.
 

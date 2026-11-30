@@ -2,7 +2,7 @@
 
 An unofficial, local-first Android music player derived from [Airmedy](https://github.com/misa198/airmedy), with requested UI adaptations from [BitChord](https://github.com/kushagrasinghx/BitChord) and [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer).
 
-> **Development status:** the pinned Android source and durable product/implementation documents are imported. The standalone local-library transformation and UI ports are in progress. Do not interpret the requested feature list as a list of completed features. See the implementation plan for exact status.
+> **Development status:** the pinned Android source and durable product/implementation documents are imported, and the upstream Android baseline passed [Mobile CI run 46278052852](https://github.com/Exodi-dio/Music/actions/runs/46278052852). The standalone local-library transformation and UI ports are in progress. Do not interpret the requested feature list as a list of completed features. See the implementation plan for exact status.
 
 ## Product documents
 

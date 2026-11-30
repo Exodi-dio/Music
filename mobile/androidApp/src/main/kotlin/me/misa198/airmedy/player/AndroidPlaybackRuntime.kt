@@ -30,15 +30,19 @@ internal object AndroidPlaybackRuntime {
                 null
             } else {
                 val storedPath = track.audioPath
-                val audio = resolveSyncedAudioFile(appContext.filesDir, storedPath)
-                if (audio?.isFile != true) {
-                    Log.w(PlaybackLogTag, "Resolve failed: audio asset missing id=$trackId storedPath=$storedPath resolvedPath=${audio?.absolutePath}")
+                val audioPath = when {
+                    storedPath == null -> null
+                    isContentAudioSource(storedPath) -> storedPath
+                    else -> resolveSyncedAudioFile(appContext.filesDir, storedPath)?.absolutePath
+                }
+                if (audioPath == null || !canOpenPlaybackAudioSource(appContext, audioPath)) {
+                    Log.w(PlaybackLogTag, "Resolve failed: audio asset is unavailable id=$trackId contentUri=${storedPath?.let(::isContentAudioSource) == true}")
                     null
                 } else {
                     val artwork = resolveSyncedAudioFile(appContext.filesDir, track.artworkPath)
                         ?.takeIf(File::isFile)
                         ?.absolutePath
-                    Log.d(PlaybackLogTag, "Resolved audio id=$trackId path=${audio.absolutePath} artwork=${artwork != null}")
+                    Log.d(PlaybackLogTag, "Resolved audio id=$trackId contentUri=${isContentAudioSource(audioPath)} artwork=${artwork != null}")
                     val metadata = track.metadataObject()
                     fun firstName(key: String): String = ((metadata?.get(key) as? JsonArray)?.firstOrNull() as? JsonObject)
                         ?.get("name")?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -46,7 +50,7 @@ internal object AndroidPlaybackRuntime {
                         trackId = track.id,
                         title = track.title,
                         artist = playbackArtistNames(metadata, track.artists),
-                        audioPath = audio.absolutePath,
+                        audioPath = audioPath,
                         artworkPath = artwork,
                         albumId = track.albumId,
                         analysis = syncStore.analysis(track.id),
@@ -63,7 +67,7 @@ internal object AndroidPlaybackRuntime {
     suspend fun availableTrackIds(trackIds: Collection<String>): Set<String> {
         check(::appContext.isInitialized) { "AndroidPlaybackRuntime is not initialized" }
         if (trackIds.isEmpty()) return emptySet()
-        return availableSyncedTrackIds(appContext.filesDir, syncStore.tracks.first(), trackIds.toSet())
+        return availablePlaybackAudioTrackIds(appContext, syncStore.tracks.first(), trackIds.toSet())
     }
 
     fun controller(): PlaybackController {
@@ -94,4 +98,17 @@ internal fun availableSyncedTrackIds(
 ): Set<String> = tracks.asSequence()
     .filter { it.id in requestedTrackIds }
     .filter { resolveSyncedAudioFile(filesDir, it.audioPath)?.isFile == true }
+    .mapTo(LinkedHashSet()) { it.id }
+
+internal fun availablePlaybackAudioTrackIds(
+    context: Context,
+    tracks: List<LibraryTrack>,
+    requestedTrackIds: Set<String>,
+): Set<String> = tracks.asSequence()
+    .filter { it.id in requestedTrackIds }
+    .filter { track ->
+        val source = track.audioPath ?: return@filter false
+        val resolved = if (isContentAudioSource(source)) source else resolveSyncedAudioFile(context.filesDir, source)?.absolutePath
+        resolved != null && canOpenPlaybackAudioSource(context, resolved)
+    }
     .mapTo(LinkedHashSet()) { it.id }

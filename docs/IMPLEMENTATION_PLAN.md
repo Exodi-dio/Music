@@ -1,8 +1,8 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Baseline source published; cloud baseline pending  
-**Owner:** GitHub user `Exodi-dio` (inferred from authenticated `gh`; repository creation still requires confirmation)  
-**Updated:** 2026-11-29  
+**Status:** First standalone local-library slice implemented; cloud verification pending
+**Owner:** GitHub user `Exodi-dio`
+**Updated:** 2026-11-30
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
 
 > **Resume rule:** Read the product requirements, this entire plan, root `AGENTS.md`, upstream `AGENTS.md` files, and the latest repository state before editing. Update this file whenever a meaningful decision, completed task, blocker, source revision, CI result, or new owner instruction occurs. This document is the memory bridge for context compaction. Do not describe a feature as complete unless its code and relevant cloud verification are complete.
@@ -13,15 +13,18 @@
 - The exact original brief and a detailed expansion are preserved in `PRODUCT_REQUIREMENTS.md`.
 - All builds/tests/releases must use GitHub-hosted cloud infrastructure. No emulator or physical-device testing is allowed; the owner tests releases.
 - Every subagent must use `nvidia/moonshotai/kimi-k3.1-pro#max` (or the exact maximum-context/max variant if model identifiers change).
-- Four audits were launched for Airmedy, BitChord, Retro Music, and launcher-icon/rebrand feasibility. At the owner's request, every agent must persist its full report directly under `docs/research/`; chat responses are not the durable record. Their verified findings must also be summarized in Sections 4 and 5.
+- Four audits were launched for Airmedy, BitChord, Retro Music, and launcher-icon/rebrand feasibility. At the owner's request, every agent must persist its full report directly under `docs/research/`; chat responses are not the durable record. Every original and replacement delegated attempt failed with response-header timeouts despite `#max`; the parent session has taken over the reports. Airmedy and platform reports are complete, BitChord and Retro reports remain pending.
 - Initial `git clone` and direct GitHub/API/codeload connections timed out. A first jsDelivr import was rejected because its cached tree hashes did not match current raw/CDN file contents. Do not use that partial mixed-revision import.
 - GitHub API and codeload now work by passing `curl --resolve` with an alternate official GitHub address (`api.github.com:443:140.82.114.5`, `codeload.github.com:443:140.82.114.9`). Exact immutable commits have been resolved: Airmedy `d828bcf0c4d58f35d319e566c917a2c3d51a3092`, BitChord `a085ac6fa7690f017f10ad49a22992c68061cd5f`, Retro Music `41af88df479c9571592327d0ccc53901f6a67b6e`.
-- No feature code has been modified yet. No repository has been created, committed, pushed, or released.
+- The first local-library implementation is present in the working tree but is not yet committed or cloud-verified: persisted SAF folder preferences, recursive scanner, metadata/art extraction, canonical local track projection, atomic Room snapshot replacement, lifecycle/observer indexing, content-URI playback/preload/restore, Local music settings UI, and pairing/service/manifest disconnection.
 - The immutable codeload archives have been extracted and SHA-256 recorded in `docs/UPSTREAM_SOURCES.md`. The rejected partial import was replaced with clean Airmedy commit `d828bcf0c4d58f35d319e566c917a2c3d51a3092`; BitChord and Retro Music snapshots are retained only as ignored audit sources.
 - Imported Android build inputs now include `mobile/`, the lyrics-plugin bundle, `Packages/NativeLua`, the two required native setup scripts, root license/notices, and upstream mobile workflows. `mobile/gradle/wrapper/gradle-wrapper.jar` is present.
 - Root `README.md`, `docs/UPSTREAM_SOURCES.md`, and the durable planning documents are present. Authenticated GitHub REST access works as `Exodi-dio`; `Exodi-dio/Music` returned 404 and is available at the time of the check.
 - The owner confirmed public repository creation and initial Git publication. `https://github.com/Exodi-dio/Music` was created through GitHub's authenticated REST API on 2026-11-30; default branch `main`.
-- The immediate next step is the initial commit/push and cloud baseline build. Mobile workflow branch references were changed from `master` to `main` before publication.
+- Initial commit `e7c6e085c3826c69feb0567cc05fbe5bbd636c08` (`chore: import pinned Airmedy Android baseline`) was pushed to `main`. Mobile CI run `46278052852` completed **success** at https://github.com/Exodi-dio/Music/actions/runs/46278052852 (completed 2026-11-29T15:34:41Z), verifying the upstream shared-logic host tests, targeted update host tests, native FFmpeg/Lua build, and `assembleDevDebug` on the imported baseline.
+- Uncommitted follow-up hygiene removes unused desktop-only `NativeAnalysis`, `NativeSFB`, `NativeTagLib`, an upstream Python cache, and unrelated git-hook script. The next CI version runs the full `testDevDebugUnitTest` suite and uploads `Music-dev-debug-arm64` for 14 days. These changes are not yet committed or cloud-verified.
+- The current implementation intentionally uses `AndroidLibrarySyncStore` and its reactive projections as a temporary compatibility bridge. This is not the final architecture: desktop-pending playlist/favorite mutations, sync protocol classes, transport dependencies, legacy names/tests, and runtime service code still require removal or local replacement.
+- Next: finish static consistency checks and inherited documentation, obtain owner confirmation for the second commit/push, then run full cloud host tests and `assembleDevDebug`. Fix cloud failures before expanding the slice.
 - Before any `git init`, `git commit`, `git push`, repository creation, tag, or release mutation, obtain the required confirmation from the owner.
 
 ## 2. Status vocabulary
@@ -54,7 +57,8 @@ Music Android app (standalone, local first)
       |     -> tag editor / custom artist art / deletion
       |
       +-- Playback layer
-      |     Media3 service + persistent local queue + audio focus
+      |     Native FFmpeg/AAudio service + persistent local queue + audio focus
+      |     SAF/document descriptors + app-private synced-file compatibility
       |     -> BitChord-derived Now Playing / Queue / Lyrics UI
       |
       +-- Lyrics layer
@@ -138,8 +142,8 @@ Music Android app (standalone, local first)
 - [ ] Complete BitChord and Retro reference audits using the acquired immutable snapshots.
 - [ ] Recover normal GitHub CLI/API access or document an authenticated alternative for repository/release operations.
 - [ ] Obtain owner confirmation, create the requested GitHub repository, and establish the default branch.
-- [ ] Reproduce the unmodified Android baseline in GitHub Actions before feature changes where practical.
-- [ ] Record baseline build/test failures separately from new regressions.
+- [x] Reproduce the unmodified Android baseline in GitHub Actions before feature changes: run `46278052852`, success.
+- [x] Record baseline build/test failures separately from new regressions: no baseline failure; initial run succeeded.
 
 ### Phase 1 — Standalone local core
 
@@ -246,10 +250,10 @@ Music Android app (standalone, local first)
 
 | Audit | Session | Model requirement | State |
 |---|---|---|---|
-| Airmedy Android architecture and PC-sync coupling | `ses_dd8dfe64bffeBCf6V0676J4cVh` | Kimi K3.1 Pro `#max` | Running |
-| BitChord six screen families/assets/licenses | `ses_dd8dfe5f2ffelsucy3mCMFq2pD` | Kimi K3.1 Pro `#max` | Running |
-| Retro Home/profile/banner | `ses_dd8dfe5caffeSiL3kGuRNB506p` | Kimi K3.1 Pro `#max` | Running |
-| Launcher icons and rebrand evidence | `ses_dd8dfe2f3ffe24POF0N5aiEpph` | Kimi K3.1 Pro `#max` | Running |
+| Airmedy Android architecture and PC-sync coupling | Original `ses_dd8dfe64bffeBCf6V0676J4cVh` failed; replacement `ses_dd809a69fffeC202Xr7Tj8jubx` | Kimi K3.1 Pro `#max` | Replacement running; report `research/AIRMEDY_AUDIT.md` |
+| BitChord six screen families/assets/licenses | `ses_dd8dfe5f2ffelsucy3mCMFq2pD` | Kimi K3.1 Pro `#max` | Running; report `research/BITCHORD_AUDIT.md` |
+| Retro Home/profile/banner | Original `ses_dd8dfe5caffeSiL3kGuRNB506p` failed; replacement `ses_dd80f3f24ffe9nqrODBxVwv5J7` | Kimi K3.1 Pro `#max` | Replacement running; report `research/RETRO_MUSIC_AUDIT.md` |
+| Launcher icons and rebrand evidence | Original `ses_dd8dfe2f3ffe24POF0N5aiEpph` failed; replacement `ses_dd7ffcf04ffeIwW3B5iwigAjP9` | Kimi K3.1 Pro `#max` | Replacement running; report `research/PLATFORM_AND_BRANDING_RESEARCH.md` |
 
 New delegates must receive the relevant requirements, current plan section, exact paths, and a non-overlapping scope. They must not commit/push or use hardware. Merge their findings into this document rather than relying on chat history.
 

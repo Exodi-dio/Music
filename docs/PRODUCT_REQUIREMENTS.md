@@ -4,8 +4,8 @@
 **Project:** Music, an unofficial standalone Android local music player  
 **Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
 **UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
-**Intended repository:** `Exodi-dio/Music` (derived from the currently authenticated GitHub account; confirm before creation)  
-**Last updated:** 2026-11-29
+**Repository:** https://github.com/Exodi-dio/Music (public, created with owner confirmation)
+**Last updated:** 2026-11-30
 
 This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
@@ -13,9 +13,15 @@ This document preserves the owner's request and expands it into an implementatio
 
 > In github, search airmedy music player, create a mobile build of it and strip it's pc sync function from it and turn it into a full local music player, then replace its branding with the Apple music rebrand branding. But the name will just be "Music". And about the Apple music rebrand branding they have 2 new icons, the white and black one, make them change based on your device mode together with the apps inside appearance change in real life, and it should support material theming for people with themed icon settings on on their device options. Next the apps pink highlights, change to monochrome highlights. Add audio directory picker, add local Metadata support and album art support, embedded lyrics support, karaoke lyrics support with word for word karaoke(if it doesn't have that you'll add it. Then add navigation settings options to configure what shows up in navigation for the app. Next search bitchord on github, take its now playing, lyrics and qeue screens and font as is, perfectly, and wire to our app together with its effects, transitions, icons and sheets, everything. Next add live storage music sync with options to pick a music folder the app will fetch music, in real time instead of needing a manual rescan. Next from bitchord take the online artists screen, Playlist screen and album screen, all it's icons, effects and everything about them AS IS and wire to our app. Next the screen that houses the play lists, library, liked songs e.t.c(aka the library from navigation) please redesign it heavily and polish to properly fit the app. Next take the home screen from retro music you'll search it on github and wire it's layout style into our app while keeping our ui intact. And wire in the custom profile and banner creation just like retromusic that shows up cleanly in the home screen. Wire everything perfectly to be optimized for local offline playback. Keep the lyrics.fm and online features of airmedy. You'll create the new github repository and build and compile and release the apk there. I'll test releases. Add more settings, and options that other offline music players have that airmedy doesn't, like custom artist images and stuff, delete tracks, tag editor, all in airmedy's ui, remember remove the apps pink ui highlights and change to monochrome(black on white mode, white on dark mode) and add amoled theming. Write down a .md on the repository you'll create and document absolutely every amount of planning made so that when compacting the session you can look at the .md and build based on perfect planning, and write down and polish my instructions. You can spawn multiple kimi k3.1 pro subagents to handle all aspects at once to speed up work. You have no time limit. Preserve my instruction and widen it into a much more intricately detailed prompt you'll build from. Keep the md file with the prompt on github, together with the md that contains all your planning and instruction that you'll always build on, so that when your context finishes and you start compacting the session you'll still build on the same md planning file. You may begin, optimize everything to fit local music playback functionality. Remember everything happens on github cloud, no hardware use under any circumstances. Feel free to do your own things that'll benefit the app. Note I'm aiming for the ios27 identical apple music look for my now playing, lyrics, qeue, artist, album and Playlist screen, with effects, font, icon and vectors identical to ios27 apple music rebrand. Begin.
 
-Follow-up owner instruction:
+Follow-up owner instructions:
 
 > Oh also, all subagents should be set at max context for more accuracy, please continue
+
+> The subagents, do they write down their research? Remember just incase context finishes and session compaction starts
+
+The second follow-up requires every delegated research effort to persist its complete findings directly to a separate Markdown file under `docs/research/`. A chat response or a parent's intention to merge findings later is not sufficient. The main implementation plan links to those durable files.
+
+The owner subsequently confirmed creation of **public `Exodi-dio/Music`**, initialization of Git, the initial source/planning commit, and its push to start GitHub Actions.
 
 ## 2. Polished build prompt
 

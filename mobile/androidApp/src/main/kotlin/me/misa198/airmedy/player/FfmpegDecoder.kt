@@ -1,5 +1,6 @@
 package me.misa198.airmedy.player
 
+import android.content.Context
 import android.os.ParcelFileDescriptor
 import java.io.Closeable
 import java.io.File
@@ -11,19 +12,30 @@ import java.io.File
 internal class FfmpegDecoder : Closeable {
     private var handle: Long = nativeCreate()
 
-    fun prepare(file: File, normalizationGainDb: Float = 0f) {
+    fun prepare(file: File, normalizationGainDb: Float = 0f) = prepare(file.absolutePath, normalizationGainDb) {
+        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+    }
+
+    fun prepare(context: Context, source: String, normalizationGainDb: Float = 0f) =
+        prepare(source, normalizationGainDb) { openPlaybackAudioDescriptor(context, source) }
+
+    private inline fun prepare(source: String, normalizationGainDb: Float, opener: () -> ParcelFileDescriptor) {
         check(handle != 0L) { "Decoder is closed" }
-        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
-            nativePrepare(handle, descriptor.detachFd(), normalizationGainDb)
-        }
+        check(source.isNotBlank()) { "Audio source is blank" }
+        opener().use { descriptor -> nativePrepare(handle, descriptor.detachFd(), normalizationGainDb) }
     }
 
     /** Opens and decodes the next item into the engine's idle source slot. */
-    fun preload(file: File, normalizationGainDb: Float = 0f): Boolean {
+    fun preload(file: File, normalizationGainDb: Float = 0f): Boolean =
+        preload(file.absolutePath, normalizationGainDb) { ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY) }
+
+    fun preload(context: Context, source: String, normalizationGainDb: Float = 0f): Boolean =
+        preload(source, normalizationGainDb) { openPlaybackAudioDescriptor(context, source) }
+
+    private inline fun preload(source: String, normalizationGainDb: Float, opener: () -> ParcelFileDescriptor): Boolean {
         check(handle != 0L) { "Decoder is closed" }
-        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
-            return nativePreload(handle, descriptor.detachFd(), normalizationGainDb)
-        }
+        check(source.isNotBlank()) { "Audio source is blank" }
+        opener().use { descriptor -> return nativePreload(handle, descriptor.detachFd(), normalizationGainDb) }
     }
 
     fun setNormalizationGains(activeDb: Float, preloadedDb: Float) {

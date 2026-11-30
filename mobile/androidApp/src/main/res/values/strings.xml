@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Airmedy</string>
+    <string name="app_name">Music</string>
     <string name="destination_home">Home</string>
     <string name="home_greeting_morning">Good morning</string>
     <string name="home_greeting_afternoon">Good afternoon</string>
@@ -68,7 +68,16 @@
     <string name="appearance_theme_title">Theme</string>
     <string name="appearance_reduce_transparency">Reduce transparency</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_sync">Sync</string>
+    <string name="settings_sync">Library</string>
+    <string name="local_library_title">Local music</string>
+    <string name="local_library_indexing">Updating your local library…</string>
+    <string name="local_library_track_count">%1$d tracks available offline</string>
+    <string name="local_library_add_folder">Add music folder</string>
+    <string name="local_library_folders">Music folders</string>
+    <string name="local_library_no_folders">Choose a folder to build your local library.</string>
+    <string name="local_library_remove_folder">Remove music folder</string>
+    <string name="local_library_reconcile">Reconcile now</string>
+    <string name="local_library_live_description">Music updates automatically when folder contents change. Reconcile now is only needed to recover from a document provider issue.</string>
     <string name="sync_title">Sync</string>
     <string name="sync_scan_title">Scan desktop code</string>
     <string name="sync_add_device">Add device</string>
@@ -197,8 +206,8 @@
         <item quantity="other">%d tracks</item>
     </plurals>
     <string name="library_recently_added">Recently Added</string>
-    <string name="library_empty_title">No synced music yet</string>
-    <string name="library_empty_description">Start Sync on your connected desktop to bring your library here.</string>
+    <string name="library_empty_title">No local music yet</string>
+    <string name="library_empty_description">Add a music folder from Settings → Library to build your offline library.</string>
     <string name="cancel">Cancel</string>
     <string name="settings_playback">Playback</string>
     <string name="playback_settings_title">Playback</string>

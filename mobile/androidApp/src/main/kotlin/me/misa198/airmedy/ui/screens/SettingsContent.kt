@@ -16,7 +16,7 @@ internal val SettingsSectionSpacing = 20.dp
 internal fun SettingsContent(
     onAppearanceSelected: () -> Unit,
     onPlaybackSelected: () -> Unit,
-    onSyncSelected: () -> Unit,
+    onLibrarySelected: () -> Unit,
     onIntegrationSelected: () -> Unit,
     onAboutSelected: () -> Unit,
     modifier: Modifier = Modifier,
@@ -31,8 +31,8 @@ internal fun SettingsContent(
                 ),
                 ActionListItem(
                     R.string.settings_sync,
-                    leadingSymbol = MaterialSymbols.Refresh,
-                    onClick = onSyncSelected,
+                    leadingSymbol = MaterialSymbols.Library,
+                    onClick = onLibrarySelected,
                 ),
                 ActionListItem(
                     R.string.settings_playback,

@@ -9,6 +9,7 @@ import me.misa198.airmedy.lyrics.LyricsPluginSettingsState
 import me.misa198.airmedy.lyrics.LyricsSettings
 import me.misa198.airmedy.lyrics.LyricsSource
 import me.misa198.airmedy.lyrics.LyricsSearchResult
+import me.misa198.airmedy.local.LocalLibraryUiState
 import me.misa198.airmedy.player.ArtworkCrossfadeTransition
 import me.misa198.airmedy.player.EqualizerSettings
 import me.misa198.airmedy.player.LivingArtworkStyle
@@ -154,6 +155,10 @@ internal data class LibraryDestinationModel(
 )
 
 internal data class SettingsDestinationModel(
+    val localLibrary: LocalLibraryUiState = LocalLibraryUiState(),
+    val onAddAudioFolder: () -> Unit = {},
+    val onRemoveAudioFolder: (String) -> Unit = {},
+    val onReconcileLocalLibrary: () -> Unit = {},
     val syncState: SyncUiState = SyncUiState(),
     val onRequestLocalNetworkAccess: () -> Unit = {},
     val onPairingQrScanned: (String) -> Boolean = { false },

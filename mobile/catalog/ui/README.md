@@ -1,5 +1,7 @@
 # Android Compose UI
 
+> **Music migration note (2026-11-30):** The visible Settings Sync page is replaced by `LocalLibraryContent`, backed by `LocalLibraryUiState` and folder add/remove/reconcile callbacks. The header Add action opens SAF `OpenDocumentTree`, not the old scanner. `SettingsDestinationModel.localLibrary` is the active state; legacy sync fields remain temporarily for source/test compatibility but have no active pairing flow. The legacy `SettingsSync` page enum still maps to Local music until navigation cleanup. The app label is Music and inherited rose-primary rules are superseded by the owner's pending monochrome conversion. Desktop-sync statements elsewhere in this catalog describe the upstream bridge, not desired end-state behavior.
+
 This catalog records the Android UI boundaries and contracts in `androidApp`.
 Mobile does not share Vue, Tailwind, or UI code with desktop; iOS remains frozen
 scaffolding.

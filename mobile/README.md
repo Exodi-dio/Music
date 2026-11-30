@@ -1,6 +1,8 @@
-# Airmedy Mobile
+# Music Mobile
 
-Android-first Kotlin Multiplatform mobile app for Airmedy. The application is
+> **Standalone migration note (2026-11-30):** This document retains upstream Airmedy architecture details for the temporary compatibility bridge. The active product is Music, a standalone local-first derivative. `local/` now supplies persisted SAF folders, recursive local metadata/art indexing, and automatic observer/safety reconciliation. Playback accepts content URIs as well as private files. Settings → Library replaces the former desktop Sync journey, and the activity/manifest pairing entry points have been disconnected. Legacy protocol/store names and desktop-pending playlist mutations remain during migration and are tracked for removal in `docs/IMPLEMENTATION_PLAN.md`. Native FFmpeg/AAudio—not Media3—is the playback engine. All verification runs in GitHub Actions without an emulator or device.
+
+Android-first Kotlin Multiplatform mobile app derived from Airmedy. The application is
 currently independent from the desktop app; it does not share the desktop
 database, Wails bindings, or Remote API.
 

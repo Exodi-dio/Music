@@ -23,7 +23,6 @@ import android.os.Build
 import android.os.IBinder
 import android.os.SystemClock
 import android.util.Log
-import java.io.File
 import java.util.UUID
 import android.util.LruCache
 import kotlinx.coroutines.CompletableDeferred
@@ -427,7 +426,7 @@ class PlaybackService : Service() {
             try {
                 preparedDecoder.setGlobalDspConfig(equalizerDspConfig(equalizerSettings))
                 preparedDecoder.setFocusGain(if (isDucked) DuckedFocusGain else 1f)
-                preparedDecoder.prepare(File(item.audioPath), normalizationGain(item, queue.peekNext()))
+                preparedDecoder.prepare(applicationContext, item.audioPath, normalizationGain(item, queue.peekNext()))
                 if (startPositionMs > 0L) preparedDecoder.seekTo(clampSeekPosition(startPositionMs, preparedDecoder.durationMs()))
                 if (startPaused) {
                     preparedDecoder.pause()
@@ -465,7 +464,7 @@ class PlaybackService : Service() {
             decoder = FfmpegDecoder().also {
                 it.setGlobalDspConfig(equalizerDspConfig(equalizerSettings))
                 it.setFocusGain(if (isDucked) DuckedFocusGain else 1f)
-                it.prepare(File(item.audioPath), normalizationGain(item, queue.peekNext()))
+                it.prepare(applicationContext, item.audioPath, normalizationGain(item, queue.peekNext()))
                 val positionMs = clampSeekPosition(savedPositionMs, it.durationMs())
                 if (positionMs > 0L) it.seekTo(positionMs)
                 it.pause()
@@ -707,7 +706,7 @@ class PlaybackService : Service() {
         currentDecoder.clearPreloaded()
         preloadedItem = nextId?.let { id -> AndroidPlaybackRuntime.controller().resolve(id) }
         preloadedItem?.let { item ->
-            runCatching { currentDecoder.preload(File(item.audioPath), normalizationGain(item, queue.peekNext())) }
+            runCatching { currentDecoder.preload(applicationContext, item.audioPath, normalizationGain(item, queue.peekNext())) }
                 .onSuccess { loaded ->
                     if (!loaded) preloadedItem = null
                 }

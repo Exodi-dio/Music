@@ -28,6 +28,13 @@ class AndroidPlaybackRuntimeTest {
     }
 
     @Test
+    fun `recognizes content uri audio without treating ordinary paths as uris`() {
+        org.junit.Assert.assertTrue(isContentAudioSource("content://music/document/one"))
+        org.junit.Assert.assertFalse(isContentAudioSource("/storage/emulated/0/Music/one.flac"))
+        org.junit.Assert.assertFalse(isContentAudioSource("library-sync/assets/audio"))
+    }
+
+    @Test
     fun `validates restored queue from one snapshot and existing audio files`() {
         val filesDir = File.createTempFile("airmedy-playback", "").apply {
             delete()

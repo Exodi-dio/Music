@@ -46,6 +46,7 @@ val MaterialSymbolsOutlinedFontFamily = FontFamily(
 object MaterialSymbols {
     const val Home = "home"
     const val Library = "music_video"
+    const val Folder = "folder"
     const val GraphicEq = "graphic_eq"
     const val BarChart = "bar_chart"
     const val LegendToggle = "legend_toggle"

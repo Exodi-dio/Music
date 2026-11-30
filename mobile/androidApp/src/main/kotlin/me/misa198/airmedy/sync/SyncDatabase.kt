@@ -532,6 +532,29 @@ data class LibraryTrack(
 internal data class LibraryPlaylistRow(val id: String, val name: String, val trackIdsJson: String, val rawJson: String)
 data class LibraryPlaylist(val id: String, val name: String, val trackIds: List<String>, val metadataJson: String, val syncFailed: Boolean = false)
 
+/** Local indexer input for the reactive library compatibility projection. */
+data class LocalTrackImport(
+    val id: String,
+    val title: String,
+    val artists: String,
+    val album: String,
+    val albumId: String,
+    val artworkKey: String?,
+    val createdAt: String,
+    val discNumber: Int,
+    val trackNumber: Int,
+    val rawJson: JsonObject,
+)
+
+data class LocalAssetImport(
+    val id: String,
+    val kind: String,
+    val sha256: String,
+    val sizeBytes: Long,
+    /** A content URI for external audio, or an app-private relative path for cached artwork. */
+    val storedPath: String,
+)
+
 /** Reads non-indexed desktop metadata without requiring a Room schema change. */
 fun LibraryTrack.metadataObject(): JsonObject? = runCatching {
     LibrarySyncProtocol.json.parseToJsonElement(metadataJson) as? JsonObject
@@ -938,6 +961,66 @@ internal class AndroidLibrarySyncStore(
                 ?.let { File(filesDir, it).delete() }
         }
         cleanupAcknowledgedPlaylistArtwork()
+    }
+
+    /** Atomically replaces only the local music snapshot; listening, local playlists and pending favorites survive. */
+    suspend fun replaceLocalLibrary(revision: String, imports: List<LocalTrackImport>, assets: List<LocalAssetImport>) {
+        require(revision.matches(Regex("[A-Za-z0-9._-]{1,128}"))) { "Invalid local revision" }
+        val planId = "local-$revision"
+        val previous = tracks.first().associateBy(LibraryTrack::id)
+        val trackRows = imports.mapIndexed { index, imported ->
+            val old = previous[imported.id]
+            val favorite = old?.metadataObject()?.get("is_favorite") as? JsonPrimitive
+            val rawJson = JsonObject(imported.rawJson.toMutableMap().apply {
+                put("play_count", JsonPrimitive(old?.playCount ?: 0))
+                favorite?.let { put("is_favorite", it) }
+            })
+            SyncTrackEntity(
+                planId = planId,
+                trackId = imported.id,
+                title = trackDisplayTitle(imported.title),
+                artists = trackDisplayArtists(imported.artists),
+                album = imported.album,
+                albumId = imported.albumId,
+                artworkKey = imported.artworkKey,
+                playCount = old?.playCount ?: 0,
+                createdAt = imported.createdAt,
+                discNumber = imported.discNumber,
+                trackNumber = imported.trackNumber,
+                syncOrder = index,
+                rawJson = rawJson.toString(),
+            )
+        }
+        val assetRows = assets.distinctBy(LocalAssetImport::id).map { asset ->
+            require(asset.id.isNotBlank() && asset.kind in setOf("audio", "artwork")) { "Invalid local asset" }
+            require(asset.sha256.matches(Regex("^[0-9a-f]{64}$")) && asset.sizeBytes >= 0L) { "Invalid local asset identity" }
+            require(asset.storedPath.isNotBlank()) { "Missing local asset location" }
+            SyncAssetEntity(planId, asset.id, asset.kind, asset.sha256, asset.sizeBytes, asset.storedPath)
+        }
+        val stale = database.withTransaction {
+            dao.insertPlan(SyncPlanEntity(planId, "this-device", "{\"library_analysis_enabled\":false}", "staging", false))
+            dao.insertAssets(assetRows)
+            dao.insertTracks(trackRows)
+            dao.deleteSearchDocuments(planId)
+            dao.insertSearchDocuments(searchDocumentsFor(planId, trackRows, emptyList()))
+            dao.deactivatePlans()
+            dao.activatePlan(planId)
+            val activePaths = dao.assetPaths(planId).toSet()
+            dao.staleAssets(planId).also {
+                dao.deleteStaleAssets(planId)
+                dao.deleteStaleTracks(planId)
+                dao.deleteStalePlaylists(planId)
+                dao.deleteStaleSearchDocuments(planId)
+                dao.deleteStaleDocuments(planId)
+                dao.deleteProviderLyricsNotInPlan(planId)
+                dao.deleteStalePlans(planId)
+            } to activePaths
+        }
+        stale.first.forEach { asset ->
+            asset.relativePath
+                ?.takeUnless { it in stale.second || it.startsWith("content://") || it.startsWith('/') || ".." in it.split('/') }
+                ?.let { File(filesDir, it).delete() }
+        }
     }
 
     override suspend fun discard(planId: String) {

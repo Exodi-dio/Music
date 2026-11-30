@@ -72,4 +72,9 @@ xcuserdata/
 # AI
 .agents/
 
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local immutable upstream audit sources and API responses
 .upstream/

@@ -1,4 +1,16 @@
-# Airmedy Mobile Agent Guide
+# Music Mobile Agent Guide
+
+## Standalone migration status (2026-11-30)
+
+This is now the Android app for **Music**, an unofficial standalone derivative of Airmedy. Read root `AGENTS.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/IMPLEMENTATION_PLAN.md`, and the durable audits before editing.
+
+- `local/` owns persisted SAF folder selection, recursive audio scanning, metadata/artwork extraction, canonical local projection, and lifecycle-aware indexing.
+- `AndroidSyncRuntime` / `AndroidLibrarySyncStore` and the Room active-snapshot tables are a **temporary compatibility bridge** for existing ViewModels, listening, lyrics, and playback. Do not add new desktop transport behavior. Replace desktop-pending mutations and legacy protocol concepts with local implementations before final completion.
+- `MainActivity` no longer constructs the pairing/MQTT/discovery flow. The manifest no longer exposes the transfer service, pairing deep link, LAN/camera/multicast permissions, or cleartext traffic. Legacy transport files remain only where the bridge still references their models.
+- Native FFmpeg/AAudio remains the sole decoder. `PlaybackAudioSource.kt` and the `FfmpegDecoder` context/source overloads support both app-private files and persisted `content://` audio descriptors for initial play, restore, and preload. Do not copy local audio into private storage and do not replace this with Media3 unless the owner explicitly changes the requirement.
+- The visible Sync settings journey is replaced by `LocalLibraryContent` and `LocalLibraryUiState`. The legacy `SettingsSync` enum name remains temporarily for test/navigation compatibility and must be renamed in cleanup.
+- The app label is Music in all locales. The inherited rose-primary rule below is superseded by the owner's required monochrome light/dark/AMOLED themes; update this guide again when that conversion lands.
+- Cloud-only verification remains mandatory: no emulator or physical-device tests. See root requirements and CI for full host tests and APK assembly.
 
 ## Scope and current phase
 
