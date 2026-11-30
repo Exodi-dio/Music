@@ -936,7 +936,7 @@ class PlaybackService : Service() {
     }
 
     private fun notification(item: PlaybackItem): Notification = Notification.Builder(this, ChannelId)
-        .setSmallIcon(R.drawable.ic_launcher_monochrome)
+        .setSmallIcon(R.drawable.apple_music_monochrome)
         .setContentTitle(item.title)
         .setContentText(item.artist)
         .setContentIntent(nowPlayingContentIntent())

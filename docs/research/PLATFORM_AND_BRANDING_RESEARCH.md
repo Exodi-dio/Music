@@ -42,7 +42,16 @@
 - Do not claim that Apple supplied or endorsed this Android port.
 - Apple icons/fonts/vectors are not assumed redistributable merely because another repository includes them. Provenance and license review remain mandatory. An original vector tracing/reconstruction used for this unofficial UI must be recorded with its reference and source.
 
-## 3. Android adaptive and Material You themed icons
+## 3. Authoritative Figma icon export (2026-12-01)
+
+The owner subsequently required **only** the artwork from [iOS and iPadOS 27 (Community)](https://www.figma.com/design/76ZkOnp0ccXyl0yzJxgqc8/iOS-and-iPadOS-27--Community-?node-id=507-24673), file last-modified `2026-11-19T11:12:55Z`. Figma API inspection located the actual App Icons components under `App Icons / _System Icons`:
+
+- `2402:803` — **Icon=Music, Mode=Default**: original 256×256, 16-bit RGBA PNG, black Music glyph on white; SHA-256 `8a29c87bb089f5a7b4362607f62838fd2babee181284ef350b87e6461cbe2b3a`.
+- `2402:805` — **Icon=Music, Mode=Dark**: original 256×256, 16-bit RGBA PNG, white Music glyph on black; SHA-256 `24e8a8b257ef51fefed244b6898ebebb4d787cfc9f1effbe837b4b2252d17bd1`.
+
+These original exports are stored as `drawable-nodpi/apple_music_light.png` and `apple_music_dark.png`; they are not generated substitutes. `values/apple_music.xml` selects Default for light mode, and `values-night/apple_music.xml` selects Dark for night mode. Both regular/round adaptive launchers and the About screen consume the same `apple_music` alias. The separate Material You layer is a 432×432 alpha mask derived from the Default Figma glyph, stored as `apple_music_monochrome.png` with SHA-256 `27640666610e35a78c6ee6a2e35c705581339e086e72f715ceba27772b090d8e`. The old custom Music-note vectors were removed. Launcher repaint/caching remains subject to the limitation documented below.
+
+## 4. Android adaptive and Material You themed icons
 
 ### Official requirements
 
@@ -89,7 +98,7 @@ res/
 
 Keep all default resources present; a night-only resource without its default is incorrect. The normal monochrome layer remains a single-alpha glyph and does not need separate light/dark artwork because the launcher applies its own theme colors.
 
-## 4. Light/dark launcher switching and the caching limitation
+## 5. Light/dark launcher switching and the caching limitation
 
 ### What resource qualifiers provide
 
@@ -128,7 +137,7 @@ Manually switching `<activity-alias>` components with `PackageManager` can expos
 
 **Decision:** implement default/night resources first. If owner testing shows unacceptable behavior on a target launcher, expose an explicit **Launcher icon: System / Light / Dark** preference with documented manual-refresh limitations, rather than hidden background component toggling. The preference and aliases should be implemented only with matching UI, persistence, and tests.
 
-## 5. Live in-app appearance
+## 6. Live in-app appearance
 
 This is separate from launcher behavior and is fully controllable by Music.
 
@@ -142,7 +151,7 @@ This is separate from launcher behavior and is fully controllable by Music.
 
 Relevant official background: [Android Developers — Implement dark theme](https://developer.android.com/develop/ui/views/theming/darktheme), which recommends System/Light/Dark choices and night-aware resources.
 
-## 6. Verification plan without hardware
+## 7. Verification plan without hardware
 
 Cloud/static checks:
 
@@ -162,7 +171,7 @@ Owner acceptance checks after release:
 5. Record launcher name/version and whether the icon updates immediately, after refresh, or not until launcher restart.
 6. Confirm in-app System/Light/Dark/AMOLED changes immediately, independently of launcher caching.
 
-## 7. Remaining implementation work
+## 8. Remaining implementation work
 
 - Acquire/inspect BitChord's requested font/icon/vector assets and determine whether it already contains the new note.
 - Produce a clean Music-note vector with documented provenance and a 66dp safe-zone check.

@@ -39,7 +39,7 @@ internal fun AboutContent(
             description = stringResource(R.string.about_description),
         ) {
             Image(
-                painter = painterResource(R.drawable.ic_music_note),
+                painter = painterResource(R.drawable.apple_music),
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
             )

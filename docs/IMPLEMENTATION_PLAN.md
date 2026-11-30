@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Monochrome branding and Retro Home/profile cloud-verified; signed ARM64 APK built successfully
+**Status:** Exact Figma Music Default/Dark launcher and About artwork implemented; cloud verification pending
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-11-30
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -23,12 +23,13 @@
 - Durable audits are complete: `BITCHORD_AUDIT.md` maps the 16,000+ line player/detail port and its real dependencies; `RETRO_MUSIC_AUDIT.md` maps Home shelves and profile/banner behavior; `AIRMEDY_AUDIT.md` maps sync removal; `PLATFORM_AND_BRANDING_RESEARCH.md` covers adaptive/monochrome/night icons and appearance limits.
 - The owner explicitly directs a personal build and states licensing must not be a bottleneck. Requested BitChord fonts, vectors, effects, and Apple-style branding may be ported without holding for asset clearance; accurate upstream credits/modification records remain required, and Music must never claim Apple endorsement.
 - The current implementation intentionally uses `AndroidLibrarySyncStore` and its reactive projections as a temporary compatibility bridge. Desktop-pending playlist/favorite mutations, sync protocol classes, transport dependencies, legacy names/tests, and runtime service code still require removal or local replacement.
-- **Cloud-verified `8112354` slice:** monochrome light/dark/AMOLED accents, neutral quality badges, Music-note adaptive/monochrome/night launcher resources, About/notification branding cleanup, Retro-style Home banner/quick actions/top/recent/favorite shelves, and local profile name/avatar/banner editing. New host tests cover shelf aggregation/limits/favorites/greeting. XML resource parsing passes locally; Kotlin compilation and tests passed in GitHub Actions run `46437653992`.
+- **Cloud-verified `8112354` slice:** monochrome light/dark/AMOLED accents, neutral quality badges, Figma Default/Dark adaptive/monochrome/night launcher resources, About/notification branding cleanup, Retro-style Home banner/quick actions/top/recent/favorite shelves, and local profile name/avatar/banner editing. New host tests cover shelf aggregation/limits/favorites/greeting. XML resource parsing passes locally; Kotlin compilation and tests passed in GitHub Actions run `46437653992`.
 - Home profile images use the Android Photo Picker, `ImageDecoder` center-cropping (1:1 avatar, 21:10 banner), bounded WebP encoding, versioned app-private files, and DataStore metadata. The editor supports remove/reset and a compact-Home toggle; no broad storage permission is added.
 - Commit `a9faff7` adds `Music Signed APK` cloud workflow and Music `2.0.0` version `14`. GitHub Actions run `46462619673` passed APK signature/ARM64 verification and uploaded artifact `Music-signed-arm64-v8a`: https://github.com/Exodi-dio/Music/actions/artifacts/15399864048/zip .
 - The owner explicitly authorizes commits/pushes without repeated prompts and no local compilation or hardware testing.
-- Next: redesign the Library landing, begin the BitChord screen port, and configure stable release signing secrets if later signed updates must share one update key.
-- Before any `git init`, `git commit`, `git push`, repository creation, tag, or release mutation, obtain the required confirmation from the owner.
+- New Figma correction in working tree: exact Default `2402:803` and Dark `2402:805` artwork for launcher/round/About, with a Figma-derived Material You mask and notification glyph. Old custom note resources are removed; source IDs/hashes are recorded in `PLATFORM_AND_BRANDING_RESEARCH.md`.
+- Next: cloud-verify the Figma correction, then redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
+- The owner has explicitly authorized commits and pushes without repeated permission prompts; all builds/tests remain cloud-only.
 
 ## 2. Status vocabulary
 

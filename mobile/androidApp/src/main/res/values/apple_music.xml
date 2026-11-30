@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="apple_music" type="drawable">@drawable/apple_music_light</item>
+</resources>
