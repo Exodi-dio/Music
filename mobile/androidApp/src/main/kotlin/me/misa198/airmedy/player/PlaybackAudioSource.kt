@@ -5,8 +5,11 @@ import android.net.Uri
 import android.os.ParcelFileDescriptor
 import java.io.File
 
+private const val ContentSchemePrefix = "content://"
+
+/** Kept free of android.net.Uri so host tests exercise the same decision as the device. */
 internal fun isContentAudioSource(source: String): Boolean =
-    runCatching { Uri.parse(source).scheme.equals("content", ignoreCase = true) }.getOrDefault(false)
+    source.regionMatches(0, ContentSchemePrefix, 0, ContentSchemePrefix.length, ignoreCase = true)
 
 internal fun openPlaybackAudioDescriptor(context: Context, source: String): ParcelFileDescriptor {
     if (isContentAudioSource(source)) {
