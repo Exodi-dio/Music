@@ -9,7 +9,7 @@ This is now the Android app for **Music**, an unofficial standalone derivative o
 - `MainActivity` no longer constructs the pairing/MQTT/discovery flow. The manifest no longer exposes the transfer service, pairing deep link, LAN/camera/multicast permissions, or cleartext traffic. Legacy transport files remain only where the bridge still references their models.
 - Native FFmpeg/AAudio remains the sole decoder. `PlaybackAudioSource.kt` and the `FfmpegDecoder` context/source overloads support both app-private files and persisted `content://` audio descriptors for initial play, restore, and preload. Do not copy local audio into private storage and do not replace this with Media3 unless the owner explicitly changes the requirement.
 - The visible Sync settings journey is replaced by `LocalLibraryContent` and `LocalLibraryUiState`. The legacy `SettingsSync` enum name remains temporarily for test/navigation compatibility and must be renamed in cleanup.
-- The app label is Music in all locales. The inherited rose-primary rule below is superseded by the owner's required monochrome light/dark/AMOLED themes; update this guide again when that conversion lands.
+- The app label is Music in all locales. The inherited rose-primary rule below is superseded: monochrome light/dark/AMOLED is active; no pink/rose accent may return. Music-note adaptive, night-aware, round, and Material You monochrome launcher resources are in `androidApp/src/main/res`.
 - Cloud-only verification remains mandatory: no emulator or physical-device tests. See root requirements and CI for full host tests and APK assembly.
 
 ## Scope and current phase
@@ -90,9 +90,9 @@ intent using native Android Compose.
   through `ThemePreferences`. OLED inherits Dark foregrounds with pure black
   backgrounds and darker surfaces. Do not add dynamic artwork colours unless
   the task explicitly asks for them.
-- Primary is always `#E11D48`. Selected controls use it for foreground colour,
-  while inactive controls retain the normal theme foreground rather than
-  switching to an unrelated accent.
+- Primary is monochrome: near-black `#0A0A0A` in light, white in dark, pure-white
+  in AMOLED; `onPrimary` is inverted. Quality/selected accents are neutral, not rose.
+  Inactive controls retain the normal theme foreground rather than adding a hue.
 - Glass uses a translucent themed tint with a subtle `borderGlass`; it must
   remain legible in both modes.
 
@@ -185,4 +185,4 @@ intent using native Android Compose.
 - iOS implementation, Xcode project changes, and iOS test/build commands.
 - Shared UI code or a cross-platform design system.
 - Desktop backend, database, remote-control protocol, and Wails bindings.
-- Production signing, publishing, CI, and release automation.
+- Production signing, publishing, CI, and release automation are owner-requested exceptions; use cloud-only `Music Signed APK` / `Mobile Release`, never commit keys.
