@@ -59,7 +59,7 @@ internal class PlatformLocalMetadataExtractor(
                 composers = localMetadataNames(tag(MediaMetadataRetriever.METADATA_KEY_COMPOSER)),
                 releaseDate = localPartialDate(tag(MediaMetadataRetriever.METADATA_KEY_DATE)),
                 durationMs = tag(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L,
-                trackNumber = localLeadingNumber(tag(MediaMetadataRetriever.METADATA_KEY_TRACK_NUMBER)),
+                trackNumber = localLeadingNumber(tag(MediaMetadataRetriever.METADATA_KEY_CD_TRACK_NUMBER)),
                 discNumber = localLeadingNumber(tag(MediaMetadataRetriever.METADATA_KEY_DISC_NUMBER)),
                 artwork = artwork,
             )

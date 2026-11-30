@@ -24,6 +24,7 @@ import me.misa198.airmedy.ui.components.ActionListContainerStyle
 import me.misa198.airmedy.ui.components.ActionListItem
 import me.misa198.airmedy.ui.components.AirmedyIconButton
 import me.misa198.airmedy.ui.components.AirmedyPillButton
+import me.misa198.airmedy.ui.components.AirmedyPillButtonVariant
 import me.misa198.airmedy.ui.components.HeroCard
 import me.misa198.airmedy.ui.components.LabeledCard
 import me.misa198.airmedy.ui.components.MaterialSymbol
@@ -53,6 +54,7 @@ internal fun LocalLibraryContent(
                 AirmedyPillButton(
                     label = stringResource(R.string.local_library_add_folder),
                     onClick = onAddFolder,
+                    variant = AirmedyPillButtonVariant.Primary,
                     modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp),
                 )
             },
