@@ -17,8 +17,12 @@ import me.misa198.airmedy.player.NormalizationSettings
 import me.misa198.airmedy.player.PlaybackQueueSnapshot
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.player.RepeatMode
+import me.misa198.airmedy.profile.HomeProfile
+import me.misa198.airmedy.sync.LibraryAlbum
+import me.misa198.airmedy.sync.LibraryArtist
 import me.misa198.airmedy.sync.LibraryPlaylist
 import me.misa198.airmedy.sync.LibraryTrack
+import me.misa198.airmedy.ui.components.HomeQuickAction
 import me.misa198.airmedy.ui.screens.AlbumDetailsUiState
 import me.misa198.airmedy.ui.screens.AlbumLayoutMode
 import me.misa198.airmedy.ui.screens.AlbumSortOption
@@ -44,7 +48,12 @@ import me.misa198.airmedy.ui.screens.TrackSortOption
 
 internal data class HomeDestinationModel(
     val state: HomeUiState = HomeUiState(),
+    val profile: HomeProfile = HomeProfile(),
     val onTrackClick: (List<LibraryTrack>, String) -> Unit = { _, _ -> },
+    val onQuickAction: (HomeQuickAction) -> Unit = {},
+    val onUpdateProfile: (String, Uri?, Uri?, Boolean, Boolean, Boolean) -> Unit = { _, _, _, _, _, _ -> },
+    val onArtistClick: (LibraryArtist) -> Unit = {},
+    val onAlbumClick: (LibraryAlbum) -> Unit = {},
 )
 
 internal data class InsightDestinationModel(

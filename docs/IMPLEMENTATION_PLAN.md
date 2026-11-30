@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Standalone local-library foundation implemented; second CI failure diagnosed and fixed locally; brand/screen port work in progress
+**Status:** Local foundation cloud-verified; monochrome branding and Retro Home/profile implemented in the working tree pending CI
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-11-30
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -12,17 +12,20 @@
 - The owner wants an extensive standalone local-first Android transformation of Airmedy, named **Music**, with PC sync removed and retained online lyrics/integrations.
 - The exact original brief and a detailed expansion are preserved in `PRODUCT_REQUIREMENTS.md`.
 - All builds/tests/releases must use GitHub-hosted cloud infrastructure. No emulator or physical-device testing is allowed; the owner tests releases.
+- The owner now explicitly authorizes commits and pushes without repeated permission prompts and is waiting for a **signed APK** to test. Signing material must be supplied only through GitHub Secrets; never generate or commit release credentials in the source tree.
 - Every subagent must use `nvidia/moonshotai/kimi-k3.1-pro#max` (or the exact maximum-context/max variant if model identifiers change). The configured delegation path repeatedly failed with response-header timeouts; the parent session completed all four audits directly and wrote them under `docs/research/`.
 - Exact immutable upstream revisions are Airmedy `d828bcf0c4d58f35d319e566c917a2c3d51a3092`, BitChord `a085ac6fa7690f017f10ad49a22992c68061cd5f`, and Retro Music `41af88df479c9571592327d0ccc53901f6a67b6e`. Archive hashes and provenance are in `docs/UPSTREAM_SOURCES.md`.
 - Public repository `https://github.com/Exodi-dio/Music` exists with default branch `main`. Baseline commit `e7c6e08` passed mobile CI run `46278052852`.
 - Local-foundation commit `99b4b6f` added persisted SAF folder preferences, recursive scanning, metadata/artwork extraction, canonical local track projection, atomic Room snapshot replacement, lifecycle/observer indexing, content-URI playback/preload/restore, Local music settings, and pairing/service/manifest disconnection.
 - CI run `46364867974` failed at compilation; both errors were fixed in `572993d` (`METADATA_KEY_CD_TRACK_NUMBER`, explicit `AirmedyPillButtonVariant.Primary`).
 - CI run `46374067041` compiled successfully and ran **325 tests with exactly one failure**: `AndroidPlaybackRuntimeTest > recognizes content uri audio without treating ordinary paths as uris` at line 32. Root cause: host tests stub `android.net.Uri`, so the test returned false for a valid `content://` source; production behavior on a device was not the cause.
-- The fix is in the working tree: `isContentAudioSource` now checks the `content://` scheme prefix with pure Kotlin instead of `android.net.Uri`. It is not yet committed or cloud-verified.
+- The content-URI host-test fix is committed in `dd0d7b4`; commit `7d9bc7e` (documentation/audit handoff) passed GitHub Actions run `46405531711`, including all **325 host tests** and `assembleDevDebug`.
 - Durable audits are complete: `BITCHORD_AUDIT.md` maps the 16,000+ line player/detail port and its real dependencies; `RETRO_MUSIC_AUDIT.md` maps Home shelves and profile/banner behavior; `AIRMEDY_AUDIT.md` maps sync removal; `PLATFORM_AND_BRANDING_RESEARCH.md` covers adaptive/monochrome/night icons and appearance limits.
 - The owner explicitly directs a personal build and states licensing must not be a bottleneck. Requested BitChord fonts, vectors, effects, and Apple-style branding may be ported without holding for asset clearance; accurate upstream credits/modification records remain required, and Music must never claim Apple endorsement.
 - The current implementation intentionally uses `AndroidLibrarySyncStore` and its reactive projections as a temporary compatibility bridge. Desktop-pending playlist/favorite mutations, sync protocol classes, transport dependencies, legacy names/tests, and runtime service code still require removal or local replacement.
-- Next: commit/push the test fix plus completed audits after owner confirmation, verify CI, then land the monochrome/icon foundation and Retro-style Home/profile before the BitChord screen port.
+- **Uncommitted working-tree slice:** monochrome light/dark/AMOLED accents, neutral quality badges, Music-note adaptive/monochrome/night launcher resources, About/notification branding cleanup, Retro-style Home banner/quick actions/top/recent/favorite shelves, and local profile name/avatar/banner editing. New host tests cover shelf aggregation/limits/favorites/greeting. XML resource parsing passes locally; Kotlin compilation and tests still require GitHub Actions.
+- Home profile images use the Android Photo Picker, `ImageDecoder` center-cropping (1:1 avatar, 21:10 banner), bounded WebP encoding, versioned app-private files, and DataStore metadata. The editor supports remove/reset and a compact-Home toggle; no broad storage permission is added.
+- Next: statically review and commit/push this slice only after owner confirmation, verify a new CI run, then redesign the Library landing and begin the BitChord screen port.
 - Before any `git init`, `git commit`, `git push`, repository creation, tag, or release mutation, obtain the required confirmation from the owner.
 
 ## 2. Status vocabulary
@@ -163,12 +166,12 @@ Music Android app (standalone, local first)
 
 ### Phase 2 — Brand and design foundations
 
-- [ ] Inventory all Airmedy/pink assets and accent tokens, including hard-coded colors and imported illustrations.
-- [ ] Apply Music name/application ID/deep links/notifications/about branding.
-- [ ] Implement monochrome light/dark semantic color schemes and eliminate pink highlights.
-- [ ] Implement System/Light/Dark/AMOLED settings with immediate state propagation and persistence.
-- [ ] Create or legally reuse black/white Music launcher artwork and adaptive/monochrome layers.
-- [ ] Implement the verified launcher-mode mechanism or document its limitation and provide a reliable icon selector fallback.
+- [ ] Inventory all Airmedy/pink assets and accent tokens, including hard-coded colors and imported illustrations. (Visible theme/launcher/About assets audited; legacy sync strings and internal package names remain.)
+- [ ] Apply Music name/application ID/deep links/notifications/about branding. (Visible app label, launcher, About links/artwork, and notification small icon updated in working tree; package/deep-link cleanup remains.)
+- [ ] Implement monochrome light/dark semantic color schemes and eliminate pink highlights. (Implemented in working tree; cloud verification pending.)
+- [ ] Implement System/Light/Dark/AMOLED settings with immediate state propagation and persistence. (Existing settings retained; OLED palette already present and monochrome update pending CI.)
+- [ ] Create or legally reuse black/white Music launcher artwork and adaptive/monochrome layers. (Original Music-note vector, night colors, and monochrome layer implemented in working tree.)
+- [ ] Implement the verified launcher-mode mechanism or document its limitation and provide a reliable icon selector fallback. (Night-qualified resources and caching limitation documented; owner device verification pending.)
 - [ ] Establish shared motion, sheets, icon, font, and reduced-motion behavior needed by ported screens.
 
 ### Phase 3 — BitChord UI port
@@ -188,11 +191,11 @@ Music Android app (standalone, local first)
 ### Phase 4 — Retro Home, profile, and redesigned Library
 
 - [x] Audit Retro Home and profile/banner sources and license. (`RETRO_MUSIC_AUDIT.md`)
-- [ ] Implement local listening-history/top/recent queries needed by Home shelves.
-- [ ] Build Retro-inspired Home structure in Music Compose components.
-- [ ] Implement profile name/avatar and banner selection, cropping, persistence, reset, and responsive rendering.
+- [ ] Implement local listening-history/top/recent queries needed by Home shelves. (Reactive aggregation over existing local flows implemented in working tree with bounded pure-function tests.)
+- [ ] Build Retro-inspired Home structure in Music Compose components. (21:10 profile/banner, quick actions, five Retro shelves, and retained Airmedy track sections implemented in working tree.)
+- [ ] Implement profile name/avatar and banner selection, cropping, persistence, reset, and responsive rendering. (Photo Picker + `ImageDecoder` crop + private WebP + DataStore implemented in working tree; owner device verification pending.)
 - [ ] Redesign Library landing information architecture and polished navigation to each collection.
-- [ ] Add empty/loading/error/offline states and accessibility.
+- [ ] Add empty/loading/error/offline states and accessibility. (Home loaded/empty states and action semantics added; broader error/accessibility audit remains.)
 - [ ] Verify Home and Library at phone/foldable/tablet widths using cloud-feasible tests.
 
 ### Phase 5 — Advanced local media features
@@ -222,7 +225,7 @@ Music Android app (standalone, local first)
 - [ ] Run Android lint/static analysis in GitHub Actions.
 - [ ] Assemble debug/release APKs entirely in GitHub Actions.
 - [ ] Generate checksums and provenance/build metadata.
-- [ ] Publish an owner-testable GitHub Release with accurate notes and known limitations.
+- [ ] Publish an owner-testable GitHub Release with a cloud-signed APK, accurate notes, and known limitations; signing credentials stay exclusively in GitHub Secrets.
 - [ ] Update this plan with workflow/run/release URLs and results.
 - [ ] Convert owner device feedback into new checklist entries and repeat cloud verification.
 
@@ -264,10 +267,9 @@ New delegates must receive the relevant requirements, current plan section, exac
 
 ## 10. Immediate next actions
 
-1. Land the host-test fix and completed audits after owner confirmation; verify CI run for the new commit.
-2. Convert the rose/pink theme to monochrome light/dark/AMOLED tokens and add Music note launcher artwork with adaptive, monochrome, and night layers.
-3. Implement the Retro-style Home with profile name/avatar/banner editing, then redesign the Library landing screen.
-4. Begin the BitChord vertical port: fonts/icons/primitives, local model adapters, Now Playing, Queue, Lyrics, then Artist/Album/Playlist.
-5. Replace the compatibility bridge: remove desktop-pending mutations, pairing/MQTT/discovery code, legacy `SettingsSync`/`SettingsSyncScanner` names, and dead tests.
-6. Add tag editing, track deletion, custom artist images, navigation configuration, and remaining offline-player settings.
-7. Keep `docs/IMPLEMENTATION_PLAN.md`, `docs/PRODUCT_REQUIREMENTS.md`, and the research register updated after every slice; ask before each commit/push.
+1. Commit/push the monochrome/icon plus Retro Home/profile working-tree slice after owner confirmation; record and inspect the new CI run, fixing any compile/test failures in follow-up slices.
+2. Redesign the Library landing screen and its collection navigation, preserving local/offline behavior and existing detail pages.
+3. Begin the BitChord vertical port: fonts/icons/primitives, local model adapters, Now Playing, Queue, Lyrics, then Artist/Album/Playlist.
+4. Replace the compatibility bridge: remove desktop-pending mutations, pairing/MQTT/discovery code, legacy `SettingsSync`/`SettingsSyncScanner` names, and dead tests.
+5. Add tag editing, track deletion, custom artist images, navigation configuration, and remaining offline-player settings.
+6. Keep `docs/IMPLEMENTATION_PLAN.md`, `docs/PRODUCT_REQUIREMENTS.md`, and the research register updated after every slice; ask before each commit/push.

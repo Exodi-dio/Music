@@ -12,8 +12,14 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import me.misa198.airmedy.R
 import me.misa198.airmedy.sync.AndroidLibrarySyncStore
+import me.misa198.airmedy.sync.LibraryAlbum
+import me.misa198.airmedy.sync.LibraryArtist
+import me.misa198.airmedy.sync.metadataObject
 import me.misa198.airmedy.player.PlaybackController
 import me.misa198.airmedy.player.PlaybackRequest
 import me.misa198.airmedy.player.PlaybackLogTag
@@ -58,7 +64,22 @@ data class HomeUiState(
     val keepListeningTracks: List<LibraryTrack> = emptyList(),
     val mostPlayedTracks: List<LibraryTrack> = emptyList(),
     val forgottenTracks: List<LibraryTrack> = emptyList(),
-)
+    val topArtists: List<LibraryArtist> = emptyList(),
+    val topAlbums: List<LibraryAlbum> = emptyList(),
+    val recentArtists: List<LibraryArtist> = emptyList(),
+    val recentAlbums: List<LibraryAlbum> = emptyList(),
+    val favoriteTracks: List<LibraryTrack> = emptyList(),
+) {
+    val hasLibraryContent: Boolean
+        get() = keepListeningTracks.isNotEmpty() ||
+            mostPlayedTracks.isNotEmpty() ||
+            forgottenTracks.isNotEmpty() ||
+            topArtists.isNotEmpty() ||
+            topAlbums.isNotEmpty() ||
+            recentArtists.isNotEmpty() ||
+            recentAlbums.isNotEmpty() ||
+            favoriteTracks.isNotEmpty()
+}
 
 internal class LibraryTracksViewModel(
     syncStore: AndroidLibrarySyncStore,
@@ -78,14 +99,24 @@ internal class LibraryTracksViewModel(
 
     private val filterQueryFlow = MutableStateFlow("")
 
-    val homeUiState: StateFlow<HomeUiState> = combine(syncStore.tracks, syncStore.lastListenedAt) { rawTracks, lastListenedAt ->
-            HomeUiState(
-                isLoaded = true,
-                keepListeningTracks = keepListeningTracks(rawTracks, lastListenedAt),
-                mostPlayedTracks = mostPlayedTracks(rawTracks),
-                forgottenTracks = forgottenTracks(rawTracks),
-            )
-        }
+    val homeUiState: StateFlow<HomeUiState> = combine(
+        syncStore.tracks,
+        syncStore.artists,
+        syncStore.albums,
+        syncStore.lastListenedAt,
+    ) { rawTracks, artists, albums, lastListenedAt ->
+        HomeUiState(
+            isLoaded = true,
+            keepListeningTracks = keepListeningTracks(rawTracks, lastListenedAt),
+            mostPlayedTracks = mostPlayedTracks(rawTracks),
+            forgottenTracks = forgottenTracks(rawTracks),
+            topArtists = homeTopArtists(artists, rawTracks),
+            topAlbums = homeTopAlbums(albums, rawTracks),
+            recentArtists = homeRecentArtists(artists),
+            recentAlbums = homeRecentAlbums(albums),
+            favoriteTracks = homeFavoriteTracks(rawTracks),
+        )
+    }
         .flowOn(Dispatchers.Default)
         .stateIn(
             scope = viewModelScope,
@@ -131,6 +162,10 @@ internal class LibraryTracksViewModel(
         viewModelScope.launch { displayPreferences.trackSort.toggleOrder() }
     }
 
+    fun setSortOrder(order: SortOrder) {
+        viewModelScope.launch { displayPreferences.trackSort.setOrder(order) }
+    }
+
     fun playTrack(trackId: String) {
         playFromQueue(trackId, uiState.value.tracks, "Track row")
     }
@@ -172,6 +207,81 @@ internal fun mostPlayedTracks(tracks: List<LibraryTrack>): List<LibraryTrack> = 
 internal fun forgottenTracks(tracks: List<LibraryTrack>): List<LibraryTrack> = tracks
     .sortedWith(compareBy<LibraryTrack> { it.playCount }.thenBy { it.updatedAt }.thenBy(libraryAlphabeticalComparator) { it.sortTitle }.thenBy { it.id })
     .take(HomeTrackLimit)
+
+internal const val HomeShelfLimit = 5
+internal const val HomeFavoriteLimit = 10
+
+internal fun homeTopArtists(
+    artists: List<LibraryArtist>,
+    tracks: List<LibraryTrack>,
+    limit: Int = HomeShelfLimit,
+): List<LibraryArtist> {
+    val playCounts = mutableMapOf<String, Int>()
+    tracks.forEach { track ->
+        track.homeArtistIds().forEach { artistId ->
+            playCounts[artistId] = (playCounts[artistId] ?: 0) + track.playCount
+        }
+    }
+    return artists
+        .filter { artist -> (playCounts[artist.id] ?: 0) > 0 }
+        .sortedWith(
+            compareByDescending<LibraryArtist> { playCounts[it.id] ?: 0 }
+                .thenBy(libraryAlphabeticalComparator) { it.sortName.ifBlank { it.name } }
+                .thenBy { it.id },
+        )
+        .take(limit)
+}
+
+internal fun homeTopAlbums(
+    albums: List<LibraryAlbum>,
+    tracks: List<LibraryTrack>,
+    limit: Int = HomeShelfLimit,
+): List<LibraryAlbum> {
+    val playCounts = tracks.groupingBy { it.albumId }.fold(0) { total, track -> total + track.playCount }
+    return albums
+        .filter { album -> (playCounts[album.id] ?: 0) > 0 }
+        .sortedWith(
+            compareByDescending<LibraryAlbum> { playCounts[it.id] ?: 0 }
+                .thenBy(libraryAlphabeticalComparator) { it.sortTitle.ifBlank { it.title } }
+                .thenBy { it.id },
+        )
+        .take(limit)
+}
+
+internal fun homeRecentArtists(
+    artists: List<LibraryArtist>,
+    limit: Int = HomeShelfLimit,
+): List<LibraryArtist> = artists
+    .sortedWith(
+        compareByDescending<LibraryArtist> { it.createdAt }
+            .thenBy(libraryAlphabeticalComparator) { it.sortName.ifBlank { it.name } }
+            .thenBy { it.id },
+    )
+    .take(limit)
+
+internal fun homeRecentAlbums(
+    albums: List<LibraryAlbum>,
+    limit: Int = HomeShelfLimit,
+): List<LibraryAlbum> = albums
+    .sortedWith(
+        compareByDescending<LibraryAlbum> { it.createdAt }
+            .thenBy(libraryAlphabeticalComparator) { it.sortTitle.ifBlank { it.title } }
+            .thenBy { it.id },
+    )
+    .take(limit)
+
+internal fun homeFavoriteTracks(
+    tracks: List<LibraryTrack>,
+    limit: Int = HomeFavoriteLimit,
+): List<LibraryTrack> = tracks.filter(LibraryTrack::isFavorite).take(limit)
+
+private fun LibraryTrack.homeArtistIds(): List<String> = metadataObject()
+    ?.get("artists")
+    ?.let { it as? JsonArray }
+    .orEmpty()
+    .mapNotNull { value ->
+        ((value as? JsonObject)?.get("id") as? JsonPrimitive)?.content?.takeIf(String::isNotBlank)
+    }
 
 /** Keeps track search aligned with the title and artist labels rendered in each row. */
 internal fun matchesVisibleTrackTextFilter(query: String, track: LibraryTrack): Boolean =

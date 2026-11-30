@@ -53,4 +53,8 @@ internal class LibrarySortPreferences<T : Enum<T>>(
     suspend fun toggleOrder() {
         store.edit { it[descendingKey] = it[descendingKey] != true }
     }
+
+    suspend fun setOrder(order: SortOrder) {
+        store.edit { it[descendingKey] = order == SortOrder.Descending }
+    }
 }

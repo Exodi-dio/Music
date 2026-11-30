@@ -19,7 +19,9 @@ Follow-up owner instructions:
 
 > The subagents, do they write down their research? Remember just incase context finishes and session compaction starts
 
-The second follow-up requires every delegated research effort to persist its complete findings directly to a separate Markdown file under `docs/research/`. A chat response or a parent's intention to merge findings later is not sufficient. The main implementation plan links to those durable files.
+> No need to ask my permission from now on, you are free to commit and push everything as long as compilation and anything heavy doesn't happen locally, also I'm waiting for the signed apk so I can test the app
+
+The second follow-up requires every delegated research effort to persist its complete findings directly to a separate Markdown file under `docs/research/`. A chat response or a parent's intention to merge findings later is not sufficient. The main implementation plan links to those durable files. The latest follow-up authorizes commits and pushes without repeated permission prompts, while preserving the cloud-only build/test restriction, and makes a signed owner-testable APK a release priority. Signing credentials must remain in GitHub Secrets and must never be committed.
 
 The owner subsequently confirmed creation of **public `Exodi-dio/Music`**, initialization of Git, the initial source/planning commit, and its push to start GitHub Actions.
 

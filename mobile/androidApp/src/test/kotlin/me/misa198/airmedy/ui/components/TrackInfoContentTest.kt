@@ -24,14 +24,14 @@ class TrackInfoContentTest {
         borderGlass = Color(0x1AFFFFFF),
         textMain = Color.White,
         textMuted = Color(0xFFA1A1AA),
-        primary = Color(0xFFE11D48),
+        primary = Color(0xFF0A0A0A),
         onPrimary = Color.White,
         foregroundSubtle = Color(0x75FFFFFF),
         success = Color(0xFF4ADE80),
-        navigationActive = Color(0x66000000),
-        qualityHiRes = Color(0xFFF59E0B),
-        qualityDsd = Color(0xFFE879F9),
-        qualityDsdSurface = Color(0xFFD946EF),
+        navigationActive = Color(0x66FFFFFF),
+        qualityHiRes = Color(0xFFD4D4D4),
+        qualityDsd = Color(0xFFA1A1A1),
+        qualityDsdSurface = Color(0xFFE4E4E4),
     )
 
     @Test
@@ -46,7 +46,7 @@ class TrackInfoContentTest {
     }
 
     @Test
-    fun qualityBadgeColorsMatchTheDesktopPalette() {
+    fun qualityBadgeColorsStayMonochrome() {
         val lossy = requireNotNull(trackQualityBadgeStyle(TrackAudioQuality.Lossy, colors))
         assertEquals(colors.textMain.copy(alpha = 0.50f), lossy.foreground)
         assertEquals(colors.textMain.copy(alpha = 0.08f), lossy.background)
@@ -56,14 +56,14 @@ class TrackInfoContentTest {
         assertEquals(colors.primary, lossless.foreground)
 
         val hiRes = requireNotNull(trackQualityBadgeStyle(TrackAudioQuality.HiRes, colors))
-        assertEquals(Color(0xFFF59E0B), hiRes.foreground)
-        assertEquals(Color(0x1AF59E0B), hiRes.background)
-        assertEquals(Color(0x4DF59E0B), hiRes.border)
+        assertEquals(colors.qualityHiRes, hiRes.foreground)
+        assertEquals(colors.qualityHiRes.copy(alpha = 0.10f), hiRes.background)
+        assertEquals(colors.qualityHiRes.copy(alpha = 0.30f), hiRes.border)
 
         val dsd = requireNotNull(trackQualityBadgeStyle(TrackAudioQuality.Dsd, colors))
-        assertEquals(Color(0xFFE879F9), dsd.foreground)
-        assertEquals(Color(0x1AD946EF), dsd.background)
-        assertEquals(Color(0x4DE879F9), dsd.border)
+        assertEquals(colors.qualityDsd, dsd.foreground)
+        assertEquals(colors.qualityDsdSurface.copy(alpha = 0.10f), dsd.background)
+        assertEquals(colors.qualityDsd.copy(alpha = 0.30f), dsd.border)
     }
 
     @Test

@@ -29,13 +29,13 @@ data class AirmedyColors(
     val foregroundSubtle: Color,
     val success: Color,
     val navigationActive: Color,
-    // Audio quality badge accents mirror the desktop quality palette.
-    val qualityHiRes: Color = Color(0xFFF59E0B),
-    val qualityDsd: Color = Color(0xFFE879F9),
-    val qualityDsdSurface: Color = Color(0xFFD946EF),
+    // Neutral quality badges; palettes override these with theme-appropriate values.
+    val qualityHiRes: Color = Color(0xFF3F3F3F),
+    val qualityDsd: Color = Color(0xFF525252),
+    val qualityDsdSurface: Color = Color(0xFF262626),
 )
 
-private val LightColors = AirmedyColors(
+internal val LightColors = AirmedyColors(
     background = Color(0xFFF4F4F5),
     playerBackdrop = Color(0xFF18181B),
     card = Color.White,
@@ -50,14 +50,15 @@ private val LightColors = AirmedyColors(
     borderGlass = Color.Black.copy(alpha = 0.10f),
     textMain = Color(0xFF0A0A0A),
     textMuted = Color(0xFF52525B),
-    primary = Color(0xFFE11D48),
+    primary = Color(0xFF0A0A0A),
     onPrimary = Color.White,
     foregroundSubtle = Color.White.copy(alpha = 0.46f),
     success = Color(0xFF16A34A),
     navigationActive = Color.Black.copy(alpha = 0.08f),
-    qualityHiRes = Color(0xFFF59E0B),
-    qualityDsd = Color(0xFFE879F9),
-    qualityDsdSurface = Color(0xFFD946EF),
+    // Quality badges stay neutral so the shell has no competing accent hue.
+    qualityHiRes = Color(0xFF3F3F3F),
+    qualityDsd = Color(0xFF525252),
+    qualityDsdSurface = Color(0xFF262626),
 )
 
 internal val DarkColors = AirmedyColors(
@@ -73,14 +74,14 @@ internal val DarkColors = AirmedyColors(
     borderGlass = Color.White.copy(alpha = 0.10f),
     textMain = Color.White,
     textMuted = Color(0xFFA1A1AA),
-    primary = Color(0xFFE11D48),
-    onPrimary = Color.White,
+    primary = Color.White,
+    onPrimary = Color.Black,
     foregroundSubtle = Color.White.copy(alpha = 0.46f),
     success = Color(0xFF4ADE80),
-    navigationActive = Color.Black.copy(alpha = 0.40f),
-    qualityHiRes = Color(0xFFF59E0B),
-    qualityDsd = Color(0xFFE879F9),
-    qualityDsdSurface = Color(0xFFD946EF),
+    navigationActive = Color.White.copy(alpha = 0.12f),
+    qualityHiRes = Color(0xFFD4D4D4),
+    qualityDsd = Color(0xFFA1A1A1),
+    qualityDsdSurface = Color(0xFFE4E4E4),
 )
 
 internal val OledColors = DarkColors.copy(

@@ -59,6 +59,8 @@ import me.misa198.airmedy.player.AndroidPlaybackRuntime
 import me.misa198.airmedy.player.AndroidPlaybackSession
 import me.misa198.airmedy.player.PlaybackService
 import me.misa198.airmedy.player.PlaybackState
+import me.misa198.airmedy.profile.HomeProfile
+import me.misa198.airmedy.profile.ProfilePreferences
 import me.misa198.airmedy.lastfm.AndroidLastFmRuntime
 import me.misa198.airmedy.lastfm.LastFmService
 import me.misa198.airmedy.lastfm.isLastFmAuthCallback
@@ -68,6 +70,8 @@ import me.misa198.airmedy.lyrics.LyricsPluginSettingsViewModel
 import me.misa198.airmedy.lyrics.readLyricsPluginArchive
 import me.misa198.airmedy.lyrics.LyricsPreferences
 import kotlin.math.roundToInt
+import me.misa198.airmedy.ui.components.HomeQuickAction
+import me.misa198.airmedy.ui.screens.FavoritesPlaylistId
 import me.misa198.airmedy.ui.screens.LibraryTracksViewModel
 import me.misa198.airmedy.ui.screens.LibraryArtistsViewModel
 import me.misa198.airmedy.ui.screens.LibraryAlbumsViewModel
@@ -76,6 +80,9 @@ import me.misa198.airmedy.ui.screens.LibraryGenresViewModel
 import me.misa198.airmedy.ui.screens.LibraryComposersViewModel
 import me.misa198.airmedy.ui.screens.LibraryPlaylistsViewModel
 import me.misa198.airmedy.ui.screens.LibrarySearchViewModel
+import me.misa198.airmedy.ui.screens.SortOrder
+import me.misa198.airmedy.ui.screens.TrackSortOption
+import me.misa198.airmedy.ui.screens.collectionPlaybackRequestFor
 import me.misa198.airmedy.ui.screens.playbackRequestFor
 import me.misa198.airmedy.ui.screens.PlaylistDetailsViewModel
 import me.misa198.airmedy.ui.screens.AlbumDetailsViewModel
@@ -273,6 +280,8 @@ class MainActivity : ComponentActivity() {
             val normalizationPreferences = remember { me.misa198.airmedy.player.NormalizationPreferences(applicationContext) }
             val equalizerPreferences = remember { me.misa198.airmedy.player.EqualizerPreferences(applicationContext) }
             val lyricsPreferences = remember { LyricsPreferences(applicationContext) }
+            val profilePreferences = remember { ProfilePreferences(applicationContext) }
+            val homeProfile by profilePreferences.profile.collectAsStateWithLifecycle(initialValue = HomeProfile())
             val lyricsLibrary = AndroidSyncRuntime.syncStore()
             val lyricsService = remember(lyricsLibrary) {
                 AndroidLyricsService(lyricsLibrary, (application as AirmedyApplication).lyricsPlugins)
@@ -389,7 +398,50 @@ class MainActivity : ComponentActivity() {
                 updateSystemBarAppearance(darkTheme, isFullScreenPlayerVisible)
             }
             val destinations = AppDestinationModels(
-                home = HomeDestinationModel(homeUiState, tracksViewModel::playHomeTrack),
+                home = HomeDestinationModel(
+                    state = homeUiState,
+                    profile = homeProfile,
+                    onTrackClick = tracksViewModel::playHomeTrack,
+                    onQuickAction = { action ->
+                        when (action) {
+                            HomeQuickAction.Shuffle -> {
+                                collectionPlaybackRequestFor(allTracks.map { it.id }, shuffle = true)
+                                    ?.let(playbackController::shuffle)
+                            }
+                            HomeQuickAction.RecentlyAdded -> {
+                                tracksViewModel.setSortOption(TrackSortOption.DateAdded)
+                                tracksViewModel.setSortOrder(SortOrder.Descending)
+                                viewModel.dispatch(AppIntent.OpenPage(AppStackPage.LibraryTracks))
+                            }
+                            HomeQuickAction.MostPlayed -> {
+                                tracksViewModel.setSortOption(TrackSortOption.PlayCount)
+                                tracksViewModel.setSortOrder(SortOrder.Descending)
+                                viewModel.dispatch(AppIntent.OpenPage(AppStackPage.LibraryTracks))
+                            }
+                            HomeQuickAction.Favorites -> {
+                                viewModel.dispatch(AppIntent.OpenPlaylistDetails(FavoritesPlaylistId))
+                            }
+                        }
+                    },
+                    onUpdateProfile = { name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner ->
+                        preferenceScope.launch {
+                            runCatching {
+                                profilePreferences.update(
+                                    displayName = name,
+                                    avatarUri = avatarUri,
+                                    bannerUri = bannerUri,
+                                    removeAvatar = removeAvatar,
+                                    removeBanner = removeBanner,
+                                    bannerEnabled = showBanner,
+                                )
+                            }.onFailure { error ->
+                                android.util.Log.w("HomeProfile", "Could not save Home profile", error)
+                            }
+                        }
+                    },
+                    onArtistClick = { artist -> viewModel.dispatch(AppIntent.OpenArtistDetails(artist.id)) },
+                    onAlbumClick = { album -> viewModel.dispatch(AppIntent.OpenAlbumDetails(album.id)) },
+                ),
                 insight = InsightDestinationModel(
                     state = insightUiState,
                     onLibraryPeriodSelected = insightViewModel::setLibraryPeriod,

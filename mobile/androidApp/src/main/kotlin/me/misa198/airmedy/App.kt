@@ -73,6 +73,7 @@ import me.misa198.airmedy.ui.screens.isFavorite
 import me.misa198.airmedy.ui.screens.CreatePlaylistBottomSheet
 import me.misa198.airmedy.ui.screens.CreateEqualizerProfileBottomSheet
 import me.misa198.airmedy.ui.screens.EqualizerProfileMenuBottomSheet
+import me.misa198.airmedy.ui.screens.ProfileEditorSheet
 import me.misa198.airmedy.ui.components.TrackContextBottomSheet
 import me.misa198.airmedy.ui.components.TrackContextBottomSheetRequest
 import me.misa198.airmedy.ui.theme.AirmedyTheme
@@ -216,6 +217,7 @@ internal fun App(
         var isFullScreenPlayerDragging by remember { mutableStateOf(false) }
         var pendingFullScreenPlayerAction by remember { mutableStateOf<(() -> Unit)?>(null) }
         var trackContextSheet by remember { mutableStateOf<TrackContextBottomSheetRequest?>(null) }
+        var showHomeProfileEditor by remember { mutableStateOf(false) }
         var equalizerProfileSheet by remember { mutableStateOf<EqualizerProfileSheet?>(null) }
         var isNavigationCompact by remember { mutableStateOf(false) }
         var albumHeroColor by remember { mutableStateOf<Color?>(null) }
@@ -358,6 +360,7 @@ internal fun App(
                 onTrackAddToQueue = playback.onTrackAddToQueue,
                 onTrackFavoriteToggle = playback.onFavoriteToggle,
                 onTrackContextBottomSheet = { request -> trackContextSheet = request },
+                onEditHomeProfile = { showHomeProfileEditor = true },
                 onAlbumHeroColorChanged = { color ->
                     albumHeroColor = color
                     library.details.onHeroColorChanged(color)
@@ -476,6 +479,16 @@ internal fun App(
                         onToggleSortOrder = library.composers.onToggleSortOrder,
                     )
                 }
+            }
+            if (showHomeProfileEditor) {
+                ProfileEditorSheet(
+                    profile = destinations.home.profile,
+                    onDismiss = { showHomeProfileEditor = false },
+                    onSave = { name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner ->
+                        destinations.home.onUpdateProfile(name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner)
+                        showHomeProfileEditor = false
+                    },
+                )
             }
             if (showCreatePlaylistSheet) {
                 CreatePlaylistBottomSheet(

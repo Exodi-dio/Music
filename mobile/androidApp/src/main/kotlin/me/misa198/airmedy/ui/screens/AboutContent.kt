@@ -20,10 +20,9 @@ import me.misa198.airmedy.ui.components.ActionListItem
 import me.misa198.airmedy.ui.components.HeroCard
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
-private const val AirmedyGithubUrl = "https://github.com/misa198/airmedy"
-private const val AirmedySponsorUrl = "https://airmedy.pages.dev/sponsor"
-private const val AirmedyLicenseUrl = "https://github.com/misa198/airmedy/blob/master/LICENSE"
-private const val AirmedyNoticesUrl = "https://github.com/misa198/airmedy/blob/master/NOTICES"
+private const val MusicGithubUrl = "https://github.com/Exodi-dio/Music"
+private const val MusicLicenseUrl = "https://github.com/Exodi-dio/Music/blob/main/LICENSE"
+private const val MusicNoticesUrl = "https://github.com/Exodi-dio/Music/blob/main/NOTICES"
 
 @Composable
 internal fun AboutContent(
@@ -40,7 +39,7 @@ internal fun AboutContent(
             description = stringResource(R.string.about_description),
         ) {
             Image(
-                painter = painterResource(R.drawable.airmedy_about_app_icon),
+                painter = painterResource(R.drawable.ic_music_note),
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
             )
@@ -59,19 +58,15 @@ internal fun AboutContent(
                 ),
                 ActionListItem(
                     labelRes = R.string.about_github,
-                    onClick = { onOpenExternalUrl(AirmedyGithubUrl) },
-                ),
-                ActionListItem(
-                    labelRes = R.string.about_sponsor,
-                    onClick = { onOpenExternalUrl(AirmedySponsorUrl) },
+                    onClick = { onOpenExternalUrl(MusicGithubUrl) },
                 ),
                 ActionListItem(
                     labelRes = R.string.about_license,
-                    onClick = { onOpenExternalUrl(AirmedyLicenseUrl) },
+                    onClick = { onOpenExternalUrl(MusicLicenseUrl) },
                 ),
                 ActionListItem(
                     labelRes = R.string.about_third_party_licenses,
-                    onClick = { onOpenExternalUrl(AirmedyNoticesUrl) },
+                    onClick = { onOpenExternalUrl(MusicNoticesUrl) },
                 ),
             ),
             containerStyle = ActionListContainerStyle.Card,
