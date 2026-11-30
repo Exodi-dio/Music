@@ -181,10 +181,9 @@ The product is not considered complete merely because an APK assembles. Completi
 
 ## 7. Source and asset governance
 
-- Airmedy: verify and retain GPL-3.0 license and notices.
-- BitChord: verify repository license and asset provenance before copying code/resources; include required notices and license-compatible source availability.
-- Retro Music: verify repository license and asset provenance before adapting code/resources; include required notices.
-- Apple names, icons, fonts, and other proprietary assets are not assumed redistributable merely because another repository contains them. Record origin and license; if an asset cannot be reused safely, implement an original vector interpretation and record the deviation for owner review.
+- Airmedy, BitChord, and Retro Music source revisions, reused code/assets, and modifications must remain recorded with appropriate credits and license notices in the public repository.
+- The owner explicitly states that this is a personal app and that licensing must not be a bottleneck. Do not defer or substitute requested code, fonts, vectors, icons, effects, or Apple-style branding merely because provenance review is incomplete. Proceed with the owner's requested implementation while keeping accurate origin/modification records.
+- Apple names, icons, fonts, and other referenced assets may be used for this owner-directed personal build. Do not claim Apple endorsement or that Music is an official Apple product.
 - No private signing keys, API secrets, tokens, or personal media files in source control.
 
 ## 8. Change control for this brief

@@ -21,7 +21,7 @@
 
 ## Engineering discipline
 
-- Preserve applicable upstream GPL licenses, copyright, notices, and source provenance. Do not assume fonts/icons/brand assets are licensed merely because they appear in a repository.
+- Preserve applicable upstream credits, license notices, and source provenance. The owner explicitly directs a personal build and says licensing is not a bottleneck; do not defer requested fonts/icons/brand assets pending clearance, but never claim official endorsement.
 - Make minimal coherent changes within each vertical slice; do not replace working local playback architecture with unrelated frameworks.
 - Do not expose nonfunctional settings or claim feature/visual completion without evidence.
 - Separate implementation, cloud verification, and owner device verification in status reports.
