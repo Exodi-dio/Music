@@ -21,9 +21,9 @@ sealed interface AppUpdateDownloadState {
 internal class AppUpdateViewModel(
     private val checker: CheckForAppUpdate,
     private val installedVersion: String,
-    private val logFailure: (Exception) -> Unit,
     private val context: Context? = null,
     private val downloader: AppUpdateDownloader? = context?.let(::AppUpdateDownloader),
+    private val logFailure: (Exception) -> Unit,
 ) : ViewModel() {
     private var started = false
     private var downloadJob: Job? = null
@@ -97,7 +97,12 @@ internal class AppUpdateViewModel(
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             check(modelClass.isAssignableFrom(AppUpdateViewModel::class.java))
-            return AppUpdateViewModel(checker, installedVersion, logFailure, context) as T
+            return AppUpdateViewModel(
+                checker = checker,
+                installedVersion = installedVersion,
+                context = context,
+                logFailure = logFailure,
+            ) as T
         }
     }
 }
