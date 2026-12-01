@@ -122,7 +122,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           for variant in release debug; do
-            APK=$(find "mobile/androidApp/build/outputs/apk/prod/$variant" -type f -name '*.apk' -print -quit)
+            APK=$(find mobile/androidApp/build -type f -path "*/apk/prod/$variant/*" -name '*.apk' -print -quit)
             test -n "$APK"
             "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
