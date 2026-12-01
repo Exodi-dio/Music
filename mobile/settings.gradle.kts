@@ -24,6 +24,12 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // BitChord's SF Symbols vectors are published only through JitPack.
+        maven("https://jitpack.io") {
+            content {
+                includeGroup("com.github.cosmictaserdev-creator.Jetpack_SF_Symbols")
+            }
+        }
     }
 }
 

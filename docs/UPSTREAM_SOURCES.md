@@ -29,9 +29,9 @@ This file records the exact source snapshots used for Music. Reference archives 
 - Commit subject: `Merge pull request #2044 from ciaranwhiteside/docs/security-policy`
 - Codeload archive SHA-256: `f64100de8513c9591ae31fa0f5845074497eedac6addf14d3677831bf1cf6129`
 - License supplied upstream: GPL-3.0; root `LICENSE` and README license section inspected.
-- Current use: read-only reference snapshot for Now Playing, Lyrics, Queue, Artist, Album, Playlist, typography, icons, effects, transitions, and sheets.
-- Porting status: audit in progress. No source/assets have yet been copied into the product from this snapshot.
-- Additional asset credits and licenses must be preserved where applicable; the README credits `binimum/am-lyrics` and multiple lyrics projects/providers.
+- Current use: authoritative source for the full Music experience migration—every screen, Now Playing, Lyrics, Queue, online Artist/Album/Playlist detail UI, typography, icons, effects, transitions, sheets, options, customization logic and metadata-anchored online enrichment. Binding plan: `docs/BITCHORD_FULL_MIGRATION.md`.
+- Porting status (2026-12-02): `Models.kt`, `TopPicks.kt`, `BitChordIcons.kt`, `SfIcons.kt`, `BrokenHeart.kt`, `Theme.kt`, `ArtworkPalette.kt`, `ColorUtils.kt` and Android artwork-pixel helpers were copied into `me.misa198.airmedy.bitchord` with package/host-boundary adaptations. The five original `sf_pro_display_{regular,medium,semibold,bold,heavy}.otf` resources are bundled unchanged with `bitchord_` filename prefixes. Coil3 3.0.4, AndroidX Palette and Jetpack SF Symbols 1.1.1 support those original implementations. Full screen integration is still in progress; do not describe the migration as complete.
+- Additional asset credits and licenses must be preserved where applicable; the README credits `binimum/am-lyrics` and multiple lyrics projects/providers. Jetpack SF Symbols is retrieved from the upstream-pinned JitPack artifact `com.github.cosmictaserdev-creator.Jetpack_SF_Symbols:sfsymbols-android:1.1.1`; its transitive Compose upgrade is excluded because Music supplies its own newer Compose runtime.
 
 ## Retro Music — requested Home/profile/banner source
 

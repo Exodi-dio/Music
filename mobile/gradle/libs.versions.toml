@@ -9,11 +9,14 @@ androidx-appcompat = "1.7.1"
 androidx-core = "1.19.0"
 androidx-espresso = "3.7.0"
 androidx-lifecycle = "2.11.0-beta01"
+androidx-palette = "1.0.0"
 androidx-testExt = "1.3.0"
+coil3 = "3.0.4"
 composeMultiplatform = "1.11.1"
 composeLucideIcons = "2.2.1"
 composeUiTest = "1.7.6"
 coroutines = "1.10.2"
+jetpackSfSymbols = "1.1.1"
 junit = "4.13.2"
 kotlin = "2.4.10"
 material3 = "1.11.0-alpha07"
@@ -79,6 +82,10 @@ markwon-strikethrough = { module = "io.noties.markwon:ext-strikethrough", versio
 markwon-tables = { module = "io.noties.markwon:ext-tables", version.ref = "markwon" }
 markwon-tasklist = { module = "io.noties.markwon:ext-tasklist", version.ref = "markwon" }
 androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil3" }
+androidx-palette = { module = "androidx.palette:palette-ktx", version.ref = "androidx-palette" }
+jetpack-sfSymbols = { module = "com.github.cosmictaserdev-creator.Jetpack_SF_Symbols:sfsymbols-android", version.ref = "jetpackSfSymbols" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

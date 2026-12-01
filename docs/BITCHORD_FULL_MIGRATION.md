@@ -1,0 +1,139 @@
+# Music — Full BitChord Experience Migration
+
+**Status:** Active milestone specification; implementation not yet complete  
+**Created:** 2026-12-02  
+**BitChord source:** `kushagrasinghx/BitChord` commit `a085ac6fa7690f017f10ad49a22992c68061cd5f`  
+**Reference tree:** `.upstream/src/bitchord`  
+**Existing source audit:** [`research/BITCHORD_AUDIT.md`](research/BITCHORD_AUDIT.md)
+
+This document is authoritative for the new milestone. It expands and supersedes the earlier six-screen/Retro-Home plan wherever they conflict. Do not claim completion from compilation alone: source parity, cloud tests and owner device verification are separate states.
+
+## 1. Owner directive
+
+The owner asks for the **whole BitChord experience**, not an Airmedy reskin:
+
+- Replace every existing Music/Airmedy/Retro screen and visual component with BitChord's real UI, 1:1 as reusable source allows.
+- Port BitChord's typography, SF-style iconography, liquid glass, blur, gradients, canvas/artwork effects, sheets, dialogs, gestures, transitions, haptics, navigation, settings, options and customization behavior.
+- Keep only **Music** product branding and the official owner-provided Music launcher/About artwork. BitChord branding must not replace Music branding; upstream credits remain in notices/licenses.
+- Remove the Retro Music profile picture/banner Home experience and its editor/accent work. Do not keep polishing it.
+- Keep Music's local/offline skeleton and capabilities: SAF folders, reactive local library, native FFmpeg/AAudio, queue persistence, metadata/artwork, embedded/sidecar/provider lyrics, true word timing, favorites/playlists/history, deletion/tag work, custom artist art, integrations and in-app updater.
+- Use BitChord's **online** Artist, Album and Playlist presentation (`DetailScreen.kt` and supporting online models/components), not its offline/local-folder detail presentation.
+- Add BitChord's online artist sources and other useful online experience enhancements. Artist metadata/artwork and all other enrichment/recommendations must be derived solely from the owner's **local tracks and their embedded metadata**. The local library is canonical; an unrelated streaming account/catalog must not determine the owner's identity or library.
+- Online artist detail and assets must be cached **permanently across process restarts and offline use**, not only in memory. A network failure must leave the last complete cached page usable.
+- Optimize online-originated screens for local playback and Music's offline identity. Streaming playback, remote downloads, account-only social/party features and unrelated cloud libraries are not product goals.
+- **Port the implementation logic with the UI.** The owner explicitly forbids dropping or simplifying Now Playing, Lyrics, Queue or other BitChord behavior. Copy the real supporting state machines, gestures, settings, transitions and helpers. Do not invent replacement controls, strip hard branches for convenience, or keep only a visual approximation. Adapt service/data boundaries to Music while preserving BitChord's behavior and geometry; any genuinely impossible service capability must be recorded explicitly rather than silently omitted.
+- Research accurate iOS 27 Apple Music UI/liquid-glass details for polish, but do not replace BitChord's defining layout with a generic Apple imitation or claim official endorsement.
+- All builds/tests/releases run on GitHub Actions. No emulator or physical-device testing. Use detailed durable plans because session compaction must not lose this specification. Delegated implementation workers use `nvidia/moonshotai/kimi-k3.1-pro#max`; a separate monitor watches scope and stalls.
+
+## 2. Non-negotiable boundaries
+
+1. **Full surface replacement:** Home, Explore, Radio, Library, Search, history/replay, mini player, fullscreen player, Lyrics, Queue, Artist/Album/Playlist, Settings and every visible sheet/dialog/menu must use BitChord's implementation. A new approximation using Airmedy primitives is a deviation.
+2. **Customization is functionality:** port the real `AppSettings` categories, appearance choices, font choices, liquid-glass/blur/performance options, library layout/sort/filter choices, lyrics/player controls and their persisted effects. Do not leave decorative nonfunctional rows.
+3. **Local-first behavior:** playback and browsing remain useful with airplane mode. Never replace native FFmpeg with BitChord/Media3 streaming playback. Never copy local audio into app-private storage.
+4. **Metadata-anchored networking:** search/enrichment keys come from normalized local track title, artist, album, album artist, duration and existing IDs. Online responses enrich matching local entities only. Do not inject unowned streaming tracks into the local library or require a streaming login.
+5. **Permanent cache:** persist structured artist responses plus downloaded images/canvas references and completion state. Use atomic writes, source/version keys, normalized artist identity, stale-cache fallback and explicit refresh only when appropriate. A 64-entry memory LRU is insufficient.
+6. **No dead controls:** hide or adapt streaming-only actions while retaining BitChord geometry/motion. Local actions must call Music's actual queue/library/lyrics/update/settings functions.
+7. **Honest verification:** host tests and APK assembly are required but do not establish visual parity or prove large-player DEX/ART behavior. The owner performs final device acceptance.
+
+## 3. Source-to-product traceability matrix
+
+| Music surface | BitChord source of truth | Required local adaptation | State |
+|---|---|---|---|
+| Root tabs and stacked pages | `app/.../MainActivity.kt`, `ui/navigation/AppNavigator.kt`, `ui/components/GlassNavBar.kt`, `FloatingBottomBar.kt`, `floatingtabbar/` | Preserve Music's SAF/library/playback composition root beneath BitChord's five-tab shell; Music labels/branding only | Planned |
+| Home | `sharedUi/.../ui/screens/HomeScreen.kt`, `TopPicksShelf.kt`, `ReplayYearButton.kt` | Shelves derive from local recent/top/favorite tracks and matching enrichment; no unrelated remote feed | Planned |
+| Explore | `sharedUi/.../ui/screens/ExploreScreen.kt`, `MixesScreen.kt` | Local genres/artists/albums/moods; online suggestions only when grounded in local metadata | Planned |
+| Radio / AutoPlay | BitChord radio/startRadio/AutoPlay paths in `MainActivity.kt`, `playback/Autoplay.kt`, player queue UI | Local Mood Radio and metadata-matched recommendations; local tracks remain playable offline | Planned |
+| Library and Show all | `sharedUi/.../ui/screens/LibraryScreen.kt`, Android `LibraryPhoneParts.kt`, `LocalFolder.kt` only for collection mechanics where needed | Use online detail presentation for release pages; local playlists/favorites/albums/artists/songs/folders and BitChord sort/view options | Planned |
+| Search | `sharedUi/.../ui/screens/SearchScreen.kt`, `components/SearchField.kt` | Default to local tracks/artists/albums/playlists; optional online artist enrichment uses local query/history, no streaming playback | Planned |
+| History / Replay | Android `HistoryScreen.kt`, `ui/replay/`, shared replay components | Music listening records and local artwork/statistics | Planned |
+| Mini player | Android `ui/components/MiniPlayer.kt`, shared player dock/drawer/host | Bind to Music `PlaybackController`, local artwork and fullscreen sheet | Planned |
+| Now Playing | `sharedUi/.../ui/player/NowPlayingScreen.kt` plus `PlayerControls`, motion, artwork/mesh, Chrome/Frost/Dock | `LibraryTrack`/`PlaybackItem` adapters, local transport/seek/volume/favorite/output; remove remote quality/video/account actions | Planned |
+| Lyrics | `PlayerLyrics.kt`, `SyncedLyricsPanel.kt`, `LyricFocus`, `LyricClock`, provider/offset/share sheets | Convert Music `LyricsTimeline` including true word timing, translations/romanization, existing provider lookup and offsets | Planned |
+| Queue | `PlayerQueue.kt`, `QueueSelection`, `QueueSwipeRow`, side panels | Music persistent queue, reorder/select/remove/clear/save-to-playlist; local AutoPlay only | Planned |
+| Artist detail | Android online `ui/screens/DetailScreen.kt` (`BrowseType.ARTIST`), `data/canvas/`, online repositories | Build page from local artist albums/top tracks; enrich with matched artist metadata/art/signature; permanent cache | Planned |
+| Album detail | Online `DetailScreen.kt` (`BrowseType.ALBUM`) | Local album/disc/track order/art/date; optional matched release metadata only | Planned |
+| Playlist detail | Online `DetailScreen.kt` (`BrowseType.PLAYLIST`) | Music local playlist membership/reorder/artwork; no remote save/download | Planned |
+| Song menus/info/pickers | `SongActionsMenu.kt`, `SongInfoDialog.kt`, `QueuePlaylistPicker.kt`, `PlaylistPickerSheet.kt`, `IosMenu.kt`, `HeldContextMenu.kt` | Local play next/queue/favorite/playlist/album/artist/tag/delete actions | Planned |
+| Settings root and categories | Android `SettingsSheet.kt`, `SettingsCategory`, `SettingsChoiceKind`, `data/settings/AppSettings.kt` | Preserve BitChord UI and real options; map effects to Music preferences/services, omit only meaningless streaming/account infrastructure with documented deviation | Planned |
+| Appearance/font/glass/performance | `ui/theme/Theme.kt`, `ArtworkPalette.kt`, `AppSettings`, liquid-glass/backdrop/performance components | Actual SF Pro font files, BitChord palettes, icon mode, blur/liquid-glass/refresh/motion controls; Music branding retained | Planned |
+| Lyrics settings/providers | BitChord lyrics source/settings dialogs and Music retained provider plugins | Keep LRCLIB/lrc.red/plugins and embedded/sidecar sources with BitChord presentation | Planned |
+| Equalizer/audio/output | `EqualizerScreen.kt`, audio dialogs/output sheets | Music native DSP/equalizer/crossfade/normalization and Android output switcher | Planned |
+| Integrations | `AccountAndScrobblingScreen.kt`, `SourcesScreen.kt` where applicable | Retain Music Last.fm and useful online metadata providers without requiring streaming accounts | Planned |
+| About/update | BitChord settings/dialog presentation plus `UpdateAvailableDialog.kt` reference | Music version/license links and existing GitHub in-app APK downloader/installer | Planned |
+| Onboarding/folder selection | BitChord onboarding/folder UI references | SAF folder tree selection and local indexing status; no desktop pairing or streaming sign-in requirement | Planned |
+
+## 4. Implementation architecture
+
+### Product packages
+
+Create a BitChord compatibility layer inside `androidApp` without changing Music's application ID or native player:
+
+```text
+me.misa198.airmedy.bitchord/
+  theme/          real BitChord colors, SF Pro typography, artwork palettes
+  icons/          BitChord/SF vectors and icon host
+  components/     glass, navigation, rows, shelves, menus, dialogs, haze/backdrop
+  screens/        Home, Explore, Library, Search, History, Settings, online DetailScreen
+  player/         Now Playing, Lyrics, Queue, dock/drawer, motion, canvas/artwork
+  model/          BitChord-compatible Song/Shelf/DetailPage/UI models
+  adapter/        Music LibraryTrack/queue/lyrics/settings <-> BitChord models
+  settings/       persisted BitChord option state mapped to real Music effects
+  online/         metadata-anchored providers, matching, permanent artist cache
+```
+
+Keep copied source comments and add concise Music adaptation comments where behavior changes. Do not mechanically rename visible BitChord text to Airmedy; visible product identity is **Music**. Do not create low-quality “similar” components when the real component can be ported.
+
+### Adapter rules
+
+- `Song.videoId` (or copied equivalent) contains the stable Music local track ID; no YouTube ID is required for playback.
+- Artwork accepts app-private files and SAF/cache URIs through BitChord's real image pipeline. Remote artwork is an enhancement only.
+- Playback position is read from Music's service/controller without recomposing an entire screen unnecessarily.
+- Queue indexes always translate through Music's active-order track IDs; preserve shuffle/repeat/reorder invariants.
+- Lyrics adapters preserve actual source timing; estimated timing must never be presented as source-accurate.
+- Artist cache identity uses normalized artist name plus album-artist disambiguation and track evidence; response matching uses duration/title/album evidence to reduce wrong-artist collisions.
+- Streaming-only video, remote download, Listen Together, account library, Spotify/YouTube login and unrelated cloud source screens are excluded unless separately requested. Their absence must not leave blank menu rows or broken navigation.
+
+### Permanent artist cache contract
+
+The implementation worker must refine this against actual provider responses:
+
+```text
+filesDir/artist_enrichment/
+  index.json or Room records       normalized artist key -> completion/source/entity IDs/timestamps
+  artists/<stable-key>.json        complete serializable online page + local-match evidence
+  artwork/<stable-key>/...         permanently downloaded hero/logo/signature/album images
+```
+
+- Publish a complete cached page immediately, then refresh in the background only when online policy allows.
+- Never replace a complete page with a partial failed refresh. New structured data and assets commit atomically after required downloads succeed.
+- No automatic expiry is required by the owner; a manual Refresh may fetch again. Corrupt/incompatible records fall back safely and can be re-fetched.
+- Cache persists after process death, app restart and offline relaunch. App data clearing is the only implicit removal; an explicit cache-control setting may be added if functional.
+- Local custom artist artwork remains the highest-priority owner override. BitChord online art is fallback/enrichment, not an overwrite of that choice.
+
+## 5. Compile-safe execution sequence
+
+Each slice must remain buildable and cloud-tested on `main`; **do not publish a release until the full replacement milestone is ready for owner acceptance**.
+
+1. **Durable audits and foundations:** complete full-screen/online/architecture audits; copy SF Pro resources, BitChord icons, theme, base models, glass/haze primitives and dependency compatibility adapters.
+2. **New shell + local core screens:** five-tab BitChord navigation, Home/Explore/Library/Search and their settings/options against local data. Remove Retro Home/PFP/banner UI when the new Home becomes active.
+3. **Player vertical slice:** real mini player, Now Playing, Lyrics and Queue with all local transport/artwork/motion/sheets; verify large-file release compilation in cloud.
+4. **Online detail + permanent cache:** online `DetailScreen` for local Artist/Album/Playlist, artist source matching, structured/image persistence and offline fallback.
+5. **Full settings/customization + supporting screens:** History/Replay, audio/equalizer, lyrics, library, appearance, integrations, About/updater, folder onboarding and every visible dialog/sheet.
+6. **UI removal and audit:** delete unreachable Airmedy/Retro screen implementations and stale resources only after call-site analysis. Run the traceability matrix against the active route graph; record unavoidable deviations explicitly.
+7. **Cloud verification and release:** full shared/Android host tests, debug/release assembly, signature/manifest/checksum verification, owner install and screen-by-screen acceptance. Fix all regressions through the in-app updater thereafter.
+
+## 6. Required verification
+
+- Pure adapter tests: track/song mapping, queue index/order, artist normalization/matching, cache serialization/offline fallback, settings mapping and lyric timeline conversion.
+- BitChord behavior tests copied/adapted where practical: queue edits, lyrics focus/timing, settings validation, sort/filter and detail state.
+- Compose tests compile in cloud; run only where cloud host infrastructure supports them without unauthorized emulator/device use.
+- Cloud `Mobile CI` must pass shared tests, Android host tests and debug assembly after each integrated slice.
+- Signed release workflow must verify production native build, no `testOnly`, stable v1+v2 signature, ARM64 contents, 16 KB alignment and checksums.
+- Owner device checklist: every tab, every detail type, mini/full player gestures, Lyrics word timing, Queue edits, offline relaunch with cached artist page, appearance/font/glass choices, SAF reindex, update installation and large-player runtime verification.
+
+## 7. Current status and next action
+
+- Full replacement implementation has **not yet landed**. Existing Music 2.0.5 remains the latest owner-test release.
+- Existing `research/BITCHORD_AUDIT.md` is a useful player/detail map but is not a complete app inventory.
+- Parallel workers are completing `BITCHORD_FULL_UI_AUDIT.md`, `BITCHORD_ONLINE_ENRICHMENT_AUDIT.md`, and `BITCHORD_MIGRATION_ARCHITECTURE.md`; a dedicated monitor checks scope and continuity.
+- **Next:** integrate those audits, land foundations as slice 1, and keep this matrix/status current after every slice. Do not publish a partial UI approximation as the requested full migration.

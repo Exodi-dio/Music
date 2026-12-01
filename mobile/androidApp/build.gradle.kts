@@ -106,6 +106,16 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.lucideIcons)
     implementation(libs.compose.uiToolingPreview)
+    // BitChord artwork palettes and Android SF Symbols vectors. Coil/Palette use
+    // BitChord's pinned versions; only the pixel-reading artifacts are needed.
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.palette)
+    // The SF Symbols artifact requests Compose 1.12.1. Its plain ImageVectors
+    // need only Music's existing Compose, so do not upgrade that stack transitively.
+    implementation(libs.jetpack.sfSymbols) {
+        isTransitive = false
+    }
     implementation(libs.haze.core)
     implementation(libs.haze.blur)
     implementation(libs.androidx.camera.camera2)
