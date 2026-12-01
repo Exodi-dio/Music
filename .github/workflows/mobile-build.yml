@@ -102,7 +102,7 @@ jobs:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
         working-directory: mobile
-        run: ./gradlew :androidApp:assembleDevDebug -Pandroid.injected.build.abi=arm64-v8a
+        run: ./gradlew :androidApp:assembleDevDebug -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
 
       - name: Upload debug APK
         if: steps.vars.outputs.variant == 'debug' || steps.vars.outputs.variant == 'both'
@@ -123,7 +123,7 @@ jobs:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
         working-directory: mobile
-        run: ./gradlew :androidApp:assembleProdRelease -Pandroid.injected.build.abi=arm64-v8a
+        run: ./gradlew :androidApp:assembleProdRelease -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
 
       - name: Upload prod APK
         if: steps.vars.outputs.variant == 'prod' || steps.vars.outputs.variant == 'both'
