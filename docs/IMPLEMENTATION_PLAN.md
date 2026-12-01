@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Exact Figma Music Default/Dark launcher and About artwork cloud-verified
+**Status:** Music 2.0.1 signed installable APK published with exact Figma artwork
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-11-30
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -28,6 +28,8 @@
 - Commit `a9faff7` adds `Music Signed APK` cloud workflow and Music `2.0.0` version `14`. GitHub Actions run `46462619673` passed APK signature/ARM64 verification and uploaded artifact `Music-signed-arm64-v8a`: https://github.com/Exodi-dio/Music/actions/artifacts/15399864048/zip .
 - The owner explicitly authorizes commits/pushes without repeated prompts and no local compilation or hardware testing.
 - New Figma correction committed as `80d57bf` and cloud-verified in run `46522677964`: exact Default `2402:803` and Dark `2402:805` artwork for launcher/round/About, with a Figma-derived Material You mask and notification glyph. Old custom note resources are removed; source IDs/hashes are recorded in `PLATFORM_AND_BRANDING_RESEARCH.md`. CI compiled and tested the updated resources successfully.
+- Commit `6a8fda0` bumped Music to `2.0.1` (`versionCode 15`). Cloud run `46544201579` passed signature, `aapt2` manifest, and ARM64 verification. Published release: https://github.com/Exodi-dio/Music/releases/tag/music-2.0.1 ; raw APK: https://github.com/Exodi-dio/Music/releases/download/music-2.0.1/Music-2.0.1.apk ; SHA-256 `386bf18d0de0a9d01612be5ace26193e5fd52abf6279ad1e6815021b07958f2f`.
+- Signing-secret retention was attempted but the repository secret list remained empty afterward; this release used a cloud-generated key. Do not claim a persistent update signature until stable secrets are configured. Users upgrading from a differently signed test build may need to uninstall it first.
 - Next: redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
 - The owner has explicitly authorized commits and pushes without repeated permission prompts; all builds/tests remain cloud-only.
 
