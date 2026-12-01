@@ -20,6 +20,10 @@ internal fun ArtistContextMenu(
     onAddToQueue: (List<String>) -> Unit = {},
     onBottomSheetRequested: (TrackContextBottomSheetRequest) -> Unit = {},
     addToPlaylistOnly: Boolean = false,
+    artistId: String? = null,
+    hasCustomArtwork: Boolean = false,
+    onChooseArtwork: () -> Unit = {},
+    onRemoveArtwork: () -> Unit = {},
     modifier: Modifier = Modifier,
     hazeState: HazeState? = null,
     playbackQueue: PlaybackQueueSnapshot = PlaybackQueueSnapshot(),
@@ -53,6 +57,21 @@ internal fun ArtistContextMenu(
                     onBottomSheetRequested(TrackContextBottomSheetRequest.Playlist(orderedTrackIds, addOnly = addToPlaylistOnly))
                 },
             )
+            if (artistId != null) {
+                add(ContextActionMenuEntry.Divider)
+                add(
+                    ContextActionMenuEntry.Action(stringResource(R.string.artist_artwork_choose), MaterialSymbols.Image) {
+                        closeAfter(onChooseArtwork)
+                    },
+                )
+                if (hasCustomArtwork) {
+                    add(
+                        ContextActionMenuEntry.Action(stringResource(R.string.artist_artwork_remove), MaterialSymbols.Delete) {
+                            closeAfter(onRemoveArtwork)
+                        },
+                    )
+                }
+            }
         })
     }
 }

@@ -89,6 +89,20 @@ internal object LocalLibraryRuntime {
 
     suspend fun removeFolder(treeUri: String) = preferences.removeFolder(treeUri)
 
+    suspend fun deleteTracks(trackIds: Collection<String>): LocalTrackDeletionResult {
+        if (trackIds.isEmpty()) return LocalTrackDeletionResult(0, 0)
+        val tracks = AndroidSyncRuntime.syncStore().tracks.first().filter { it.id in trackIds }
+        var deleted = 0
+        var failed = 0
+        tracks.forEach { track ->
+            val source = track.audioPath
+            val success = source != null && deleteLocalAudioSource(appContext, source)
+            if (success) deleted++ else failed++
+        }
+        if (deleted > 0) reconcile()
+        return LocalTrackDeletionResult(deleted, failed)
+    }
+
     fun reconcile() = scheduleIndex(delayMs = 0L)
 
     fun clearError() {

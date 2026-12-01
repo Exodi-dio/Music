@@ -72,6 +72,8 @@ internal data class LibraryTracksModel(
     val onPlayAll: (Boolean) -> Unit = {},
     val onFilterQueryChange: (String) -> Unit = {},
     val onRecentTrackClick: (String) -> Unit = {},
+    val onDeleteTrack: (String) -> Unit = {},
+    val onDeleteTracks: (Set<String>) -> Unit = {},
 )
 
 internal data class LibraryArtistsModel(

@@ -227,7 +227,7 @@
     </plurals>
     <string name="library_recently_added">Recently Added</string>
     <string name="library_empty_title">No local music yet</string>
-    <string name="library_empty_description">Add a music folder from Settings → Library to build your offline library.</string>
+    <string name="library_empty_description">Pick a music folder on this device to build your offline library.</string>
     <string name="cancel">Cancel</string>
     <string name="settings_playback">Playback</string>
     <string name="playback_settings_title">Playback</string>
@@ -385,7 +385,17 @@
     <string name="track_info_file_size">File size</string>
     <string name="tracks_count">%1$d tracks</string>
     <string name="tracks_empty_title">No tracks in library</string>
-    <string name="tracks_empty_description">Synced tracks will appear here once mobile sync completes.</string>
+    <string name="tracks_empty_description">Add a music folder from Settings → Library to see your tracks here.</string>
+    <string name="playback_error_message">Playback failed: %1$s</string>
+    <string name="track_context_delete_track">Delete track</string>
+    <string name="tracks_selection_count">%1$d selected</string>
+    <string name="tracks_delete_selected">Delete selected tracks</string>
+    <string name="selection_clear">Clear selection</string>
+    <string name="tracks_delete_result">Deleted %1$d tracks</string>
+    <string name="tracks_delete_failed">Could not delete %1$d tracks. Check the folder\'s write permission.</string>
+    <string name="artist_artwork_choose">Choose artist image</string>
+    <string name="artist_artwork_remove">Remove artist image</string>
+    <string name="artist_artwork_error">Could not set artist image</string>
     <string name="tracks_no_match_title">No matching tracks</string>
     <string name="artist_row_more_options">Artist options</string>
     <string name="artist_row_open">Open artist</string>
@@ -476,6 +486,11 @@
     <string name="app_update_no_notes">Release notes are not available.</string>
     <string name="app_update_later">Later</string>
     <string name="app_update_action">Update</string>
+    <string name="app_update_install">Install update</string>
+    <string name="app_update_retry">Retry download</string>
+    <string name="app_update_ready">Download complete. Android will ask you to confirm the install.</string>
+    <string name="app_update_progress">%1$.1f / %2$.1f MB</string>
+    <string name="app_update_progress_unknown">%1$.1f MB downloaded</string>
     <string name="sync_local_network_title">Local network access</string>
     <string name="sync_local_network_description">Allow local network access to find, pair with, and sync your desktop. Offline playback remains available.</string>
     <string name="sync_local_network_allow">Allow access</string>

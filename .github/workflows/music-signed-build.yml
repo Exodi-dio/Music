@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.3
+        default: 2.0.4
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.3
+        default: music-2.0.4
         type: string
 
 permissions:

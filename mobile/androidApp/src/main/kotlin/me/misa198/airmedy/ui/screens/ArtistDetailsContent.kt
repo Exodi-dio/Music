@@ -26,6 +26,7 @@ import me.misa198.airmedy.ui.components.MaterialSymbols
 import androidx.compose.ui.platform.testTag
 import me.misa198.airmedy.ui.components.InsetListDivider
 import me.misa198.airmedy.ui.components.ArtistContextMenu
+import me.misa198.airmedy.ui.components.rememberArtistArtwork
 import me.misa198.airmedy.ui.components.TrackContextBottomSheetRequest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,13 +62,15 @@ internal fun ArtistDetailsContent(
         return
     }
     var menuExpanded by remember(artist.id) { mutableStateOf(false) }
+    val artistArtwork = rememberArtistArtwork()
+    val artworkPath = artistArtwork.paths[artist.id] ?: artist.artworkPath
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = listState,
         contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
     ) {
         item("hero") {
-            ArtworkHeroBackdrop(artist.artworkPath, Modifier.fillMaxWidth(), onHeroColorChanged) {
+            ArtworkHeroBackdrop(artworkPath, Modifier.fillMaxWidth(), onHeroColorChanged) {
                 ArtistContextMenu(
                     trackIds = uiState.tracks.map { it.id },
                     expanded = menuExpanded,
@@ -76,6 +79,10 @@ internal fun ArtistDetailsContent(
                     onAddToQueue = onAddToQueue,
                     onBottomSheetRequested = onTrackContextBottomSheet,
                     addToPlaylistOnly = true,
+                    artistId = artist.id,
+                    hasCustomArtwork = artist.id in artistArtwork.paths,
+                    onChooseArtwork = { artistArtwork.onChoose(artist.id) },
+                    onRemoveArtwork = { artistArtwork.onRemove(artist.id) },
                     hazeState = hazeState,
                     playbackQueue = playbackQueue,
                 ) {
@@ -96,7 +103,7 @@ internal fun ArtistDetailsContent(
                         end = 24.dp,
                         bottom = 20.dp,
                     ),
-                    artworkPath = artist.artworkPath,
+                    artworkPath = artworkPath,
                     artworkShape = DetailHeroArtworkShape.Circle,
                     artworkSize = 144.dp,
                     fallbackSymbol = MaterialSymbols.Person,

@@ -1,21 +1,15 @@
 package me.misa198.airmedy.profile
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.ImageDecoder
-import android.graphics.Rect
 import android.net.Uri
+import android.util.Log
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.File
-import java.io.FileOutputStream
-import java.util.UUID
 import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -24,6 +18,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import me.misa198.airmedy.local.LocalImages
 
 private val Context.profileDataStore by preferencesDataStore(name = "home_profile")
 
@@ -66,14 +61,17 @@ class ProfilePreferences(private val context: Context) {
         bannerEnabled: Boolean = true,
     ) {
         val trimmedName = displayName.trim()
-        require(trimmedName.isNotEmpty()) { "Profile name must not be blank" }
         mutex.withLock {
             val current = profile.first()
             val newAvatar = avatarUri?.let { uri ->
-                storeImage(uri, AvatarDirectory, "avatar", AvatarAspectRatio, AvatarTargetWidth)
+                runCatching {
+                    LocalImages.store(context, uri, AvatarDirectory, "avatar", AvatarAspectRatio, AvatarTargetWidth)
+                }.onFailure { error -> Log.w("HomeProfile", "Could not store avatar", error) }.getOrNull()
             }
             val newBanner = bannerUri?.let { uri ->
-                storeImage(uri, BannerDirectory, "banner", BannerAspectRatio, BannerTargetWidth)
+                runCatching {
+                    LocalImages.store(context, uri, BannerDirectory, "banner", BannerAspectRatio, BannerTargetWidth)
+                }.onFailure { error -> Log.w("HomeProfile", "Could not store banner", error) }.getOrNull()
             }
             val avatarPath = when {
                 newAvatar != null -> newAvatar
@@ -99,61 +97,6 @@ class ProfilePreferences(private val context: Context) {
         }
     }
 
-    private suspend fun storeImage(
-        uri: Uri,
-        directory: String,
-        baseName: String,
-        aspectRatio: Float,
-        targetWidth: Int,
-    ): String = withContext(Dispatchers.IO) {
-        val folder = File(context.filesDir, directory).apply { mkdirs() }
-        val bitmap = decodeCropped(uri, aspectRatio, targetWidth)
-        val fileName = "$baseName-${UUID.randomUUID()}.webp"
-        val output = File(folder, fileName)
-        val temporary = File(folder, "$fileName.tmp")
-        try {
-            FileOutputStream(temporary).use { stream ->
-                check(bitmap.compress(Bitmap.CompressFormat.WEBP_LOSSY, ImageQuality, stream)) {
-                    "Could not encode profile image"
-                }
-            }
-            if (!temporary.renameTo(output)) {
-                temporary.copyTo(output, overwrite = true)
-                temporary.delete()
-            }
-        } finally {
-            bitmap.recycle()
-            temporary.delete()
-        }
-        "$directory/$fileName"
-    }
-
-    private fun decodeCropped(uri: Uri, aspectRatio: Float, targetWidth: Int): Bitmap {
-        val source = ImageDecoder.createSource(context.contentResolver, uri)
-        return ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
-            val sourceWidth = info.size.width
-            val sourceHeight = info.size.height
-            require(sourceWidth > 0 && sourceHeight > 0) { "Image has no pixels" }
-            val sourceAspect = sourceWidth.toFloat() / sourceHeight.toFloat()
-            val cropWidth: Int
-            val cropHeight: Int
-            if (sourceAspect > aspectRatio) {
-                cropHeight = sourceHeight
-                cropWidth = (sourceHeight * aspectRatio).roundToInt().coerceAtMost(sourceWidth)
-            } else {
-                cropWidth = sourceWidth
-                cropHeight = (sourceWidth / aspectRatio).roundToInt().coerceAtMost(sourceHeight)
-            }
-            val left = (sourceWidth - cropWidth) / 2
-            val top = (sourceHeight - cropHeight) / 2
-            decoder.setCrop(Rect(left, top, left + cropWidth, top + cropHeight))
-            val width = min(cropWidth, targetWidth).coerceAtLeast(1)
-            val height = (width / aspectRatio).roundToInt().coerceAtLeast(1)
-            decoder.setTargetSize(width, height)
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-        }
-    }
-
     private fun pruneStoredImages(avatarPath: String?, bannerPath: String?) {
         val keep = setOfNotNull(avatarPath, bannerPath)
         listOf(AvatarDirectory, BannerDirectory).forEach { directory ->
@@ -171,7 +114,6 @@ class ProfilePreferences(private val context: Context) {
         const val BannerAspectRatio = 21f / 10f
         const val AvatarTargetWidth = 512
         const val BannerTargetWidth = 1600
-        const val ImageQuality = 92
 
         val DisplayNameKey = stringPreferencesKey("display_name")
         val AvatarPathKey = stringPreferencesKey("avatar_path")

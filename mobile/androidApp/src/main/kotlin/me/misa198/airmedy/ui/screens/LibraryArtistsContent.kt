@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import me.misa198.airmedy.R
 import me.misa198.airmedy.ui.components.ArtistRow
 import me.misa198.airmedy.ui.components.ArtistContextMenu
+import me.misa198.airmedy.ui.components.rememberArtistArtwork
 import me.misa198.airmedy.ui.components.HeroCard
 import me.misa198.airmedy.ui.components.LibraryVirtualList
 import me.misa198.airmedy.ui.components.LibraryTextFilter
@@ -41,6 +42,7 @@ internal fun LibraryArtistsContent(
     playbackQueue: PlaybackQueueSnapshot = PlaybackQueueSnapshot(),
 ) {
     var contextArtistId by remember { mutableStateOf<String?>(null) }
+    val artistArtwork = rememberArtistArtwork()
     val listPadding = remember(contentPadding) {
         PaddingValues(
             top = contentPadding.calculateTopPadding(),
@@ -99,12 +101,16 @@ internal fun LibraryArtistsContent(
             onAddToQueue = onArtistAddToQueue,
             onBottomSheetRequested = onTrackContextBottomSheet,
             addToPlaylistOnly = true,
+            artistId = artist.id,
+            hasCustomArtwork = artist.id in artistArtwork.paths,
+            onChooseArtwork = { artistArtwork.onChoose(artist.id) },
+            onRemoveArtwork = { artistArtwork.onRemove(artist.id) },
             hazeState = hazeState,
             playbackQueue = playbackQueue,
         ) {
             ArtistRow(
                 name = artist.name,
-                artworkPath = artist.artworkPath,
+                artworkPath = artistArtwork.paths[artist.id] ?: artist.artworkPath,
                 onClick = onArtistClick?.let { callback -> { callback(artist) } },
                 onLongClick = { contextArtistId = artist.id },
             )

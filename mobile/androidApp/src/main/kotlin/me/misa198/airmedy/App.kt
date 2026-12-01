@@ -136,7 +136,10 @@ internal fun App(
     onDismissSyncFailure: () -> Unit = {},
     playerFoldingFeatures: List<PlayerFoldingFeature> = emptyList(),
     appUpdate: AppUpdate? = null,
+    appUpdateDownloadState: me.misa198.airmedy.update.AppUpdateDownloadState = me.misa198.airmedy.update.AppUpdateDownloadState.Idle,
     onDismissAppUpdate: () -> Unit = {},
+    onAppUpdateDownload: () -> Unit = {},
+    onAppUpdateInstall: () -> Unit = {},
 ) {
     val library = destinations.library
     val settings = destinations.settings
@@ -152,8 +155,11 @@ internal fun App(
         appUpdate?.let { update ->
             AppUpdateDialog(
                 update = update,
+                downloadState = appUpdateDownloadState,
                 onDismiss = onDismissAppUpdate,
-                onUpdate = { onIntent(AppIntent.OpenExternalUrl(it)) },
+                onDownload = onAppUpdateDownload,
+                onInstall = onAppUpdateInstall,
+                onOpenUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
             )
         }
         CompositionLocalProvider(

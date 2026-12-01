@@ -51,6 +51,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.WindowInsetsController
 import android.view.KeyEvent
+import android.widget.Toast
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.settings.ThemePreferences
 import me.misa198.airmedy.pairing.PairingPreferences
@@ -111,6 +112,7 @@ class MainActivity : ComponentActivity() {
     }
     private val appUpdateViewModel: AppUpdateViewModel by viewModels {
         AppUpdateViewModel.Factory(
+            applicationContext,
             CheckForAppUpdate(
                 GitHubAppReleaseSource(),
                 UpdateNoticePreferences(applicationContext),
@@ -199,6 +201,25 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    private fun deleteLocalTracks(trackIds: Set<String>) {
+        if (trackIds.isEmpty()) return
+        lifecycleScope.launch {
+            val result = me.misa198.airmedy.local.LocalLibraryRuntime.deleteTracks(trackIds)
+            when {
+                result.failed > 0 -> Toast.makeText(
+                    applicationContext,
+                    getString(R.string.tracks_delete_failed, result.failed),
+                    Toast.LENGTH_LONG,
+                ).show()
+                result.deleted > 0 -> Toast.makeText(
+                    applicationContext,
+                    getString(R.string.tracks_delete_result, result.deleted),
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -217,6 +238,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val appUpdate by appUpdateViewModel.update.collectAsStateWithLifecycle()
+            val appUpdateDownloadState by appUpdateViewModel.downloadState.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) {
                 if (BuildConfig.FLAVOR == "prod") appUpdateViewModel.checkOnce()
             }
@@ -310,6 +332,15 @@ class MainActivity : ComponentActivity() {
                 if (!normalizationAvailable) normalizationPreferences.disable()
             }
             val playbackState by playbackController.state.collectAsStateWithLifecycle()
+            LaunchedEffect(playbackState) {
+                (playbackState as? PlaybackState.Failed)?.let { failed ->
+                    Toast.makeText(
+                        applicationContext,
+                        getString(R.string.playback_error_message, failed.reason),
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
             val playbackQueue by playbackController.queue.collectAsStateWithLifecycle()
             val moodRadioActive by playbackController.moodRadioActive.collectAsStateWithLifecycle()
             val artworkCrossfade by playbackController.artworkCrossfade.collectAsStateWithLifecycle()
@@ -458,6 +489,8 @@ class MainActivity : ComponentActivity() {
                         onPlayAll = tracksViewModel::playAll,
                         onFilterQueryChange = tracksViewModel::setFilterQuery,
                         onRecentTrackClick = tracksViewModel::playRecentTrack,
+                        onDeleteTrack = { trackId -> deleteLocalTracks(setOf(trackId)) },
+                        onDeleteTracks = ::deleteLocalTracks,
                     ),
                     artists = LibraryArtistsModel(
                         state = artistsUiState,
@@ -644,7 +677,10 @@ class MainActivity : ComponentActivity() {
             App(
                 uiState = uiState,
                 appUpdate = appUpdate,
+                appUpdateDownloadState = appUpdateDownloadState,
                 onDismissAppUpdate = appUpdateViewModel::dismiss,
+                onAppUpdateDownload = appUpdateViewModel::startDownload,
+                onAppUpdateInstall = appUpdateViewModel::installDownloaded,
                 destinations = destinations,
                 playback = playback,
                 onIntent = viewModel::dispatch,

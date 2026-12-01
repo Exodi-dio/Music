@@ -95,7 +95,9 @@ internal fun ProfileEditorSheet(
         bannerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
-    val valid = name.trim().isNotEmpty()
+    // The name is optional: Music lover is used when it is left blank. Saving
+    // must also work when the owner only changes the avatar or banner.
+    val valid = true
     AirmedyBottomSheet(
         title = {
             Text(

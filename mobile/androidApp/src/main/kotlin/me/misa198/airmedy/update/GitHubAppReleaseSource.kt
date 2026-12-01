@@ -9,45 +9,57 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/** Reads Music's own GitHub releases and exposes the installable ARM64 APK asset. */
 internal class GitHubAppReleaseSource(
     private val fetch: suspend (String) -> String = ::fetchReleaseJson,
 ) : AppReleaseSource {
     private val json = Json { ignoreUnknownKeys = true }
 
-    override suspend fun latestAndroidTag(): String =
-        json.decodeFromString<ReleaseManifest>(fetch(ManifestUrl)).android.tag
-
-    override suspend fun androidRelease(tag: String): AppUpdate? {
-        require(tag.startsWith("android-v") && AppVersion.parse(tag.removePrefix("android-v")) != null)
-        val release = json.decodeFromString<GitHubRelease>(fetch("$ReleasesUrl/$tag"))
-        if (release.tag != tag || release.draft || release.publishedAt.isNullOrBlank()) return null
-        if (release.assets.none { it.state == "uploaded" && it.name.endsWith(".apk") }) return null
-        return AppUpdate(tag.removePrefix("android-v"), release.body.orEmpty(), "https://github.com/misa198/airmedy/releases/tag/$tag")
+    override suspend fun latestAndroidTag(): String {
+        val releases = json.decodeFromString<List<GitHubRelease>>(fetch("$ReleasesUrl?per_page=20"))
+        val release = releases.firstOrNull(GitHubRelease::isUsableMusicRelease)
+            ?: throw IllegalStateException("No Music release is available")
+        return "android-v" + release.musicVersion()
     }
 
+    override suspend fun androidRelease(tag: String): AppUpdate? {
+        val version = tag.removePrefix("android-v")
+        if (AppVersion.parse(version) == null) return null
+        val release = json.decodeFromString<GitHubRelease>(fetch("$ReleasesUrl/tags/music-$version"))
+        if (!release.isUsableMusicRelease() || release.musicVersion() != version) return null
+        val apk = release.apkAsset(version) ?: return null
+        return AppUpdate(version, release.body.orEmpty(), apk.browserDownloadUrl)
+    }
+
+    private fun GitHubRelease.isUsableMusicRelease(): Boolean =
+        tag.startsWith("music-") && !draft && !publishedAt.isNullOrBlank() && assets.any { it.name.endsWith(".apk") }
+
+    private fun GitHubRelease.musicVersion(): String = tag.removePrefix("music-")
+
+    private fun GitHubRelease.apkAsset(version: String): ReleaseAsset? =
+        assets.firstOrNull { it.name == "Music-$version.apk" && it.state == "uploaded" }
+            ?: assets.firstOrNull { it.name.endsWith(".apk") && !it.name.contains("unminified") && it.state == "uploaded" }
+
     companion object {
-        const val ManifestUrl = "https://raw.githubusercontent.com/misa198/airmedy/master/releases/latest-release.json"
-        private const val ReleasesUrl = "https://api.github.com/repos/misa198/airmedy/releases/tags"
+        private const val ReleasesUrl = "https://api.github.com/repos/Exodi-dio/Music/releases"
     }
 }
 
 @Serializable
-private data class ReleaseManifest(val android: ReleasePointer)
-
-@Serializable
-private data class ReleasePointer(val tag: String)
-
-@Serializable
 private data class GitHubRelease(
     @SerialName("tag_name") val tag: String,
-    val draft: Boolean,
+    val draft: Boolean = false,
     @SerialName("published_at") val publishedAt: String? = null,
     val body: String? = null,
-    val assets: List<ReleaseAsset>,
+    val assets: List<ReleaseAsset> = emptyList(),
 )
 
 @Serializable
-private data class ReleaseAsset(val name: String, val state: String)
+private data class ReleaseAsset(
+    val name: String,
+    val state: String = "uploaded",
+    @SerialName("browser_download_url") val browserDownloadUrl: String,
+)
 
 private suspend fun fetchReleaseJson(address: String): String = withContext(Dispatchers.IO) {
     ensureActive()
@@ -55,7 +67,7 @@ private suspend fun fetchReleaseJson(address: String): String = withContext(Disp
         connectTimeout = 10_000
         readTimeout = 10_000
         setRequestProperty("Accept", "application/vnd.github+json")
-        setRequestProperty("User-Agent", "Airmedy-Android")
+        setRequestProperty("User-Agent", "Music-Android")
     }
     try {
         check(connection.responseCode == HttpURLConnection.HTTP_OK) { "Update check HTTP ${connection.responseCode}" }

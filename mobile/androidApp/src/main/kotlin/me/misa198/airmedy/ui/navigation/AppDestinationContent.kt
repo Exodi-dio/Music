@@ -699,6 +699,8 @@ internal fun AppDestinationContent(
                                 onPlayAll = onTracksPlayAll,
                                 onFilterQueryChange = onTracksFilterQueryChange,
                                 onTrackContextBottomSheet = onTrackContextBottomSheet,
+                                onDeleteTrack = { track -> library.tracks.onDeleteTrack(track.id) },
+                                onDeleteTracks = library.tracks.onDeleteTracks,
                             )
                             else -> LibraryContent(
                                 modifier = Modifier.fillMaxSize(),

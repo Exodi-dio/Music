@@ -56,6 +56,7 @@ data class TrackContextMenuActions(
     val goToArtists: Boolean = true,
     val removeFromPlaylist: Boolean = false,
     val moodRadio: Boolean = false,
+    val deleteTrack: Boolean = false,
 )
 
 data class MoodRadioMenuActions(
@@ -130,6 +131,7 @@ fun TrackContextMenu(
     onStartMoodRadio: (LibraryTrack) -> Unit = {},
     onFavoriteChange: (LibraryTrack, Boolean) -> Unit = { _, _ -> },
     onRemoveFromPlaylist: (LibraryTrack) -> Unit = {},
+    onDeleteTrack: (LibraryTrack) -> Unit = {},
     onGoToAlbum: (LibraryTrack) -> Unit = {},
     onGoToArtist: (TrackContextArtist) -> Unit = {},
     onBottomSheetRequested: ((TrackContextBottomSheetRequest) -> Unit)? = null,
@@ -206,6 +208,10 @@ fun TrackContextMenu(
             if (actions.removeFromPlaylist) {
                 if (hasNavigationActions) add(ContextActionMenuEntry.Divider)
                 add(ContextActionMenuEntry.Action(stringResource(R.string.track_context_remove_from_playlist), MaterialSymbols.PlaylistRemove, destructive = true) { closeAfter { onRemoveFromPlaylist(track) } })
+            }
+            if (actions.deleteTrack) {
+                add(ContextActionMenuEntry.Divider)
+                add(ContextActionMenuEntry.Action(stringResource(R.string.track_context_delete_track), MaterialSymbols.Delete, destructive = true) { closeAfter { onDeleteTrack(track) } })
             }
         }
         ContextActionMenu(entries)

@@ -414,8 +414,15 @@ class PlaybackService : Service() {
         state.value = PlaybackState.Preparing(item)
         publishNowPlaying(item, AndroidMediaPlaybackState.STATE_BUFFERING, positionMs = 0L, durationMs = 0L)
         // Promote before audio APIs so a user-started session can continue after the UI leaves.
-        showForeground(item)
-        if (audioManager.requestAudioFocus(focusRequest) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return fail(trackId, "Audio focus was not granted")
+        runCatching { showForeground(item) }.onFailure { error ->
+            Log.w(PlaybackLogTag, "Unable to promote playback service", error)
+        }
+        if (audioManager.requestAudioFocus(focusRequest) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            // Some OEM audio stacks deny focus transiently. Losing focus must not
+            // make a tapped track vanish; keep playing and let the focus listener
+            // handle later interruptions.
+            Log.w(PlaybackLogTag, "Audio focus was not granted; continuing playback id=$trackId")
+        }
         restoreFocusGain()
         try {
             decoder?.close()
