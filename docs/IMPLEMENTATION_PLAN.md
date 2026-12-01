@@ -32,7 +32,8 @@
 - Signing-secret retention was attempted but the repository secret list remained empty afterward; this release used a cloud-generated key. Do not claim a persistent update signature until stable secrets are configured. Users upgrading from a differently signed test build may need to uninstall it first.
 - Commit `6a8fda0` produced signed release `music-2.0.1` in run `46544201579` (success): https://github.com/Exodi-dio/Music/releases/tag/music-2.0.1 . Raw asset `Music-2.0.1.apk` is 21,030,675 bytes with SHA-256 `386bf18d0de0a9d01612be5ace26193e5fd52abf6279ad1e6815021b07958f2f`; `SHA256SUMS` is attached.
 - The cloud workflow generated an ephemeral signing key, but GitHub secret retention did not persist (secret list remains empty). A previous build signed with another ephemeral key must be uninstalled before installing this one. Future updates need stable signing credentials.
-- Next: redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
+- Commit `17e6881` produced release `music-2.0.2` in successful run `46613750061`. It corrects adaptive-icon safe-zone cropping, converts Figma artwork to 8-bit RGBA, adds default/night legacy icons, enables v1/v2 signing, and publishes both `Music-2.0.2.apk` (21,188,906 bytes, SHA-256 `50b7d087726dd5db046e5596e1ecf7f9fec3bc2bf0bb606207a616e06703ba45`) and unminified fallback `Music-2.0.2-unminified.apk` (73,042,067 bytes, SHA-256 `1cb9540c8b30448d510a1f30975b3540df410b496616c1c03a33d746a62acebd`). Release: https://github.com/Exodi-dio/Music/releases/tag/music-2.0.2 .
+- Next: owner verifies installation and icon appearance, then redesign the Library landing and begin the BitChord screen port. Stable release signing secrets are still needed for a persistent update key.
 - The owner has explicitly authorized commits and pushes without repeated permission prompts; all builds/tests remain cloud-only.
 
 ## 2. Status vocabulary
