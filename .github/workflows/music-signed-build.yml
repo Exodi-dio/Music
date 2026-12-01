@@ -63,6 +63,8 @@ jobs:
               -keyalg RSA -keysize 4096 -validity 10000 \
               -dname "CN=Music, OU=Personal Android Build, O=Exodi-dio"
           fi
+          echo "::add-mask::$SIGNING_PASSWORD"
+          echo "::add-mask::$KEY_PASSWORD"
           echo "MOBILE_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
           echo "MOBILE_KEYSTORE_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
           echo "MOBILE_KEY_ALIAS=$SIGNING_ALIAS" >> "$GITHUB_ENV"
