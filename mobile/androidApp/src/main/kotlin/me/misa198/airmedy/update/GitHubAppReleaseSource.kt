@@ -17,7 +17,7 @@ internal class GitHubAppReleaseSource(
 
     override suspend fun latestAndroidTag(): String {
         val releases = json.decodeFromString<List<GitHubRelease>>(fetch("$ReleasesUrl?per_page=20"))
-        val release = releases.firstOrNull(GitHubRelease::isUsableMusicRelease)
+        val release = releases.firstOrNull { it.isUsableMusicRelease() }
             ?: throw IllegalStateException("No Music release is available")
         return "android-v" + release.musicVersion()
     }
