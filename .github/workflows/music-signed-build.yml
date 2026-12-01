@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   signed-apk:
@@ -42,12 +43,14 @@ jobs:
         run: |
           set -euo pipefail
           KEYSTORE="$RUNNER_TEMP/music-signing.jks"
+          GENERATED_SIGNING=false
           if [[ -n "${MOBILE_KEYSTORE_BASE64}" && -n "${MOBILE_KEYSTORE_PASSWORD}" && -n "${MOBILE_KEY_ALIAS}" && -n "${MOBILE_KEY_PASSWORD}" ]]; then
             base64 -D <<< "$MOBILE_KEYSTORE_BASE64" > "$KEYSTORE"
             SIGNING_PASSWORD="$MOBILE_KEYSTORE_PASSWORD"
             SIGNING_ALIAS="$MOBILE_KEY_ALIAS"
             KEY_PASSWORD="$MOBILE_KEY_PASSWORD"
           else
+            GENERATED_SIGNING=true
             SIGNING_PASSWORD="$(openssl rand -hex 32)"
             SIGNING_ALIAS="music"
             KEY_PASSWORD="$SIGNING_PASSWORD"
@@ -64,7 +67,23 @@ jobs:
           echo "MOBILE_KEYSTORE_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
           echo "MOBILE_KEY_ALIAS=$SIGNING_ALIAS" >> "$GITHUB_ENV"
           echo "MOBILE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "GENERATED_SIGNING=$GENERATED_SIGNING" >> "$GITHUB_ENV"
           echo "sdk.dir=$ANDROID_HOME" > mobile/local.properties
+
+      - name: Retain newly generated signing key in GitHub Secrets
+        if: env.GENERATED_SIGNING == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 < "$MOBILE_KEYSTORE_FILE" | tr -d '\n' | gh secret set MOBILE_KEYSTORE_BASE64
+          printf '%s' "$MOBILE_KEYSTORE_PASSWORD" | gh secret set MOBILE_KEYSTORE_PASSWORD
+          printf '%s' "$MOBILE_KEY_ALIAS" | gh secret set MOBILE_KEY_ALIAS
+          printf '%s' "$MOBILE_KEY_PASSWORD" | gh secret set MOBILE_KEY_PASSWORD
+          echo "Music signing key retained in repository Actions secrets."
 
       - name: Restore Android FFmpeg
         id: cache-ffmpeg
@@ -106,7 +125,7 @@ jobs:
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/libavcodec.so'
           ! unzip -l "$APK" | grep -q 'lib/x86_64/'
           mkdir -p dist
-          cp "$APK" dist/Music-signed-arm64-v8a.apk
+          cp "$APK" dist/Music-2.0.1.apk
           (cd dist && shasum -a 256 -- *.apk > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
 
       - name: Upload signed APK
@@ -114,7 +133,7 @@ jobs:
         with:
           name: Music-signed-arm64-v8a
           path: |
-            dist/Music-signed-arm64-v8a.apk
+            dist/Music-2.0.1.apk
             dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
@@ -122,11 +141,11 @@ jobs:
       - name: Publish installable release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: music-2.0.0
-          name: Music 2.0.0
+          tag_name: music-2.0.1
+          name: Music 2.0.1
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
           files: |
-            dist/Music-signed-arm64-v8a.apk
+            dist/Music-2.0.1.apk
             dist/SHA256SUMS
