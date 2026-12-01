@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,8 +53,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.misa198.airmedy.R
+import me.misa198.airmedy.local.LocalImages
 import me.misa198.airmedy.profile.HomeProfile
 import me.misa198.airmedy.ui.components.AirmedyBottomSheet
 import me.misa198.airmedy.ui.components.AirmedyTextField
@@ -63,6 +66,8 @@ import me.misa198.airmedy.ui.components.MaterialSymbols
 import me.misa198.airmedy.ui.components.rememberArtworkThumbnail
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
+private data class ProfileCropRequest(val uri: Uri, val avatar: Boolean)
+
 @Composable
 internal fun ProfileEditorSheet(
     profile: HomeProfile,
@@ -70,29 +75,56 @@ internal fun ProfileEditorSheet(
     onSave: (String, Uri?, Uri?, Boolean, Boolean, Boolean) -> Unit,
 ) {
     val colors = LocalAirmedyColors.current
+    val context = LocalContext.current
+    val cropScope = rememberCoroutineScope()
     var name by remember(profile.displayName) { mutableStateOf(profile.displayName) }
     var avatarUri by remember { mutableStateOf<Uri?>(null) }
     var bannerUri by remember { mutableStateOf<Uri?>(null) }
+    var cropRequest by remember { mutableStateOf<ProfileCropRequest?>(null) }
     var removeAvatar by remember { mutableStateOf(false) }
     var removeBanner by remember { mutableStateOf(false) }
     var showBanner by remember(profile.bannerEnabled) { mutableStateOf(profile.bannerEnabled) }
     val avatarLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) {
-            avatarUri = uri
-            removeAvatar = false
-        }
+        if (uri != null) cropRequest = ProfileCropRequest(uri, avatar = true)
     }
     val bannerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) {
-            bannerUri = uri
-            removeBanner = false
-        }
+        if (uri != null) cropRequest = ProfileCropRequest(uri, avatar = false)
     }
     fun chooseAvatar() {
         avatarLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
     fun chooseBanner() {
         bannerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+
+    cropRequest?.let { request ->
+        ProfileImageCropDialog(
+            uri = request.uri,
+            aspectRatio = if (request.avatar) 1f else 21f / 10f,
+            title = stringResource(if (request.avatar) R.string.profile_crop_avatar else R.string.profile_crop_banner),
+            onDismiss = { cropRequest = null },
+            onConfirm = { crop ->
+                cropRequest = null
+                cropScope.launch {
+                    val cropped = runCatching {
+                        LocalImages.cropToCache(
+                            context = context,
+                            uri = request.uri,
+                            aspectRatio = if (request.avatar) 1f else 21f / 10f,
+                            targetWidth = if (request.avatar) 512 else 1600,
+                            crop = crop,
+                        )
+                    }.getOrElse { request.uri }
+                    if (request.avatar) {
+                        avatarUri = cropped
+                        removeAvatar = false
+                    } else {
+                        bannerUri = cropped
+                        removeBanner = false
+                    }
+                }
+            },
+        )
     }
 
     // The name is optional: Music lover is used when it is left blank. Saving
@@ -331,7 +363,7 @@ private fun rememberPickedImage(uri: Uri?): ImageBitmap? {
     return image
 }
 
-private fun decodePreview(context: Context, uri: Uri): ImageBitmap? = runCatching {
+internal fun decodePreview(context: Context, uri: Uri): ImageBitmap? = runCatching {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
     var sampleSize = 1

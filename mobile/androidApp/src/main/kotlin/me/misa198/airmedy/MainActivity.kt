@@ -239,6 +239,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val appUpdate by appUpdateViewModel.update.collectAsStateWithLifecycle()
             val appUpdateDownloadState by appUpdateViewModel.downloadState.collectAsStateWithLifecycle()
+            val appUpdateCheckState by appUpdateViewModel.checkState.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) {
                 if (BuildConfig.FLAVOR == "prod") appUpdateViewModel.checkOnce()
             }
@@ -570,6 +571,8 @@ class MainActivity : ComponentActivity() {
                     ),
                 ),
                 settings = SettingsDestinationModel(
+                    appUpdateCheckState = appUpdateCheckState,
+                    onCheckAppUpdate = appUpdateViewModel::checkNow,
                     localLibrary = localLibraryUiState,
                     onAddAudioFolder = { audioFolderPicker.launch(null) },
                     onRemoveAudioFolder = { treeUri ->

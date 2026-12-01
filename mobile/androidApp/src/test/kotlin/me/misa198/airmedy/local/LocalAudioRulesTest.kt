@@ -11,6 +11,11 @@ class LocalAudioRulesTest {
     fun `recognizes supported extensions case-insensitively`() {
         assertTrue(isSupportedLocalAudio("Track.FLAC", "application/octet-stream"))
         assertTrue(isSupportedLocalAudio("Track.opus", "audio/opus"))
+        assertTrue(isSupportedLocalAudio("Atmos.eac3", "audio/eac3"))
+        assertTrue(isSupportedLocalAudio("Dolby Digital.ac3", "audio/ac3"))
+        assertTrue(isSupportedLocalAudio("Cinema.DTS", "audio/vnd.dts"))
+        assertTrue(isSupportedLocalAudio("Album.mka", "audio/x-matroska"))
+        assertTrue(isSupportedLocalAudio("Voice.amr", "audio/amr"))
         assertFalse(isSupportedLocalAudio("cover.jpg", "image/jpeg"))
         assertFalse(isSupportedLocalAudio("playlist.m3u", "audio/x-mpegurl"))
     }

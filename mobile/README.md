@@ -115,6 +115,11 @@ so offline playback remains available. Android 12–16 need no new permission.
 Appearance Settings offers System, Light, Dark, and OLED themes. OLED keeps
 Dark's foreground and accent colors, uses pure black app and player base
 backgrounds, and darkens card/glass surfaces. The selection persists locally.
+When the owner supplies a Home banner or avatar, one muted dominant hue is
+blended at low strength into background, card, glass and navigation surfaces;
+primary actions and text stay monochrome. The profile editor applies a selected
+image through an interactive drag/pinch/zoom crop (1:1 avatar, 21:10 banner)
+before bounded WebP persistence.
 
 ## Fullscreen player layouts
 
@@ -227,19 +232,19 @@ tags.
 
 ### Android update notices
 
-The `prod` flavor checks the repository's release manifest at startup, independently
-of the landing-page domain. A newer Android version opens a dismissible dialog
-with its version and rendered Markdown release notes, including images; Update
-opens that release in the browser.
-Each version is persisted before presentation and is never announced twice while
-that app data remains. The `dev` flavor does not check. Errors are logged without
-blocking startup and can be retried at the next app session.
+The `prod` flavor checks `Exodi-dio/Music` GitHub releases at startup. A newer
+`music-X.Y.Z` release with an uploaded `Music-X.Y.Z.apk` opens a dismissible dialog
+with rendered Markdown release notes. Update streams that APK into app-private
+cache with byte progress and opens Android's package installer through the
+`FileProvider`; the shared version/checkpoint rules remain in `CheckForAppUpdate`.
+Each automatic notice is persisted before presentation. About → Check for updates
+performs a manual check that also includes a previously dismissed release and
+shows checking/up-to-date/failure state. The `dev` flavor does not auto-check.
+Errors are logged without blocking startup and can be retried from About.
 
-The shared `CheckForAppUpdate` use case owns version comparisons and eligibility;
-Android owns HTTP, Preferences DataStore, ViewModel state and Compose UI.
-The **Bump Landing Download Version** workflow updates `android.tag` in the
-[release manifest](../releases/latest-release.json) after the new APK is published.
-Android 1.x builds ignore the new tag because they expect the `mobile-v` prefix.
+The shared use case owns numeric version comparisons and eligibility; Android
+owns GitHub HTTP, Preferences DataStore, download/install effects, ViewModel
+state and Compose UI. Signing secrets remain in GitHub Actions.
 
 ### FFmpeg player build
 
@@ -258,7 +263,13 @@ bash scripts/build-ffmpeg-android.sh arm64-v8a
 ```
 
 The FFmpeg build enables the complete upstream decoder/demuxer/parser registry,
-so music never falls back to Android decoding. It stays smaller than a full
+so music never falls back to Android decoding. SAF documents are read through a
+duplicated descriptor owned by a custom FFmpeg `AVIOContext`; the native engine
+does not reopen `/proc/self/fd` or copy local audio into private storage. This
+covers seekable files and streaming document providers consistently. The local
+scanner exposes MP3, FLAC, AAC/ALAC, WAV, Ogg/Opus, Dolby AC3/EAC3/AC4, DTS,
+TrueHD/MLP, Matroska/WebM, and the other decoder-supported music extensions.
+It stays smaller than a full
 distribution by excluding programs, encoders, muxers, filters, devices and
 network protocols. It is LGPL-only: it does not enable GPL or nonfree components.
 Release attribution must provide the matching FFmpeg source archive, configure

@@ -478,6 +478,8 @@ internal fun AppDestinationContent(
                             )
                             AppStackPage.SettingsAbout -> AboutContent(
                                 modifier = settingsPageModifier,
+                                updateCheckState = settings.appUpdateCheckState,
+                                onCheckUpdates = settings.onCheckAppUpdate,
                                 onOpenExternalUrl = { url ->
                                     onIntent(AppIntent.OpenExternalUrl(url))
                                 },

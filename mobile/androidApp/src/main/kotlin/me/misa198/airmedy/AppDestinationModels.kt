@@ -45,6 +45,7 @@ import me.misa198.airmedy.ui.screens.LibrarySearchUiState
 import me.misa198.airmedy.ui.screens.LibraryTracksUiState
 import me.misa198.airmedy.ui.screens.PlaylistDetailsUiState
 import me.misa198.airmedy.ui.screens.TrackSortOption
+import me.misa198.airmedy.update.AppUpdateCheckStatus
 
 internal data class HomeDestinationModel(
     val state: HomeUiState = HomeUiState(),
@@ -166,6 +167,8 @@ internal data class LibraryDestinationModel(
 )
 
 internal data class SettingsDestinationModel(
+    val appUpdateCheckState: AppUpdateCheckStatus = AppUpdateCheckStatus.Idle,
+    val onCheckAppUpdate: () -> Unit = {},
     val localLibrary: LocalLibraryUiState = LocalLibraryUiState(),
     val onAddAudioFolder: () -> Unit = {},
     val onRemoveAudioFolder: (String) -> Unit = {},

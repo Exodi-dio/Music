@@ -5,8 +5,12 @@ import java.util.UUID
 
 /** File formats decoded by the bundled FFmpeg build and commonly used by local music libraries. */
 private val SupportedAudioExtensions = setOf(
-    "mp3", "flac", "m4a", "m4b", "aac", "alac", "wav", "wave", "ogg", "oga",
-    "opus", "aif", "aiff", "aifc", "ape", "wv", "dsf", "dff", "wma", "mp2",
+    "mp3", "mp2", "mp1", "mpa", "flac", "m4a", "m4b", "m4r", "mp4",
+    "aac", "adts", "alac", "wav", "wave", "rf64", "ogg", "oga", "ogx", "opus",
+    "aif", "aiff", "aifc", "ape", "mac", "wv", "wvp", "dsf", "dff", "wma",
+    "ac3", "eac3", "ec3", "ac4", "dts", "dtshd", "dtswav", "mlp", "thd", "truehd",
+    "mka", "webm", "au", "snd", "amr", "awb", "3ga", "3gp", "3g2", "ra", "ram",
+    "mod", "xm", "s3m", "it", "sid", "spx", "tta", "tak",
 )
 
 internal fun isSupportedLocalAudio(displayName: String, mimeType: String?): Boolean {

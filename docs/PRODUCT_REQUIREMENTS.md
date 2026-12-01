@@ -5,7 +5,7 @@
 **Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
 **UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
 **Repository:** https://github.com/Exodi-dio/Music (public, created with owner confirmation)
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-02
 
 This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
@@ -24,6 +24,10 @@ Follow-up owner instructions:
 > Also you used the wrong apple music icon Branding so fetch the black and white new apple music icons ONLY from this figma link and use them: https://www.figma.com/design/76ZkOnp0ccXyl0yzJxgqc8/iOS-and-iPadOS-27--Community-?node-id=507-24673. Use the new branding on the about page as well.
 
 > For the dark and light app icon switch based on system dark or light mode I wanted it to go like this, if your device is dark mode, the app icon will be the official dark apple icon, if your device is light mode it'll switch to the white official apple icon, and the app icon displaying in the about page will also do the same, and the material app icon will be for people with themed icons on in they're device.
+
+> I saw the new pre release so i installed the 2.0.4 apk already. When pressing a track it shows that error at the bottom. Idk if its about audio file support but make the app support all audio files. Mp3 flack dolby all music type audio files. And may i ask you added the in app updafter yes? in that case add the fixes i asked an update on the app instead of me manually downloading off github and reinstalling everything. add check updates in about page. and for pfp and banner it works now but add cropping or resizing for images when adding pfp or banner. and make the app and frostiness slightly adapt to the banner and pfp tone and color. It shouldnt be too strong like material you no it should blend in with our apps ui style. So fix those and push the in app update. As quick as possible. begin
+
+The 2026-12-02 follow-up requires broad FFmpeg audio-format coverage, reliable local playback, delivery through the in-app updater, a manual About-page update check, interactive profile/banner cropping and resizing, and restrained profile-image color blending that preserves the monochrome visual hierarchy. DRM-protected media remains outside the support promise; no decoder replacement or local audio copying is introduced.
 
 The second follow-up requires every delegated research effort to persist its complete findings directly to a separate Markdown file under `docs/research/`. A chat response or a parent's intention to merge findings later is not sufficient. The main implementation plan links to those durable files. The commit/push follow-up authorizes commits and pushes without repeated permission prompts, while preserving the cloud-only build/test restriction, and makes a signed owner-testable APK a release priority. Signing credentials must remain in GitHub Secrets and must never be committed. The Figma follow-ups are authoritative for icon artwork: use only the owner-provided Figma source, with official Default artwork for system light mode, official Dark artwork for system dark mode, matching About artwork, and a separate Material You monochrome layer.
 

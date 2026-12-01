@@ -63,6 +63,25 @@ class AppUpdateViewModelTest {
         assertEquals(1, failures)
     }
 
+    @Test fun manualCheckReopensDismissedReleaseAndReportsUpToDate() = runTest {
+        val store = Notices()
+        val model = AppUpdateViewModel(checker(store), "1.0.0") { throw AssertionError(it) }
+        model.checkOnce()
+        advanceUntilIdle()
+        model.dismiss()
+        assertNull(model.update.value)
+        model.checkNow()
+        advanceUntilIdle()
+        assertEquals("2.0.0", model.update.value?.version)
+        assertEquals(AppUpdateCheckStatus.Idle, model.checkState.value)
+
+        val current = AppUpdateViewModel(checker(store), "2.0.0") { throw AssertionError(it) }
+        current.checkNow()
+        advanceUntilIdle()
+        assertNull(current.update.value)
+        assertEquals(AppUpdateCheckStatus.UpToDate, current.checkState.value)
+    }
+
     private fun checker(store: Notices, tag: suspend () -> String = { "android-v2.0.0" }) =
         CheckForAppUpdate(object : AppReleaseSource {
             override suspend fun latestAndroidTag() = tag()

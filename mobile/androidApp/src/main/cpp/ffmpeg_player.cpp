@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cerrno>
 #include <memory>
 #include <string>
 #include <thread>
@@ -62,6 +63,8 @@ namespace {
 
     struct SourceSlot {
         AVFormatContext *format = nullptr;
+        AVIOContext *io = nullptr;
+        int io_fd = -1;
         AVCodecContext *codec = nullptr;
         AVPacket *packet = nullptr;
         AVFrame *frame = nullptr;
@@ -124,7 +127,84 @@ namespace {
         av_packet_free(&slot.packet);
         avcodec_free_context(&slot.codec);
         avformat_close_input(&slot.format);
+        if (slot.io != nullptr) {
+            av_freep(&slot.io->buffer);
+            avio_context_free(&slot.io);
+        }
+        if (slot.io_fd >= 0) close(slot.io_fd);
+        slot.io_fd = -1;
         slot.audio_stream = -1;
+    }
+
+    int read_fd(void *opaque, uint8_t *buffer, int size) {
+        const int fd = static_cast<int>(reinterpret_cast<intptr_t>(opaque));
+        while (true) {
+            const ssize_t result = read(fd, buffer, static_cast<size_t>(size));
+            if (result > 0) return static_cast<int>(result);
+            if (result == 0) return AVERROR_EOF;
+            if (errno != EINTR) return AVERROR(errno);
+        }
+    }
+
+    int64_t seek_fd(void *opaque, int64_t offset, int whence) {
+        const int fd = static_cast<int>(reinterpret_cast<intptr_t>(opaque));
+        if ((whence & ~AVSEEK_FORCE) == AVSEEK_SIZE) {
+            const off_t current = lseek(fd, 0, SEEK_CUR);
+            const off_t end = lseek(fd, 0, SEEK_END);
+            if (current >= 0) lseek(fd, current, SEEK_SET);
+            return end < 0 ? AVERROR(errno) : static_cast<int64_t>(end);
+        }
+        const off_t result = lseek(fd, static_cast<off_t>(offset), whence & ~AVSEEK_FORCE);
+        return result < 0 ? AVERROR(errno) : static_cast<int64_t>(result);
+    }
+
+    std::string ffmpeg_error(const char *message, int code) {
+        char detail[AV_ERROR_MAX_STRING_SIZE] = {};
+        if (av_strerror(code, detail, sizeof(detail)) < 0) return message;
+        return std::string(message) + ": " + detail;
+    }
+
+    bool open_fd_input(SourceSlot &slot, int fd, std::string &error) {
+        slot.io_fd = dup(fd);
+        if (slot.io_fd < 0) {
+            error = "Could not retain the audio file descriptor";
+            return false;
+        }
+        constexpr size_t io_buffer_size = 64 * 1024;
+        auto *buffer = static_cast<unsigned char *>(av_malloc(io_buffer_size));
+        if (buffer == nullptr) {
+            error = "FFmpeg could not allocate its input buffer";
+            return false;
+        }
+        slot.io = avio_alloc_context(buffer, static_cast<int>(io_buffer_size), 0,
+                reinterpret_cast<void *>(static_cast<intptr_t>(slot.io_fd)),
+                read_fd, nullptr, seek_fd);
+        if (slot.io == nullptr) {
+            av_free(buffer);
+            error = "FFmpeg could not allocate its input reader";
+            return false;
+        }
+        slot.io->seekable = lseek(slot.io_fd, 0, SEEK_CUR) >= 0 ? AVIO_SEEKABLE_NORMAL : 0;
+        slot.format = avformat_alloc_context();
+        if (slot.format == nullptr) {
+            error = "FFmpeg could not allocate its input reader";
+            return false;
+        }
+        slot.format->pb = slot.io;
+        slot.format->flags |= AVFMT_FLAG_CUSTOM_IO;
+        // Read the already-open descriptor directly. Reopening /proc/self/fd is
+        // not reliable for every SAF provider and used to reject valid files.
+        const int opened = avformat_open_input(&slot.format, "", nullptr, nullptr);
+        if (opened < 0) {
+            error = ffmpeg_error("FFmpeg could not open this audio file", opened);
+            return false;
+        }
+        const int info = avformat_find_stream_info(slot.format, nullptr);
+        if (info < 0) {
+            error = ffmpeg_error("FFmpeg could not read this audio stream", info);
+            return false;
+        }
+        return true;
     }
 
     void release_slot(SourceSlot &slot) {
@@ -232,10 +312,7 @@ namespace {
 
     bool open_slot(SourceSlot &slot, int fd, int output_rate, float normalization_gain_db, std::string &error) {
         release_slot(slot);
-        const std::string path = "/proc/self/fd/" + std::to_string(fd);
-        if (avformat_open_input(&slot.format, path.c_str(), nullptr, nullptr) < 0 ||
-                avformat_find_stream_info(slot.format, nullptr) < 0) {
-            error = "FFmpeg could not open this audio file";
+        if (!open_fd_input(slot, fd, error)) {
             free_media(slot);
             return false;
         }

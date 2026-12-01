@@ -31,13 +31,13 @@ class CheckForAppUpdate(
     private val releases: AppReleaseSource,
     private val notices: UpdateNoticeStore,
 ) {
-    suspend fun check(installedVersion: String): AppUpdate? {
+    suspend fun check(installedVersion: String, includeShown: Boolean = false): AppUpdate? {
         val installed = AppVersion.parse(installedVersion) ?: return null
         val tag = releases.latestAndroidTag()
         if (!tag.startsWith("android-v")) return null
         val version = tag.removePrefix("android-v")
         val latest = AppVersion.parse(version) ?: return null
-        if (latest <= installed || notices.wasShown(version)) return null
+        if (latest <= installed || (!includeShown && notices.wasShown(version))) return null
         return releases.androidRelease(tag)?.takeIf { it.version == version }
     }
 

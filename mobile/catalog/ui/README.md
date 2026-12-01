@@ -68,22 +68,25 @@ platform API call from a composable.
 
 ### Startup update notice
 
-`MainActivity` constructs the Android release source, DataStore notice history,
-and `AppUpdateViewModel`. The `prod` flavor starts one check per Activity/ViewModel
-session; recomposition, configuration changes, and foreground returns retain that
-check and pending dialog. The `dev` flavor does not start it. Shared
-`CheckForAppUpdate` accepts `android-vX.Y.Z` release tags and owns numeric version
-comparison and already-shown eligibility.
+`MainActivity` constructs the Music GitHub release source, DataStore notice history,
+and `AppUpdateViewModel`. The `prod` flavor starts one automatic check per
+Activity/ViewModel session; recomposition, configuration changes, and foreground
+returns retain that check and pending dialog. The `dev` flavor does not start it.
+Shared `CheckForAppUpdate` accepts the source's `android-vX.Y.Z` compatibility tag
+and owns numeric version comparison and already-shown eligibility. The Android
+source maps that tag to `Exodi-dio/Music`'s `music-X.Y.Z` release/APK asset.
 The version is persisted atomically before exposing dialog state; errors skip
 presentation, log through the Android host, and permit retry next session.
 
-`App` receives immutable `AppUpdate` state and a dismiss callback. `AppUpdateDialog`
-shows a localized title, version and Markdown GitHub notes (or a localized empty
-fallback) through `AirmedyDialog`'s optional content slot. Later, Back and outside taps dismiss it; Update
-dismisses and emits the existing external-URL intent to the release page.
-Dismissal does not erase history. See `releases/README.md` for publication and
-at-most-once persistence semantics. Android host tests cover parsing, state and
-history; `AppUpdateDialogTest` covers Light/Dark, long notes and both actions.
+`App` receives immutable update/download state and callbacks. `AppUpdateDialog`
+shows a localized title, version and Markdown notes, streams the selected APK
+with determinate/indeterminate byte progress, reports failure, and opens the
+package installer through `FileProvider` after download. Later/Back/outside taps
+dismiss and cancel the active download. Settings → About → Check for updates
+calls `checkNow`, which includes previously dismissed versions and renders
+checking/up-to-date/failure status in the row; an available release uses the same
+in-app dialog. Android host tests cover source parsing, manual rechecks, state
+and history.
 
 `ReleaseNotesMarkdown` uses Markwon in a native Android `TextView`, with HTML,
 image, table, task-list and strikethrough plugins. Standard headings, emphasis,
@@ -151,8 +154,13 @@ neutral surfaces inspired by desktop Black. System continues to follow Light/Dar
 `ThemeModeTest`, `MainViewModelTest`, and `AirmedyThemeTest` cover restoration,
 selection persistence, and palette invariants on the host; `AppearanceContentTest`
 covers OLED selection and Compose/Material token propagation.
-Primary remains rose; inactive controls use themed foreground rather
-than an unrelated accent.
+Primary remains monochrome; inactive controls use themed foreground rather
+than an unrelated accent. At the owner's explicit request, `rememberProfileAccent`
+extracts one muted hue from the enabled Home banner (or avatar fallback), and
+`AirmedyTheme.withProfileAccent` blends only 3.5–9% into background/player/card/
+glass/secondary/navigation surfaces while preserving their alpha. Primary,
+onPrimary, text, success and quality tokens remain unchanged; monochrome images
+leave the neutral palette untouched.
 
 Glass uses `liquidGlassBackground` or existing glass primitives and applies Haze
 only with a `hazeSource`. With `reduceTransparency`, the shell creates no Haze
@@ -230,10 +238,18 @@ plan activates, when its synced replacement is already available.
 The Sync settings page provides a single ActionList FAQ row and, when the active snapshot enables library analysis, its library-analysis percentage. It emits
 `AppIntent.OpenExternalUrl`; the Android host owns opening the browser.
 
-About shows the installed version and links to GitHub, the Airmedy sponsorship
-page, the app license, and third-party licenses. Tapping Sponsor opens the
-sponsorship page through the Android host. Tapping Third-Party Licenses below License
-asks the Android host to open the repository's `NOTICES` file in the browser.
+About shows the installed version, Check for updates, and links to Music's
+GitHub, app license, and third-party licenses. Update-check state is supplied by
+`SettingsDestinationModel`; the screen does not perform network access itself.
+Tapping Third-Party Licenses asks the Android host to open the repository's
+`NOTICES` file in the browser.
+
+The Home profile editor opens `ProfileImageCropDialog` immediately after Photo
+Picker selection. Its square/21:10 preview supports drag, pinch and a 1–4× zoom
+slider. Confirming applies the normalized crop into a temporary WebP, then the
+existing `ProfilePreferences.update` callback performs bounded private-storage
+persistence; cancelling leaves the prior profile unchanged. Pure crop geometry
+has Android host coverage in `LocalImageCropTest`.
 [AboutContent](../../androidApp/src/main/kotlin/me/misa198/airmedy/ui/screens/AboutContent.kt)
 
 ## Shared composables

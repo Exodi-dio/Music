@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.4
+        default: 2.0.5
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.4
+        default: music-2.0.5
         type: string
 
 permissions:
@@ -181,6 +181,16 @@ jobs:
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
+          body: |
+            ## What's new
+            - More reliable local playback through direct FFmpeg descriptor I/O, plus Dolby Digital/Atmos, DTS, Matroska, and broader audio-format indexing.
+            - Profile picture and banner crop editor with drag, pinch, and zoom controls.
+            - Subtle banner/avatar color blending across the app and frosted surfaces while retaining the monochrome UI.
+            - Check for updates from About, with release notes, in-app download progress, and installation.
+            - Expanded audio-format and crop/update host tests.
+
+            Commit: `${{ github.sha }}`
+            Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           files: |
             dist/Music-${{ inputs.version }}.apk
             dist/Music-${{ inputs.version }}-unminified.apk

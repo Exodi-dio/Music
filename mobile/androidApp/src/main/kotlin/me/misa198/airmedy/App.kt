@@ -79,6 +79,7 @@ import me.misa198.airmedy.ui.components.TrackContextBottomSheetRequest
 import me.misa198.airmedy.ui.theme.AirmedyTheme
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import me.misa198.airmedy.player.PlaybackState
+import me.misa198.airmedy.profile.rememberProfileAccent
 import me.misa198.airmedy.update.AppUpdate
 import me.misa198.airmedy.update.AppUpdateDialog
 
@@ -151,7 +152,10 @@ internal fun App(
     val playlistsUiState = library.playlists.state
     val playbackState = playback.state
     val playbackQueue = playback.queue
-    AirmedyTheme(themeMode = uiState.themeMode) {
+    AirmedyTheme(
+        themeMode = uiState.themeMode,
+        profileAccent = rememberProfileAccent(destinations.home.profile),
+    ) {
         appUpdate?.let { update ->
             AppUpdateDialog(
                 update = update,

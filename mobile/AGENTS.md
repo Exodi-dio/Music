@@ -7,7 +7,7 @@ This is now the Android app for **Music**, an unofficial standalone derivative o
 - `local/` owns persisted SAF folder selection, recursive audio scanning, metadata/artwork extraction, canonical local projection, and lifecycle-aware indexing.
 - `AndroidSyncRuntime` / `AndroidLibrarySyncStore` and the Room active-snapshot tables are a **temporary compatibility bridge** for existing ViewModels, listening, lyrics, and playback. Do not add new desktop transport behavior. Replace desktop-pending mutations and legacy protocol concepts with local implementations before final completion.
 - `MainActivity` no longer constructs the pairing/MQTT/discovery flow. The manifest no longer exposes the transfer service, pairing deep link, LAN/camera/multicast permissions, or cleartext traffic. Legacy transport files remain only where the bridge still references their models.
-- Native FFmpeg/AAudio remains the sole decoder. `PlaybackAudioSource.kt` and the `FfmpegDecoder` context/source overloads support both app-private files and persisted `content://` audio descriptors for initial play, restore, and preload. Do not copy local audio into private storage and do not replace this with Media3 unless the owner explicitly changes the requirement.
+- Native FFmpeg/AAudio remains the sole decoder. `PlaybackAudioSource.kt` and the `FfmpegDecoder` context/source overloads support both app-private files and persisted `content://` audio descriptors for initial play, restore, and preload. Native `ffmpeg_player.cpp` duplicates the descriptor and reads/seeks it through a custom `AVIOContext` for the decode lifetime rather than reopening `/proc/self/fd`. Do not copy local audio into private storage and do not replace this with Media3 unless the owner explicitly changes the requirement.
 - The visible Sync settings journey is replaced by `LocalLibraryContent` and `LocalLibraryUiState`. The legacy `SettingsSync` enum name remains temporarily for test/navigation compatibility and must be renamed in cleanup.
 - The app label is Music in all locales. The inherited rose-primary rule below is superseded: monochrome light/dark/AMOLED is active; no pink/rose accent may return. Official Figma Music Default/Dark adaptive, night-aware, round, About, and Material You monochrome resources are in `androidApp/src/main/res`; do not replace them with custom note artwork. Source nodes and hashes are in `docs/research/PLATFORM_AND_BRANDING_RESEARCH.md`.
 - Cloud-only verification remains mandatory: no emulator or physical-device tests. See root requirements and CI for full host tests and APK assembly.
@@ -70,8 +70,13 @@ the chosen variant with its explicit format and credit.
 
 Update notices use the shared `AppReleaseSource` and `UpdateNoticeStore` ports
 and `CheckForAppUpdate` use case. Android owns GitHub HTTP access, DataStore
-history and presentation; do not move those effects into common logic. The
-public manifest and its publishing contract are documented in `../releases/README.md`.
+history and presentation; do not move those effects into common logic. Music
+reads `Exodi-dio/Music` `music-X.Y.Z` releases directly, downloads the signed APK
+with progress, and installs through its update `FileProvider`. Automatic notices
+remain at-most-once; About's manual `checkNow` may include an already dismissed
+release. Profile crop is interactive before private WebP persistence, and the
+owner-requested muted banner/avatar hue blends only into theme surfaces, never
+primary/text tokens.
 
 ## Mobile UI philosophy
 

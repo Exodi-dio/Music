@@ -18,6 +18,8 @@ sealed interface AppUpdateDownloadState {
     data class Failed(val message: String) : AppUpdateDownloadState
 }
 
+internal enum class AppUpdateCheckStatus { Idle, Checking, UpToDate, Failed }
+
 internal class AppUpdateViewModel(
     private val checker: CheckForAppUpdate,
     private val installedVersion: String,
@@ -26,23 +28,45 @@ internal class AppUpdateViewModel(
     private val logFailure: (Exception) -> Unit,
 ) : ViewModel() {
     private var started = false
+    private var checkJob: Job? = null
     private var downloadJob: Job? = null
     private val pending = MutableStateFlow<AppUpdate?>(null)
     val update = pending.asStateFlow()
     private val download = MutableStateFlow<AppUpdateDownloadState>(AppUpdateDownloadState.Idle)
     val downloadState = download.asStateFlow()
+    private val checkStatus = MutableStateFlow(AppUpdateCheckStatus.Idle)
+    val checkState = checkStatus.asStateFlow()
 
     fun checkOnce() {
         if (started) return
         started = true
-        viewModelScope.launch {
+        runCheck(includeShown = false, reportStatus = false)
+    }
+
+    /** A manual About-page check also finds a release whose automatic notice was dismissed. */
+    fun checkNow() {
+        if (checkJob?.isActive == true) return
+        started = true
+        runCheck(includeShown = true, reportStatus = true)
+    }
+
+    private fun runCheck(includeShown: Boolean, reportStatus: Boolean) {
+        checkJob = viewModelScope.launch {
+            if (reportStatus) checkStatus.value = AppUpdateCheckStatus.Checking
             try {
-                val release = checker.check(installedVersion) ?: return@launch
-                if (checker.markShown(release)) pending.value = release
+                val release = checker.check(installedVersion, includeShown)
+                if (release != null) {
+                    checker.markShown(release)
+                    pending.value = release
+                    if (reportStatus) checkStatus.value = AppUpdateCheckStatus.Idle
+                } else if (reportStatus) {
+                    checkStatus.value = AppUpdateCheckStatus.UpToDate
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 logFailure(error)
+                if (reportStatus) checkStatus.value = AppUpdateCheckStatus.Failed
             }
         }
     }
