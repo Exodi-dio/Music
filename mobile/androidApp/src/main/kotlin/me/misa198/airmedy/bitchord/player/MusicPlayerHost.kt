@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import me.misa198.airmedy.bitchord.canvas.CanvasArtwork
+import me.misa198.airmedy.bitchord.canvas.CanvasCache
+import me.misa198.airmedy.bitchord.canvas.CanvasRepository
 import me.misa198.airmedy.bitchord.lyrics.LyricLine
 import me.misa198.airmedy.bitchord.lyrics.LyricsTranslation
 import me.misa198.airmedy.bitchord.model.Song
@@ -32,14 +34,15 @@ internal class MusicPlayerHost(
 
     init {
         LyricsTranslation.cacheDir = File(app.cacheDir, "lyrics_translation").apply { mkdirs() }
+        CanvasCache.init(app)
     }
 
-    override fun cachedCanvas(song: Song): CanvasArtwork? = null
+    override fun cachedCanvas(song: Song): CanvasArtwork? = CanvasRepository.cached(song)
 
-    override suspend fun canvasFor(song: Song): CanvasArtwork? = null
+    override suspend fun canvasFor(song: Song): CanvasArtwork? = CanvasRepository.canvasFor(song)
 
     @Composable
-    override fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier) = Unit
+    override fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier) = AndroidCanvasVideo(spec, modifier)
 
     @Composable
     override fun rememberRemoteArtworkUrl(song: Song?): String? = song?.thumbnailUrl

@@ -158,23 +158,24 @@ internal fun MusicNowPlaying(
             false
         } else true
     }
-    val enabledSheetValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
-    val positionalThreshold = { with(sheetDensity) { BottomSheetDefaults.PositionalThreshold.toPx() } }
-    val velocityThreshold = { with(sheetDensity) { BottomSheetDefaults.VelocityThreshold.toPx() } }
+    val positionalThreshold = { with(sheetDensity) { 56.dp.toPx() } }
+    val velocityThreshold = { with(sheetDensity) { 125.dp.toPx() } }
     val sheetState = rememberSaveable(
         saver = SheetState.Saver(
-            enabledValues = enabledSheetValues,
+            skipPartiallyExpanded = true,
             positionalThreshold = positionalThreshold,
             velocityThreshold = velocityThreshold,
             confirmValueChange = confirmSheetValue,
+            skipHiddenState = false,
         ),
     ) {
         SheetState(
-            enabledValues = enabledSheetValues,
+            skipPartiallyExpanded = true,
             positionalThreshold = positionalThreshold,
             velocityThreshold = velocityThreshold,
             initialValue = if (motion.holding) SheetValue.Expanded else SheetValue.Hidden,
             confirmValueChange = confirmSheetValue,
+            skipHiddenState = false,
         )
     }
     DisposableEffect(sheetState) {

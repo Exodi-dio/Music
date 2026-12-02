@@ -8,9 +8,3 @@ enum class BitChordThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light
  * each original cut with its tighter spacing.
  */
 enum class AppFont { DEFAULT, LEGACY }
-
-enum class LocalMusicSort { TITLE_ASC, TITLE_DESC, DATE_ADDED, DATE_MODIFIED }
-
-enum class SongSort { DEFAULT, TRACK_NUMBER, TITLE_ASC, TITLE_DESC, DATE_ADDED_ASC, DATE_ADDED_DESC }
-
-enum class EqualizerMode { DYNAMIC, MANUAL }

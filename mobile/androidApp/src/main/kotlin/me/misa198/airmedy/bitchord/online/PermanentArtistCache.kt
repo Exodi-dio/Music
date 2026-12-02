@@ -40,6 +40,9 @@ internal data class CachedArtistEnrichment(
     val monthlyListenerCount: String? = null,
     val heroFile: String? = null,
     val logoFile: String? = null,
+    val signatureUrl: String? = null,
+    val signatureAspect: Float = 2.5f,
+    val signatureFile: String? = null,
     /** Complete provider response reserved for richer online-detail sections. */
     val onlinePageJson: String? = null,
 )
@@ -47,6 +50,7 @@ internal data class CachedArtistEnrichment(
 internal enum class ArtistArtworkKind(val fileName: String) {
     Hero("hero"),
     Logo("logo"),
+    Signature("signature"),
 }
 
 /**
@@ -99,12 +103,14 @@ internal class PermanentArtistCache(private val root: File) {
         val relative = when (kind) {
             ArtistArtworkKind.Hero -> record.heroFile
             ArtistArtworkKind.Logo -> record.logoFile
+            ArtistArtworkKind.Signature -> record.signatureFile
         }
         val local = relative?.let { File(artistDirectory(record.key), it) }
         if (local?.isFile == true) return local.toURI().toString()
         return when (kind) {
             ArtistArtworkKind.Hero -> record.heroUrl
             ArtistArtworkKind.Logo -> record.logoUrl
+            ArtistArtworkKind.Signature -> record.signatureUrl
         }
     }
 
@@ -116,6 +122,7 @@ internal class PermanentArtistCache(private val root: File) {
         var updated = record
         updated = cacheOne(updated, ArtistArtworkKind.Hero, record.heroUrl)
         updated = cacheOne(updated, ArtistArtworkKind.Logo, record.logoUrl)
+        updated = cacheOne(updated, ArtistArtworkKind.Signature, record.signatureUrl)
         if (updated != record) write(updated)
         updated
     }
@@ -129,6 +136,7 @@ internal class PermanentArtistCache(private val root: File) {
         val existingName = when (kind) {
             ArtistArtworkKind.Hero -> record.heroFile
             ArtistArtworkKind.Logo -> record.logoFile
+            ArtistArtworkKind.Signature -> record.signatureFile
         }
         if (existingName != null && File(artistDirectory(record.key), existingName).isFile) return record
         val extension = url.substringBefore('?').substringAfterLast('.', "").lowercase()
@@ -146,6 +154,7 @@ internal class PermanentArtistCache(private val root: File) {
             when (kind) {
                 ArtistArtworkKind.Hero -> record.copy(heroFile = fileName)
                 ArtistArtworkKind.Logo -> record.copy(logoFile = fileName)
+                ArtistArtworkKind.Signature -> record.copy(signatureFile = fileName)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled

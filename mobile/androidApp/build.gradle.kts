@@ -140,8 +140,16 @@ dependencies {
     implementation(libs.markwon.strikethrough)
     implementation(libs.markwon.tables)
     implementation(libs.markwon.tasklist)
+    implementation(libs.richtext.ui.material3)
+    implementation(libs.richtext.commonmark)
     implementation(libs.androidsvg)
     implementation(libs.jsoup)
+    // BitChord canvas/video only. Music audio remains native FFmpeg/AAudio.
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.common)
+    implementation(libs.media3.datasource.okhttp)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.protobuf.javalite)
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit)

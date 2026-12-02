@@ -3071,16 +3071,16 @@ fun NowPlayingScreen(
                                         // Do not use HazeMaterials with Transparent:
                                         // that preset treats transparent RGB as black
                                         // and replaces its alpha with a dark 0.8 tint.
-                                        style = HazeBlurStyle {
-                                            backgroundColor(Color.Transparent)
-                                            colorEffects(emptyList())
+                                        style = HazeBlurStyle(
+                                            backgroundColor = Color.Transparent,
+                                            colorEffects = emptyList(),
                                             // Canvas stays sharp above the deck; the
                                             // lower glass needs stronger separation
                                             // from a moving video than static artwork.
-                                            blurRadius(48.dp)
-                                            noiseFactor(0f)
-                                            fallbackColorEffect(null)
-                                        },
+                                            blurRadius = 48.dp,
+                                            noiseFactor = 0f,
+                                            fallbackColorEffect = HazeColorEffect.Unspecified,
+                                        ),
                                     ) {
                                         // This is a continuously changing video, so a
                                         // full third-resolution backdrop is still more

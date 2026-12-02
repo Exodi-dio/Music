@@ -8,6 +8,9 @@ import me.misa198.airmedy.bitchord.player.MusicPlayerHost
 import me.misa198.airmedy.bitchord.player.PlayerPlatform
 import me.misa198.airmedy.bitchord.settings.MusicPlayerSettings
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.bitchord.canvas.AppleArtistArtRepository
+import me.misa198.airmedy.bitchord.canvas.ArtistSignatureRepository
+import me.misa198.airmedy.bitchord.data.OfflinePlaylists
 
 internal class AirmedyApplication : Application() {
     internal val lyricsPlugins by lazy { createLyricsPluginService(this) }
@@ -18,6 +21,9 @@ internal class AirmedyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         AppSettings.initialize(this)
+        AppleArtistArtRepository.initialize(this)
+        ArtistSignatureRepository.initialize(this)
+        OfflinePlaylists.init(this, getString(R.string.bitchord_android_auto_liked))
         PlayerPlatform.install(bitChordPlayerHost)
         AppUi.install(bitChordAppUiHost)
     }

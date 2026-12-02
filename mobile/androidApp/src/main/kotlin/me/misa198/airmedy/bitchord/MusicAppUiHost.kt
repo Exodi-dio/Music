@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import me.misa198.airmedy.bitchord.settings.LibrarySort
+import me.misa198.airmedy.bitchord.canvas.CanvasArtwork
+import me.misa198.airmedy.bitchord.canvas.CanvasRepository
 
 private val Context.bitChordUiDataStore by preferencesDataStore(name = "bitchord_ui")
 
@@ -53,4 +55,7 @@ internal class MusicAppUiHost(
 
     @Composable
     override fun downloadedIds(): Set<String> = emptySet()
+
+    override suspend fun releaseMotion(album: String, artist: String): CanvasArtwork? =
+        CanvasRepository.canvasForAlbum(album, artist)
 }
