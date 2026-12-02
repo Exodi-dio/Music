@@ -94,6 +94,14 @@ kotlin {
         jvmTarget = JvmTarget.JVM_21
     }
 }
+
+// Markwon 4.6.2 and compose-richtext publish the same CommonMark classes under
+// old and new Maven groups. Keep one org.commonmark implementation rather than
+// packaging both copies; the existing Markwon host suite covers the shared path.
+configurations.configureEach {
+    exclude(group = "com.atlassian.commonmark")
+}
+
 dependencies {
     implementation(project(":sharedLogic"))
 
