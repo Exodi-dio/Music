@@ -7,6 +7,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import me.misa198.airmedy.BuildConfig
@@ -40,9 +41,7 @@ object Backup {
 
     suspend fun exportTo(context: Context, target: Uri): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {
-            val history = MusicSearchHistory(context).entries.let { flow ->
-                kotlinx.coroutines.flow.first(flow)
-            }
+            val history = MusicSearchHistory(context).entries.first()
             val file = BackupFile(
                 versionName = BuildConfig.VERSION_NAME,
                 exportedAt = Instant.now().toString(),

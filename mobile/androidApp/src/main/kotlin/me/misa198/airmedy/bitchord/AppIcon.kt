@@ -1,6 +1,7 @@
 package me.misa198.airmedy.bitchord
 
 import android.content.Context
+import me.misa198.airmedy.R
 
 /** Music's official icon choices; no BitChord launcher artwork is imported. */
 enum class AppIcon(val iconRes: Int, val labelRes: Int, val previewRes: Int? = null) {

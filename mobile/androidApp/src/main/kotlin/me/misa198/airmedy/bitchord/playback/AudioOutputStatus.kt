@@ -20,7 +20,7 @@ object AudioOutputStatus {
     fun encodingLabel(snapshot: Snapshot): String = when (snapshot.actualEncoding) {
         AudioFormat.ENCODING_PCM_FLOAT -> "32-bit float PCM"
         AudioFormat.ENCODING_PCM_16BIT -> "16-bit PCM"
-        AudioFormat.ENCODING_PCM_24BIT -> "24-bit PCM"
+        AudioFormat.ENCODING_PCM_24BIT_PACKED -> "24-bit PCM"
         AudioFormat.ENCODING_PCM_32BIT -> "32-bit PCM"
         else -> "PCM"
     }

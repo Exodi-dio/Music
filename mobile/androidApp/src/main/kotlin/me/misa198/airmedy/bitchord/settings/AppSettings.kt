@@ -22,6 +22,11 @@ import me.misa198.airmedy.bitchord.player.PlayerPlatform
 import me.misa198.airmedy.bitchord.theme.AppFont
 import me.misa198.airmedy.player.NormalizationPreferences
 import me.misa198.airmedy.player.PlaybackPreferences
+import me.misa198.airmedy.player.EqualizerPreferences
+import me.misa198.airmedy.bitchord.playback.EqualizerPreset
+import me.misa198.airmedy.bitchord.playback.EqLayout
+import me.misa198.airmedy.bitchord.playback.toneCurve
+import me.misa198.airmedy.bitchord.playback.manualCurve
 
 private val Context.bitChordAppDataStore by preferencesDataStore(name = "bitchord_app")
 
@@ -133,6 +138,14 @@ object AppSettings {
     val showBestPart get() = player().showBestPart
     val showListenTogetherButton get() = player().showListenTogetherButton
     val autoMixArtwork get() = player().autoMixArtwork
+    val equalizerEnabled get() = store.equalizerEnabled
+    val equalizerMode get() = store.equalizerMode
+    val equalizerPreset get() = store.equalizerPreset
+    val equalizerBands get() = store.equalizerBands
+    val equalizerToneX get() = store.equalizerToneX
+    val equalizerToneY get() = store.equalizerToneY
+    val equalizerFocused get() = store.equalizerFocused
+    val equalizerBalance get() = store.equalizerBalance
 
     fun setSleepTimerFadeOut(value: Boolean) { store.sleepTimerFadeOut.value = value }
     fun setSpotifySpdcToken(value: String) { store.spotifySpdcToken.value = value }
@@ -141,8 +154,8 @@ object AppSettings {
     fun setProgressiveBlur(value: Boolean) { store.progressiveBlur.value = value }
     fun setAppFont(value: AppFont) { store.appFont.value = value }
     fun setThemeMode(value: ThemeMode) { store.themeMode.value = value }
-    fun setAudioQualityWifi(value: AudioQuality) { player().audioQualityWifi.value = value }
-    fun setAudioQualityCellular(value: AudioQuality) { player().audioQualityCellular.value = value }
+    fun setAudioQualityWifi(value: AudioQuality) { mutable(player().audioQualityWifi).value = value }
+    fun setAudioQualityCellular(value: AudioQuality) { mutable(player().audioQualityCellular).value = value }
     fun setDownloadQuality(value: DownloadQuality) { store.downloadQuality.value = value }
     fun setCrossfadeSeconds(value: Int) { store.setCrossfadeSeconds(value) }
     fun setAutomixPerformanceMode(value: AutomixPerformanceMode) { store.automixPerformanceMode.value = value }
@@ -188,30 +201,51 @@ object AppSettings {
     fun setSmartVersionAlignment(value: Boolean) { store.smartVersionAlignment.value = value }
     fun setHighPerformanceMode(value: Boolean) { store.highPerformanceMode.value = value }
     fun setPerformanceRefreshRate(value: Int) { store.performanceRefreshRate.value = value }
-    fun setHideSongStatus(value: Boolean) { player().hideSongStatus.value = value }
-    fun setHideLyricsPreview(value: Boolean) { player().hideLyricsPreview.value = value }
-    fun setHideVolumeBar(value: Boolean) { player().hideVolumeBar.value = value }
-    fun setHideStatusBarInPlayer(value: Boolean) { player().hideStatusBar.value = value }
-    fun setShowQueueHistory(value: Boolean) { player().showQueueHistory.value = value }
-    fun setShowTotalDuration(value: Boolean) { player().showTotalDuration.value = value }
-    fun setFullBleedArtwork(value: Boolean) { player().fullBleedArtwork.value = value }
+    fun setHideSongStatus(value: Boolean) { mutable(player().hideSongStatus).value = value }
+    fun setHideLyricsPreview(value: Boolean) { mutable(player().hideLyricsPreview).value = value }
+    fun setHideVolumeBar(value: Boolean) { mutable(player().hideVolumeBar).value = value }
+    fun setHideStatusBarInPlayer(value: Boolean) { mutable(player().hideStatusBar).value = value }
+    fun setShowQueueHistory(value: Boolean) { mutable(player().showQueueHistory).value = value }
+    fun setShowTotalDuration(value: Boolean) { mutable(player().showTotalDuration).value = value }
+    fun setFullBleedArtwork(value: Boolean) { mutable(player().fullBleedArtwork).value = value }
     fun setFullBleedDetailArtwork(value: Boolean) { store.fullBleedDetailArtwork.value = value }
-    fun setPlayerTheme(value: PlayerTheme) { player().playerTheme.value = value }
-    fun setLyricsBlur(value: Boolean) { player().lyricsBlur.value = value }
-    fun setSyncedLyrics(value: Boolean) { player().syncedLyrics.value = value }
-    fun setTranslationLanguage(value: String) { player().translationLanguage.value = value }
-    fun setShowNerdStats(value: Boolean) { player().showNerdStats.value = value }
-    fun setShowBestPart(value: Boolean) { player().showBestPart.value = value }
-    fun setShowListenTogetherButton(value: Boolean) { player().showListenTogetherButton.value = value }
-    fun setSmartFadeEnabled(value: Boolean) { player().smartFadeEnabled.value = value }
+    fun setPlayerTheme(value: PlayerTheme) { mutable(player().playerTheme).value = value }
+    fun setLyricsBlur(value: Boolean) { mutable(player().lyricsBlur).value = value }
+    fun setSyncedLyrics(value: Boolean) { mutable(player().syncedLyrics).value = value }
+    fun setTranslationLanguage(value: String) { mutable(player().translationLanguage).value = value }
+    fun setShowNerdStats(value: Boolean) { mutable(player().showNerdStats).value = value }
+    fun setShowBestPart(value: Boolean) { mutable(player().showBestPart).value = value }
+    fun setShowListenTogetherButton(value: Boolean) { mutable(player().showListenTogetherButton).value = value }
+    fun setSmartFadeEnabled(value: Boolean) { mutable(player().smartFadeEnabled).value = value }
     fun setSignatureApiEnabled(value: Boolean) { store.signatureApiEnabled.value = value }
     fun setSignatureApiUrl(value: String) { store.signatureApiUrl.value = value }
+    fun setAnimatedCanvas(value: Boolean) { mutable(player().animatedCanvas).value = value }
+    fun setCanvasOverCellular(value: Boolean) { mutable(player().canvasOverCellular).value = value }
+    fun setPreferUsbDac(value: Boolean) { mutable(player().preferUsbDac).value = value }
+    fun setAutoMixArtTransition(value: Boolean) {
+        player().setAutoMixArtworkPreferences(player().autoMixArtwork.value.copy(artTransition = value))
+    }
+    fun setAutoMixMiniPlayerTransition(value: Boolean) {
+        player().setAutoMixArtworkPreferences(player().autoMixArtwork.value.copy(miniPlayerTransition = value))
+    }
     fun setSwipeToPlayNext(value: Boolean) { AppUi.host.swipeToPlayNext.value = value }
-    fun setReduceAnimation(value: Boolean) { player().reduceAnimation.value = value }
-    fun setReduceDynamicBlur(value: Boolean) { player().reduceDynamicBlur.value = value }
-    fun setDisableBlendEffects(value: Boolean) { player().disableBlendEffects.value = value }
+    fun setReduceAnimation(value: Boolean) { mutable(player().reduceAnimation).value = value }
+    fun setReduceDynamicBlur(value: Boolean) { mutable(player().reduceDynamicBlur).value = value }
+    fun setDisableBlendEffects(value: Boolean) { mutable(player().disableBlendEffects).value = value }
+    fun setEqualizerEnabled(value: Boolean) { store.setEqualizerEnabled(value) }
+    fun setEqualizerMode(value: EqualizerMode) { store.setEqualizerMode(value) }
+    fun setEqualizerPreset(value: me.misa198.airmedy.bitchord.playback.EqualizerPreset) {
+        if (value != me.misa198.airmedy.bitchord.playback.EqualizerPreset.CUSTOM) store.setEqualizerBands(value.bands)
+    }
+    fun setEqualizerBands(values: List<Float>) { store.setEqualizerBands(values) }
+    fun setEqualizerTone(x: Int, y: Int) { store.setEqualizerTone(x, y) }
+    fun setEqualizerFocused(value: Boolean) { store.setEqualizerFocused(value) }
+    fun setEqualizerBalance(value: Float) { store.equalizerBalance.value = value.coerceIn(-1f, 1f) }
 
     private fun player() = PlayerPlatform.host.settings as MusicPlayerSettings
+
+    @Suppress("UNCHECKED_CAST")
+    private fun <T> mutable(flow: kotlinx.coroutines.flow.StateFlow<T>): MutableStateFlow<T> = flow as MutableStateFlow<T>
 
     private class Store(context: Context) {
         private val app = context.applicationContext
@@ -272,6 +306,68 @@ object AppSettings {
         val smartVersionAlignment = persisted("smartVersionAlignment", true)
         val highPerformanceMode = persisted("highPerformanceMode", false)
         val performanceRefreshRate = persistedInt("performanceRefreshRate", 120)
+        val equalizerEnabled = persisted("equalizerEnabled", false)
+        val equalizerMode = persistedEnum("equalizerMode", EqualizerMode.DYNAMIC)
+        val equalizerToneX = persistedInt("equalizerToneX", 0)
+        val equalizerToneY = persistedInt("equalizerToneY", 0)
+        val equalizerFocused = persisted("equalizerFocused", false)
+        val equalizerBalance = persistedFloat("equalizerBalance", 0f)
+        val equalizerBands = MutableStateFlow(EqualizerPreset.FLAT.bands)
+        val equalizerPreset = MutableStateFlow(EqualizerPreset.FLAT)
+
+        init {
+            scope.launch {
+                val saved = app.bitChordAppDataStore.data.first()[stringPreferencesKey("equalizerBands")].orEmpty()
+                if (saved.isNotEmpty()) {
+                    equalizerBands.value = saved.split(',').mapNotNull { it.toFloatOrNull() }
+                }
+                equalizerPreset.value = EqualizerPreset.matching(equalizerBands.value)
+            }
+        }
+
+        fun setEqualizerEnabled(value: Boolean) {
+            equalizerEnabled.value = value
+            scope.launch { EqualizerPreferences(app).setEnabled(value) }
+        }
+
+        fun setEqualizerMode(value: EqualizerMode) {
+            equalizerMode.value = value
+            applyEqualizerCurve()
+        }
+
+        fun setEqualizerBands(values: List<Float>) {
+            val clamped = List(EqLayout.MANUAL_COUNT) { values.getOrElse(it) { 0f }.coerceIn(-EqLayout.MANUAL_RANGE_DB, EqLayout.MANUAL_RANGE_DB) }
+            equalizerBands.value = clamped
+            equalizerPreset.value = EqualizerPreset.matching(clamped)
+            scope.launch {
+                app.bitChordAppDataStore.edit { it[stringPreferencesKey("equalizerBands")] = clamped.joinToString(",") }
+            }
+            applyEqualizerCurve()
+        }
+
+        fun setEqualizerTone(x: Int, y: Int) {
+            equalizerToneX.value = x.coerceIn(-EqLayout.TONE_STEPS, EqLayout.TONE_STEPS)
+            equalizerToneY.value = y.coerceIn(-EqLayout.TONE_STEPS, EqLayout.TONE_STEPS)
+            applyEqualizerCurve()
+        }
+
+        fun setEqualizerFocused(value: Boolean) {
+            equalizerFocused.value = value
+            applyEqualizerCurve()
+        }
+
+        private fun applyEqualizerCurve() {
+            val curve = if (equalizerMode.value == EqualizerMode.DYNAMIC) {
+                toneCurve(equalizerToneX.value, equalizerToneY.value, equalizerFocused.value)
+            } else {
+                manualCurve(equalizerBands.value)
+            }
+            scope.launch {
+                val preferences = EqualizerPreferences(app)
+                val settings = preferences.settings.first()
+                curve.gainsDb.forEachIndexed { index, gain -> preferences.setBand(settings, index, gain) }
+            }
+        }
 
         fun setCrossfadeSeconds(value: Int) {
             crossfadeSeconds.value = value

@@ -32,12 +32,14 @@ import me.misa198.airmedy.bitchord.components.FloatingBottomBar
 import me.misa198.airmedy.bitchord.components.FrostedTopBar
 import me.misa198.airmedy.bitchord.components.GlassNavBar
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.LocalAppBackdrop
 import me.misa198.airmedy.bitchord.components.MiniPlayer
 import me.misa198.airmedy.bitchord.components.backdrop.backdrops.rememberLayerBackdrop
 import me.misa198.airmedy.bitchord.components.floatingtabbar.rememberFloatingTabBarScrollConnection
 import me.misa198.airmedy.bitchord.data.MusicSearchHistory
 import me.misa198.airmedy.bitchord.icons.BitChordIcons
 import me.misa198.airmedy.bitchord.model.BrowseItem
+import me.misa198.airmedy.bitchord.navigation.AppRoute
 import me.misa198.airmedy.bitchord.model.BrowseType
 import me.misa198.airmedy.bitchord.model.DetailPage
 import me.misa198.airmedy.bitchord.model.EntityType
@@ -127,6 +129,7 @@ internal fun BitChordApp(
             var settingsSection by remember { mutableStateOf<SettingsCategory?>(null) }
             var settingsChoice by remember { mutableStateOf<SettingsChoiceKind?>(null) }
             var settingsOpen by rememberSaveable { mutableStateOf(false) }
+            var specialRoute by remember { mutableStateOf<AppRoute?>(null) }
             var showNowPlaying by rememberSaveable { mutableStateOf(false) }
             val currentSong = playback.currentBitChordSong(songAdapter)
             val currentTrack = playback.currentLibraryTrack()
@@ -146,6 +149,28 @@ internal fun BitChordApp(
             val hazeState = dev.chrisbanes.haze.rememberHazeState()
             Box(Modifier.fillMaxSize()) {
                 when {
+                    specialRoute != null -> when (specialRoute) {
+                        AppRoute.History -> me.misa198.airmedy.bitchord.screens.HistoryScreen(
+                            state = UiState.Success(destinations.home.state.keepListeningTracks.map { songAdapter.song(it) }),
+                            listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+                            onSongClick = { songs, index ->
+                                songs.getOrNull(index)?.let { playTracks(destinations.home.state.keepListeningTracks, it.videoId) }
+                            },
+                            onSongLongPress = {},
+                            onSongSwipe = { playback.onTrackPlayNext(it.videoId) },
+                            onRetry = {},
+                            contentPadding = listPadding,
+                        )
+                        AppRoute.Equalizer -> me.misa198.airmedy.bitchord.screens.EqualizerScreen(
+                            contentPadding = listPadding,
+                            onOpenPresets = { specialRoute = AppRoute.EqualizerPresets },
+                        )
+                        AppRoute.EqualizerPresets -> me.misa198.airmedy.bitchord.screens.EqualizerPresetPage(
+                            onChosen = { specialRoute = AppRoute.Equalizer },
+                            contentPadding = listPadding,
+                        )
+                        else -> Unit
+                    }
                     showAllShelf != null -> {
                         LibraryGridPage(
                             shelf = showAllShelf!!,
@@ -194,14 +219,14 @@ internal fun BitChordApp(
                         account = null,
                         onSignIn = {},
                         onSignOut = {},
-                        onAccountScrobbling = {},
-                        onEqualizer = {},
-                        onOpenReplay = {},
+                        onAccountScrobbling = { specialRoute = AppRoute.AccountScrobbling },
+                        onEqualizer = { specialRoute = AppRoute.Equalizer },
+                        onOpenReplay = { specialRoute = AppRoute.Replay },
                         onDriveBackup = {},
                         onLyricsSources = {},
                         onTranslationLanguage = {},
-                        onSources = {},
-                        onListenTogether = {},
+                        onSources = { specialRoute = AppRoute.Sources },
+                        onListenTogether = { specialRoute = AppRoute.ListenTogether },
                         onWearOs = {},
                         onSpotifyCanvasAuth = {},
                         onAppLanguage = {},
@@ -226,10 +251,27 @@ internal fun BitChordApp(
                             onPlayTracks = playTracks,
                             contentPadding = listPadding,
                         )
-                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding)
+                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback)
                     }
                 }
-                if (!settingsOpen && detailRequest == null && showAllShelf == null) {
+                if (specialRoute != null) {
+                    FrostedTopBar(
+                        title = when (specialRoute) {
+                            AppRoute.History -> "History"
+                            AppRoute.Equalizer -> "Equalizer"
+                            AppRoute.EqualizerPresets -> "Presets"
+                            AppRoute.AccountScrobbling -> "Account & Scrobbling"
+                            AppRoute.Sources -> "Sources"
+                            AppRoute.ListenTogether -> "Listen Together"
+                            AppRoute.Replay -> "Replay"
+                            else -> "Music"
+                        },
+                        scrolled = { false },
+                        transparentBackdrop = true,
+                        artworkPageChrome = true,
+                        onBack = { specialRoute = null },
+                    )
+                } else if (!settingsOpen && detailRequest == null && showAllShelf == null) {
                     FrostedTopBar(
                         title = "Music",
                         scrolled = { false },
@@ -350,21 +392,21 @@ private fun bitChordTabs() = listOf(
 @Composable
 private fun BitChordHome(
     destinations: AppDestinationModels,
-    adapter: MusicSongAdapter,
+    songAdapter: MusicSongAdapter,
     onItem: (LocalShelf, ShelfItem) -> Unit,
     playTracks: (List<LibraryTrack>, String) -> Unit,
     openDetail: (BrowseType, String) -> Unit,
     padding: PaddingValues,
 ) {
     val state = destinations.home.state
-    val shelves = homeShelves(state, adapter)
+    val shelves = homeShelves(state, songAdapter)
     val current = destinations.library.tracks.state.tracks
     val topPicks = state.recentAlbums.take(1).map { album ->
         TopPick(
             kind = TopPickKind.LATEST_RELEASE,
             title = album.title,
             subtitle = album.artist,
-            images = listOfNotNull(adapter.artworkUrl(album.artworkPath)),
+            images = listOfNotNull(songAdapter.artworkUrl(album.artworkPath)),
             browseId = album.id,
             artistName = album.artist,
         )
@@ -493,13 +535,13 @@ private fun BitChordLibrary(
         shelves = listOfNotNull(
             HomeShelf("Playlists", playlists.map { playlist ->
                 ShelfItem(playlist.name, "${playlist.trackIds.size} songs", null, null, playlist.id)
-            }).takeIf { it.isNotEmpty() },
+            }).takeIf { it.items.isNotEmpty() },
             HomeShelf("Albums", albums.map { album ->
                 ShelfItem(album.title, album.artist, adapter.artworkUrl(album.artworkPath), null, album.id)
-            }).takeIf { it.isNotEmpty() },
+            }).takeIf { it.items.isNotEmpty() },
             HomeShelf("Artists", artists.map { artist ->
                 ShelfItem(artist.name, "Artist", adapter.artworkUrl(artist.artworkPath), null, artist.id)
-            }).takeIf { it.isNotEmpty() },
+            }).takeIf { it.items.isNotEmpty() },
         ),
     )
     LibraryScreen(
@@ -538,6 +580,7 @@ private fun BitChordSearch(
     playTracks: (List<LibraryTrack>, String) -> Unit,
     openDetail: (BrowseType, String) -> Unit,
     padding: PaddingValues,
+    playback: PlaybackModel,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val historyStore = remember(context) { MusicSearchHistory(context) }
@@ -545,7 +588,7 @@ private fun BitChordSearch(
     val state = destinations.library.search.state
     var filter by remember { mutableStateOf(SearchFilter.ALL) }
     val tracks = state.tracks
-    val results = if (state.query.isBlank()) null else UiState.Success(buildList {
+    val results = if (state.query.isBlank()) null else UiState.Success(buildList<SearchResult> {
         if (filter == SearchFilter.ALL || filter == SearchFilter.SONGS || filter == SearchFilter.LIBRARY) {
             tracks.forEach { add(SearchResult.Track(adapter.song(it))) }
         }
@@ -581,7 +624,7 @@ private fun BitChordSearch(
         onFocusHandled = {},
         onSongClick = { songs, index -> songs.getOrNull(index)?.let { song -> playTracks(tracks, song.videoId) } },
         onSongLongPress = {},
-        onSongSwipe = { song -> destinations.library.tracks.onTrackPlayNext(song.videoId) },
+        onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
         onTopResultPlay = { song -> playTracks(tracks, song.videoId) },
         onTopResultPlaylist = { song -> destinations.library.playlists.onCreateWithTracks("New playlist", null, listOf(song.videoId)) },
         onBrowseClick = { item -> openDetail(item.type, item.browseId) },
