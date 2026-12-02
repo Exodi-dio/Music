@@ -120,6 +120,7 @@ dependencies {
     }
     implementation(libs.haze.core)
     implementation(libs.haze.blur)
+    implementation(libs.haze.blur.materials)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
@@ -140,6 +141,7 @@ dependencies {
     implementation(libs.markwon.tables)
     implementation(libs.markwon.tasklist)
     implementation(libs.androidsvg)
+    implementation(libs.jsoup)
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit)

@@ -654,8 +654,8 @@ internal fun TransportRow(
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val previousMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
     val nextMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
-    val playVector = vectorResource(Res.drawable.ic_player_play)
-    val pauseVector = vectorResource(Res.drawable.ic_player_pause)
+    val playVector = ImageVector.vectorResource(Res.drawable.ic_player_play)
+    val pauseVector = ImageVector.vectorResource(Res.drawable.ic_player_pause)
     val playPauseMotion = rememberExpandedPlayPauseMotion(
         isPlaying = isPlaying,
         active = animationsActive && !isLoading && playVector.root.size > 0 && pauseVector.root.size > 0,
@@ -1444,8 +1444,8 @@ private fun rememberOutputGlyph(): OutputGlyph {
             // on the phone itself the button's job is to send it elsewhere.
             null, AudioOutputKind.PHONE -> OutputGlyph(BitChordIcons.AirPlay, PILL_OUTPUT_AIRPLAY_SIZE)
             AudioOutputKind.BLUETOOTH -> when (active.form) {
-                BluetoothForm.BUDS -> OutputGlyph(vectorResource(Res.drawable.ic_output_buds), PILL_OUTPUT_BUDS_SIZE)
-                BluetoothForm.SPEAKER -> OutputGlyph(vectorResource(Res.drawable.ic_output_speaker))
+                BluetoothForm.BUDS -> OutputGlyph(ImageVector.vectorResource(Res.drawable.ic_output_buds), PILL_OUTPUT_BUDS_SIZE)
+                BluetoothForm.SPEAKER -> OutputGlyph(ImageVector.vectorResource(Res.drawable.ic_output_speaker))
                 BluetoothForm.CAR -> OutputGlyph(Icons.Rounded.DirectionsCar)
                 // Headphones doubles as the neutral "some audio device" glyph:
                 // a device that won't say what it is gets that, not a guess.
@@ -1453,7 +1453,7 @@ private fun rememberOutputGlyph(): OutputGlyph {
             }
             AudioOutputKind.WIRED, AudioOutputKind.USB -> OutputGlyph(Icons.Rounded.Headphones)
             AudioOutputKind.HDMI -> OutputGlyph(Icons.Rounded.Tv, PILL_OUTPUT_WIDE_SIZE)
-            AudioOutputKind.OTHER -> OutputGlyph(vectorResource(Res.drawable.ic_output_speaker))
+            AudioOutputKind.OTHER -> OutputGlyph(ImageVector.vectorResource(Res.drawable.ic_output_speaker))
         }
     }
 }

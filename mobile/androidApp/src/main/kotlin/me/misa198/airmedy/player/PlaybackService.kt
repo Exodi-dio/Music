@@ -52,6 +52,8 @@ import me.misa198.airmedy.pairing.PairingPreferences
 import me.misa198.airmedy.mood.MoodRadioBatchSize
 import me.misa198.airmedy.mood.MoodRadioRefillThreshold
 import me.misa198.airmedy.mood.selectMoodRadio
+import me.misa198.airmedy.bitchord.playback.SleepTimer
+import me.misa198.airmedy.bitchord.settings.AppSettings
 
 /** Owns Android transport; queue semantics are delegated to sharedLogic. */
 class PlaybackService : Service() {
@@ -141,6 +143,32 @@ class PlaybackService : Service() {
                 }
             }
         }
+        scope.launch {
+            SleepTimer.deadline.collectLatest { deadline ->
+                if (deadline == null) return@collectLatest
+                delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+                if (SleepTimer.deadline.value == deadline && SystemClock.elapsedRealtime() >= deadline) {
+                    commandMutex.withLock { pauseCurrent() }
+                    SleepTimer.cancel()
+                }
+            }
+        }
+        scope.launch {
+            var previousTrackId: String? = null
+            state.collect { current ->
+                val currentId = when (current) {
+                    is PlaybackState.Preparing -> current.item.trackId
+                    is PlaybackState.Playing -> current.item.trackId
+                    is PlaybackState.Paused -> current.item.trackId
+                    else -> null
+                }
+                if (SleepTimer.afterTrack.value && previousTrackId != null && currentId != previousTrackId) {
+                    commandMutex.withLock { pauseCurrent() }
+                    SleepTimer.cancel()
+                }
+                previousTrackId = currentId
+            }
+        }
         audioManager = getSystemService(AudioManager::class.java)
         registerNoisyAudioReceiver()
         focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
@@ -204,6 +232,7 @@ class PlaybackService : Service() {
                 delay(200)
                 commandMutex.withLock {
                     refreshPlaybackPosition()
+                    applySleepTimerGain()
                     val playing = state.value as? PlaybackState.Playing
                     if (playing != null) enqueueListening(listeningTracker.tick(
                         playing.positionMs, playing.durationMs, System.currentTimeMillis(), SystemClock.elapsedRealtime(),
@@ -335,7 +364,11 @@ class PlaybackService : Service() {
                 ActionAppend -> queue.append(trackIds)
                 ActionStartMoodRadio -> trackIds.firstOrNull()?.let { startMoodRadio(it) }
                 ActionSetMoodRadio -> {
-                    if (enabled) queue.snapshot().currentTrackId?.let(::startMoodRadio) else stopMoodRadio()
+                    if (enabled) {
+                        queue.snapshot().currentTrackId?.let { seedId -> startMoodRadio(seedId) }
+                    } else {
+                        stopMoodRadio()
+                    }
                 }
                 ActionSelect -> trackIds.firstOrNull()?.let { handleTransition(queue.select(it), PlaybackEndReason.SKIPPED) }
                 ActionRemove -> trackIds.firstOrNull()?.let { handleTransition(queue.removeFromQueue(it), PlaybackEndReason.SKIPPED) }
@@ -520,6 +553,14 @@ class PlaybackService : Service() {
     private fun restoreFocusGain() {
         isDucked = false
         decoder?.setFocusGain(1f)
+    }
+
+    private fun applySleepTimerGain() {
+        val remaining = SleepTimer.remainingMs()
+        val fade = remaining?.let {
+            SleepTimer.calculateFadeVolume(it, fadeOutEnabled = AppSettings.sleepTimerFadeOut.value)
+        } ?: 1f
+        decoder?.setFocusGain((if (isDucked) DuckedFocusGain else 1f) * fade)
     }
 
     private suspend fun restoreAfterFocusGain() {

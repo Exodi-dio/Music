@@ -43,8 +43,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import me.misa198.airmedy.PlaybackModel
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
+import me.misa198.airmedy.bitchord.components.IosMenuPopover
+import me.misa198.airmedy.bitchord.components.SongActionsMenu
 import me.misa198.airmedy.bitchord.adapter.bitChordLyrics
 import me.misa198.airmedy.bitchord.adapter.bitChordLyricsSource
 import me.misa198.airmedy.bitchord.model.LikeStatus
@@ -67,7 +71,6 @@ internal fun MusicNowPlaying(
     onOpenAlbum: (String) -> Unit,
     onOpenArtist: (String?, String) -> Unit,
     onOpenPlaybackSource: () -> Unit,
-    onOpenMenu: () -> Unit,
     onListenTogether: () -> Unit,
     onQueueAddAllToPlaylist: (List<Song>) -> Unit,
     modifier: Modifier = Modifier,
@@ -125,6 +128,9 @@ internal fun MusicNowPlaying(
     }
 
     val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    var menuSong by remember { mutableStateOf<Song?>(null) }
+    var lyricsOffsetOpen by remember { mutableStateOf(false) }
+    val playerMenuHaze = remember { HazeState() }
     var mounted by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val dock = remember { PlayerDock() }
@@ -152,17 +158,21 @@ internal fun MusicNowPlaying(
             false
         } else true
     }
+    val enabledSheetValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    val positionalThreshold = { with(sheetDensity) { BottomSheetDefaults.PositionalThreshold.toPx() } }
+    val velocityThreshold = { with(sheetDensity) { BottomSheetDefaults.VelocityThreshold.toPx() } }
     val sheetState = rememberSaveable(
         saver = SheetState.Saver(
-            skipPartiallyExpanded = true,
+            enabledValues = enabledSheetValues,
+            positionalThreshold = positionalThreshold,
+            velocityThreshold = velocityThreshold,
             confirmValueChange = confirmSheetValue,
-            density = sheetDensity,
-            skipHiddenState = false,
         ),
     ) {
         SheetState(
-            skipPartiallyExpanded = true,
-            density = sheetDensity,
+            enabledValues = enabledSheetValues,
+            positionalThreshold = positionalThreshold,
+            velocityThreshold = velocityThreshold,
             initialValue = if (motion.holding) SheetValue.Expanded else SheetValue.Hidden,
             confirmValueChange = confirmSheetValue,
         )
@@ -274,9 +284,9 @@ internal fun MusicNowPlaying(
                         }
                     },
                     onClearQueue = playback.onClearQueue,
-                    onQueueSongMenu = { _, _ -> onOpenMenu() },
+                    onQueueSongMenu = { _, queueSong -> menuSong = queueSong },
                     onQueueAddAllToPlaylist = onQueueAddAllToPlaylist,
-                    onOpenMenu = onOpenMenu,
+                    onOpenMenu = { menuSong = song },
                     onOpenAlbum = onOpenAlbum,
                     onOpenArtist = onOpenArtist,
                     onOpenPlaybackSource = onOpenPlaybackSource,
@@ -286,11 +296,69 @@ internal fun MusicNowPlaying(
                     lyricsProviderStates = emptyMap(),
                     onSelectLyricsProvider = { },
                     lyricsUnavailable = !playback.lyricsLoading && lyrics.isNullOrEmpty(),
-                    lyricsOffsetOpen = false,
-                    onDismissLyricsOffset = {},
+                    lyricsOffsetOpen = lyricsOffsetOpen,
+                    onDismissLyricsOffset = { lyricsOffsetOpen = false },
                     windowWidth = LocalConfiguration.current.screenWidthDp.dp,
                     windowHeight = LocalConfiguration.current.screenHeightDp.dp,
+                    menuOpen = { menuSong != null },
+                    modifier = Modifier.hazeSource(playerMenuHaze),
                 )
+                IosMenuPopover(
+                    item = menuSong,
+                    anchor = null,
+                    onDismiss = { menuSong = null },
+                    hazeState = playerMenuHaze,
+                ) { selected ->
+                    val selectedTrack = tracksById[selected.videoId]
+                    val selectedFavorite = selectedTrack?.isFavorite() == true
+                    SongActionsMenu(
+                        song = selected,
+                        signedIn = false,
+                        likeStatus = if (selectedFavorite) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
+                        onPlayNext = {
+                            playback.onTrackPlayNext(selected.videoId)
+                            menuSong = null
+                        },
+                        onAddToQueue = {
+                            playback.onTrackAddToQueue(selected.videoId)
+                            menuSong = null
+                        },
+                        onStartRadio = {
+                            playback.onStartMoodRadio(selected.videoId)
+                            menuSong = null
+                        },
+                        onDownload = {},
+                        onToggleLike = {
+                            playback.onFavoriteToggle(selected.videoId, !selectedFavorite)
+                        },
+                        onToggleDislike = {},
+                        onAddToPlaylist = {
+                            menuSong = null
+                            onQueueAddAllToPlaylist(listOf(selected))
+                        },
+                        onOpenAlbum = { albumId ->
+                            menuSong = null
+                            onOpenAlbum(albumId)
+                        },
+                        onOpenArtist = { artistId ->
+                            menuSong = null
+                            onOpenArtist(artistId, selected.artist)
+                        },
+                        showSleepTimer = true,
+                        onLyricsOffset = {
+                            menuSong = null
+                            lyricsOffsetOpen = true
+                        },
+                        onAutomixOverview = if (PlayerSettings.smartFadeEnabled.value) {
+                            {
+                                menuSong = null
+                                MixViewRequest.open = true
+                            }
+                        } else null,
+                        fromQueue = selected.videoId != song.videoId,
+                    )
+                }
+                MixViewOverlay(playerMenuHaze)
             }
         }
     }

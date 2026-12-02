@@ -93,8 +93,7 @@ import me.misa198.airmedy.bitchord.components.optimizedHazeEffect
 import me.misa198.airmedy.bitchord.utils.containSheetGestures
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import dev.chrisbanes.haze.materials.HazeMaterials
+import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.delay
 import java.util.Locale
@@ -151,7 +150,7 @@ private const val SilentAlpha = 0.32f
  * while a popup opened by hand waits on its first plan; [visible] is what opens
  * and closes it.
  */
-@OptIn(ExperimentalHazeMaterialsApi::class, ExperimentalHazeApi::class)
+@OptIn(ExperimentalHazeApi::class)
 @Composable
 internal fun MixViewPopup(
     view: MixTransitionView?,

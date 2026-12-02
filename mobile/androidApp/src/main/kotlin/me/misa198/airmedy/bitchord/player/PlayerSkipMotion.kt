@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.toPath
@@ -181,7 +182,7 @@ fun PlayerSkipGlyph(
     previous: Boolean = false,
 ) {
     val resource = if (previous) Res.drawable.ic_player_previous else Res.drawable.ic_player_next
-    val vector = vectorResource(resource)
+    val vector = ImageVector.vectorResource(resource)
     // Compose resources can return an empty vector while their asynchronous
     // resource state loads. Keep the original painter, rather than index root[0].
     if (vector.root.size == 0) {

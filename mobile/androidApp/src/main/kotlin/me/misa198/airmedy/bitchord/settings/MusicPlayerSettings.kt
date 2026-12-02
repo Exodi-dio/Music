@@ -43,6 +43,7 @@ internal class MusicPlayerSettings(
     override val lyricsBlur = persistedBoolean("lyricsBlur", true)
     override val lyricsOffsetMs = persistedInt("lyricsOffsetMs", 0)
     override val lyricsSourceOrder = MutableStateFlow(LyricsSource.offered)
+    val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
     override val meteredConnection = MutableStateFlow<Boolean?>(null)
     override val streamCeilingOverride = MutableStateFlow<AudioQuality?>(null)
     override val preferUsbDac = persistedBoolean("preferUsbDac", false)
@@ -79,6 +80,18 @@ internal class MusicPlayerSettings(
                 })
             }
             lyricsSourceOrder.drop(1).collect { sources ->
+                context.bitChordPlayerDataStore.edit { it[key] = sources.joinToString(",") { source -> source.name } }
+            }
+        }
+        scope.launch {
+            val key = stringPreferencesKey("lyricsSources")
+            val saved = context.bitChordPlayerDataStore.data.first()[key]
+            if (saved != null) {
+                lyricsSources.value = saved.split(',').mapNotNull { name ->
+                    LyricsSource.entries.firstOrNull { it.name == name }
+                }.toSet()
+            }
+            lyricsSources.drop(1).collect { sources ->
                 context.bitChordPlayerDataStore.edit { it[key] = sources.joinToString(",") { source -> source.name } }
             }
         }

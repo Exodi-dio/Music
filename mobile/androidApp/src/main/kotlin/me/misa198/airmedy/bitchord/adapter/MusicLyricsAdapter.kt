@@ -2,7 +2,7 @@ package me.misa198.airmedy.bitchord.adapter
 
 import me.misa198.airmedy.bitchord.lyrics.LyricAlignment
 import me.misa198.airmedy.bitchord.lyrics.LyricLine as BitChordLyricLine
-import me.misa198.airmedy.bitchord.lyrics.LyricSource
+import me.misa198.airmedy.bitchord.lyrics.LyricsSource
 import me.misa198.airmedy.bitchord.lyrics.LyricSyllable
 import me.misa198.airmedy.bitchord.lyrics.LyricWord as BitChordLyricWord
 import me.misa198.airmedy.lyrics.Lyric

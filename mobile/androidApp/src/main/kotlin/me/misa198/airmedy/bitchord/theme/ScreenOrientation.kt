@@ -24,6 +24,7 @@ interface ScreenOrientation {
 }
 
 /** What the activity asked for before the first nudge, given back at the end. */
+private class ActivityOrientation(private val activity: Activity) : ScreenOrientation {
     private var original: Int? = null
     private var listener: OrientationEventListener? = null
 

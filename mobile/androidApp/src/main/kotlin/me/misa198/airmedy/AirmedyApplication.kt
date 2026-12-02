@@ -7,6 +7,7 @@ import me.misa198.airmedy.bitchord.MusicAppUiHost
 import me.misa198.airmedy.bitchord.player.MusicPlayerHost
 import me.misa198.airmedy.bitchord.player.PlayerPlatform
 import me.misa198.airmedy.bitchord.settings.MusicPlayerSettings
+import me.misa198.airmedy.bitchord.settings.AppSettings
 
 internal class AirmedyApplication : Application() {
     internal val lyricsPlugins by lazy { createLyricsPluginService(this) }
@@ -16,6 +17,7 @@ internal class AirmedyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppSettings.initialize(this)
         PlayerPlatform.install(bitChordPlayerHost)
         AppUi.install(bitChordAppUiHost)
     }

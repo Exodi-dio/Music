@@ -657,11 +657,6 @@ internal fun App(
                             ?.let { onIntent(AppIntent.OpenAlbumDetails(it)) }
                     }
                 },
-                onOpenMenu = {
-                    currentPlaybackTrack?.let { track ->
-                        trackContextSheet = TrackContextBottomSheetRequest.Info(track)
-                    }
-                },
                 onListenTogether = {},
                 onQueueAddAllToPlaylist = { songs ->
                     closeFullScreenPlayerThen {
