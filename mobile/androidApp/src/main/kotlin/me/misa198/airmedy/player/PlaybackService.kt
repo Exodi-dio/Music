@@ -259,6 +259,7 @@ class PlaybackService : Service() {
                 trackIds = intent.getStringArrayExtra(TrackIdsExtra).orEmpty().toList(),
             )
             ActionStartMoodRadio -> dispatch(ActionStartMoodRadio, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
+            ActionSetMoodRadio -> dispatch(ActionSetMoodRadio, enabled = intent.getBooleanExtra(EnabledExtra, false))
             ActionSelect -> dispatch(ActionSelect, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
             ActionRemove -> dispatch(ActionRemove, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
             null -> Unit
@@ -333,6 +334,9 @@ class PlaybackService : Service() {
                 ActionPlayNext -> queue.playNext(trackIds)
                 ActionAppend -> queue.append(trackIds)
                 ActionStartMoodRadio -> trackIds.firstOrNull()?.let { startMoodRadio(it) }
+                ActionSetMoodRadio -> {
+                    if (enabled) queue.snapshot().currentTrackId?.let(::startMoodRadio) else stopMoodRadio()
+                }
                 ActionSelect -> trackIds.firstOrNull()?.let { handleTransition(queue.select(it), PlaybackEndReason.SKIPPED) }
                 ActionRemove -> trackIds.firstOrNull()?.let { handleTransition(queue.removeFromQueue(it), PlaybackEndReason.SKIPPED) }
                 ActionReorder -> queue.reorderQueue(trackIds)
@@ -989,6 +993,7 @@ class PlaybackService : Service() {
         internal const val ActionRemove = "me.misa198.airmedy.player.REMOVE"
         internal const val ActionReorder = "me.misa198.airmedy.player.REORDER"
         internal const val ActionStartMoodRadio = "me.misa198.airmedy.player.START_MOOD_RADIO"
+        internal const val ActionSetMoodRadio = "me.misa198.airmedy.player.SET_MOOD_RADIO"
         internal const val TrackIdsExtra = "track_ids"
         internal const val TrackIdExtra = "track_id"
         internal const val StartIndexExtra = "start_index"

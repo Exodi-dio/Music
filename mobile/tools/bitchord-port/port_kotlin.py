@@ -7,6 +7,7 @@ No layout or playback logic is rewritten by this tool. Run from any directory:
 """
 from pathlib import Path
 import argparse
+import re
 
 PACKAGE_MAP = {
     "com.music.bitchord.ui.components": "me.misa198.airmedy.bitchord.components",
@@ -39,7 +40,7 @@ RESOURCE_IMPORTS = {
 }
 
 
-def transform(text: str) -> str:
+def transform(text: str, android_r: bool = False) -> str:
     lines = text.splitlines()
     output = []
     has_res = "Res." in text
@@ -61,6 +62,8 @@ def transform(text: str) -> str:
     for old, new in PACKAGE_MAP.items():
         text = text.replace(old, new)
     text = text.replace("DrawableResource", "Int")
+    if android_r:
+        text = re.sub(r"\bR\.(string|plurals|array|drawable|font|color|dimen|raw)\.", r"R.\1.bitchord_android_", text)
     if has_res:
         marker = "package me.misa198.airmedy.bitchord"
         package_end = text.index("\n", text.index(marker))
@@ -68,9 +71,9 @@ def transform(text: str) -> str:
     return text
 
 
-def port(source: Path, destination: Path) -> None:
+def port(source: Path, destination: Path, android_r: bool = False) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(transform(source.read_text()))
+    destination.write_text(transform(source.read_text(), android_r))
     print(f"{source} -> {destination}")
 
 
@@ -79,12 +82,13 @@ def main() -> None:
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--tree", action="store_true")
+    parser.add_argument("--android-r", action="store_true")
     args = parser.parse_args()
     if args.tree:
         for source in sorted(args.source.glob("*.kt")):
-            port(source, args.destination / source.name)
+            port(source, args.destination / source.name, args.android_r)
     else:
-        port(args.source, args.destination)
+        port(args.source, args.destination, args.android_r)
 
 
 if __name__ == "__main__":

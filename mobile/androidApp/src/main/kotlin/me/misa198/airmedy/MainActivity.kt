@@ -657,6 +657,7 @@ class MainActivity : ComponentActivity() {
                 onQueueTrackSelected = playbackController::selectQueueTrack,
                 onQueueReordered = playbackController::reorderQueue,
                 onQueueTrackRemoved = playbackController::removeFromQueue,
+                onClearQueue = playbackController::clearQueue,
                 onShuffleChange = playbackController::setShuffle,
                 onRepeatModeChange = playbackController::setRepeatMode,
                 onFavoriteToggle = { trackId, favorite ->
@@ -669,6 +670,7 @@ class MainActivity : ComponentActivity() {
                 onTrackAddToQueue = { trackId -> playbackController.append(listOf(trackId)) },
                 moodRadioEligibleTrackIds = moodRadioEligibleTrackIds,
                 onStartMoodRadio = playbackController::startMoodRadio,
+                onMoodRadioActiveChange = playbackController::setMoodRadioActive,
                 moodRadioActive = moodRadioActive,
                 onSystemVolumeChange = { volume ->
                     setSystemMusicVolume(volume.coerceIn(0f, 1f))

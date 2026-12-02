@@ -57,7 +57,7 @@ import me.misa198.airmedy.ui.navigation.FloatingNavigationBottomMargin
 import me.misa198.airmedy.ui.navigation.FloatingNavigationContentGap
 import me.misa198.airmedy.ui.navigation.FloatingNavigationHeight
 import me.misa198.airmedy.ui.navigation.PlayerFoldingFeature
-import me.misa198.airmedy.ui.navigation.FullScreenPlayer
+import me.misa198.airmedy.bitchord.player.MusicNowPlaying
 import me.misa198.airmedy.ui.navigation.MiniPlayerHeight
 import me.misa198.airmedy.ui.navigation.MiniPlayerNavigationGap
 import me.misa198.airmedy.ui.navigation.NavigationChrome
@@ -629,58 +629,46 @@ internal fun App(
                     .navigationBarsPadding()
                     .padding(start = 20.dp, end = 20.dp, bottom = FloatingNavigationBottomMargin),
             )
-            FullScreenPlayer(
-                foldingFeatures = playerFoldingFeatures,
+            MusicNowPlaying(
                 visible = isFullScreenPlayerVisible,
-                dragProgress = fullScreenPlayerDragProgress,
-                isDragging = isFullScreenPlayerDragging,
-                openingFromMiniPlayerSwipe = isFullScreenPlayerOpeningFromSwipe,
-                playbackState = playbackState,
-                queue = playbackQueue,
-                queueTracks = playback.queueTracks,
-                lyrics = playback.lyrics,
-                lyricsLoading = playback.lyricsLoading,
-                lyricsGlowEnabled = playback.lyricsGlowEnabled,
-                artworkCrossfade = playback.artworkCrossfade,
-                blendArtworkDuringCrossfade = playback.blendArtworkDuringCrossfade,
-                livingArtworkBackground = playback.livingArtworkBackground,
-                livingArtworkStyle = playback.livingArtworkStyle,
-                showQualityBadge = playback.showFullscreenQualityBadge,
-                keepScreenOnForLyrics = playback.keepScreenOnForLyrics,
-                volume = playback.systemVolume,
-                onSeek = playback.onSeek,
-                onVolumeChange = playback.onSystemVolumeChange,
-                onPrevious = playback.onPrevious,
-                onPlayPause = playback.onPlayPause,
-                onNext = playback.onNext,
-                onQueueTrackSelected = playback.onQueueTrackSelected,
-                onQueueReordered = playback.onQueueReordered,
-                onQueueTrackRemoved = playback.onQueueTrackRemoved,
-                onShuffleChange = playback.onShuffleChange,
-                onRepeatModeChange = playback.onRepeatModeChange,
-                moodRadioEligibleTrackIds = playback.moodRadioEligibleTrackIds,
-                onStartMoodRadio = playback.onStartMoodRadio,
-                moodRadioActive = playback.moodRadioActive,
-                isFavorite = currentPlaybackTrack?.isFavorite() == true,
-                onFavoriteToggle = playback.onFavoriteToggle,
-                onTrackPlayNext = playback.onTrackPlayNext,
-                onTrackAddToQueue = playback.onTrackAddToQueue,
-                onTrackGoToAlbum = { albumId -> onIntent(AppIntent.OpenAlbumDetails(albumId)) },
-                onTrackGoToArtist = { artistId -> onIntent(AppIntent.OpenArtistDetails(artistId)) },
-                onTrackContextBottomSheet = { request -> trackContextSheet = request },
-                onCloseFullscreenThen = ::closeFullScreenPlayerThen,
-                onOpenMediaOutputSwitcher = playback.onOpenMediaOutputSwitcher,
+                playback = playback,
                 onDismiss = {
                     setFullScreenPlayerVisible(false)
                     isFullScreenPlayerOpeningFromSwipe = false
-                },
-                onDismissAnimationFinished = {
                     pendingFullScreenPlayerAction?.let { action ->
                         pendingFullScreenPlayerAction = null
                         action()
                     }
                 },
-                hazeState = hazeState,
+                onOpenAlbum = { albumId ->
+                    closeFullScreenPlayerThen { onIntent(AppIntent.OpenAlbumDetails(albumId)) }
+                },
+                onOpenArtist = { artistId, artistName ->
+                    closeFullScreenPlayerThen {
+                        val localId = artistId ?: artistsUiState.artists.firstOrNull {
+                            it.name.equals(artistName, ignoreCase = true)
+                        }?.id
+                        localId?.let { onIntent(AppIntent.OpenArtistDetails(it)) }
+                    }
+                },
+                onOpenPlaybackSource = {
+                    closeFullScreenPlayerThen {
+                        currentPlaybackTrack?.albumId?.takeIf(String::isNotBlank)
+                            ?.let { onIntent(AppIntent.OpenAlbumDetails(it)) }
+                    }
+                },
+                onOpenMenu = {
+                    currentPlaybackTrack?.let { track ->
+                        trackContextSheet = TrackContextBottomSheetRequest.Info(track)
+                    }
+                },
+                onListenTogether = {},
+                onQueueAddAllToPlaylist = { songs ->
+                    closeFullScreenPlayerThen {
+                        createPlaylistForTracks = songs.map { it.videoId }
+                        showCreatePlaylistSheet = true
+                    }
+                },
             )
             trackContextSheet?.let { request ->
                 TrackContextBottomSheet(

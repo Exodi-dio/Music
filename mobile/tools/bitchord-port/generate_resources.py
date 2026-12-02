@@ -12,12 +12,14 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / ".upstream/src/bitchord/sharedUi/src/commonMain/composeResources"
 DEST = ROOT / "mobile/androidApp/src/main"
 PREFIX = "bitchord_"
+ANDROID_PREFIX = "bitchord_android_"
+APP_RES = ROOT / ".upstream/src/bitchord/app/src/main/res"
 
 
-def rename_resources(text: str) -> str:
+def rename_resources(text: str, prefix: str = PREFIX) -> str:
     return re.sub(
         r'(<(?:string|string-array|plurals)\s+name=")([A-Za-z0-9_]+)(")',
-        lambda match: f"{match.group(1)}{PREFIX}{match.group(2)}{match.group(3)}",
+        lambda match: f"{match.group(1)}{prefix}{match.group(2)}{match.group(3)}",
         text,
     )
 
@@ -35,6 +37,18 @@ def main() -> None:
         target_dir = DEST / "res" / values.name
         target_dir.mkdir(parents=True, exist_ok=True)
         (target_dir / "bitchord_strings.xml").write_text(rename_resources(source_file.read_text()))
+
+    # Android-only screens reference R directly. Keep their original resources
+    # in a second namespace so Music's existing strings are never overwritten.
+    for values in sorted(APP_RES.glob("values*")):
+        source_file = values / "strings.xml"
+        if not source_file.is_file():
+            continue
+        target_dir = DEST / "res" / values.name
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (target_dir / "bitchord_android_strings.xml").write_text(
+            rename_resources(source_file.read_text(), ANDROID_PREFIX),
+        )
 
     drawable_names = []
     for source_file in sorted((SOURCE / "drawable").iterdir()):

@@ -55,6 +55,9 @@ internal class PlaybackController(
     fun startMoodRadio(seedTrackId: String) = context.startForegroundService(
         PlaybackService.intent(context, PlaybackService.ActionStartMoodRadio).putExtra(PlaybackService.TrackIdExtra, seedTrackId),
     )
+    fun setMoodRadioActive(enabled: Boolean) = context.startForegroundService(
+        PlaybackService.intent(context, PlaybackService.ActionSetMoodRadio).putExtra(PlaybackService.EnabledExtra, enabled),
+    )
     fun selectQueueTrack(trackId: String) = context.startForegroundService(
         PlaybackService.intent(context, PlaybackService.ActionSelect).putExtra(PlaybackService.TrackIdExtra, trackId),
     )

@@ -242,6 +242,7 @@ internal data class PlaybackModel(
     val onQueueTrackSelected: (String) -> Unit = {},
     val onQueueReordered: (List<String>) -> Unit = {},
     val onQueueTrackRemoved: (String) -> Unit = {},
+    val onClearQueue: () -> Unit = {},
     val onShuffleChange: (Boolean) -> Unit = {},
     val onRepeatModeChange: (RepeatMode) -> Unit = {},
     val onSystemVolumeChange: (Float) -> Unit = {},
@@ -252,5 +253,6 @@ internal data class PlaybackModel(
     val onTrackAddToQueue: (String) -> Unit = {},
     val moodRadioEligibleTrackIds: Set<String> = emptySet(),
     val onStartMoodRadio: (String) -> Unit = {},
+    val onMoodRadioActiveChange: (Boolean) -> Unit = {},
     val moodRadioActive: Boolean = false,
 )
