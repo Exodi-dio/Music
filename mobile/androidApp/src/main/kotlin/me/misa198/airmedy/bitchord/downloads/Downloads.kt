@@ -14,8 +14,19 @@ sealed interface DownloadState {
     data class Failed(val reason: String) : DownloadState
 }
 
+/** A release downloaded as a collection, used by BitChord's optional folder UI. */
+data class DownloadedCollection(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val thumbnailUrl: String?,
+    val playlist: Boolean,
+    val songs: List<me.misa198.airmedy.bitchord.model.Song>,
+)
+
 /** Maps BitChord's saved/download UI to Music's real local documents. */
 object Downloads {
+    fun pageIdFor(id: String): String = "local:download:$id"
     val active = MutableStateFlow<Map<String, DownloadState>>(emptyMap())
     val saved = MutableStateFlow<Map<String, String>>(emptyMap())
 
