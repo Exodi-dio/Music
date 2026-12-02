@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bitchord_analysis_complete">analiz edildi</string>
+    <string name="bitchord_analysis_in_progress">analiz ediliyor…</string>
+    <string name="bitchord_analysis_refining">analiz edildi, iyileştiriliyor…</string>
+    <string name="bitchord_audio_output">Audio output</string>
+    <string name="bitchord_audio_output_playing">Playing here</string>
+    <string name="bitchord_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_automix_analysis_status">Automix · bu şarkı: %1$s · sonraki: %2$s</string>
+    <string name="bitchord_automix_not_supported_video">Automix video şarkılarında desteklenmiyor</string>
+    <string name="bitchord_automix_stopped_in_party">Automix: Birlikte dinle sırasında durduruldu</string>
+    <string name="bitchord_autoplay">AutoPlay</string>
+    <string name="bitchord_autoplay_empty_description">Benzer müzikler çalmaya devam edecek</string>
+    <string name="bitchord_autoplay_off">AutoPlay kapalı</string>
+    <string name="bitchord_autoplay_on">AutoPlay açık</string>
+    <string name="bitchord_autoplay_queue_description">Sonra çalmak üzere seçilen benzer müzikler</string>
+    <string name="bitchord_bit_depth">%1$d bit</string>
+    <string name="bitchord_cancel">İptal</string>
+    <string name="bitchord_cast">Cast</string>
+    <string name="bitchord_cast_casting">Casting</string>
+    <string name="bitchord_cast_connecting">Connecting…</string>
+    <string name="bitchord_cast_row_subtitle">Chromecast and Google Cast speakers</string>
+    <string name="bitchord_channel_count">%1$d kanal</string>
+    <string name="bitchord_choose_lyrics_provider">Söz sağlayıcısını seç</string>
+    <string name="bitchord_clear">Temizle</string>
+    <string name="bitchord_close_lyrics">Sözleri kapat</string>
+    <string name="bitchord_data_saver">Data-Saver</string>
+    <string name="bitchord_decrease_lyrics_offset">Decrease lyrics offset</string>
+    <string name="bitchord_downgraded_from">↓ %1$s kaynağından</string>
+    <string name="bitchord_drag_to_reorder">Yeniden sıralamak için sürükleyin</string>
+    <string name="bitchord_failed">Başarısız</string>
+    <string name="bitchord_hi_res_lossless">Hi-Res Kayıpsız</string>
+    <string name="bitchord_high_quality">Yüksek kalite</string>
+    <string name="bitchord_high_quality_upgrading">Yüksek kalite, yükseltiliyor</string>
+    <string name="bitchord_increase_lyrics_offset">Increase lyrics offset</string>
+    <string name="bitchord_instrumental">Enstrümantal</string>
+    <string name="bitchord_like">Beğen</string>
+    <string name="bitchord_listen_together">Birlikte dinle</string>
+    <string name="bitchord_listen_together_away">Uzakta — yeri tutuluyor</string>
+    <string name="bitchord_listen_together_host">Kurucu</string>
+    <string name="bitchord_listen_together_in_party">Partide · %1$s</string>
+    <string name="bitchord_listen_together_jam">%1$s’in Jam’ı</string>
+    <string name="bitchord_listen_together_jam_unnamed">Birlikte dinleme</string>
+    <string name="bitchord_listen_together_manage">Yönet</string>
+    <string name="bitchord_listen_together_open">Birlikte dinle</string>
+    <string name="bitchord_listen_together_open_count">Birlikte dinleme · %1$d</string>
+    <string name="bitchord_listen_together_you">Sen</string>
+    <string name="bitchord_mixing">Miksleniyor</string>
+    <string name="bitchord_lossless">Kayıpsız</string>
+    <string name="bitchord_lyrics_already_in_language">Bu sözler zaten %1$s dilinde</string>
+    <string name="bitchord_lyrics_already_romanized">Bu sözler zaten Latin harfleri kullanıyor</string>
+    <string name="bitchord_lyrics_by">Sözler: %1$s</string>
+    <string-array name="bitchord_lyrics_intro_lines">
+        <item>Ritim geliyor</item>
+        <item>Şarkı başlıyor</item>
+        <item>Isınıyor</item>
+        <item>Atmosfer hazırlanıyor</item>
+        <item>Önce bas, sonra sözler</item>
+        <item>Biraz bekle</item>
+        <item>Yükselişi hisset</item>
+        <item>Şimdilik sadece ritim</item>
+        <item>Nakarat yolda</item>
+        <item>Nefes almasına izin ver</item>
+        <item>Vokale hazır ol</item>
+        <item>İlk notalar geldi</item>
+    </string-array>
+    <string-array name="bitchord_lyrics_loading_lines">
+        <item>Sözler alınıyor</item>
+        <item>Kelimeler bulunuyor</item>
+        <item>Dizeler getiriliyor</item>
+        <item>Sözler yükleniyor</item>
+        <item>Söz sayfası kontrol ediliyor</item>
+        <item>Şarkı kitabında aranıyor</item>
+        <item>Sözler sıralanıyor</item>
+        <item>Kelimeler yolda</item>
+        <item>Arşivler kontrol ediliyor</item>
+        <item>Doğru kelimeler bulunuyor</item>
+        <item>Sözler bir araya geliyor</item>
+        <item>Kelimeler neredeyse bulundu</item>
+    </string-array>
+    <string name="bitchord_lyrics_not_available">Sözler mevcut değil</string>
+    <string name="bitchord_lyrics_offset">Lyrics offset</string>
+    <string name="bitchord_lyrics_offset_description">Positive values show lyrics later</string>
+    <string name="bitchord_lyrics_offset_reset">Reset</string>
+    <string name="bitchord_lyrics_provider_current">Geçerli sağlayıcı</string>
+    <string name="bitchord_lyrics_provider_fetching">Sözler getiriliyor…</string>
+    <string name="bitchord_lyrics_provider_found">Sözler bulundu · Kullanmak için dokun</string>
+    <string name="bitchord_lyrics_provider_not_fetched">Getirmek için dokun</string>
+    <string name="bitchord_lyrics_provider_not_found">Sözler bulunamadı</string>
+    <string name="bitchord_lyrics_romanization_unavailable">Bu sözler için Latin harflerine çevirme kullanılamıyor</string>
+    <string name="bitchord_lyrics_romanized">Latin harfleriyle okunuş</string>
+    <string name="bitchord_lyrics_saved_with_download">Sözler bu indirmeyle kaydedildi</string>
+    <string name="bitchord_lyrics_share_pick_limit">Kart dolu</string>
+    <string name="bitchord_lyrics_translated_to">%1$s diline çevrildi</string>
+    <string name="bitchord_lyrics_translation_unavailable">Çeviri şu anda kullanılamıyor</string>
+    <string name="bitchord_medium_quality">Medium Quality</string>
+    <string name="bitchord_mono">Mono</string>
+    <string name="bitchord_more">Daha fazla</string>
+    <string name="bitchord_next_from">Sıradaki: %1$s</string>
+    <string name="bitchord_next_in_queue">Sıradaki</string>
+    <string name="bitchord_no_lyrics_for_track">Bu parça için söz yok</string>
+    <string name="bitchord_no_lyrics_found">Söz bulunamadı</string>
+    <string name="bitchord_now_playing">Şu an çalıyor</string>
+    <string name="bitchord_open_lyrics">Lyrics</string>
+    <string name="bitchord_pause">Duraklat</string>
+    <string name="bitchord_play">Çal</string>
+    <string name="bitchord_played_by">Played by %1$s</string>
+    <string name="bitchord_playing_from">Playing from %1$s</string>
+    <string name="bitchord_playing_radio">%1$s Radyosu çalıyor</string>
+    <string name="bitchord_queue">Sıra</string>
+    <string name="bitchord_remove_from_liked">Beğenilen Müzikten kaldır</string>
+    <string name="bitchord_remove_from_queue">Sıradan kaldır</string>
+    <string name="bitchord_repeat_all">Tümünü tekrarla</string>
+    <string name="bitchord_repeat_off">Tekrar kapalı</string>
+    <string name="bitchord_repeat_one">Birini tekrarla</string>
+    <string name="bitchord_romanize_lyrics">Sözleri Latin harflerine çevir</string>
+    <string name="bitchord_romanizing_lyrics">Sözler Latin harflerine çevriliyor…</string>
+    <string name="bitchord_show_original_lyrics">Özgün sözleri göster</string>
+    <string name="bitchord_shuffle_off">Karışık çalma kapalı</string>
+    <string name="bitchord_shuffle_on">Karışık çalma açık</string>
+    <string name="bitchord_stereo">Stereo</string>
+    <string name="bitchord_translate_lyrics">Sözleri çevir</string>
+    <string name="bitchord_translating_lyrics_to">%1$s diline çevriliyor…</string>
+    <string name="bitchord_up_next">Sıradaki</string>
+    <string name="bitchord_upgrading_quality">Kalite yükseltiliyor</string>
+    <string name="bitchord_waiting">bekliyor</string>
+    <string name="bitchord_widget_next">Sonraki</string>
+    <string name="bitchord_widget_previous">Önceki</string>
+    <string name="bitchord_wired_headphones">Wired headphones</string>
+    <string name="bitchord_usb_audio">USB audio</string>
+    <string name="bitchord_hdmi_output">HDMI</string>
+    <string name="bitchord_personal_phone">%1$s’s Phone</string>
+    <string name="bitchord_this_phone">This phone</string>
+    <string name="bitchord_albums">Albümler</string>
+    <string name="bitchord_artists">Sanatçılar</string>
+    <string name="bitchord_card_plays_format">%1$s oynatma</string>
+    <string name="bitchord_card_songs_format">%1$s şarkı</string>
+    <string name="bitchord_card_views_format">%1$s görüntüleme</string>
+    <string name="bitchord_clear_search">Aramayı temizle</string>
+    <string name="bitchord_downloaded">İndirildi</string>
+    <string name="bitchord_explore">Keşfet</string>
+    <string name="bitchord_library">Kitaplık</string>
+    <string name="bitchord_library_sign_in_description">Beğendiğin şarkıları, çalma listelerini ve YouTube Music geçmişini görmek için Google hesabınla giriş yap.</string>
+    <string name="bitchord_new_playlist">Yeni çalma listesi</string>
+    <string name="bitchord_on_device">Cihazda</string>
+    <string name="bitchord_personalized_recommendations">Size özel öneriler alın</string>
+    <string name="bitchord_pinned">Sabitlendi</string>
+    <string name="bitchord_play_next">Sonra çal</string>
+    <string name="bitchord_playlist">çalma listesi</string>
+    <string name="bitchord_playlist_action">Çalma Listesi</string>
+    <string name="bitchord_playlists">Çalma listeleri</string>
+    <string name="bitchord_recent_search_edit">“%1$s” öğesini düzenle</string>
+    <string name="bitchord_recent_search_remove">“%1$s” öğesini son aramalardan kaldır</string>
+    <string name="bitchord_recent_searches">Son aramalar</string>
+    <string name="bitchord_replay_subtitle">En çok dinlediğin şarkılar, sanatçılar, albümler ve türler</string>
+    <string name="bitchord_retry">Yeniden dene</string>
+    <string name="bitchord_saved_to_youtube_music">YouTube Music\'e kaydedildi</string>
+    <string name="bitchord_search">Ara</string>
+    <string name="bitchord_search_empty">YouTube Music\'te milyonlarca şarkı arayın.</string>
+    <string name="bitchord_search_hint">Sanatçılar, Şarkılar, Sözler ve Daha Fazlası</string>
+    <string name="bitchord_selected">Seçildi</string>
+    <string name="bitchord_share">Paylaş</string>
+    <string name="bitchord_shelf_artists_on_the_rise">Yükselen sanatçılar</string>
+    <string name="bitchord_shelf_chart">Liste</string>
+    <string name="bitchord_shelf_charts">Listeler</string>
+    <string name="bitchord_shelf_concerts">Konserler</string>
+    <string name="bitchord_shelf_featured_playlists_for_you">Sizin için öne çıkan çalma listeleri</string>
+    <string name="bitchord_shelf_for_you">Sizin için</string>
+    <string name="bitchord_shelf_forgotten_favorites">Unutulmuş favoriler</string>
+    <string name="bitchord_shelf_from_the_community">Topluluktan</string>
+    <string name="bitchord_shelf_from_your_library">Kitaplığınızdan</string>
+    <string name="bitchord_shelf_hits_today">Günün hitleri</string>
+    <string name="bitchord_shelf_listen_again">Tekrar dinle</string>
+    <string name="bitchord_shelf_mixed_for_you">Sizin için karışık</string>
+    <string name="bitchord_shelf_new_releases">Yeni çıkanlar</string>
+    <string name="bitchord_shelf_quick_picks">Hızlı seçimler</string>
+    <string name="bitchord_shelf_recents">Son dinlenenler</string>
+    <string name="bitchord_shelf_recommended_music_videos">Önerilen müzik videoları</string>
+    <string name="bitchord_shelf_shorts">Shorts</string>
+    <string name="bitchord_shelf_similar_to">%1$s benzeri</string>
+    <string name="bitchord_shelf_single">Tekli</string>
+    <string name="bitchord_shelf_song_item">Şarkı</string>
+    <string name="bitchord_shelf_top_music_videos">En popüler müzik videoları</string>
+    <string name="bitchord_shelf_top_tunes_right_now">Şu anın popüler parçaları</string>
+    <string name="bitchord_shelf_trending">Trendler</string>
+    <string name="bitchord_shelf_trending_community_playlists">Popüler topluluk çalma listeleri</string>
+    <string name="bitchord_shelf_youtube_charts">YouTube Listeleri</string>
+    <string name="bitchord_show_all">Tümünü göster</string>
+    <string name="bitchord_sign_in">Giriş yap</string>
+    <string name="bitchord_sign_in_youtube_music">YouTube Music\'e giriş yap</string>
+    <string name="bitchord_subscriptions">Abonelikler</string>
+    <string name="bitchord_your_replay">Replay\'in</string>
+    <string name="bitchord_your_listening_experience">Dinleme deneyimin</string>
+    <string name="bitchord_default_replay_holder">BitChord dinleyicisi</string>
+    <string name="bitchord_member_since">Üyelik başlangıcı</string>
+    <string name="bitchord_import_spotify">Spotify’den içe aktar</string>
+    <string name="bitchord_import_spotify_subtitle">Bir çalma listesi bağlantısından</string>
+    <string name="bitchord_search_library_empty">Yerel Müzik klasörünüzdeki şarkıları arar.</string>
+    <string name="bitchord_search_library_hint">Şarkılar, Sanatçılar ve Albümler</string>
+    <string name="bitchord_search_library_no_results">Yerel Müzik’te “%1$s” ile eşleşen bir şey yok.</string>
+    <string name="bitchord_add_to_queue">Sıraya ekle</string>
+    <string name="bitchord_queue_selected_count">%1$d seçildi</string>
+    <string name="bitchord_queue_select_all">Tümünü seç</string>
+    <string name="bitchord_queue_select">Seç</string>
+    <string name="bitchord_queue_close_selection">Seçim modunu kapat</string>
+    <string name="bitchord_queue_add_to_playlist">Çalma listesi</string>
+    <string name="bitchord_queue_download">İndir</string>
+    <string name="bitchord_queue_selection_remove">Kaldır</string>
+    <string name="bitchord_queue_add_all_to_playlist">Tümünü çalma listesine ekle</string>
+    <string name="bitchord_mixes_yours">Mikslerin</string>
+    <string name="bitchord_mixes_none">Henüz miks yok. Dinlemeye devam et, YouTube Music senin için miksler oluşturacak.</string>
+</resources>

@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ArtistMetadataMatcherTest {
     @Test fun `normalizes artist names like BitChord`() {
-        assertEquals("krsna", ArtistMetadataMatcher.nameKey("KR$NA"))
+        assertEquals("krsna", ArtistMetadataMatcher.nameKey("KR\$NA"))
         assertEquals("beyonce", ArtistMetadataMatcher.nameKey("Beyoncé"))
         assertTrue(ArtistMetadataMatcher.sharesTitle(
             localTitles = listOf("Friends, Family & God"),

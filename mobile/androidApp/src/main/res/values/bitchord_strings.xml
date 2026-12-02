@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bitchord_analysis_complete">analysed</string>
+    <string name="bitchord_analysis_in_progress">analysing…</string>
+    <string name="bitchord_analysis_refining">analysed, refining…</string>
+    <string name="bitchord_audio_output">Audio output</string>
+    <string name="bitchord_audio_output_playing">Playing here</string>
+    <string name="bitchord_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_automix_analysis_status">Automix · this song: %1$s · next: %2$s</string>
+    <string name="bitchord_automix_not_supported_video">Automix not supported on video songs</string>
+    <string name="bitchord_best_part">Best Part</string>
+    <string name="bitchord_best_part_description">Skip to the best part</string>
+    <string name="bitchord_automix_stopped_in_party">Automix: stopped in listen together</string>
+    <string name="bitchord_autoplay">AutoPlay</string>
+    <string name="bitchord_autoplay_empty_description">Similar music will keep playing</string>
+    <string name="bitchord_autoplay_off">AutoPlay off</string>
+    <string name="bitchord_autoplay_on">AutoPlay on</string>
+    <string name="bitchord_autoplay_queue_description">Similar music, selected to play next</string>
+    <string name="bitchord_bit_depth">%1$d-bit</string>
+    <string name="bitchord_cancel">Cancel</string>
+    <string name="bitchord_cast">Cast</string>
+    <string name="bitchord_cast_casting">Casting</string>
+    <string name="bitchord_cast_connecting">Connecting…</string>
+    <string name="bitchord_cast_row_subtitle">Chromecast and Google Cast speakers</string>
+    <string name="bitchord_watch_output">Watch</string>
+    <string name="bitchord_watch_output_subtitle">Play on your watch’s speaker or headphones</string>
+    <string name="bitchord_channel_count">%1$d ch</string>
+    <string name="bitchord_choose_lyrics_provider">Choose lyrics provider</string>
+    <string name="bitchord_clear">Clear</string>
+    <string name="bitchord_close_lyrics">Close lyrics</string>
+    <string name="bitchord_data_saver">Data-Saver</string>
+    <string name="bitchord_decrease_lyrics_offset">Decrease lyrics offset</string>
+    <string name="bitchord_downgraded_from">↓ from %1$s</string>
+    <string name="bitchord_drag_to_reorder">Drag to reorder</string>
+    <string name="bitchord_failed">Failed</string>
+    <string name="bitchord_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="bitchord_high_quality">High quality</string>
+    <string name="bitchord_high_quality_upgrading">High quality, upgrading</string>
+    <string name="bitchord_increase_lyrics_offset">Increase lyrics offset</string>
+    <string name="bitchord_instrumental">Instrumental</string>
+    <string name="bitchord_like">Like</string>
+    <string name="bitchord_listen_together">Listen together</string>
+    <string name="bitchord_listen_together_away">Away — their slot is held</string>
+    <string name="bitchord_listen_together_host">Host</string>
+    <string name="bitchord_listen_together_in_party">In a party · %1$s</string>
+    <string name="bitchord_listen_together_jam">%1$s’s Jam</string>
+    <string name="bitchord_listen_together_jam_unnamed">Listening together</string>
+    <string name="bitchord_listen_together_manage">Manage</string>
+    <string name="bitchord_listen_together_open">Listen together</string>
+    <string name="bitchord_listen_together_open_count">Listening together · %1$d</string>
+    <string name="bitchord_listen_together_you">You</string>
+    <string name="bitchord_mixing">Mixing</string>
+    <string name="bitchord_lossless">Lossless</string>
+    <string name="bitchord_lyrics_already_in_language">These lyrics are already in %1$s</string>
+    <string name="bitchord_lyrics_already_romanized">These lyrics already use Latin characters</string>
+    <string name="bitchord_lyrics_by">Lyrics by %1$s</string>
+    <string-array name="bitchord_lyrics_intro_lines">
+        <item>The beat is landing</item>
+        <item>The song is starting</item>
+        <item>Warming up</item>
+        <item>Setting the mood</item>
+        <item>Bass first, words later</item>
+        <item>Wait for it</item>
+        <item>Feel that build</item>
+        <item>Just the groove for now</item>
+        <item>The hook is on the way</item>
+        <item>Let it breathe</item>
+        <item>Cue the vocals</item>
+        <item>First notes in</item>
+    </string-array>
+    <string-array name="bitchord_lyrics_loading_lines">
+        <item>Getting the lyrics</item>
+        <item>Finding the words</item>
+        <item>Fetching the verses</item>
+        <item>Lyrics are loading</item>
+        <item>Checking the lyric sheet</item>
+        <item>Searching the songbook</item>
+        <item>Lining up the lyrics</item>
+        <item>Words are on the way</item>
+        <item>Checking the archives</item>
+        <item>Finding the right words</item>
+        <item>Lyrics are coming together</item>
+        <item>Almost found the words</item>
+    </string-array>
+    <string name="bitchord_lyrics_not_available">Lyrics not available</string>
+    <string name="bitchord_lyrics_offset">Lyrics offset</string>
+    <string name="bitchord_lyrics_offset_description">Positive values show lyrics later</string>
+    <string name="bitchord_lyrics_offset_reset">Reset</string>
+    <string name="bitchord_lyrics_provider_current">Current provider</string>
+    <string name="bitchord_lyrics_provider_fetching">Fetching lyrics…</string>
+    <string name="bitchord_lyrics_provider_found">Lyrics found · Tap to use</string>
+    <string name="bitchord_lyrics_provider_not_fetched">Tap to fetch</string>
+    <string name="bitchord_lyrics_provider_not_found">Lyrics not found</string>
+    <string name="bitchord_lyrics_romanization_unavailable">Romanization is unavailable for these lyrics</string>
+    <string name="bitchord_lyrics_romanized">Romanized pronunciation</string>
+    <string name="bitchord_lyrics_saved_with_download">Lyrics saved with this download</string>
+    <string name="bitchord_lyrics_share_pick_limit">Card is full</string>
+    <string name="bitchord_lyrics_translated_to">Translated to %1$s</string>
+    <string name="bitchord_lyrics_translation_unavailable">Translation is unavailable right now</string>
+    <string name="bitchord_medium_quality">Medium Quality</string>
+    <string name="bitchord_mono">Mono</string>
+    <string name="bitchord_more">More</string>
+    <string name="bitchord_next_from">Next from: %1$s</string>
+    <string name="bitchord_next_in_queue">Next in queue</string>
+    <string name="bitchord_no_lyrics_for_track">No lyrics for this track</string>
+    <string name="bitchord_no_lyrics_found">No lyrics found</string>
+    <string name="bitchord_now_playing">Now playing</string>
+    <string name="bitchord_previously_played">Previously played</string>
+    <string name="bitchord_open_lyrics">Lyrics</string>
+    <string name="bitchord_pause">Pause</string>
+    <string name="bitchord_play">Play</string>
+    <string name="bitchord_played_by">Played by %1$s</string>
+    <string name="bitchord_playing_from">Playing from %1$s</string>
+    <string name="bitchord_playing_radio">Playing %1$s Radio</string>
+    <string name="bitchord_queue">Queue</string>
+    <string name="bitchord_remove_from_liked">Remove from Liked Music</string>
+    <string name="bitchord_add_to_queue">Add to queue</string>
+    <string name="bitchord_remove_from_queue">Remove from queue</string>
+    <string name="bitchord_repeat_all">Repeat all</string>
+    <string name="bitchord_repeat_off">Repeat off</string>
+    <string name="bitchord_repeat_one">Repeat one</string>
+    <string name="bitchord_romanize_lyrics">Romanize lyrics</string>
+    <string name="bitchord_romanizing_lyrics">Romanizing lyrics…</string>
+    <string name="bitchord_show_original_lyrics">Show original lyrics</string>
+    <string name="bitchord_shuffle_off">Shuffle off</string>
+    <string name="bitchord_shuffle_on">Shuffle on</string>
+    <string name="bitchord_stereo">Stereo</string>
+    <string name="bitchord_translate_lyrics">Translate lyrics</string>
+    <string name="bitchord_translating_lyrics_to">Translating to %1$s…</string>
+    <string name="bitchord_up_next">Up next</string>
+    <string name="bitchord_upgrading_quality">Upgrading quality</string>
+    <string name="bitchord_waiting">waiting</string>
+    <string name="bitchord_widget_next">Next</string>
+    <string name="bitchord_widget_previous">Previous</string>
+    <string name="bitchord_wired_headphones">Wired headphones</string>
+    <string name="bitchord_usb_audio">USB audio</string>
+    <string name="bitchord_hdmi_output">HDMI</string>
+    <string name="bitchord_personal_phone">%1$s’s Phone</string>
+    <string name="bitchord_this_phone">This phone</string>
+    <string name="bitchord_albums">Albums</string>
+    <string name="bitchord_artists">Artists</string>
+    <string name="bitchord_card_plays_format">%1$s plays</string>
+    <string name="bitchord_card_songs_format">%1$s songs</string>
+    <string name="bitchord_card_views_format">%1$s views</string>
+    <string name="bitchord_clear_search">Clear search</string>
+    <string name="bitchord_downloaded">Downloaded</string>
+    <string name="bitchord_explore">Explore</string>
+    <string name="bitchord_library">Library</string>
+    <string name="bitchord_library_sign_in_description">Sign in to your Google account to see your liked songs, playlists, and YouTube Music history.</string>
+    <string name="bitchord_new_playlist">New playlist</string>
+    <string name="bitchord_on_device">On Device</string>
+    <string name="bitchord_personalized_recommendations">Get personalized recommendations for you</string>
+    <string name="bitchord_pinned">Pinned</string>
+    <string name="bitchord_play_next">Play next</string>
+    <string name="bitchord_playlist">playlist</string>
+    <string name="bitchord_playlist_action">Playlist</string>
+    <string name="bitchord_playlists">Playlists</string>
+    <string name="bitchord_recent_search_edit">Edit “%1$s”</string>
+    <string name="bitchord_recent_search_remove">Remove “%1$s” from recent searches</string>
+    <string name="bitchord_recent_searches">Recent searches</string>
+    <string name="bitchord_replay_subtitle">Your top songs, artists, albums and genres</string>
+    <string name="bitchord_retry">Retry</string>
+    <string name="bitchord_saved_to_youtube_music">Saved to YouTube Music</string>
+    <string name="bitchord_search">Search</string>
+    <string name="bitchord_search_empty">Search millions of songs on YouTube Music.</string>
+    <string name="bitchord_search_hint">Artists, Songs, Lyrics and More</string>
+    <string name="bitchord_search_library_empty">Search the songs in your Local Music folder.</string>
+    <string name="bitchord_search_library_hint">Songs, Artists and Albums</string>
+    <string name="bitchord_search_addons_hint">Search your addons</string>
+    <string name="bitchord_search_addons_empty">Search every enabled addon at once. Tracks play straight from the addon.</string>
+    <string name="bitchord_search_addons_no_results">No addon has “%1$s”.</string>
+    <string name="bitchord_search_library_no_results">Nothing in Local Music matches “%1$s”.</string>
+    <string name="bitchord_selected">Selected</string>
+    <string name="bitchord_share">Share</string>
+    <string name="bitchord_shelf_artists_on_the_rise">Artists on the rise</string>
+    <string name="bitchord_shelf_chart">Chart</string>
+    <string name="bitchord_shelf_charts">Charts</string>
+    <string name="bitchord_shelf_concerts">Concerts</string>
+    <string name="bitchord_shelf_featured_playlists_for_you">Featured playlists for you</string>
+    <string name="bitchord_shelf_for_you">For you</string>
+    <string name="bitchord_shelf_forgotten_favorites">Forgotten favorites</string>
+    <string name="bitchord_shelf_from_the_community">From the community</string>
+    <string name="bitchord_shelf_from_your_library">From your library</string>
+    <string name="bitchord_shelf_hits_today">Hits today</string>
+    <string name="bitchord_shelf_listen_again">Listen again</string>
+    <string name="bitchord_shelf_mixed_for_you">Mixed for you</string>
+    <string name="bitchord_shelf_new_releases">New releases</string>
+    <string name="bitchord_shelf_quick_picks">Quick picks</string>
+    <string name="bitchord_shelf_recents">Recents</string>
+    <string name="bitchord_shelf_recommended_music_videos">Recommended music videos</string>
+    <string name="bitchord_shelf_shorts">Shorts</string>
+    <string name="bitchord_shelf_similar_to">Similar to %1$s</string>
+    <string name="bitchord_shelf_single">Single</string>
+    <string name="bitchord_shelf_song_item">Song</string>
+    <string name="bitchord_shelf_top_music_videos">Top music videos</string>
+    <string name="bitchord_shelf_top_tunes_right_now">Top tunes right now</string>
+    <string name="bitchord_shelf_trending">Trending</string>
+    <string name="bitchord_shelf_trending_community_playlists">Trending community playlists</string>
+    <string name="bitchord_shelf_youtube_charts">YouTube Charts</string>
+    <string name="bitchord_show_all">Show all</string>
+    <string name="bitchord_sign_in">Sign in</string>
+    <string name="bitchord_sign_in_youtube_music">Sign in to YouTube Music</string>
+    <string name="bitchord_subscriptions">Subscriptions</string>
+    <string name="bitchord_your_replay">Your Replay</string>
+    <string name="bitchord_your_listening_experience">Your listening experience</string>
+    <string name="bitchord_default_replay_holder">BitChord listener</string>
+    <string name="bitchord_member_since">Member since</string>
+    <string name="bitchord_import_spotify">Import Spotify</string>
+    <string name="bitchord_import_spotify_subtitle">From a playlist link</string>
+    <string name="bitchord_sign_in_with_google">Sign in with Google</string>
+    <string name="bitchord_top_picks_for_you">Top Picks for You</string>
+    <string name="bitchord_top_pick_made_for_you">Made for You</string>
+    <string name="bitchord_mixes_yours">Your Mixes</string>
+    <string name="bitchord_mixes_none">No mixes yet. Keep listening and YouTube Music will make some for you.</string>
+    <string name="bitchord_top_pick_mood_for_you">Mood for You</string>
+    <string name="bitchord_top_pick_featuring">Featuring %1$s</string>
+    <string name="bitchord_top_pick_and_similar">%1$s &amp; Similar Artists</string>
+    <string name="bitchord_top_pick_named_station">%1$s’s Station</string>
+    <string name="bitchord_top_pick_your_station">Your Station</string>
+    <string name="bitchord_top_pick_discovery_station">Discovery Station</string>
+    <string name="bitchord_top_pick_new_from">New from %1$s</string>
+    <string name="bitchord_mood_energy">Energy</string>
+    <string name="bitchord_mood_energy_line">High-voltage tracks to keep you moving.</string>
+    <string name="bitchord_mood_relax">Relax</string>
+    <string name="bitchord_mood_relax_line">Easy, soothing sounds to slow things down.</string>
+    <string name="bitchord_mood_feeling_blue">Feeling Blue</string>
+    <string name="bitchord_mood_feeling_blue_line">Sad songs for when you need them.</string>
+    <string name="bitchord_mood_feel_good">Feel Good</string>
+    <string name="bitchord_mood_feel_good_line">Bright, upbeat songs to lift the day.</string>
+    <string name="bitchord_mood_focus">Focus</string>
+    <string name="bitchord_mood_focus_line">Steady music to keep you in the zone.</string>
+    <string name="bitchord_mood_heartbreak">Heartbreak</string>
+    <string name="bitchord_mood_heartbreak_line">Breakup anthems, one tear at a time.</string>
+    <string name="bitchord_mood_love">Love</string>
+    <string name="bitchord_mood_love_line">Romantic songs for the moment.</string>
+    <string name="bitchord_find_your_mood">Find Your Mood</string>
+    <string name="bitchord_mood_after_hours">After Hours</string>
+    <string name="bitchord_mood_after_hours_line">Late-night grooves for when the city goes quiet.</string>
+    <string name="bitchord_mood_alone_time">Alone Time</string>
+    <string name="bitchord_mood_alone_time_line">Mellow songs for time to yourself.</string>
+    <string name="bitchord_mood_chill">Chill</string>
+    <string name="bitchord_mood_chill_line">Laid-back sounds to take it easy.</string>
+    <string name="bitchord_mood_commuting">Commuting</string>
+    <string name="bitchord_mood_commuting_line">The right soundtrack for the road.</string>
+    <string name="bitchord_mood_eating_cooking">Eating &amp; Cooking</string>
+    <string name="bitchord_mood_eating_cooking_line">Warm, easy music for the kitchen and the table.</string>
+    <string name="bitchord_mood_evening">Evening</string>
+    <string name="bitchord_mood_evening_line">Gentle songs to wind the day down.</string>
+    <string name="bitchord_mood_fitness">Fitness</string>
+    <string name="bitchord_mood_fitness_line">Hard-hitting tracks to push you further.</string>
+    <string name="bitchord_mood_gaming">Gaming</string>
+    <string name="bitchord_mood_gaming_line">Soundtracks to level up to.</string>
+    <string name="bitchord_mood_home">Home</string>
+    <string name="bitchord_mood_home_line">Easy listening for a slow day in.</string>
+    <string name="bitchord_mood_morning">Morning</string>
+    <string name="bitchord_mood_morning_line">Bright songs to start the day right.</string>
+    <string name="bitchord_mood_motivation">Motivation</string>
+    <string name="bitchord_mood_motivation_line">Anthems to get you up and going.</string>
+    <string name="bitchord_mood_outdoors">Outdoors</string>
+    <string name="bitchord_mood_outdoors_line">Music for fresh air and open roads.</string>
+    <string name="bitchord_mood_party">Party</string>
+    <string name="bitchord_mood_party_line">Crowd-pleasers to keep the night going.</string>
+    <string name="bitchord_mood_sleep">Sleep</string>
+    <string name="bitchord_mood_sleep_line">Soft, calming sounds to drift off to.</string>
+    <string name="bitchord_mood_social">Social</string>
+    <string name="bitchord_mood_social_line">Songs everyone in the room will know.</string>
+    <string name="bitchord_mood_sports">Sports</string>
+    <string name="bitchord_mood_sports_line">Game-day energy, start to finish.</string>
+    <string name="bitchord_mood_summertime">Summertime Sounds</string>
+    <string name="bitchord_mood_summertime_line">Sunny songs for long, warm days.</string>
+    <string name="bitchord_mood_holiday">Holiday</string>
+    <string name="bitchord_mood_holiday_line">Festive favourites for the season.</string>
+    <string name="bitchord_mood_weekend">Weekend</string>
+    <string name="bitchord_mood_weekend_line">Feel-good music for your days off.</string>
+    <string name="bitchord_mood_wellbeing">Wellbeing</string>
+    <string name="bitchord_mood_wellbeing_line">Calm music for mindfulness and yoga.</string>
+    <string name="bitchord_mood_work">Work</string>
+    <string name="bitchord_mood_work_line">Steady instrumentals to get things done.</string>
+    <string name="bitchord_video_quality">Video quality</string>
+    <string name="bitchord_video_quality_auto">Auto</string>
+    <string name="bitchord_mix_view_bars">%1$d Bars</string>
+    <string name="bitchord_mix_view_one_bar">1 Bar</string>
+    <string name="bitchord_mix_view_seconds">%1$d sec</string>
+    <string name="bitchord_mix_view_bpm">%1$d bpm</string>
+    <string name="bitchord_automix_overview_unavailable">No Automix transition coming up</string>
+    <string name="bitchord_queue_selected_count">%1$d selected</string>
+    <string name="bitchord_queue_select_all">Select all</string>
+    <string name="bitchord_queue_select">Select</string>
+    <string name="bitchord_queue_close_selection">Close selection mode</string>
+    <string name="bitchord_queue_add_to_playlist">Playlist</string>
+    <string name="bitchord_queue_download">Download</string>
+    <string name="bitchord_queue_selection_remove">Remove</string>
+    <string name="bitchord_queue_add_all_to_playlist">Add all to playlist</string>
+</resources>

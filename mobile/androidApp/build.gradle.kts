@@ -104,7 +104,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodelKtx)
 
     implementation(libs.compose.material3)
+    implementation(libs.compose.materialIconsExtended)
     implementation(libs.compose.lucideIcons)
+    implementation(libs.androidx.appcompat)
     implementation(libs.compose.uiToolingPreview)
     // BitChord artwork palettes and Android SF Symbols vectors. Coil/Palette use
     // BitChord's pinned versions; only the pixel-reading artifacts are needed.

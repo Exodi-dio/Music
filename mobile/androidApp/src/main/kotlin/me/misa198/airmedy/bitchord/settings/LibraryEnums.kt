@@ -1,4 +1,4 @@
-package me.misa198.airmedy.bitchord.model
+package me.misa198.airmedy.bitchord.settings
 
 /**
  * Stable persisted ordering for a Library "Show all" grid — playlists or
