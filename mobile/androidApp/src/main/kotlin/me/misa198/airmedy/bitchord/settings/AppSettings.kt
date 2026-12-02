@@ -228,7 +228,7 @@ object AppSettings {
     fun setAutoMixMiniPlayerTransition(value: Boolean) {
         player().setAutoMixArtworkPreferences(player().autoMixArtwork.value.copy(miniPlayerTransition = value))
     }
-    fun setSwipeToPlayNext(value: Boolean) { AppUi.host.swipeToPlayNext.value = value }
+    fun setSwipeToPlayNext(value: Boolean) { mutable(AppUi.host.swipeToPlayNext).value = value }
     fun setReduceAnimation(value: Boolean) { mutable(player().reduceAnimation).value = value }
     fun setReduceDynamicBlur(value: Boolean) { mutable(player().reduceDynamicBlur).value = value }
     fun setDisableBlendEffects(value: Boolean) { mutable(player().disableBlendEffects).value = value }
