@@ -146,6 +146,14 @@ object AppSettings {
     val equalizerToneY get() = store.equalizerToneY
     val equalizerFocused get() = store.equalizerFocused
     val equalizerBalance get() = store.equalizerBalance
+    val equalizerEnabled get() = store.equalizerEnabled
+    val equalizerMode get() = store.equalizerMode
+    val equalizerPreset get() = store.equalizerPreset
+    val equalizerBands get() = store.equalizerBands
+    val equalizerToneX get() = store.equalizerToneX
+    val equalizerToneY get() = store.equalizerToneY
+    val equalizerFocused get() = store.equalizerFocused
+    val equalizerBalance get() = store.equalizerBalance
 
     fun setSleepTimerFadeOut(value: Boolean) { store.sleepTimerFadeOut.value = value }
     fun setSpotifySpdcToken(value: String) { store.spotifySpdcToken.value = value }
