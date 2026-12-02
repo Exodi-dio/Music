@@ -1,7 +1,7 @@
 package me.misa198.airmedy.bitchord.screens
 
 import me.misa198.airmedy.bitchord.icons.SfIcons
-import com.music.bitchord.wear.WatchInstaller
+import me.misa198.airmedy.bitchord.wear.WatchInstaller
 import android.content.Context
 import androidx.annotation.StringRes
 import android.content.Intent
@@ -163,7 +163,7 @@ import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.bitchord.settings.OutputPcmMode
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
 import me.misa198.airmedy.bitchord.playback.AudioOutputStatus
-import me.misa198.airmedy.bitchord.playback.audio.bitperfect.BitPerfectOutput
+import me.misa198.airmedy.bitchord.playback.BitPerfectOutput
 import me.misa198.airmedy.bitchord.settings.AutomixPerformanceMode
 import me.misa198.airmedy.bitchord.playback.smart.AutomixModels
 import me.misa198.airmedy.R
@@ -173,7 +173,7 @@ import me.misa198.airmedy.bitchord.settings.DownloadQuality
 import me.misa198.airmedy.bitchord.settings.ThemeMode
 import me.misa198.airmedy.bitchord.settings.AppFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
-import me.misa198.airmedy.bitchord.data.stats.Backup
+import me.misa198.airmedy.bitchord.data.Backup
 import me.misa198.airmedy.bitchord.playback.AudioCache
 import me.misa198.airmedy.bitchord.player.fullBleedArtworkAvailable
 import kotlinx.coroutines.launch
@@ -578,7 +578,7 @@ fun SettingsScreen(
                 row(dolbyAtmosTitle, "surround", "e-ac-3") {
                     BypassedByBitPerfect(bitPerfectReady) {
                         SettingsRow(
-                            iconPainter = painterResource(R.drawable.bitchord_android_ic_dolby_atmos),
+                            iconPainter = painterResource(R.drawable.bitchord_ic_dolby_atmos),
                             title = dolbyAtmosTitle,
                             subtitle = stringResource(
                                 if (dolbyAtmosSupported) {
@@ -1992,8 +1992,10 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     confirmClearSongCache = false
-                    AudioCache.clear {
-                        Toast.makeText(context, context.getString(R.string.bitchord_android_song_cache_cleared), Toast.LENGTH_SHORT).show()
+                    backupScope.launch {
+                        AudioCache.clear(context) {
+                            Toast.makeText(context, context.getString(R.string.bitchord_android_song_cache_cleared), Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }) {
                     Text(stringResource(R.string.bitchord_android_clear))

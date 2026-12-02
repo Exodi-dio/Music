@@ -22,7 +22,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import me.misa198.airmedy.bitchord.settings.AppSettings
 
-private val SCRIM_COLOR = Color(0x66000000)
+private val ALERT_SCRIM_COLOR = Color(0x66000000)
 
 /** The shared scrim + frosted card frame used by UIAlertController-style dialogs. */
 @Composable
@@ -37,7 +37,7 @@ internal fun AlertScaffold(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SCRIM_COLOR)
+            .background(ALERT_SCRIM_COLOR)
             .clickable(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() },

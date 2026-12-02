@@ -69,7 +69,7 @@ object Backup {
             AppSettings.setLiquidGlass(file.liquidGlass)
             val history = MusicSearchHistory(context)
             history.clear()
-            file.history.forEach(history::record)
+            for (entry in file.history) history.record(entry)
             Summary(0, file.history.size + 3, file.versionName, file.exportedAt)
         }
     }

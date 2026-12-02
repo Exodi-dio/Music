@@ -9,6 +9,7 @@ object AudioOutputStatus {
         val sink: String = "AAudio",
         val deviceName: String = "System default",
         val activeDeviceId: Int? = null,
+        val isUsb: Boolean = false,
         val sampleRatesHz: IntArray = intArrayOf(48_000),
         val actualSampleRateHz: Int? = 48_000,
         val actualEncoding: Int? = AudioFormat.ENCODING_PCM_FLOAT,

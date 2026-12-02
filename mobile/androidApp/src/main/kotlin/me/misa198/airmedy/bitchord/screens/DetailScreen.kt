@@ -140,8 +140,7 @@ import me.misa198.airmedy.bitchord.canvas.ArtistSignature
 import me.misa198.airmedy.bitchord.canvas.ArtistSignatureRepository
 import me.misa198.airmedy.bitchord.canvas.SignatureInkTransformation
 import me.misa198.airmedy.bitchord.canvas.keyColors
-import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
-import dev.chrisbanes.haze.materials.HazeMaterials
+import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import me.misa198.airmedy.bitchord.canvas.CanvasArtwork
 import me.misa198.airmedy.bitchord.canvas.CanvasSource
 import me.misa198.airmedy.bitchord.canvas.CanvasRepository

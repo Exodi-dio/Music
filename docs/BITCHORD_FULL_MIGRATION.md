@@ -133,7 +133,7 @@ Each slice must remain buildable and cloud-tested on `main`; **do not publish a 
 
 ## 7. Current status and next action
 
-- Full replacement implementation has **not yet landed**. Existing Music 2.0.5 remains the latest owner-test release.
-- Existing `research/BITCHORD_AUDIT.md` is a useful player/detail map but is not a complete app inventory.
-- Parallel workers are completing `BITCHORD_FULL_UI_AUDIT.md`, `BITCHORD_ONLINE_ENRICHMENT_AUDIT.md`, and `BITCHORD_MIGRATION_ARCHITECTURE.md`; a dedicated monitor checks scope and continuity.
-- **Next:** integrate those audits, land foundations as slice 1, and keep this matrix/status current after every slice. Do not publish a partial UI approximation as the requested full migration.
+- A substantial source port **has landed but is not verified or complete**: five-tab shell, original Now Playing/Lyrics/Queue sources, online `DetailScreen`, theme/fonts/icons, settings, local adapters, and permanent artist-cache code are present. Existing Music 2.0.5 remains the latest owner-test release; no migration APK has been published.
+- Mobile CI run `46899794257` (`b7dde1e`) failed during Kotlin compilation. The current repair addresses duplicate equalizer declarations, Haze 2.0 materials, library/backup/cache call sites and missing support imports. The unreachable Google Drive alert source is temporarily removed rather than compiled against a fake backend; local SAF backup remains. Drive and other excluded online infrastructure must not leave visible dead rows.
+- Account/scrobbling, Replay, Sources and other special routes still contain blank or incomplete integration paths. Song menus, lyrics-provider actions, updater presentation, real setting effects, full online-page persistence and old Airmedy/Retro cleanup remain open. `research/BITCHORD_AUDIT.md` is a useful player/detail map but not a complete app inventory; the three proposed supplementary audits were not completed because worker provider calls failed.
+- **Next:** obtain a complete cloud compiler result for the repair, then wire or deliberately hide every dead route/control and update each matrix row with its actual source/integration/verification state. Do not publish a partial UI approximation as the requested full migration.

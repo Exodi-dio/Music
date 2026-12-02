@@ -11,6 +11,6 @@ object AudioCache {
         listOf("canvas", "lyrics_translation", "profile_crops", "updates").forEach { name ->
             File(context.cacheDir, name).deleteRecursively()
         }
-        onComplete()
+        withContext(Dispatchers.Main) { onComplete() }
     }
 }

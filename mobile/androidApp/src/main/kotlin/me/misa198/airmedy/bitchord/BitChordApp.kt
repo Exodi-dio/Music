@@ -245,7 +245,7 @@ internal fun BitChordApp(
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
                         TabLibrary -> BitChordLibrary(
                             destinations = destinations,
-                            songAdapter = songAdapter,
+                            adapter = songAdapter,
                             onOpenDetail = openDetail,
                             onShowAll = { showAllShelf = it },
                             onPlayTracks = playTracks,
