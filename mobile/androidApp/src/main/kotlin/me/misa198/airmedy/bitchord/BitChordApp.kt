@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import me.misa198.airmedy.AppDestinationModels
 import me.misa198.airmedy.AppIntent
 import me.misa198.airmedy.AppUiState
@@ -605,7 +606,7 @@ private fun BitChordSearch(
         contentPadding = padding,
         topPadding = 0.dp,
         searchingLibrary = true,
-        libraryResults = (results as? UiState.Success)?.let { result ->
+        libraryResults = (results as? UiState.Success<List<SearchResult>>)?.let { result ->
             UiState.Success(result.data.mapNotNull { (it as? SearchResult.Track)?.song })
         },
     )
@@ -698,7 +699,7 @@ private fun homeShelves(state: me.misa198.airmedy.ui.screens.HomeUiState, adapte
             BrowseType.ALBUM,
         ))
         if (state.favoriteTracks.isNotEmpty()) add(trackShelf("Favorites", state.favoriteTracks))
-        if (state.forgottenTracks.isNotEmpty()) add(trackShelf("Rediscover", state.forgottenTracks)
+        if (state.forgottenTracks.isNotEmpty()) add(trackShelf("Rediscover", state.forgottenTracks))
     }
 }
 

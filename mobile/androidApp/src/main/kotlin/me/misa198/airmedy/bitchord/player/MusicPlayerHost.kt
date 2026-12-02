@@ -22,6 +22,7 @@ import me.misa198.airmedy.bitchord.lyrics.LyricLine
 import me.misa198.airmedy.bitchord.lyrics.LyricsTranslation
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.playback.AudioRouting
+import me.misa198.airmedy.bitchord.playback.AutoMixVisualFeed
 import me.misa198.airmedy.bitchord.settings.MusicPlayerSettings
 
 /** Android host boundary for the unmodified BitChord player implementation. */
@@ -36,6 +37,20 @@ internal class MusicPlayerHost(
         LyricsTranslation.cacheDir = File(app.cacheDir, "lyrics_translation").apply { mkdirs() }
         CanvasCache.init(app)
     }
+
+    override val autoMixVisualState get() = AutoMixVisualFeed.state
+
+    override fun onAutoMixScrubIntent() = AutoMixVisualFeed.cancel()
+
+    @Composable
+    override fun autoMixIncomingReveal(
+        eased: () -> Float,
+        reducedMotion: () -> Boolean,
+        generation: Long,
+        blur: Boolean,
+    ): Modifier = androidAutoMixIncomingReveal(eased, reducedMotion, generation, blur)
+
+    override val supportsAutoMixCanvas: Boolean get() = true
 
     override fun cachedCanvas(song: Song): CanvasArtwork? = CanvasRepository.cached(song)
 
