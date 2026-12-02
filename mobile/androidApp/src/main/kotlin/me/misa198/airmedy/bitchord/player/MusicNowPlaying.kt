@@ -45,7 +45,11 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import me.misa198.airmedy.PlaybackModel
+import me.misa198.airmedy.bitchord.LyricsProviderState
+import me.misa198.airmedy.bitchord.lyrics.LyricsSource
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
 import me.misa198.airmedy.bitchord.components.IosMenuPopover
 import me.misa198.airmedy.bitchord.components.SongActionsMenu
@@ -133,6 +137,9 @@ internal fun MusicNowPlaying(
     val playerMenuHaze = remember { HazeState() }
     var mounted by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    var lyricsProviderStates by remember(item.trackId) {
+        mutableStateOf<Map<LyricsSource, LyricsProviderState>>(emptyMap())
+    }
     val dock = remember { PlayerDock() }
     val motion = remember {
         PlayerSheetMotion(
@@ -294,8 +301,26 @@ internal fun MusicNowPlaying(
                     onListenTogether = onListenTogether,
                     lyrics = lyrics,
                     lyricsSource = bitChordLyricsSource(playback.lyrics?.source.orEmpty()),
-                    lyricsProviderStates = emptyMap(),
-                    onSelectLyricsProvider = { },
+                    lyricsProviderStates = lyricsProviderStates,
+                    onSelectLyricsProvider = { source ->
+                        scope.launch {
+                            lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.FETCHING)
+                            try {
+                                val results = playback.onSearchLyrics(track, track.title, track.artists)
+                                val match = results.firstOrNull { bitChordLyricsSource(it.provider) == source }
+                                if (match == null) {
+                                    lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.NOT_FOUND)
+                                } else {
+                                    playback.onLyricsSelected(track.id, match)
+                                    lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.FOUND)
+                                }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.NOT_FOUND)
+                            }
+                        }
+                    },
                     lyricsUnavailable = !playback.lyricsLoading && lyrics.isNullOrEmpty(),
                     lyricsOffsetOpen = lyricsOffsetOpen,
                     onDismissLyricsOffset = { lyricsOffsetOpen = false },

@@ -36,7 +36,7 @@ import com.halilibo.richtext.markdown.Markdown
 import com.halilibo.richtext.ui.RichTextStyle
 import com.halilibo.richtext.ui.material3.RichText
 import me.misa198.airmedy.R
-import me.misa198.airmedy.bitchord.data.AppUpdateChecker
+import me.misa198.airmedy.update.AppUpdateDownloadState
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.materials.HazeMaterials
@@ -82,6 +82,7 @@ fun UpdateAvailableDialog(
     version: String,
     notes: String?,
     hazeState: HazeState,
+    downloadState: AppUpdateDownloadState,
     onDismiss: () -> Unit,
     onDownload: () -> Unit,
     onCancelDownload: () -> Unit,
@@ -90,7 +91,6 @@ fun UpdateAvailableDialog(
     modifier: Modifier = Modifier,
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    val state by AppUpdateChecker.download.collectAsStateWithLifecycle()
     val shape = RoundedCornerShape(ALERT_CORNER)
 
     Box(
@@ -146,12 +146,12 @@ fun UpdateAvailableDialog(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = when (state) {
-                        is AppUpdateChecker.DownloadState.Downloading ->
+                    text = when (downloadState) {
+                        is AppUpdateDownloadState.Downloading ->
                             stringResource(R.string.bitchord_android_update_downloading_body, version)
-                        is AppUpdateChecker.DownloadState.Ready ->
+                        is AppUpdateDownloadState.Downloaded ->
                             stringResource(R.string.bitchord_android_update_ready_body, version)
-                        is AppUpdateChecker.DownloadState.Failed ->
+                        is AppUpdateDownloadState.Failed ->
                             stringResource(R.string.bitchord_android_update_failed_body, version)
                         else ->
                             stringResource(R.string.bitchord_android_update_available_body, version)
@@ -168,8 +168,11 @@ fun UpdateAvailableDialog(
                 // The download's progress, drawn as a thin fill across a
                 // hairline track — same weight as [AlertRule], so it reads as
                 // part of the card rather than a widget bolted onto it.
-                val downloading = state as? AppUpdateChecker.DownloadState.Downloading
-                if (downloading != null || state is AppUpdateChecker.DownloadState.Failed) {
+                val downloading = downloadState as? AppUpdateDownloadState.Downloading
+                val downloadFraction = downloading?.let {
+                    if (it.totalBytes > 0L) (it.downloadedBytes.toFloat() / it.totalBytes.toFloat()).coerceIn(0f, 1f) else 0f
+                } ?: 0f
+                if (downloading != null || downloadState is AppUpdateDownloadState.Failed) {
                     Box(
                         Modifier
                             .padding(top = 12.dp)
@@ -178,10 +181,10 @@ fun UpdateAvailableDialog(
                             .clip(RoundedCornerShape(DOWNLOAD_ROW_HEIGHT / 2))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)),
                     ) {
-                        if (downloading != null && downloading.fraction > 0f) {
+                        if (downloading != null && downloadFraction > 0f) {
                             Box(
                                 Modifier
-                                    .fillMaxWidth(downloading.fraction)
+                                    .fillMaxWidth(downloadFraction)
                                     .height(DOWNLOAD_ROW_HEIGHT)
                                     .clip(RoundedCornerShape(DOWNLOAD_ROW_HEIGHT / 2))
                                     .background(MaterialTheme.colorScheme.primary),
@@ -189,9 +192,9 @@ fun UpdateAvailableDialog(
                         }
                     }
                 }
-                if (state is AppUpdateChecker.DownloadState.Failed) {
+                if (downloadState is AppUpdateDownloadState.Failed) {
                     Text(
-                        text = (state as AppUpdateChecker.DownloadState.Failed).message,
+                        text = downloadState.message,
                         modifier = Modifier.padding(top = 6.dp),
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.error,
@@ -238,16 +241,16 @@ fun UpdateAvailableDialog(
             }
 
             AlertRule()
-            when (state) {
-                is AppUpdateChecker.DownloadState.Downloading -> {
+            when (downloadState) {
+                is AppUpdateDownloadState.Downloading -> {
                     AlertAction(label = stringResource(R.string.bitchord_android_cancel), emphasised = false, onClick = onCancelDownload)
                 }
-                is AppUpdateChecker.DownloadState.Ready -> {
+                is AppUpdateDownloadState.Downloaded -> {
                     AlertAction(label = stringResource(R.string.bitchord_android_install_now), emphasised = true, onClick = onInstall)
                     AlertRule()
                     AlertAction(label = stringResource(R.string.bitchord_android_later), emphasised = false, onClick = onDismiss)
                 }
-                is AppUpdateChecker.DownloadState.Failed -> {
+                is AppUpdateDownloadState.Failed -> {
                     AlertAction(label = stringResource(R.string.bitchord_android_try_again), emphasised = true, onClick = onDownload)
                     AlertRule()
                     AlertAction(label = stringResource(R.string.bitchord_android_open_releases_page), emphasised = false, onClick = onOpenReleasePage)

@@ -27,8 +27,11 @@ import me.misa198.airmedy.AppUiState
 import me.misa198.airmedy.PlaybackModel
 import me.misa198.airmedy.bitchord.adapter.MusicDetailAdapter
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
+import me.misa198.airmedy.bitchord.components.AppLanguageDialog
 import me.misa198.airmedy.bitchord.components.BottomTab
 import me.misa198.airmedy.bitchord.components.FloatingBottomBar
+import me.misa198.airmedy.bitchord.components.LyricsSourcesDialog
+import me.misa198.airmedy.bitchord.components.TranslationLanguageDialog
 import me.misa198.airmedy.bitchord.components.FrostedTopBar
 import me.misa198.airmedy.bitchord.components.GlassNavBar
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
@@ -71,6 +74,8 @@ import me.misa198.airmedy.bitchord.screens.SearchScreen
 import me.misa198.airmedy.bitchord.screens.SettingsCategory
 import me.misa198.airmedy.bitchord.screens.SettingsChoiceKind
 import me.misa198.airmedy.bitchord.screens.SettingsScreen
+import me.misa198.airmedy.bitchord.screens.SignatureApiEditor
+import me.misa198.airmedy.bitchord.screens.SpotifyCanvasAuthScreen
 import me.misa198.airmedy.bitchord.theme.AppFont
 import me.misa198.airmedy.bitchord.theme.BitChordTheme
 import me.misa198.airmedy.bitchord.theme.LocalBitChordReduceAnimation
@@ -80,7 +85,7 @@ import me.misa198.airmedy.sync.LibraryAlbum
 import me.misa198.airmedy.sync.LibraryArtist
 import me.misa198.airmedy.sync.LibraryTrack
 import me.misa198.airmedy.update.AppUpdate
-import me.misa198.airmedy.update.AppUpdateDialog
+import me.misa198.airmedy.bitchord.components.UpdateAvailableDialog
 import me.misa198.airmedy.update.AppUpdateDownloadState
 
 private const val TabHome = 0
@@ -131,6 +136,11 @@ internal fun BitChordApp(
             var settingsOpen by rememberSaveable { mutableStateOf(false) }
             var specialRoute by remember { mutableStateOf<AppRoute?>(null) }
             var showNowPlaying by rememberSaveable { mutableStateOf(false) }
+            var showLyricsSources by remember { mutableStateOf(false) }
+            var showTranslationLanguage by remember { mutableStateOf(false) }
+            var showAppLanguage by remember { mutableStateOf(false) }
+            var showSignatureApiEditor by remember { mutableStateOf(false) }
+            var showSpotifyCanvasAuth by remember { mutableStateOf(false) }
             val currentSong = playback.currentBitChordSong(songAdapter)
             val currentTrack = playback.currentLibraryTrack()
             val openDetail: (BrowseType, String) -> Unit = { type, id ->
@@ -149,6 +159,9 @@ internal fun BitChordApp(
             val hazeState = dev.chrisbanes.haze.rememberHazeState()
             Box(Modifier.fillMaxSize()) {
                 when {
+                    showSpotifyCanvasAuth -> SpotifyCanvasAuthScreen(
+                        onNavigateUp = { showSpotifyCanvasAuth = false },
+                    )
                     specialRoute != null -> when (specialRoute) {
                         AppRoute.History -> me.misa198.airmedy.bitchord.screens.HistoryScreen(
                             state = UiState.Success(destinations.home.state.keepListeningTracks.map { songAdapter.song(it) }),
@@ -223,14 +236,14 @@ internal fun BitChordApp(
                         onEqualizer = { specialRoute = AppRoute.Equalizer },
                         onOpenReplay = { specialRoute = AppRoute.Replay },
                         onDriveBackup = {},
-                        onLyricsSources = {},
-                        onTranslationLanguage = {},
+                        onLyricsSources = { showLyricsSources = true },
+                        onTranslationLanguage = { showTranslationLanguage = true },
                         onSources = { specialRoute = AppRoute.Sources },
                         onListenTogether = { specialRoute = AppRoute.ListenTogether },
                         onWearOs = {},
-                        onSpotifyCanvasAuth = {},
-                        onAppLanguage = {},
-                        onEditSignatureApi = {},
+                        onSpotifyCanvasAuth = { showSpotifyCanvasAuth = true },
+                        onAppLanguage = { showAppLanguage = true },
+                        onEditSignatureApi = { showSignatureApiEditor = true },
                         onConfirmBitPerfect = {},
                         onConfirmFixedVolume = {},
                         section = settingsSection,
@@ -366,14 +379,29 @@ internal fun BitChordApp(
                         destinations.library.playlists.onCreateWithTracks("New playlist", null, songs.map { it.videoId })
                     },
                 )
+                if (showLyricsSources) {
+                    LyricsSourcesDialog(hazeState = hazeState, onDismiss = { showLyricsSources = false })
+                }
+                if (showTranslationLanguage) {
+                    TranslationLanguageDialog(hazeState = hazeState, onDismiss = { showTranslationLanguage = false })
+                }
+                if (showAppLanguage) {
+                    AppLanguageDialog(hazeState = hazeState, onDismiss = { showAppLanguage = false })
+                }
+                if (showSignatureApiEditor) {
+                    SignatureApiEditor(hazeState = hazeState, onDismiss = { showSignatureApiEditor = false })
+                }
                 appUpdate?.let { update ->
-                    AppUpdateDialog(
-                        update = update,
+                    UpdateAvailableDialog(
+                        version = update.version,
+                        notes = update.notes,
+                        hazeState = hazeState,
                         downloadState = appUpdateDownloadState,
                         onDismiss = onDismissAppUpdate,
                         onDownload = onAppUpdateDownload,
+                        onCancelDownload = onDismissAppUpdate,
                         onInstall = onAppUpdateInstall,
-                        onOpenUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
+                        onOpenReleasePage = { onIntent(AppIntent.OpenExternalUrl(update.releaseUrl)) },
                     )
                 }
             }

@@ -158,7 +158,6 @@ import me.misa198.airmedy.bitchord.model.Account
 import me.misa198.airmedy.bitchord.data.LocalMediaRepository
 import me.misa198.airmedy.bitchord.data.NerdStats
 import me.misa198.airmedy.bitchord.data.scrobbling.LastFM
-import me.misa198.airmedy.bitchord.party.ListenTogether
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.bitchord.settings.OutputPcmMode
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
@@ -339,10 +338,6 @@ fun SettingsScreen(
 
     val replayGenres by AppSettings.replayGenres.collectAsStateWithLifecycle()
 
-    // Read here so the row can say "In a party · ABC123" rather than making
-    // somebody open the screen to find out whether they are still in one.
-    val party by ListenTogether.state.collectAsStateWithLifecycle()
-
     // Filters the rows below — see [SettingsSearch]. Blank shows everything,
     // exactly as if the field weren't there.
     // Saveable so a search survives a trip into one of the pages it found.
@@ -469,81 +464,7 @@ fun SettingsScreen(
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
             )
 
-            SearchableSettingsGroup(search) {
-                val accountTitle = stringResource(R.string.bitchord_android_account_integrations)
-                // What the row opens is the scrobbling screen, so the services it
-                // signs into are worth typing at this field even though none of
-                // them is named on the row itself.
-                row(accountTitle, "scrobbling", "last.fm", "listenbrainz") {
-                    val avatarUrl = account?.thumbnailUrl?.takeIf { signedIn }
-                    SettingsRow(
-                        icon = SfIcons.Person,
-                        iconContent = avatarUrl?.let { url ->
-                            {
-                                AsyncImage(
-                                    model = url,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.size(ICON_SIZE).clip(CircleShape),
-                                )
-                            }
-                        },
-                        title = accountTitle,
-                        subtitle = account?.email?.takeIf { it.isNotBlank() }
-                            ?: stringResource(if (signedIn) R.string.bitchord_android_signed_in else R.string.bitchord_android_not_signed_in),
-                        onClick = onAccountScrobbling,
-                    )
-                }
-                // Sits with the account rather than with Playback: a party is up to
-                // five signed-in people, and being signed in is the whole of what
-                // the row needs before it will do anything.
-                val listenTogetherTitle = stringResource(R.string.bitchord_android_listen_together)
-                row(listenTogetherTitle, "jam", "party", "sync", "friends") {
-                    SettingsRow(
-                        icon = SfIcons.Groups,
-                        title = listenTogetherTitle,
-                        subtitle = party.code?.let {
-                            stringResource(R.string.bitchord_android_listen_together_in_party, it)
-                        } ?: stringResource(R.string.bitchord_android_listen_together_subtitle),
-                        badge = party.members.size.takeIf { party.inParty && it > 1 }?.toString(),
-                        onClick = onListenTogether,
-                    )
-                }
-            }
-
-            // The row that used to sit at the top of this group was called
-            // "Lossless / HQ Audio" and toggled `SourceRegistry.setModuleEnabled` —
-            // it switched the *module source* on and off, not lossless. Sources
-            // above lists that as the module's own row now. Lossless itself is no
-            // longer a setting at all — see
-            // [SourceResolver.requestForNow][me.misa198.airmedy.bitchord.data.sources.SourceResolver.requestForNow].
             SearchableSettingsGroup(search, header = stringResource(R.string.bitchord_android_audio_quality)) {
-                val sourceTitle = stringResource(R.string.bitchord_android_source)
-                val sourceSubtitle = stringResource(R.string.bitchord_android_sources_subtitle)
-                row(sourceTitle, sourceSubtitle, "addon", "lossless") {
-                    SettingsRow(
-                        icon = SfIcons.Extension,
-                        title = sourceTitle,
-                        subtitle = sourceSubtitle,
-                        onClick = onSources,
-                    )
-                }
-                // One line on purpose: it qualifies the row above rather than
-                // being a setting of its own, so it reads as part of Sources.
-                val directSourceTitle = stringResource(R.string.bitchord_android_direct_source_stream)
-                // Drawn like the animated-cover cellular line: no icon, no divider.
-                row(directSourceTitle, "addon", "direct", "prefetch", "read-ahead", divided = false) {
-                    // Off for the length of a party: holding every fetch until a
-                    // track is about to play would leave this phone behind the
-                    // others at each sync — see [DirectSourceGate.isActive].
-                    SettingsSubRow(
-                        title = directSourceTitle,
-                        checked = directSourceStream && !party.inParty,
-                        onCheckedChange = AppSettings::setDirectSourceStream,
-                        subtitle = stringResource(R.string.bitchord_android_direct_source_stream_in_party).takeIf { party.inParty },
-                        enabled = !party.inParty,
-                    )
-                }
                 val onWifiTitle = stringResource(R.string.bitchord_android_on_wifi)
                 row(onWifiTitle, "wi-fi", "streaming quality") {
                     SettingsRow(
@@ -1637,15 +1558,6 @@ fun SettingsScreen(
         }
 
         if (shows(SettingsCategory.YOUR_DATA)) SearchableSettingsGroup(search, header = stringResource(R.string.bitchord_android_your_data)) {
-            val replayTitle = stringResource(R.string.bitchord_android_replay)
-            row(replayTitle, "stats", "history", "wrapped") {
-                SettingsRow(
-                    icon = SfIcons.BarChart,
-                    title = replayTitle,
-                    subtitle = stringResource(R.string.bitchord_android_replay_subtitle),
-                    onClick = onOpenReplay,
-                )
-            }
             val workOutGenresTitle = stringResource(R.string.bitchord_android_work_out_genres)
             row(workOutGenresTitle, "genre", "replay") {
                 SettingsRow(
@@ -1682,10 +1594,6 @@ fun SettingsScreen(
                     subtitle = importStatus ?: stringResource(R.string.bitchord_android_import_data_subtitle),
                     onClick = { confirmImport = true },
                 )
-            }
-            val driveBackupTitle = stringResource(R.string.bitchord_android_drive_backup_title)
-            row(driveBackupTitle, "backup", "restore", "google", "drive", "cloud") {
-                DriveBackupSettingsRow(title = driveBackupTitle, onClick = onDriveBackup)
             }
         }
 

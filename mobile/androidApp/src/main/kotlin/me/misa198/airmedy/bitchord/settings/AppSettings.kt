@@ -60,6 +60,9 @@ object AppSettings {
     val sleepTimerFadeOut get() = store.sleepTimerFadeOut
     val lyricsSourceOrder get() = player().lyricsSourceOrder
     val lyricsSources get() = player().lyricsSources
+    val prioritizeSyllableSync get() = player().prioritizeSyllableSync
+    val spotifyCanvasAutoHide get() = player().spotifyCanvasAutoHide
+    val prioritizeSpotifyCanvas get() = player().prioritizeSpotifyCanvas
     val preferUsbDac get() = player().preferUsbDac
     val swipeToPlayNext get() = AppUi.host.swipeToPlayNext
     val pinnedPlaylists get() = AppUi.host.pinnedPlaylists
@@ -213,6 +216,14 @@ object AppSettings {
     fun setLyricsBlur(value: Boolean) { mutable(player().lyricsBlur).value = value }
     fun setSyncedLyrics(value: Boolean) { mutable(player().syncedLyrics).value = value }
     fun setTranslationLanguage(value: String) { mutable(player().translationLanguage).value = value }
+    fun setLyricsSources(value: Set<me.misa198.airmedy.bitchord.lyrics.LyricsSource>) { player().setLyricsSources(value) }
+    fun setLyricsSourceOrder(value: List<me.misa198.airmedy.bitchord.lyrics.LyricsSource>) { player().setLyricsSourceOrder(value) }
+    fun setPrioritizeSyllableSync(value: Boolean) { player().setPrioritizeSyllableSync(value) }
+    fun resetLyricsSourceSettings() { player().resetLyricsSourceSettings() }
+    fun setDisableSpotifyCanvas(value: Boolean) { mutable(player().disableSpotifyCanvas).value = value }
+    fun setSpotifyCanvasAutoHide(value: Boolean) { mutable(player().spotifyCanvasAutoHide).value = value }
+    fun setPrioritizeSpotifyCanvas(value: Boolean) { mutable(player().prioritizeSpotifyCanvas).value = value }
+    fun normalizeSignatureApiUrl(value: String): String = me.misa198.airmedy.bitchord.canvas.ArtistSignatureRepository.normalizeBaseUrl(value)
     fun setShowNerdStats(value: Boolean) { mutable(player().showNerdStats).value = value }
     fun setShowBestPart(value: Boolean) { mutable(player().showBestPart).value = value }
     fun setShowListenTogetherButton(value: Boolean) { mutable(player().showListenTogetherButton).value = value }

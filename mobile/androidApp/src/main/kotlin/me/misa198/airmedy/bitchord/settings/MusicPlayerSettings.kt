@@ -13,7 +13,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import me.misa198.airmedy.AirmedyApplication
 import me.misa198.airmedy.bitchord.lyrics.LyricsSource
+import me.misa198.airmedy.lyrics.LyricsFormat
+import me.misa198.airmedy.lyrics.LyricsPluginPreferences
 import me.misa198.airmedy.bitchord.player.AutoMixArtworkPreferences
 import me.misa198.airmedy.bitchord.player.PlayerSettingsSource
 
@@ -66,33 +69,70 @@ internal class MusicPlayerSettings(
     override val smartMixPreview = MutableStateFlow<MixTransitionView?>(null)
     override val smartTransitionWindow = MutableStateFlow<TransitionWindow?>(null)
     override val spotifyCanvasAutoHide = persistedBoolean("spotifyCanvasAutoHide", true)
+    val prioritizeSyllableSync = MutableStateFlow(false)
     override val syncedLyrics = persistedBoolean("syncedLyrics", true)
     override val translationLanguage = persistedString("translationLanguage", "")
     override val versionAlignmentInProgress = MutableStateFlow(false)
 
     init {
         scope.launch {
-            val key = stringPreferencesKey("lyricsSourceOrder")
-            val saved = context.bitChordPlayerDataStore.data.first()[key].orEmpty()
-            if (saved.isNotEmpty()) {
-                lyricsSourceOrder.value = LyricsSource.ordered(saved.split(',').mapNotNull { name ->
-                    LyricsSource.entries.firstOrNull { it.name == name }
-                })
+            val preferences = runCatching { lyricsPlugins()?.preferences() }.getOrNull()
+            if (preferences != null) {
+                lyricsSourceOrder.value = LyricsSource.ordered(preferences.providers.mapNotNull { lyricsSourceForPlugin(it.id) })
+                lyricsSources.value = preferences.providers.filter { it.enabled }.mapNotNull { lyricsSourceForPlugin(it.id) }.toSet()
+                    .ifEmpty { LyricsSource.offered.toSet() }
+                prioritizeSyllableSync.value = preferences.formats.indexOf(LyricsFormat.TTML) < preferences.formats.indexOf(LyricsFormat.LRC)
             }
-            lyricsSourceOrder.drop(1).collect { sources ->
-                context.bitChordPlayerDataStore.edit { it[key] = sources.joinToString(",") { source -> source.name } }
+            launch {
+                lyricsSourceOrder.drop(1).collect { sources ->
+                    context.bitChordPlayerDataStore.edit { it[stringPreferencesKey("lyricsSourceOrder")] = sources.joinToString(",") { source -> source.name } }
+                }
+            }
+            launch {
+                lyricsSources.drop(1).collect { sources ->
+                    context.bitChordPlayerDataStore.edit { it[stringPreferencesKey("lyricsSources")] = sources.joinToString(",") { source -> source.name } }
+                }
+            }
+            launch {
+                prioritizeSyllableSync.drop(1).collect { enabled ->
+                    context.bitChordPlayerDataStore.edit { it[booleanPreferencesKey("prioritizeSyllableSync")] = enabled }
+                }
             }
         }
+    }
+
+    private fun lyricsPlugins() = (context.applicationContext as? AirmedyApplication)?.lyricsPlugins
+
+    fun setLyricsSources(value: Set<LyricsSource>) {
+        val selected = value.intersect(LyricsSource.offered.toSet()).ifEmpty { return }
+        lyricsSources.value = selected
         scope.launch {
-            val key = stringPreferencesKey("lyricsSources")
-            val saved = context.bitChordPlayerDataStore.data.first()[key]
-            if (saved != null) {
-                lyricsSources.value = saved.split(',').mapNotNull { name ->
-                    LyricsSource.entries.firstOrNull { it.name == name }
-                }.toSet()
-            }
-            lyricsSources.drop(1).collect { sources ->
-                context.bitChordPlayerDataStore.edit { it[key] = sources.joinToString(",") { source -> source.name } }
+            lyricsPlugins()?.updatePreferences { it.withBitChordLyricsSources(selected) }
+        }
+    }
+
+    fun setLyricsSourceOrder(value: List<LyricsSource>) {
+        val ordered = LyricsSource.ordered(value)
+        lyricsSourceOrder.value = ordered
+        scope.launch {
+            lyricsPlugins()?.updatePreferences { it.withBitChordLyricsOrder(ordered) }
+        }
+    }
+
+    fun setPrioritizeSyllableSync(value: Boolean) {
+        prioritizeSyllableSync.value = value
+        scope.launch {
+            lyricsPlugins()?.updatePreferences { it.withSyllablePriority(value) }
+        }
+    }
+
+    fun resetLyricsSourceSettings() {
+        setLyricsSourceOrder(LyricsSource.offered)
+        setLyricsSources(LyricsSource.offered.toSet())
+        setPrioritizeSyllableSync(false)
+        scope.launch {
+            lyricsPlugins()?.updatePreferences { preferences ->
+                preferences.copy(disabledFormats = emptySet())
             }
         }
     }
@@ -162,3 +202,35 @@ internal class MusicPlayerSettings(
         return flow
     }
 }
+
+internal fun lyricsPluginId(source: LyricsSource): String? = when (source) {
+    LyricsSource.LRC_RED -> "lrc-red"
+    LyricsSource.LRCLIB -> "lrclib"
+    else -> null
+}
+
+internal fun lyricsSourceForPlugin(id: String): LyricsSource? = when (id) {
+    "lrc-red" -> LyricsSource.LRC_RED
+    "lrclib" -> LyricsSource.LRCLIB
+    else -> null
+}
+
+internal fun LyricsPluginPreferences.withBitChordLyricsSources(selected: Set<LyricsSource>): LyricsPluginPreferences =
+    copy(providers = providers.map { provider ->
+        lyricsSourceForPlugin(provider.id)?.let { provider.copy(enabled = it in selected) } ?: provider
+    })
+
+internal fun LyricsPluginPreferences.withBitChordLyricsOrder(ordered: List<LyricsSource>): LyricsPluginPreferences {
+    val ids = ordered.mapNotNull(::lyricsPluginId)
+    return copy(providers = providers.sortedBy { provider ->
+        ids.indexOf(provider.id).takeIf { it >= 0 } ?: ids.size
+    })
+}
+
+internal fun LyricsPluginPreferences.withSyllablePriority(enabled: Boolean): LyricsPluginPreferences = copy(
+    formats = if (enabled) {
+        listOf(LyricsFormat.TTML, LyricsFormat.LRC, LyricsFormat.PLAIN_TEXT)
+    } else {
+        listOf(LyricsFormat.LRC, LyricsFormat.TTML, LyricsFormat.PLAIN_TEXT)
+    },
+)

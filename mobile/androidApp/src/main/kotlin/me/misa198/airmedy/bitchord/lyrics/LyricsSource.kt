@@ -110,8 +110,8 @@ enum class LyricsSource(
     ;
 
     companion object {
-        /** Every source a listener can see and choose, in default priority. */
-        val offered: List<LyricsSource> = entries.filterNot { it.hidden }
+        /** Music's retained, implemented providers in default priority. */
+        val offered: List<LyricsSource> = listOf(LRC_RED, LRCLIB)
 
         /**
          * A saved order brought up to date with this build: hidden sources
