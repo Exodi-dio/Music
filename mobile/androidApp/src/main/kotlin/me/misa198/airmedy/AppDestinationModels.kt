@@ -240,6 +240,8 @@ internal data class PlaybackModel(
     val onNext: () -> Unit = {},
     val onSeek: (Long) -> Unit = {},
     val onQueueTrackSelected: (String) -> Unit = {},
+    val onPlayTracks: (List<String>) -> Unit = {},
+    val onShuffleTracks: (List<String>) -> Unit = {},
     val onQueueReordered: (List<String>) -> Unit = {},
     val onQueueTrackRemoved: (String) -> Unit = {},
     val onClearQueue: () -> Unit = {},

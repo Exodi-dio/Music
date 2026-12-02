@@ -60,6 +60,7 @@ import me.misa198.airmedy.player.AndroidPlaybackRuntime
 import me.misa198.airmedy.player.AndroidPlaybackSession
 import me.misa198.airmedy.player.PlaybackService
 import me.misa198.airmedy.player.PlaybackState
+import me.misa198.airmedy.player.PlaybackRequest
 import me.misa198.airmedy.profile.HomeProfile
 import me.misa198.airmedy.profile.ProfilePreferences
 import me.misa198.airmedy.lastfm.AndroidLastFmRuntime
@@ -655,6 +656,12 @@ class MainActivity : ComponentActivity() {
                 onNext = playbackController::next,
                 onSeek = playbackController::seekTo,
                 onQueueTrackSelected = playbackController::selectQueueTrack,
+                onPlayTracks = { trackIds ->
+                    if (trackIds.isNotEmpty()) playbackController.play(PlaybackRequest(trackIds))
+                },
+                onShuffleTracks = { trackIds ->
+                    if (trackIds.isNotEmpty()) playbackController.shuffle(PlaybackRequest(trackIds))
+                },
                 onQueueReordered = playbackController::reorderQueue,
                 onQueueTrackRemoved = playbackController::removeFromQueue,
                 onClearQueue = playbackController::clearQueue,
@@ -679,7 +686,7 @@ class MainActivity : ComponentActivity() {
                 onMiniPlayerDismiss = playbackController::clearQueue,
                 onOpenMediaOutputSwitcher = ::openMediaOutputSwitcher,
             )
-            App(
+            me.misa198.airmedy.bitchord.BitChordApp(
                 uiState = uiState,
                 appUpdate = appUpdate,
                 appUpdateDownloadState = appUpdateDownloadState,
@@ -689,12 +696,10 @@ class MainActivity : ComponentActivity() {
                 destinations = destinations,
                 playback = playback,
                 onIntent = viewModel::dispatch,
-                playerFoldingFeatures = playerFolds,
                 onFullScreenPlayerVisibilityChanged = { visible ->
                     isFullScreenPlayerVisible = visible
                     updateSystemBarAppearance(darkTheme, visible)
                 },
-                onDismissSyncFailure = AndroidSyncRuntime::idle,
             )
         }
     }

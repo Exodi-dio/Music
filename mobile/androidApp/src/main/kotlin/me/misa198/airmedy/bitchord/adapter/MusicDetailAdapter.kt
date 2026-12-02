@@ -8,9 +8,11 @@ import me.misa198.airmedy.bitchord.model.ShelfItem
 import me.misa198.airmedy.bitchord.model.UiState
 import me.misa198.airmedy.ui.screens.AlbumDetailsUiState
 import me.misa198.airmedy.ui.screens.ArtistDetailsUiState
+import me.misa198.airmedy.ui.screens.GenreDetailsUiState
 import me.misa198.airmedy.ui.screens.PlaylistDetailsUiState
 import me.misa198.airmedy.ui.screens.albumDetailsUiStateFor
 import me.misa198.airmedy.ui.screens.artistDetailsUiStateFor
+import me.misa198.airmedy.ui.screens.genreDetailsUiStateFor
 import me.misa198.airmedy.ui.screens.playlistDetailsUiStateFor
 
 /** Builds BitChord's online detail models from Music's local projections. */
@@ -56,6 +58,27 @@ internal class MusicDetailAdapter(private val songs: MusicSongAdapter) {
             thumbnailUrl = songs.artworkUrl(album.artworkPath),
             songs = UiState.Success(selected.tracks.map { songs.song(it) }),
             type = BrowseType.ALBUM,
+        )
+    }
+
+    fun genre(state: GenreDetailsUiState, genreId: String): DetailPage? {
+        val selected = genreDetailsUiStateFor(state, genreId)
+        val genre = selected.genre ?: return null
+        return DetailPage(
+            browseId = genre.id,
+            title = genre.name,
+            subtitle = "${selected.tracks.size} songs",
+            thumbnailUrl = selected.tracks.firstNotNullOfOrNull { it.artworkPath }?.let(songs::artworkUrl),
+            songs = UiState.Success(selected.tracks.map { songs.song(it) }),
+            type = BrowseType.OTHER,
+            sections = listOfNotNull(
+                HomeShelf(
+                    title = "Albums",
+                    items = selected.albums.map { album ->
+                        ShelfItem(album.title, album.artist, songs.artworkUrl(album.artworkPath), null, album.id)
+                    },
+                ).takeIf { it.items.isNotEmpty() },
+            ),
         )
     }
 

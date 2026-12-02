@@ -1,0 +1,715 @@
+package me.misa198.airmedy.bitchord
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.misa198.airmedy.AppDestinationModels
+import me.misa198.airmedy.AppIntent
+import me.misa198.airmedy.AppUiState
+import me.misa198.airmedy.PlaybackModel
+import me.misa198.airmedy.bitchord.adapter.MusicDetailAdapter
+import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
+import me.misa198.airmedy.bitchord.components.BottomTab
+import me.misa198.airmedy.bitchord.components.FloatingBottomBar
+import me.misa198.airmedy.bitchord.components.FrostedTopBar
+import me.misa198.airmedy.bitchord.components.GlassNavBar
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.MiniPlayer
+import me.misa198.airmedy.bitchord.components.backdrop.backdrops.rememberLayerBackdrop
+import me.misa198.airmedy.bitchord.components.floatingtabbar.rememberFloatingTabBarScrollConnection
+import me.misa198.airmedy.bitchord.data.MusicSearchHistory
+import me.misa198.airmedy.bitchord.icons.BitChordIcons
+import me.misa198.airmedy.bitchord.model.BrowseItem
+import me.misa198.airmedy.bitchord.model.BrowseType
+import me.misa198.airmedy.bitchord.model.DetailPage
+import me.misa198.airmedy.bitchord.model.EntityType
+import me.misa198.airmedy.bitchord.model.HomeShelf
+import me.misa198.airmedy.bitchord.model.KeyedMix
+import me.misa198.airmedy.bitchord.model.LibraryPage
+import me.misa198.airmedy.bitchord.model.PlaybackSourceType
+import me.misa198.airmedy.bitchord.model.SearchFilter
+import me.misa198.airmedy.bitchord.model.SearchHistoryEntity
+import me.misa198.airmedy.bitchord.model.SearchResult
+import me.misa198.airmedy.bitchord.model.ShelfItem
+import me.misa198.airmedy.bitchord.model.ShelfLayout
+import me.misa198.airmedy.bitchord.model.Song
+import me.misa198.airmedy.bitchord.model.TopPick
+import me.misa198.airmedy.bitchord.model.TopPickKind
+import me.misa198.airmedy.bitchord.model.UiState
+import me.misa198.airmedy.bitchord.model.WatchTarget
+import me.misa198.airmedy.bitchord.player.MusicNowPlaying
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.ui.screens.isFavorite
+import me.misa198.airmedy.bitchord.screens.DetailScreen
+import me.misa198.airmedy.bitchord.screens.ExploreScreen
+import me.misa198.airmedy.bitchord.screens.HomeScreen
+import me.misa198.airmedy.bitchord.screens.LibraryGridPage
+import me.misa198.airmedy.bitchord.screens.LibraryLink
+import me.misa198.airmedy.bitchord.screens.LibraryScreen
+import me.misa198.airmedy.bitchord.screens.MixesScreen
+import me.misa198.airmedy.bitchord.screens.SearchScreen
+import me.misa198.airmedy.bitchord.screens.SettingsCategory
+import me.misa198.airmedy.bitchord.screens.SettingsChoiceKind
+import me.misa198.airmedy.bitchord.screens.SettingsScreen
+import me.misa198.airmedy.bitchord.theme.AppFont
+import me.misa198.airmedy.bitchord.theme.BitChordTheme
+import me.misa198.airmedy.bitchord.theme.LocalBitChordReduceAnimation
+import me.misa198.airmedy.player.PlaybackState as MusicPlaybackState
+import me.misa198.airmedy.settings.ThemeMode
+import me.misa198.airmedy.sync.LibraryAlbum
+import me.misa198.airmedy.sync.LibraryArtist
+import me.misa198.airmedy.sync.LibraryTrack
+import me.misa198.airmedy.update.AppUpdate
+import me.misa198.airmedy.update.AppUpdateDialog
+import me.misa198.airmedy.update.AppUpdateDownloadState
+
+private const val TabHome = 0
+private const val TabExplore = 1
+private const val TabRadio = 2
+private const val TabLibrary = 3
+private const val TabSearch = 4
+
+private data class DetailRequest(val type: BrowseType, val id: String)
+private data class LocalShelf(val shelf: HomeShelf, val tracks: List<LibraryTrack>, val type: BrowseType)
+
+/** Full BitChord shell over Music's local library and native playback. */
+@Composable
+internal fun BitChordApp(
+    uiState: AppUiState,
+    destinations: AppDestinationModels,
+    playback: PlaybackModel,
+    onIntent: (AppIntent) -> Unit,
+    onFullScreenPlayerVisibilityChanged: (Boolean) -> Unit,
+    appUpdate: AppUpdate?,
+    appUpdateDownloadState: AppUpdateDownloadState,
+    onDismissAppUpdate: () -> Unit,
+    onAppUpdateDownload: () -> Unit,
+    onAppUpdateInstall: () -> Unit,
+) {
+    val dark = when (uiState.themeMode) {
+        ThemeMode.System -> isSystemInDarkTheme()
+        ThemeMode.Light -> false
+        ThemeMode.Dark, ThemeMode.Oled -> true
+    }
+    BitChordTheme(darkTheme = dark, font = AppFont.DEFAULT) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val songAdapter = remember(context) { MusicSongAdapter(context.filesDir) }
+        val detailAdapter = remember(songAdapter) { MusicDetailAdapter(songAdapter) }
+        val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+        val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+        val appBackdrop = rememberLayerBackdrop()
+        CompositionLocalProvider(
+            LocalBitChordReduceAnimation provides reduceMotion,
+            LocalLiquidGlassEnabled provides liquidGlass,
+            LocalAppBackdrop provides appBackdrop,
+        ) {
+            var selectedTab by rememberSaveable { mutableIntStateOf(TabHome) }
+            var detailRequest by remember { mutableStateOf<DetailRequest?>(null) }
+            var showAllShelf by remember { mutableStateOf<HomeShelf?>(null) }
+            var settingsSection by remember { mutableStateOf<SettingsCategory?>(null) }
+            var settingsChoice by remember { mutableStateOf<SettingsChoiceKind?>(null) }
+            var settingsOpen by rememberSaveable { mutableStateOf(false) }
+            var showNowPlaying by rememberSaveable { mutableStateOf(false) }
+            val currentSong = playback.currentBitChordSong(songAdapter)
+            val currentTrack = playback.currentLibraryTrack()
+            val openDetail: (BrowseType, String) -> Unit = { type, id ->
+                settingsOpen = false
+                showAllShelf = null
+                detailRequest = DetailRequest(type, id)
+            }
+            val playTracks: (List<LibraryTrack>, String) -> Unit = { tracks, id ->
+                destinations.home.onTrackClick(tracks, id)
+            }
+            val openItem: (LocalShelf, ShelfItem) -> Unit = { shelf, item ->
+                item.videoId?.let { id -> playTracks(shelf.tracks, id) }
+                    ?: item.browseId?.let { id -> openDetail(shelf.type, id) }
+            }
+            val listPadding = PaddingValues(bottom = 104.dp)
+            val hazeState = dev.chrisbanes.haze.rememberHazeState()
+            Box(Modifier.fillMaxSize()) {
+                when {
+                    showAllShelf != null -> {
+                        LibraryGridPage(
+                            shelf = showAllShelf!!,
+                            gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState(),
+                            onItemClick = { item ->
+                                item.videoId?.let { id -> playTracks(destinations.library.tracks.state.tracks, id) }
+                                    ?: item.browseId?.let { id -> openDetail(BrowseType.ALBUM, id) }
+                            },
+                            onItemLongPress = {},
+                            contentPadding = listPadding,
+                        )
+                        FrostedTopBar(
+                            title = showAllShelf!!.title,
+                            scrolled = { false },
+                            transparentBackdrop = true,
+                            artworkPageChrome = true,
+                            onBack = { showAllShelf = null },
+                        )
+                    }
+                    detailRequest != null -> {
+                        val request = detailRequest!!
+                        val page = when (request.type) {
+                            BrowseType.ARTIST -> detailAdapter.artist(destinations.library.details.artists, request.id)
+                            BrowseType.ALBUM -> detailAdapter.album(destinations.library.details.albums, request.id)
+                            BrowseType.PLAYLIST -> detailAdapter.playlist(destinations.library.details.playlists, request.id)
+                            BrowseType.OTHER -> detailAdapter.genre(destinations.library.details.genres, request.id)
+                        }
+                        if (page == null) {
+                            detailRequest = null
+                        } else {
+                            BitChordDetailPage(
+                                page = page,
+                                currentSong = currentSong,
+                                playback = playback,
+                                onPlayTracks = playTracks,
+                                onOpenDetail = openDetail,
+                                onBack = { detailRequest = null },
+                                contentPadding = listPadding,
+                                localTracks = destinations.library.tracks.state.tracks,
+                            )
+                        }
+                    }
+                    settingsOpen && settingsChoice == null -> SettingsScreen(
+                        windowWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp,
+                        signedIn = false,
+                        account = null,
+                        onSignIn = {},
+                        onSignOut = {},
+                        onAccountScrobbling = {},
+                        onEqualizer = {},
+                        onOpenReplay = {},
+                        onDriveBackup = {},
+                        onLyricsSources = {},
+                        onTranslationLanguage = {},
+                        onSources = {},
+                        onListenTogether = {},
+                        onWearOs = {},
+                        onSpotifyCanvasAuth = {},
+                        onAppLanguage = {},
+                        onEditSignatureApi = {},
+                        onConfirmBitPerfect = {},
+                        onConfirmFixedVolume = {},
+                        section = settingsSection,
+                        onOpenSection = { settingsSection = it },
+                        onOpenChoice = { settingsChoice = it },
+                        contentPadding = listPadding,
+                    )
+                    settingsOpen -> Unit
+                    else -> when (selectedTab) {
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, listPadding)
+                        TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
+                        TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
+                        TabLibrary -> BitChordLibrary(
+                            destinations = destinations,
+                            songAdapter = songAdapter,
+                            onOpenDetail = openDetail,
+                            onShowAll = { showAllShelf = it },
+                            onPlayTracks = playTracks,
+                            contentPadding = listPadding,
+                        )
+                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding)
+                    }
+                }
+                if (!settingsOpen && detailRequest == null && showAllShelf == null) {
+                    FrostedTopBar(
+                        title = "Music",
+                        scrolled = { false },
+                        transparentBackdrop = true,
+                        artworkPageChrome = true,
+                        actions = {
+                            androidx.compose.material3.IconButton(onClick = {
+                                settingsSection = null
+                                settingsChoice = null
+                                settingsOpen = true
+                            }) {
+                                androidx.compose.material3.Icon(
+                                    imageVector = me.misa198.airmedy.bitchord.icons.SfIcons.Settings,
+                                    contentDescription = "Settings",
+                                )
+                            }
+                        },
+                    )
+                } else if (settingsOpen) {
+                    FrostedTopBar(
+                        title = settingsChoice?.let { "Options" } ?: settingsSection?.let { "Settings" } ?: "Settings",
+                        scrolled = { false },
+                        transparentBackdrop = true,
+                        artworkPageChrome = true,
+                        onBack = {
+                            when {
+                                settingsChoice != null -> settingsChoice = null
+                                settingsSection != null -> settingsSection = null
+                                else -> settingsOpen = false
+                            }
+                        },
+                    )
+                }
+                if (settingsOpen && settingsChoice != null) {
+                    me.misa198.airmedy.bitchord.screens.SettingsChoicePage(
+                        choice = settingsChoice!!,
+                        onChosen = { settingsChoice = null },
+                        onConfirmBitPerfect = {},
+                        contentPadding = listPadding,
+                    )
+                }
+                if (!showNowPlaying) {
+                    Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter)) {
+                        if (liquidGlass) {
+                            GlassNavBar(
+                                tabs = bitChordTabs(),
+                                selectedIndex = selectedTab,
+                                onTabSelected = { selectedTab = it },
+                                scrollConnection = rememberFloatingTabBarScrollConnection(),
+                                song = currentSong,
+                                isPlaying = playback.state is MusicPlaybackState.Playing,
+                                isLoading = playback.state is MusicPlaybackState.Preparing,
+                                onPlayPause = playback.onPlayPause,
+                                onNext = playback.onNext,
+                                onPrevious = playback.onPrevious,
+                                onExpand = { showNowPlaying = true },
+                            )
+                        } else {
+                            if (currentSong != null) {
+                                MiniPlayer(
+                                    song = currentSong,
+                                    isPlaying = playback.state is MusicPlaybackState.Playing,
+                                    isLoading = playback.state is MusicPlaybackState.Preparing,
+                                    hazeState = hazeState,
+                                    onPlayPause = playback.onPlayPause,
+                                    onNext = playback.onNext,
+                                    onPrevious = playback.onPrevious,
+                                    onExpand = { showNowPlaying = true },
+                                )
+                            }
+                            FloatingBottomBar(
+                                tabs = bitChordTabs(),
+                                selectedIndex = selectedTab,
+                                onTabSelected = { selectedTab = it },
+                                hazeState = hazeState,
+                            )
+                        }
+                    }
+                }
+                MusicNowPlaying(
+                    visible = showNowPlaying,
+                    playback = playback,
+                    onDismiss = {
+                        showNowPlaying = false
+                        onFullScreenPlayerVisibilityChanged(false)
+                    },
+                    onOpenAlbum = { openDetail(BrowseType.ALBUM, it) },
+                    onOpenArtist = { id, _ -> id?.let { openDetail(BrowseType.ARTIST, it) } },
+                    onOpenPlaybackSource = { showNowPlaying = false },
+                    onListenTogether = {},
+                    onQueueAddAllToPlaylist = { songs ->
+                        destinations.library.playlists.onCreateWithTracks("New playlist", null, songs.map { it.videoId })
+                    },
+                )
+                appUpdate?.let { update ->
+                    AppUpdateDialog(
+                        update = update,
+                        downloadState = appUpdateDownloadState,
+                        onDismiss = onDismissAppUpdate,
+                        onDownload = onAppUpdateDownload,
+                        onInstall = onAppUpdateInstall,
+                        onOpenUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun bitChordTabs() = listOf(
+    BottomTab("Home", BitChordIcons.Home),
+    BottomTab("Explore", BitChordIcons.TabExplore),
+    BottomTab("Radio", BitChordIcons.TabRadio),
+    BottomTab("Library", BitChordIcons.TabLibrary),
+    BottomTab("Search", BitChordIcons.TabSearch),
+)
+
+@Composable
+private fun BitChordHome(
+    destinations: AppDestinationModels,
+    adapter: MusicSongAdapter,
+    onItem: (LocalShelf, ShelfItem) -> Unit,
+    playTracks: (List<LibraryTrack>, String) -> Unit,
+    openDetail: (BrowseType, String) -> Unit,
+    padding: PaddingValues,
+) {
+    val state = destinations.home.state
+    val shelves = homeShelves(state, adapter)
+    val current = destinations.library.tracks.state.tracks
+    val topPicks = state.recentAlbums.take(1).map { album ->
+        TopPick(
+            kind = TopPickKind.LATEST_RELEASE,
+            title = album.title,
+            subtitle = album.artist,
+            images = listOfNotNull(adapter.artworkUrl(album.artworkPath)),
+            browseId = album.id,
+            artistName = album.artist,
+        )
+    }
+    HomeScreen(
+        state = if (state.isLoaded) UiState.Success(shelves.map { it.shelf }) else UiState.Loading,
+        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        onItemClick = { item, title ->
+            val shelf = shelves.firstOrNull { it.shelf.title == title } ?: return@HomeScreen
+            onItem(shelf, item)
+        },
+        onRetry = {},
+        refreshing = false,
+        onRefresh = {},
+        pullState = rememberPullToRefreshState(),
+        title = "Music",
+        signedIn = false,
+        topPicks = topPicks,
+        onTopPickClick = { pick, _ -> pick.browseId?.let { openDetail(BrowseType.ALBUM, it) } },
+        onMoodClick = { _, _ -> },
+        currentSong = null,
+        contentPadding = padding,
+        onItemLongPress = { item ->
+            item.videoId?.let { id -> playTracks(current, id) }
+        },
+    )
+}
+
+@Composable
+private fun BitChordExplore(destinations: AppDestinationModels, openDetail: (BrowseType, String) -> Unit, padding: PaddingValues) {
+    val genres = destinations.library.genres.state.genres
+    ExploreScreen(
+        state = UiState.Success(listOf(
+            me.misa198.airmedy.bitchord.model.MoodGenreSection(
+                title = "Your genres",
+                items = genres.map { genre ->
+                    me.misa198.airmedy.bitchord.model.MoodGenre(
+                        title = genre.name,
+                        browseId = genre.id,
+                        params = null,
+                    )
+                },
+            ),
+        )),
+        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        onCategoryClick = { openDetail(BrowseType.OTHER, it.browseId) },
+        onRetry = {},
+        refreshing = false,
+        onRefresh = {},
+        pullState = rememberPullToRefreshState(),
+        contentPadding = padding,
+    )
+}
+
+@Composable
+private fun BitChordRadio(
+    destinations: AppDestinationModels,
+    adapter: MusicSongAdapter,
+    openDetail: (BrowseType, String) -> Unit,
+    padding: PaddingValues,
+) {
+    val home = destinations.home.state
+    val mixes = buildList {
+        home.topArtists.take(1).forEach { artist ->
+            add(KeyedMix(
+                item = ShelfItem("My Supermix", artist.name, adapter.artworkUrl(artist.artworkPath), null, artist.id),
+                englishTitle = "My Supermix",
+            ))
+        }
+        home.forgottenTracks.take(1).forEach { track ->
+            add(KeyedMix(
+                item = ShelfItem("Discover Mix", track.artists, adapter.artworkUrl(track.artworkPath), track.id, null),
+                englishTitle = "Discover Mix",
+            ))
+        }
+        home.recentAlbums.take(1).forEach { album ->
+            add(KeyedMix(
+                item = ShelfItem("New Release Mix", album.artist, adapter.artworkUrl(album.artworkPath), null, album.id),
+                englishTitle = "New Release Mix",
+            ))
+        }
+        home.favoriteTracks.take(1).forEach { track ->
+            add(KeyedMix(
+                item = ShelfItem("Liked Music", track.artists, adapter.artworkUrl(track.artworkPath), track.id, null),
+                englishTitle = "Liked Music",
+            ))
+        }
+    }
+    MixesScreen(
+        title = "Radio",
+        state = UiState.Success(mixes),
+        signedIn = false,
+        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        onItemClick = { item ->
+            item.videoId?.let { id -> destinations.home.onTrackClick(home.favoriteTracks + home.forgottenTracks, id) }
+                ?: item.browseId?.let { id ->
+                    openDetail(if (home.topArtists.any { it.id == id }) BrowseType.ARTIST else BrowseType.ALBUM, id)
+                }
+        },
+        onRetry = {},
+        onSignIn = {},
+        refreshing = false,
+        onRefresh = {},
+        pullState = rememberPullToRefreshState(),
+        contentPadding = padding,
+    )
+}
+
+@Composable
+private fun BitChordLibrary(
+    destinations: AppDestinationModels,
+    adapter: MusicSongAdapter,
+    onOpenDetail: (BrowseType, String) -> Unit,
+    onShowAll: (HomeShelf) -> Unit,
+    onPlayTracks: (List<LibraryTrack>, String) -> Unit,
+    contentPadding: PaddingValues,
+) {
+    val tracks = destinations.library.tracks.state.tracks
+    val favorites = tracks.filter { it.isFavorite() }
+    val albums = destinations.library.albums.state.albums
+    val artists = destinations.library.artists.state.artists
+    val playlists = destinations.library.playlists.availablePlaylists
+    val page = LibraryPage(
+        likedSongs = favorites.map { adapter.song(it) },
+        librarySongs = tracks.map { adapter.song(it) },
+        shelves = listOfNotNull(
+            HomeShelf("Playlists", playlists.map { playlist ->
+                ShelfItem(playlist.name, "${playlist.trackIds.size} songs", null, null, playlist.id)
+            }).takeIf { it.isNotEmpty() },
+            HomeShelf("Albums", albums.map { album ->
+                ShelfItem(album.title, album.artist, adapter.artworkUrl(album.artworkPath), null, album.id)
+            }).takeIf { it.isNotEmpty() },
+            HomeShelf("Artists", artists.map { artist ->
+                ShelfItem(artist.name, "Artist", adapter.artworkUrl(artist.artworkPath), null, artist.id)
+            }).takeIf { it.isNotEmpty() },
+        ),
+    )
+    LibraryScreen(
+        signedIn = false,
+        state = UiState.Success(page),
+        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        onShelfItemClick = { item ->
+            item.videoId?.let { onPlayTracks(tracks, it) }
+                ?: item.browseId?.let { id ->
+                    when (id) {
+                        in albums.map { it.id } -> onOpenDetail(BrowseType.ALBUM, id)
+                        in artists.map { it.id } -> onOpenDetail(BrowseType.ARTIST, id)
+                        else -> onOpenDetail(BrowseType.PLAYLIST, id)
+                    }
+                }
+        },
+        onShelfItemLongPress = {},
+        onNewPlaylist = { destinations.library.playlists.onCreate("New playlist", null) },
+        onShowAll = onShowAll,
+        replay = {},
+        onSignIn = {},
+        onRetry = {},
+        refreshing = false,
+        onRefresh = {},
+        pullState = rememberPullToRefreshState(),
+        contentPadding = contentPadding,
+        links = emptyList(),
+        deviceItems = emptyList(),
+    )
+}
+
+@Composable
+private fun BitChordSearch(
+    destinations: AppDestinationModels,
+    adapter: MusicSongAdapter,
+    playTracks: (List<LibraryTrack>, String) -> Unit,
+    openDetail: (BrowseType, String) -> Unit,
+    padding: PaddingValues,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val historyStore = remember(context) { MusicSearchHistory(context) }
+    val history by historyStore.entries.collectAsStateWithLifecycle(initialValue = emptyList())
+    val state = destinations.library.search.state
+    var filter by remember { mutableStateOf(SearchFilter.ALL) }
+    val tracks = state.tracks
+    val results = if (state.query.isBlank()) null else UiState.Success(buildList {
+        if (filter == SearchFilter.ALL || filter == SearchFilter.SONGS || filter == SearchFilter.LIBRARY) {
+            tracks.forEach { add(SearchResult.Track(adapter.song(it))) }
+        }
+        if (filter == SearchFilter.ALL || filter == SearchFilter.ARTISTS) {
+            state.artists.forEach { artist ->
+                add(SearchResult.Browse(BrowseItem(artist.id, artist.name, "Artist", adapter.artworkUrl(artist.artworkPath), BrowseType.ARTIST)))
+            }
+        }
+        if (filter == SearchFilter.ALL || filter == SearchFilter.ALBUMS) {
+            state.albums.forEach { album ->
+                add(SearchResult.Browse(BrowseItem(album.id, album.title, album.artist, adapter.artworkUrl(album.artworkPath), BrowseType.ALBUM)))
+            }
+        }
+        if (filter == SearchFilter.ALL || filter == SearchFilter.PLAYLISTS) {
+            state.playlists.forEach { playlist ->
+                add(SearchResult.Browse(BrowseItem(playlist.id, playlist.name, "Playlist", null, BrowseType.PLAYLIST)))
+            }
+        }
+    })
+    SearchScreen(
+        query = state.query,
+        onQueryChange = destinations.library.search.onQueryChange,
+        filter = filter,
+        currentSong = null,
+        isPlaying = false,
+        onFilterChange = { filter = it },
+        results = results,
+        loadingMore = false,
+        onLoadMore = {},
+        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        scrollResetTrigger = 0,
+        focusRequested = false,
+        onFocusHandled = {},
+        onSongClick = { songs, index -> songs.getOrNull(index)?.let { song -> playTracks(tracks, song.videoId) } },
+        onSongLongPress = {},
+        onSongSwipe = { song -> destinations.library.tracks.onTrackPlayNext(song.videoId) },
+        onTopResultPlay = { song -> playTracks(tracks, song.videoId) },
+        onTopResultPlaylist = { song -> destinations.library.playlists.onCreateWithTracks("New playlist", null, listOf(song.videoId)) },
+        onBrowseClick = { item -> openDetail(item.type, item.browseId) },
+        history = history,
+        suggestions = history.map { it.title }.filter { it.startsWith(state.query, ignoreCase = true) }.distinct().take(8),
+        typeaheadResults = tracks.take(5).map { SearchResult.Track(adapter.song(it)) },
+        onSubmit = {
+            if (state.query.isNotBlank()) {
+                historyStore.recordSync(SearchHistoryEntity("q:${state.query}", state.query, "Search", null, EntityType.TRACK))
+            }
+        },
+        onSuggestionClick = destinations.library.search.onQueryChange,
+        onHistoryClick = { entry ->
+            if (entry.id.startsWith("q:")) {
+                destinations.library.search.onQueryChange(entry.title)
+            } else {
+                playTracks(tracks, entry.id)
+            }
+        },
+        onHistoryRemove = { id -> historyStore.removeSync(id) },
+        onHistoryClear = { historyStore.clearSync() },
+        contentPadding = padding,
+        topPadding = 0.dp,
+        searchingLibrary = true,
+        libraryResults = (results as? UiState.Success)?.let { result ->
+            UiState.Success(result.data.mapNotNull { (it as? SearchResult.Track)?.song })
+        },
+    )
+}
+
+@Composable
+private fun BitChordDetailPage(
+    page: DetailPage,
+    currentSong: Song?,
+    playback: PlaybackModel,
+    onPlayTracks: (List<LibraryTrack>, String) -> Unit,
+    onOpenDetail: (BrowseType, String) -> Unit,
+    onBack: () -> Unit,
+    contentPadding: PaddingValues,
+    localTracks: List<LibraryTrack>,
+) {
+    val tracks = (page.songs as? UiState.Success)?.data.orEmpty()
+    DetailScreen(
+        page = page,
+        currentSong = currentSong,
+        isPlaying = playback.state is MusicPlaybackState.Playing,
+        onSongClick = { songs, index ->
+            songs.getOrNull(index)?.let { song -> onPlayTracks(localTracks, song.videoId) }
+        },
+        onSongLongPress = {},
+        onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
+        onShuffle = { songs -> playback.onShuffleTracks(songs.map { it.videoId }) },
+        onPlay = { songs -> songs.firstOrNull()?.let { onPlayTracks(localTracks, it.videoId) } },
+        onSectionItemClick = { item -> item.browseId?.let { onOpenDetail(BrowseType.ALBUM, it) } },
+        onArtistClick = { id, _ -> onOpenDetail(BrowseType.ARTIST, id) },
+        onAddSuggested = { song -> playback.onTrackAddToQueue(song.videoId) },
+        contentPadding = contentPadding,
+        onToggleLibrary = null,
+        onToggleSubscription = null,
+        folder = null,
+    )
+    FrostedTopBar(
+        title = page.title,
+        scrolled = { false },
+        transparentBackdrop = true,
+        artworkPageChrome = true,
+        onBack = onBack,
+    )
+}
+
+@Composable
+private fun PlaybackModel.currentLibraryTrack(): LibraryTrack? {
+    val item = when (val state = state) {
+        is MusicPlaybackState.Preparing -> state.item
+        is MusicPlaybackState.Playing -> state.item
+        is MusicPlaybackState.Paused -> state.item
+        else -> null
+    } ?: return null
+    return queueTracks.firstOrNull { it.id == item.trackId }
+}
+
+@Composable
+private fun PlaybackModel.currentBitChordSong(adapter: MusicSongAdapter): Song? =
+    currentLibraryTrack()?.let { adapter.song(it, playbackSourceType = PlaybackSourceType.BROWSE) }
+
+private fun homeShelves(state: me.misa198.airmedy.ui.screens.HomeUiState, adapter: MusicSongAdapter): List<LocalShelf> {
+    fun trackShelf(title: String, tracks: List<LibraryTrack>, layout: ShelfLayout = ShelfLayout.CARDS) = LocalShelf(
+        HomeShelf(title, tracks.map { track ->
+            ShelfItem(track.title, track.artists, adapter.artworkUrl(track.artworkPath), track.id, null)
+        }, layout = layout),
+        tracks,
+        BrowseType.ALBUM,
+    )
+    return buildList {
+        if (state.keepListeningTracks.isNotEmpty()) add(trackShelf("Listen again", state.keepListeningTracks, ShelfLayout.LIST))
+        if (state.mostPlayedTracks.isNotEmpty()) add(trackShelf("Most played", state.mostPlayedTracks))
+        if (state.topArtists.isNotEmpty()) add(LocalShelf(
+            HomeShelf("Top artists", state.topArtists.map { ShelfItem(it.name, "Artist", adapter.artworkUrl(it.artworkPath), null, it.id) }),
+            emptyList(),
+            BrowseType.ARTIST,
+        ))
+        if (state.topAlbums.isNotEmpty()) add(LocalShelf(
+            HomeShelf("Top albums", state.topAlbums.map { ShelfItem(it.title, it.artist, adapter.artworkUrl(it.artworkPath), null, it.id) }),
+            emptyList(),
+            BrowseType.ALBUM,
+        ))
+        if (state.recentArtists.isNotEmpty()) add(LocalShelf(
+            HomeShelf("Recently added artists", state.recentArtists.map { ShelfItem(it.name, "Artist", adapter.artworkUrl(it.artworkPath), null, it.id) }),
+            emptyList(),
+            BrowseType.ARTIST,
+        ))
+        if (state.recentAlbums.isNotEmpty()) add(LocalShelf(
+            HomeShelf("Recently added albums", state.recentAlbums.map { ShelfItem(it.title, it.artist, adapter.artworkUrl(it.artworkPath), null, it.id) }),
+            emptyList(),
+            BrowseType.ALBUM,
+        ))
+        if (state.favoriteTracks.isNotEmpty()) add(trackShelf("Favorites", state.favoriteTracks))
+        if (state.forgottenTracks.isNotEmpty()) add(trackShelf("Rediscover", state.forgottenTracks)
+    }
+}
+
+private fun MusicSearchHistory.recordSync(entry: SearchHistoryEntity) {
+    kotlinx.coroutines.GlobalScope.launch(kotlinx.coroutines.Dispatchers.IO) { record(entry) }
+}
+
+private fun MusicSearchHistory.removeSync(id: String) {
+    kotlinx.coroutines.GlobalScope.launch(kotlinx.coroutines.Dispatchers.IO) { remove(id) }
+}
+
+private fun MusicSearchHistory.clearSync() {
+    kotlinx.coroutines.GlobalScope.launch(kotlinx.coroutines.Dispatchers.IO) { clear() }
+}
