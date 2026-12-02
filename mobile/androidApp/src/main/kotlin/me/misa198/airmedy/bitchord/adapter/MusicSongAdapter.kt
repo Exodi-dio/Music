@@ -1,6 +1,5 @@
 package me.misa198.airmedy.bitchord.adapter
 
-import androidx.core.net.toUri
 import java.io.File
 import java.time.Instant
 import kotlinx.serialization.json.JsonArray
@@ -63,8 +62,7 @@ internal class MusicSongAdapter(private val filesDir: File) {
             storedPath.startsWith("https://", ignoreCase = true) ||
             storedPath.startsWith("http://", ignoreCase = true)
         ) return storedPath
-        return resolveStoredFile(storedPath).takeIf(File::isFile)?.toUri()?.toString()
-            ?: resolveStoredFile(storedPath).toUri().toString()
+        return resolveStoredFile(storedPath).toURI().toString()
     }
 
     private fun resolveStoredFile(path: String): File = File(path).let { stored ->
