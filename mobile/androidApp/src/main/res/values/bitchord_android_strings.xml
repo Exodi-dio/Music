@@ -1507,4 +1507,10 @@
     <string name="bitchord_android_delete_track_confirm_body">This permanently deletes the audio file from your device. This can’t be undone.</string>
     <string name="bitchord_android_delete_track_action">Delete track</string>
     <string name="bitchord_android_lastfm_scrobbling_footer">Scrobble your listens to Last.fm.</string>
+    <string name="bitchord_android_add_music_folder">Add music folder</string>
+    <string name="bitchord_android_remove_music_folder">Remove music folder</string>
+    <string name="bitchord_android_reconcile_library">Reconcile library</string>
+    <string name="bitchord_android_library_indexing">Indexing…</string>
+    <string name="bitchord_android_library_auto_sync">Automatic folder sync is on</string>
+    <string name="bitchord_android_folder_count_and_tracks">%1$d folders · %2$d tracks</string>
 </resources>
