@@ -71,6 +71,9 @@ import me.misa198.airmedy.bitchord.model.WatchTarget
 import me.misa198.airmedy.bitchord.player.MusicNowPlaying
 import me.misa198.airmedy.bitchord.replay.ReplayCreditCard
 import me.misa198.airmedy.bitchord.replay.ReplayScreen
+import me.misa198.airmedy.bitchord.replay.year.ReplayYearHost
+import me.misa198.airmedy.bitchord.replay.year.rememberReplayYear
+import me.misa198.airmedy.bitchord.screens.ReplayYearBadge
 import me.misa198.airmedy.bitchord.replay.ReplayShareSheet
 import me.misa198.airmedy.bitchord.replay.ReplayStories
 import me.misa198.airmedy.bitchord.replay.ReplayStoryPage
@@ -177,6 +180,21 @@ internal fun BitChordApp(
             var replayStory by remember { mutableStateOf<ReplayStoryPage?>(null) }
             var replaySharePage by remember { mutableStateOf<ReplayStoryPage?>(null) }
             var showReplayShare by remember { mutableStateOf(false) }
+            var replayYearOpen by rememberSaveable { mutableStateOf(false) }
+            val replayYear = rememberReplayYear(activeTab == TabHome || replayYearOpen)
+            val replayYearBadge = remember(replayYear) {
+                replayYear?.let { year ->
+                    ReplayYearBadge(
+                        year = year.year,
+                        artworkUrl = year.data.summary.songs.firstOrNull()?.song?.thumbnailUrl,
+                        contentDescription = context.getString(R.string.bitchord_android_replay_year_open, year.year.toString()),
+                        onOpen = { replayYearOpen = true },
+                    )
+                }
+            }
+            LaunchedEffect(replayYearOpen) {
+                if (replayYearOpen && playback.state is MusicPlaybackState.Playing) playback.onPlayPause()
+            }
             val replayOpen = specialRoute == AppRoute.Replay || replayStory != null || showReplayShare
             val (replay, setReplayPeriod) = rememberReplayState(active = replayOpen, pageOpen = replayOpen)
             BackHandler(enabled = replayStory != null && !showReplayShare) { replayStory = null }
@@ -495,6 +513,11 @@ internal fun BitChordApp(
                 if (showSignatureApiEditor) {
                     SignatureApiEditor(hazeState = hazeState, onDismiss = { showSignatureApiEditor = false })
                 }
+                ReplayYearHost(
+                    year = replayYear,
+                    open = replayYearOpen,
+                    onClose = { replayYearOpen = false },
+                )
                 replayStory?.let { start ->
                     replay.summary?.takeUnless { it.isEmpty }?.let { summary ->
                         ReplayStories(
@@ -707,6 +730,7 @@ private fun BitChordHome(
         title = "Music",
         signedIn = false,
         topPicks = topPicks,
+        replayYear = replayYearBadge,
         onTopPickClick = { pick, _ -> pick.browseId?.let { openDetail(BrowseType.ALBUM, it) } },
         onMoodClick = { _, _ -> },
         currentSong = null,
