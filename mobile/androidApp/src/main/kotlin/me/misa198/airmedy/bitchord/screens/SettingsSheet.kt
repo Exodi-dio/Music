@@ -40,6 +40,8 @@ import androidx.compose.material.icons.automirrored.rounded.Notes
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOff
@@ -88,6 +90,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -159,6 +162,7 @@ import me.misa198.airmedy.bitchord.data.LocalMediaRepository
 import me.misa198.airmedy.bitchord.data.NerdStats
 import me.misa198.airmedy.lastfm.LastFmStatus
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.bitchord.settings.NavigationTabs
 import me.misa198.airmedy.bitchord.settings.OutputPcmMode
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
 import me.misa198.airmedy.bitchord.playback.AudioOutputStatus
@@ -1394,6 +1398,63 @@ fun SettingsScreen(
                         trailing = { Chevron() },
                         onClick = onTranslationLanguage,
                     )
+                }
+            }
+        }
+
+        if (shows(SettingsCategory.NAVIGATION)) {
+            val tabIds by AppSettings.navigationTabIds.collectAsStateWithLifecycle()
+            SearchableSettingsGroup(
+                search,
+                header = stringResource(R.string.bitchord_android_navigation),
+                footer = stringResource(R.string.bitchord_android_navigation_subtitle),
+            ) {
+                NavigationTabs.known.forEach { id ->
+                    val title = stringResource(
+                        when (id) {
+                            NavigationTabs.HOME -> R.string.bitchord_android_home
+                            NavigationTabs.EXPLORE -> R.string.bitchord_android_explore
+                            NavigationTabs.RADIO -> R.string.bitchord_android_radio
+                            NavigationTabs.LIBRARY -> R.string.bitchord_android_library
+                            else -> R.string.bitchord_android_search
+                        },
+                    )
+                    val visible = id in tabIds
+                    val index = tabIds.indexOf(id)
+                    row(title, "navigation", "tabs", "reorder") {
+                        SettingsRow(
+                            icon = SfIcons.Apps,
+                            title = title,
+                            subtitle = stringResource(R.string.bitchord_android_show_in_navigation),
+                            trailing = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    IconButton(
+                                        onClick = { AppSettings.moveNavigationTab(id, -1) },
+                                        enabled = visible && index > 0,
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.KeyboardArrowUp,
+                                            contentDescription = stringResource(R.string.bitchord_android_move_up),
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = { AppSettings.moveNavigationTab(id, 1) },
+                                        enabled = visible && index >= 0 && index < tabIds.lastIndex,
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.KeyboardArrowDown,
+                                            contentDescription = stringResource(R.string.bitchord_android_move_down),
+                                        )
+                                    }
+                                    IosSwitch(
+                                        checked = visible,
+                                        onCheckedChange = { AppSettings.setNavigationTabVisible(id, it) },
+                                    )
+                                }
+                            },
+                            onClick = { AppSettings.setNavigationTabVisible(id, !visible) },
+                        )
+                    }
                 }
             }
         }
@@ -2900,6 +2961,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
     PLAYBACK(R.string.bitchord_android_playback),
     CONTENT_PREFERENCES(R.string.bitchord_android_content_preferences),
     APPEARANCE(R.string.bitchord_android_appearance),
+    NAVIGATION(R.string.bitchord_android_navigation),
     PERFORMANCE(R.string.bitchord_android_performance),
     LOCAL_MUSIC(R.string.bitchord_android_local_music),
     STORAGE(R.string.bitchord_android_storage),
@@ -2914,6 +2976,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
             PLAYBACK -> SfIcons.PlayCircle
             CONTENT_PREFERENCES -> SfIcons.Video
             APPEARANCE -> SfIcons.Appearance
+            NAVIGATION -> SfIcons.Apps
             PERFORMANCE -> SfIcons.Performance
             LOCAL_MUSIC -> SfIcons.LibraryMusic
             STORAGE -> SfIcons.Storage

@@ -130,6 +130,7 @@ object AppSettings {
     val smartVersionAlignment get() = store.smartVersionAlignment
     val highPerformanceMode get() = store.highPerformanceMode
     val performanceRefreshRate get() = store.performanceRefreshRate
+    val navigationTabIds get() = store.navigationTabIds
     val hideSongStatus get() = player().hideSongStatus
     val hideLyricsPreview get() = player().hideLyricsPreview
     val hideVolumeBar get() = player().hideVolumeBar
@@ -232,6 +233,12 @@ object AppSettings {
     fun setSmartVersionAlignment(value: Boolean) { store.smartVersionAlignment.value = value }
     fun setHighPerformanceMode(value: Boolean) { store.highPerformanceMode.value = value }
     fun setPerformanceRefreshRate(value: Int) { store.performanceRefreshRate.value = value }
+    fun setNavigationTabVisible(id: String, visible: Boolean) {
+        store.navigationTabIds.value = navigationTabVisibility(store.navigationTabIds.value, id, visible)
+    }
+    fun moveNavigationTab(id: String, delta: Int) {
+        store.navigationTabIds.value = moveNavigationTab(store.navigationTabIds.value, id, delta)
+    }
     fun setHideSongStatus(value: Boolean) { mutable(player().hideSongStatus).value = value }
     fun setHideLyricsPreview(value: Boolean) { mutable(player().hideLyricsPreview).value = value }
     fun setHideVolumeBar(value: Boolean) { mutable(player().hideVolumeBar).value = value }
@@ -346,6 +353,7 @@ object AppSettings {
         val smartVersionAlignment = persisted("smartVersionAlignment", true)
         val highPerformanceMode = persisted("highPerformanceMode", false)
         val performanceRefreshRate = persistedInt("performanceRefreshRate", 120)
+        val navigationTabIds = MutableStateFlow(NavigationTabs.default)
         val equalizerEnabled = persisted("equalizerEnabled", false)
         val equalizerMode = persistedEnum("equalizerMode", EqualizerMode.DYNAMIC)
         val equalizerToneX = persistedInt("equalizerToneX", 0)
@@ -356,6 +364,16 @@ object AppSettings {
         val equalizerPreset = MutableStateFlow(EqualizerPreset.FLAT)
 
         init {
+            scope.launch {
+                val key = stringPreferencesKey("navigationTabIds")
+                val saved = app.bitChordAppDataStore.data.first()[key]
+                if (saved != null) {
+                    navigationTabIds.value = validatedNavigationTabs(saved.split(',').filter(String::isNotBlank))
+                }
+                navigationTabIds.drop(1).collect { ids ->
+                    app.bitChordAppDataStore.edit { it[key] = ids.joinToString(",") }
+                }
+            }
             scope.launch {
                 val saved = app.bitChordAppDataStore.data.first()[stringPreferencesKey("equalizerBands")].orEmpty()
                 if (saved.isNotEmpty()) {

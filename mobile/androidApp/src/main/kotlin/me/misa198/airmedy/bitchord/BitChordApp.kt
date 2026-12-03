@@ -15,7 +15,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -103,11 +102,11 @@ import me.misa198.airmedy.update.AppUpdate
 import me.misa198.airmedy.bitchord.components.UpdateAvailableDialog
 import me.misa198.airmedy.update.AppUpdateDownloadState
 
-private const val TabHome = 0
-private const val TabExplore = 1
-private const val TabRadio = 2
-private const val TabLibrary = 3
-private const val TabSearch = 4
+private const val TabHome = "home"
+private const val TabExplore = "explore"
+private const val TabRadio = "radio"
+private const val TabLibrary = "library"
+private const val TabSearch = "search"
 
 private data class DetailRequest(val type: BrowseType, val id: String)
 private data class LocalShelf(val shelf: HomeShelf, val tracks: List<LibraryTrack>, val type: BrowseType)
@@ -142,7 +141,12 @@ internal fun BitChordApp(
             LocalLiquidGlassEnabled provides liquidGlass,
             LocalAppBackdrop provides appBackdrop,
         ) {
-            var selectedTab by rememberSaveable { mutableIntStateOf(TabHome) }
+            var selectedTab by rememberSaveable { mutableStateOf(TabHome) }
+            val navigationTabIds by AppSettings.navigationTabIds.collectAsStateWithLifecycle()
+            val activeTab = selectedTab.takeIf { it in navigationTabIds } ?: navigationTabIds.first()
+            LaunchedEffect(navigationTabIds) {
+                if (selectedTab !in navigationTabIds) selectedTab = navigationTabIds.first()
+            }
             var detailRequest by remember { mutableStateOf<DetailRequest?>(null) }
             var showAllShelf by remember { mutableStateOf<HomeShelf?>(null) }
             var settingsSection by remember { mutableStateOf<SettingsCategory?>(null) }
@@ -337,7 +341,7 @@ internal fun BitChordApp(
                         contentPadding = listPadding,
                     )
                     settingsOpen -> Unit
-                    else -> when (selectedTab) {
+                    else -> when (activeTab) {
                         TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
@@ -418,9 +422,9 @@ internal fun BitChordApp(
                     Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter)) {
                         if (liquidGlass) {
                             GlassNavBar(
-                                tabs = bitChordTabs(),
-                                selectedIndex = selectedTab,
-                                onTabSelected = { selectedTab = it },
+                                tabs = bitChordTabs(navigationTabIds),
+                                selectedIndex = navigationTabIds.indexOf(activeTab),
+                                onTabSelected = { selectedTab = navigationTabIds[it] },
                                 scrollConnection = rememberFloatingTabBarScrollConnection(),
                                 song = currentSong,
                                 isPlaying = playback.state is MusicPlaybackState.Playing,
@@ -444,9 +448,9 @@ internal fun BitChordApp(
                                 )
                             }
                             FloatingBottomBar(
-                                tabs = bitChordTabs(),
-                                selectedIndex = selectedTab,
-                                onTabSelected = { selectedTab = it },
+                                tabs = bitChordTabs(navigationTabIds),
+                                selectedIndex = navigationTabIds.indexOf(activeTab),
+                                onTabSelected = { selectedTab = navigationTabIds[it] },
                                 hazeState = hazeState,
                             )
                         }
@@ -630,13 +634,16 @@ internal fun resolveBitChordDarkTheme(
     }
 }
 
-private fun bitChordTabs() = listOf(
-    BottomTab("Home", BitChordIcons.Home),
-    BottomTab("Explore", BitChordIcons.TabExplore),
-    BottomTab("Radio", BitChordIcons.TabRadio),
-    BottomTab("Library", BitChordIcons.TabLibrary),
-    BottomTab("Search", BitChordIcons.TabSearch),
-)
+private fun bitChordTabs(ids: List<String>): List<BottomTab> = ids.mapNotNull { id ->
+    when (id) {
+        TabHome -> BottomTab("Home", BitChordIcons.Home)
+        TabExplore -> BottomTab("Explore", BitChordIcons.TabExplore)
+        TabRadio -> BottomTab("Radio", BitChordIcons.TabRadio)
+        TabLibrary -> BottomTab("Library", BitChordIcons.TabLibrary)
+        TabSearch -> BottomTab("Search", BitChordIcons.TabSearch)
+        else -> null
+    }
+}
 
 @Composable
 private fun BitChordHome(

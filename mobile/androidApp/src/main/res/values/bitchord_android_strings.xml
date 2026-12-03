@@ -1498,4 +1498,9 @@
     <string name="bitchord_android_replay_year_summary_minutes">Minutes listened</string>
     <string name="bitchord_android_replay_year_mute">Mute the story</string>
     <string name="bitchord_android_replay_year_unmute">Unmute the story</string>
+    <string name="bitchord_android_navigation">Navigation</string>
+    <string name="bitchord_android_navigation_subtitle">Choose which destinations appear and their order. At least one destination is always kept visible.</string>
+    <string name="bitchord_android_show_in_navigation">Show in navigation</string>
+    <string name="bitchord_android_move_up">Move up</string>
+    <string name="bitchord_android_move_down">Move down</string>
 </resources>
