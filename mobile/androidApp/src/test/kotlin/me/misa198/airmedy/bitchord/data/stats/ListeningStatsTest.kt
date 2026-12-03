@@ -77,6 +77,7 @@ class ListeningStatsTest {
         val year = buildReplaySummary(ReplayPeriod.THIS_YEAR, today, tracks, daily, emptyList(), adapter)
         val all = buildReplaySummary(ReplayPeriod.ALL_TIME, today, tracks, daily, emptyList(), adapter)
 
+        println("REPLAY_DEBUG month=${month.totalMs}, year=${year.totalMs}, all=${all.totalMs}, monthSongs=${month.songs.map { it.song.videoId to it.ms }}")
         assertEquals("month total was ${month.totalMs}", 210_000L, month.totalMs)
         assertEquals("year total was ${year.totalMs}", 1_209_000L, year.totalMs)
         assertEquals("all-time total was ${all.totalMs}", 1_259_000L, all.totalMs)

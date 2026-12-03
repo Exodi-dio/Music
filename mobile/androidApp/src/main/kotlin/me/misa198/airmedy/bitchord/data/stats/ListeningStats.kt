@@ -272,9 +272,10 @@ internal fun buildReplaySummary(
     val zone = ZoneId.systemDefault()
     val hours = LongArray(24)
     sessions.forEach { session ->
-        val date = Instant.ofEpochMilli(session.startedAt).atZone(zone).toLocalDate()
+        val zonedStart = Instant.ofEpochMilli(session.startedAt).atZone(zone)
+        val date = zonedStart.toLocalDate()
         if (session.trackId in localTrackIds && (range == null || (date >= range.first && date <= range.second))) {
-            hours[date.atStartOfDay(zone).hour] += session.listenedSeconds * 1_000L
+            hours[zonedStart.hour] += session.listenedSeconds * 1_000L
         }
     }
     val dayTotals = filtered.filter { it.trackId in localTrackIds }
