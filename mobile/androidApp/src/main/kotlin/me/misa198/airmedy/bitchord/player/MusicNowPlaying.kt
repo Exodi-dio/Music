@@ -49,7 +49,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import me.misa198.airmedy.PlaybackModel
 import me.misa198.airmedy.bitchord.LyricsProviderState
-import me.misa198.airmedy.bitchord.lyrics.LyricsSource
+import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
+import me.misa198.airmedy.bitchord.lyrics.lyricsProviderIdFromSource
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
 import me.misa198.airmedy.bitchord.components.IosMenuPopover
 import me.misa198.airmedy.bitchord.components.SongActionsMenu
@@ -60,6 +61,7 @@ import me.misa198.airmedy.bitchord.model.QueueTier
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.playback.PlaybackPosition
 import me.misa198.airmedy.bitchord.utils.guardSheetFromContentTouches
+import me.misa198.airmedy.lyrics.LyricsSearchResult
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.player.RepeatMode
 import me.misa198.airmedy.sync.LibraryTrack
@@ -71,6 +73,7 @@ import me.misa198.airmedy.ui.screens.isFavorite
 internal fun MusicNowPlaying(
     visible: Boolean,
     playback: PlaybackModel,
+    lyricsProviders: List<LyricsProviderOption>,
     onDismiss: () -> Unit,
     onOpenAlbum: (String) -> Unit,
     onOpenArtist: (String?, String) -> Unit,
@@ -138,7 +141,7 @@ internal fun MusicNowPlaying(
     var mounted by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     var lyricsProviderStates by remember(item.trackId) {
-        mutableStateOf<Map<LyricsSource, LyricsProviderState>>(emptyMap())
+        mutableStateOf<Map<String, LyricsProviderState>>(emptyMap())
     }
     val dock = remember { PlayerDock() }
     val motion = remember {
@@ -301,23 +304,25 @@ internal fun MusicNowPlaying(
                     onListenTogether = onListenTogether,
                     lyrics = lyrics,
                     lyricsSource = bitChordLyricsSource(playback.lyrics?.source.orEmpty()),
+                    lyricsProviders = lyricsProviders,
+                    currentLyricsProviderId = lyricsProviderIdFromSource(playback.lyrics?.source.orEmpty()),
                     lyricsProviderStates = lyricsProviderStates,
-                    onSelectLyricsProvider = { source ->
+                    onSelectLyricsProvider = { provider ->
                         scope.launch {
-                            lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.FETCHING)
+                            lyricsProviderStates = lyricsProviderStates + (provider.key to LyricsProviderState.FETCHING)
                             try {
                                 val results = playback.onSearchLyrics(track, track.title, track.artists)
-                                val match = results.firstOrNull { bitChordLyricsSource(it.provider) == source }
+                                val match = providerLyricResult(results, provider)
                                 if (match == null) {
-                                    lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.NOT_FOUND)
+                                    lyricsProviderStates = lyricsProviderStates + (provider.key to LyricsProviderState.NOT_FOUND)
                                 } else {
                                     playback.onLyricsSelected(track.id, match)
-                                    lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.FOUND)
+                                    lyricsProviderStates = lyricsProviderStates + (provider.key to LyricsProviderState.FOUND)
                                 }
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
-                                lyricsProviderStates = lyricsProviderStates + (source to LyricsProviderState.NOT_FOUND)
+                                lyricsProviderStates = lyricsProviderStates + (provider.key to LyricsProviderState.NOT_FOUND)
                             }
                         }
                     },
@@ -389,6 +394,11 @@ internal fun MusicNowPlaying(
         }
     }
 }
+
+internal fun providerLyricResult(
+    results: List<LyricsSearchResult>,
+    provider: LyricsProviderOption,
+): LyricsSearchResult? = results.firstOrNull { it.providerId == provider.pluginId }
 
 private object MusicPlayerSheetShape : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =

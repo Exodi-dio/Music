@@ -1,5 +1,49 @@
 package me.misa198.airmedy.bitchord.lyrics
 
+/** A built-in or user-installed provider selectable in BitChord's original sheet. */
+data class LyricsProviderOption(
+    val source: LyricsSource?,
+    val pluginId: String,
+    val label: String,
+) {
+    val key: String get() = pluginId
+}
+
+fun defaultLyricsProviderOptions(): List<LyricsProviderOption> = LyricsSource.offered.map { source ->
+    LyricsProviderOption(
+        source = source,
+        pluginId = when (source) {
+            LyricsSource.LRC_RED -> "lrc-red"
+            LyricsSource.LRCLIB -> "lrclib"
+            else -> source.name.lowercase().replace('_', '-')
+        },
+        label = source.label,
+    )
+}
+
+fun installedLyricsProviderOptions(
+    providers: List<me.misa198.airmedy.lyrics.LyricsProviderPreference>,
+    providerNames: Map<String, String>,
+): List<LyricsProviderOption> {
+    val builtIns = defaultLyricsProviderOptions().associateBy { it.pluginId }
+    return providers.filter { it.enabled }.map { provider ->
+        builtIns[provider.id]?.copy(label = providerNames[provider.id] ?: builtIns.getValue(provider.id).label)
+            ?: LyricsProviderOption(
+                source = null,
+                pluginId = provider.id,
+                label = providerNames[provider.id] ?: provider.id,
+            )
+    }
+}
+
+fun lyricsProviderIdFromSource(source: String): String? = when {
+    source.isBlank() -> null
+    source.endsWith("-ttml") -> source.removeSuffix("-ttml")
+    source.endsWith("-synced") -> source.removeSuffix("-synced")
+    source.endsWith("-plain") -> source.removeSuffix("-plain")
+    else -> source
+}
+
 /**
  * The databases [LyricsRepository] can ask, in the order it asks them.
  *

@@ -16,6 +16,29 @@ class LastFmScrobbleTrackerTest {
     }
 
     @Test
+    fun honorsConfiguredDurationPercentageAndMaximumDelay() {
+        val tracker = LastFmScrobbleTracker().apply { start("custom") }
+        val policy = LastFmScrobblePolicy(
+            minimumDurationMs = 60_000L,
+            delayFraction = 0.75f,
+            maximumDelayMs = 180_000L,
+        )
+
+        assertTrue(tracker.update("custom", 30_000, 59_999, true, policy).none { it == LastFmPlaybackEvent.Scrobble })
+        assertTrue(tracker.update("custom", 149_999, 200_000, true, policy).none { it == LastFmPlaybackEvent.Scrobble })
+        assertEquals(
+            listOf(LastFmPlaybackEvent.Scrobble),
+            tracker.update("custom", 180_000, 200_000, true, policy).filter { it == LastFmPlaybackEvent.Scrobble },
+        )
+
+        tracker.start("percentage")
+        assertEquals(
+            listOf(LastFmPlaybackEvent.Scrobble),
+            tracker.update("percentage", 150_000, 200_000, true, policy).filter { it == LastFmPlaybackEvent.Scrobble },
+        )
+    }
+
+    @Test
     fun requiresPlayingAndThirtySecondDurationAndUsesFourMinuteCap() {
         val tracker = LastFmScrobbleTracker().apply { start("long") }
 

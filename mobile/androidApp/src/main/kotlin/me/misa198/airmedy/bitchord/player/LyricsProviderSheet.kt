@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import me.misa198.airmedy.bitchord.lyrics.LyricsSource
+import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
 import me.misa198.airmedy.bitchord.LyricsProviderState
 import me.misa198.airmedy.bitchord.haptics.Haptic
 import me.misa198.airmedy.bitchord.haptics.rememberHaptics
@@ -55,17 +55,16 @@ import dev.chrisbanes.haze.HazeState
 @Composable
 internal fun LyricsProviderSheet(
     hazeState: HazeState,
-    currentSource: LyricsSource?,
-    states: Map<LyricsSource, LyricsProviderState>,
-    onSelect: (LyricsSource) -> Unit,
+    providers: List<LyricsProviderOption>,
+    currentProviderId: String?,
+    states: Map<String, LyricsProviderState>,
+    onSelect: (LyricsProviderOption) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val savedOrder by PlayerSettings.lyricsSourceOrder.collectAsStateWithLifecycle()
-    val sources = remember(savedOrder) { LyricsSource.ordered(savedOrder) }
-    var requestedSource by remember { mutableStateOf<LyricsSource?>(null) }
-    LaunchedEffect(currentSource, requestedSource) {
-        if (requestedSource != null && currentSource == requestedSource) onDismiss()
+    var requestedProvider by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(currentProviderId, requestedProvider) {
+        if (requestedProvider != null && currentProviderId == requestedProvider) onDismiss()
     }
 
     PlayerDrawer(
@@ -78,15 +77,15 @@ internal fun LyricsProviderSheet(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            sources.forEach { source ->
+            providers.forEach { provider ->
                 LyricsProviderRow(
-                    source = source,
-                    state = states[source] ?: LyricsProviderState.NOT_FETCHED,
-                    current = source == currentSource,
+                    provider = provider,
+                    state = states[provider.key] ?: LyricsProviderState.NOT_FETCHED,
+                    current = provider.pluginId == currentProviderId,
                     onClick = {
-                        val wasFound = states[source] == LyricsProviderState.FOUND
-                        requestedSource = source
-                        onSelect(source)
+                        val wasFound = states[provider.key] == LyricsProviderState.FOUND
+                        requestedProvider = provider.pluginId
+                        onSelect(provider)
                         if (wasFound) onDismiss()
                     },
                 )
@@ -97,7 +96,7 @@ internal fun LyricsProviderSheet(
 
 @Composable
 private fun LyricsProviderRow(
-    source: LyricsSource,
+    provider: LyricsProviderOption,
     state: LyricsProviderState,
     current: Boolean,
     onClick: () -> Unit,
@@ -166,7 +165,7 @@ private fun LyricsProviderRow(
         Spacer(Modifier.width(13.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                text = source.label,
+                text = provider.label,
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
                 ),

@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,6 +42,8 @@ import me.misa198.airmedy.bitchord.components.backdrop.backdrops.rememberLayerBa
 import me.misa198.airmedy.bitchord.components.floatingtabbar.rememberFloatingTabBarScrollConnection
 import me.misa198.airmedy.bitchord.data.MusicSearchHistory
 import me.misa198.airmedy.bitchord.icons.BitChordIcons
+import me.misa198.airmedy.bitchord.lyrics.defaultLyricsProviderOptions
+import me.misa198.airmedy.bitchord.lyrics.installedLyricsProviderOptions
 import me.misa198.airmedy.bitchord.model.BrowseItem
 import me.misa198.airmedy.bitchord.navigation.AppRoute
 import me.misa198.airmedy.bitchord.model.BrowseType
@@ -76,7 +79,6 @@ import me.misa198.airmedy.bitchord.screens.SettingsChoiceKind
 import me.misa198.airmedy.bitchord.screens.SettingsScreen
 import me.misa198.airmedy.bitchord.screens.SignatureApiEditor
 import me.misa198.airmedy.bitchord.screens.SpotifyCanvasAuthScreen
-import me.misa198.airmedy.bitchord.theme.AppFont
 import me.misa198.airmedy.bitchord.theme.BitChordTheme
 import me.misa198.airmedy.bitchord.theme.LocalBitChordReduceAnimation
 import me.misa198.airmedy.player.PlaybackState as MusicPlaybackState
@@ -111,12 +113,10 @@ internal fun BitChordApp(
     onAppUpdateDownload: () -> Unit,
     onAppUpdateInstall: () -> Unit,
 ) {
-    val dark = when (uiState.themeMode) {
-        ThemeMode.System -> isSystemInDarkTheme()
-        ThemeMode.Light -> false
-        ThemeMode.Dark, ThemeMode.Oled -> true
-    }
-    BitChordTheme(darkTheme = dark, font = AppFont.DEFAULT) {
+    val selectedTheme by AppSettings.themeMode.collectAsStateWithLifecycle()
+    val selectedFont by AppSettings.appFont.collectAsStateWithLifecycle()
+    val dark = resolveBitChordDarkTheme(selectedTheme, uiState.themeMode, isSystemInDarkTheme())
+    BitChordTheme(darkTheme = dark, font = selectedFont) {
         val context = androidx.compose.ui.platform.LocalContext.current
         val songAdapter = remember(context) { MusicSongAdapter(context.filesDir) }
         val detailAdapter = remember(songAdapter) { MusicDetailAdapter(songAdapter) }
@@ -141,6 +141,15 @@ internal fun BitChordApp(
             var showAppLanguage by remember { mutableStateOf(false) }
             var showSignatureApiEditor by remember { mutableStateOf(false) }
             var showSpotifyCanvasAuth by remember { mutableStateOf(false) }
+            LaunchedEffect(destinations.settings.lastFmStatus) {
+                AppSettings.syncLastFmStatus(destinations.settings.lastFmStatus)
+            }
+            val pluginSettings = destinations.settings.lyricsPluginSettings
+            val lyricsProviders = remember(pluginSettings.preferences, pluginSettings.providerNames) {
+                pluginSettings.preferences?.let {
+                    installedLyricsProviderOptions(it.providers, pluginSettings.providerNames)
+                } ?: defaultLyricsProviderOptions()
+            }
             val currentSong = playback.currentBitChordSong(songAdapter)
             val currentTrack = playback.currentLibraryTrack()
             val openDetail: (BrowseType, String) -> Unit = { type, id ->
@@ -180,6 +189,18 @@ internal fun BitChordApp(
                         )
                         AppRoute.EqualizerPresets -> me.misa198.airmedy.bitchord.screens.EqualizerPresetPage(
                             onChosen = { specialRoute = AppRoute.Equalizer },
+                            contentPadding = listPadding,
+                        )
+                        AppRoute.AccountScrobbling -> me.misa198.airmedy.bitchord.screens.AccountAndScrobblingScreen(
+                            status = destinations.settings.lastFmStatus,
+                            onConnect = {
+                                AppSettings.setLastfmEnabled(true)
+                                destinations.settings.onLastFmConnect()
+                            },
+                            onDisconnect = {
+                                destinations.settings.onLastFmDisconnect()
+                                AppSettings.clearLastFmConnection()
+                            },
                             contentPadding = listPadding,
                         )
                         else -> Unit
@@ -230,6 +251,7 @@ internal fun BitChordApp(
                         windowWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp,
                         signedIn = false,
                         account = null,
+                        lastFmStatus = destinations.settings.lastFmStatus,
                         onSignIn = {},
                         onSignOut = {},
                         onAccountScrobbling = { specialRoute = AppRoute.AccountScrobbling },
@@ -367,6 +389,7 @@ internal fun BitChordApp(
                 MusicNowPlaying(
                     visible = showNowPlaying,
                     playback = playback,
+                    lyricsProviders = lyricsProviders,
                     onDismiss = {
                         showNowPlaying = false
                         onFullScreenPlayerVisibilityChanged(false)
@@ -406,6 +429,20 @@ internal fun BitChordApp(
                 }
             }
         }
+    }
+}
+
+internal fun resolveBitChordDarkTheme(
+    selected: me.misa198.airmedy.bitchord.settings.ThemeMode,
+    musicTheme: ThemeMode,
+    systemDark: Boolean,
+): Boolean = when (selected) {
+    me.misa198.airmedy.bitchord.settings.ThemeMode.LIGHT -> false
+    me.misa198.airmedy.bitchord.settings.ThemeMode.DARK -> true
+    me.misa198.airmedy.bitchord.settings.ThemeMode.SYSTEM -> when (musicTheme) {
+        ThemeMode.System -> systemDark
+        ThemeMode.Light -> false
+        ThemeMode.Dark, ThemeMode.Oled -> true
     }
 }
 

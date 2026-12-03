@@ -16,6 +16,7 @@ internal data class LyricsSearchResult(
     val artistName: String,
     val duration: Int,
     val lyric: Lyric,
+    val providerId: String = provider,
 )
 
 internal class AndroidLyricsService(
@@ -48,6 +49,7 @@ internal class AndroidLyricsService(
                 candidate.artist,
                 candidate.durationSeconds,
                 candidate.toLyric(),
+                providerId = candidate.provider,
             )
         }
     }

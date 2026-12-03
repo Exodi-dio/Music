@@ -167,6 +167,7 @@ import me.misa198.airmedy.bitchord.canvas.CanvasArtwork
 import me.misa198.airmedy.bitchord.canvas.CanvasSource
 import me.misa198.airmedy.bitchord.lyrics.LyricLine
 import me.misa198.airmedy.bitchord.lyrics.LyricsSource
+import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
 import me.misa198.airmedy.bitchord.settings.LastPlayerScreen
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.bitchord.model.LikeStatus
@@ -949,8 +950,10 @@ fun NowPlayingScreen(
     onListenTogether: () -> Unit,
     lyrics: List<LyricLine>?,
     lyricsSource: LyricsSource?,
-    lyricsProviderStates: Map<LyricsSource, LyricsProviderState>,
-    onSelectLyricsProvider: (LyricsSource) -> Unit,
+    lyricsProviders: List<LyricsProviderOption>,
+    currentLyricsProviderId: String?,
+    lyricsProviderStates: Map<String, LyricsProviderState>,
+    onSelectLyricsProvider: (LyricsProviderOption) -> Unit,
     lyricsUnavailable: Boolean,
     lyricsOffsetOpen: Boolean,
     onDismissLyricsOffset: () -> Unit,
@@ -1947,7 +1950,8 @@ fun NowPlayingScreen(
         if (showLyricsProviders) {
             LyricsProviderSheet(
                 hazeState = playerHaze,
-                currentSource = lyricsSource,
+                providers = lyricsProviders,
+                currentProviderId = currentLyricsProviderId,
                 states = lyricsProviderStates,
                 onSelect = onSelectLyricsProvider,
                 onDismiss = { showLyricsProviders = false },

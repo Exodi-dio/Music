@@ -58,6 +58,7 @@ import me.misa198.airmedy.ui.navigation.FloatingNavigationContentGap
 import me.misa198.airmedy.ui.navigation.FloatingNavigationHeight
 import me.misa198.airmedy.ui.navigation.PlayerFoldingFeature
 import me.misa198.airmedy.bitchord.player.MusicNowPlaying
+import me.misa198.airmedy.bitchord.lyrics.defaultLyricsProviderOptions
 import me.misa198.airmedy.ui.navigation.MiniPlayerHeight
 import me.misa198.airmedy.ui.navigation.MiniPlayerNavigationGap
 import me.misa198.airmedy.ui.navigation.NavigationChrome
@@ -632,6 +633,7 @@ internal fun App(
             MusicNowPlaying(
                 visible = isFullScreenPlayerVisible,
                 playback = playback,
+                lyricsProviders = defaultLyricsProviderOptions(),
                 onDismiss = {
                     setFullScreenPlayerVisible(false)
                     isFullScreenPlayerOpeningFromSwipe = false

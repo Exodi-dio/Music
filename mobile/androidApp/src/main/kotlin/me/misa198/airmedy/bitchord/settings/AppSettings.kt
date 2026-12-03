@@ -23,6 +23,9 @@ import me.misa198.airmedy.bitchord.theme.AppFont
 import me.misa198.airmedy.player.NormalizationPreferences
 import me.misa198.airmedy.player.PlaybackPreferences
 import me.misa198.airmedy.player.EqualizerPreferences
+import me.misa198.airmedy.lastfm.LastFmOptions
+import me.misa198.airmedy.lastfm.LastFmScrobblePolicy
+import me.misa198.airmedy.lastfm.LastFmStatus
 import me.misa198.airmedy.bitchord.playback.EqualizerPreset
 import me.misa198.airmedy.bitchord.playback.EqLayout
 import me.misa198.airmedy.bitchord.playback.toneCurve
@@ -98,6 +101,7 @@ object AppSettings {
     val lastfmEnabled get() = store.lastfmEnabled
     val lastfmScrobbleEnabled get() = store.lastfmScrobbleEnabled
     val lastfmNowPlaying get() = store.lastfmNowPlaying
+    val lastfmPrimaryArtistOnly get() = store.lastfmPrimaryArtistOnly
     val lastfmUsername get() = store.lastfmUsername
     val lastfmSessionKey get() = store.lastfmSessionKey
     val lastfmApiKey get() = store.lastfmApiKey
@@ -176,6 +180,7 @@ object AppSettings {
     fun setLastfmEnabled(value: Boolean) { store.lastfmEnabled.value = value }
     fun setLastfmScrobbleEnabled(value: Boolean) { store.lastfmScrobbleEnabled.value = value }
     fun setLastfmNowPlaying(value: Boolean) { store.lastfmNowPlaying.value = value }
+    fun setLastfmPrimaryArtistOnly(value: Boolean) { store.lastfmPrimaryArtistOnly.value = value }
     fun setLastfmUsername(value: String) { store.lastfmUsername.value = value }
     fun setLastfmSessionKey(value: String) { store.lastfmSessionKey.value = value }
     fun setLastfmApiKey(value: String) { store.lastfmApiKey.value = value }
@@ -185,6 +190,29 @@ object AppSettings {
     fun setScrobbleMinDuration(value: Int) { store.scrobbleMinDuration.value = value }
     fun setScrobbleDelayPercent(value: Float) { store.scrobbleDelayPercent.value = value }
     fun setScrobbleDelaySeconds(value: Int) { store.scrobbleDelaySeconds.value = value }
+    fun lastFmOptions() = LastFmOptions(
+        enabled = store.lastfmSessionKey.value.isNotBlank() && store.lastfmEnabled.value,
+        scrobbleEnabled = store.lastfmScrobbleEnabled.value,
+        nowPlayingEnabled = store.lastfmNowPlaying.value,
+        primaryArtistOnly = store.lastfmPrimaryArtistOnly.value,
+        policy = LastFmScrobblePolicy(
+            minimumDurationMs = store.scrobbleMinDuration.value.coerceAtLeast(0) * 1_000L,
+            delayFraction = store.scrobbleDelayPercent.value.coerceIn(0f, 1f),
+            maximumDelayMs = store.scrobbleDelaySeconds.value.coerceAtLeast(0) * 1_000L,
+        ),
+    )
+    fun syncLastFmStatus(status: LastFmStatus) {
+        store.lastfmUsername.value = status.username
+        store.lastfmSessionKey.value = if (status.connected) "android-keystore-session" else ""
+        if (!status.connected && !status.working) store.lastfmEnabled.value = false
+    }
+    fun clearLastFmConnection() {
+        store.lastfmSessionKey.value = ""
+        store.lastfmUsername.value = ""
+        store.lastfmEnabled.value = false
+        store.lastfmScrobbleEnabled.value = false
+        store.lastfmNowPlaying.value = false
+    }
     fun setWifiOnlyDownloads(value: Boolean) { store.wifiOnlyDownloads.value = value }
     fun setExportDownloads(value: Boolean) { store.exportDownloads.value = value }
     fun setSyncDownloadedPlaylists(value: Boolean) { store.syncDownloadedPlaylists.value = value }
@@ -286,9 +314,10 @@ object AppSettings {
         val loudnessNormalization = persisted("loudnessNormalization", true)
         val loudnessOffOnSpeaker = persisted("loudnessOffOnSpeaker", true)
         val audioCacheLimitBytes = persistedLong("audioCacheLimitBytes", DEFAULT_CACHE_LIMIT_BYTES)
-        val lastfmEnabled = persisted("lastfmEnabled", false)
-        val lastfmScrobbleEnabled = persisted("lastfmScrobbleEnabled", false)
-        val lastfmNowPlaying = persisted("lastfmNowPlaying", false)
+        val lastfmEnabled = persisted("lastfmEnabled", true)
+        val lastfmScrobbleEnabled = persisted("lastfmScrobbleEnabled", true)
+        val lastfmNowPlaying = persisted("lastfmNowPlaying", true)
+        val lastfmPrimaryArtistOnly = persisted("lastfmPrimaryArtistOnly", false)
         val lastfmUsername = persistedString("lastfmUsername", "")
         val lastfmSessionKey = persistedString("lastfmSessionKey", "")
         val lastfmApiKey = persistedString("lastfmApiKey", BuildConfig.LASTFM_API_KEY)

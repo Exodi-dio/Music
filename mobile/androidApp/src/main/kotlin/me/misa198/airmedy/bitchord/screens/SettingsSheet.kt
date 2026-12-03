@@ -157,7 +157,7 @@ import me.misa198.airmedy.bitchord.performance.supportedPerformanceRefreshRates
 import me.misa198.airmedy.bitchord.model.Account
 import me.misa198.airmedy.bitchord.data.LocalMediaRepository
 import me.misa198.airmedy.bitchord.data.NerdStats
-import me.misa198.airmedy.bitchord.data.scrobbling.LastFM
+import me.misa198.airmedy.lastfm.LastFmStatus
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.bitchord.settings.OutputPcmMode
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
@@ -193,6 +193,7 @@ fun SettingsScreen(
     windowWidth: Dp,
     signedIn: Boolean,
     account: Account?,
+    lastFmStatus: LastFmStatus = LastFmStatus(),
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onAccountScrobbling: () -> Unit,
@@ -411,8 +412,6 @@ fun SettingsScreen(
         }
     }
     var showListenBrainzTokenDialog by remember { mutableStateOf(false) }
-    var showLastfmLoginDialog by remember { mutableStateOf(false) }
-    val scrobbleScope = rememberCoroutineScope()
 
     val version = remember(context) {
         runCatching {
@@ -463,6 +462,22 @@ fun SettingsScreen(
                 placeholder = stringResource(R.string.bitchord_android_settings_search_hint),
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp),
             )
+
+            SearchableSettingsGroup(search) {
+                val accountTitle = stringResource(R.string.bitchord_android_account_integrations)
+                row(accountTitle, "scrobbling", "last.fm") {
+                    SettingsRow(
+                        icon = SfIcons.Person,
+                        title = accountTitle,
+                        subtitle = when {
+                            lastFmStatus.working -> stringResource(R.string.lastfm_connecting)
+                            lastFmStatus.connected -> stringResource(R.string.bitchord_android_signed_in_as, lastFmStatus.username)
+                            else -> "Last.fm"
+                        },
+                        onClick = onAccountScrobbling,
+                    )
+                }
+            }
 
             SearchableSettingsGroup(search, header = stringResource(R.string.bitchord_android_audio_quality)) {
                 val onWifiTitle = stringResource(R.string.bitchord_android_on_wifi)
@@ -2050,83 +2065,6 @@ fun SettingsScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showListenBrainzTokenDialog = false }) {
-                    Text(stringResource(R.string.bitchord_android_cancel))
-                }
-            },
-        )
-    }
-
-    if (showLastfmLoginDialog) {
-        var usernameInput by remember { mutableStateOf("") }
-        var passwordInput by remember { mutableStateOf("") }
-        var lastfmError by remember { mutableStateOf<String?>(null) }
-        var lastfmLoading by remember { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { if (!lastfmLoading) showLastfmLoginDialog = false },
-            title = { Text(stringResource(R.string.bitchord_android_lastfm_login)) },
-            text = {
-                Column {
-                    if (lastfmError != null) {
-                        Text(
-                            text = lastfmError!!,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(bottom = 8.dp),
-                        )
-                    }
-                    OutlinedTextField(
-                        value = usernameInput,
-                        onValueChange = { usernameInput = it },
-                        label = { Text(stringResource(R.string.bitchord_android_username)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = passwordInput,
-                        onValueChange = { passwordInput = it },
-                        label = { Text(stringResource(R.string.bitchord_android_password)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        lastfmLoading = true
-                        lastfmError = null
-                        scrobbleScope.launch {
-                            try {
-                                // Use the credentials supplied for this build.
-                                LastFM.initialize(
-                                    apiKey = AppSettings.lastfmApiKey.value,
-                                    secret = AppSettings.lastfmSecret.value,
-                                )
-                                LastFM.getMobileSession(usernameInput.trim(), passwordInput)
-                                    .onSuccess { auth ->
-                                        AppSettings.setLastfmSessionKey(auth.session.key)
-                                        AppSettings.setLastfmUsername(auth.session.name)
-                                        AppSettings.setLastfmEnabled(true)
-                                        showLastfmLoginDialog = false
-                                    }
-                                    .onFailure { e ->
-                                        lastfmError = e.message ?: context.getString(R.string.bitchord_android_login_failed)
-                                    }
-                            } catch (e: Exception) {
-                                lastfmError = e.message ?: context.getString(R.string.bitchord_android_login_failed)
-                            } finally {
-                                lastfmLoading = false
-                            }
-                        }
-                    },
-                    enabled = !lastfmLoading && usernameInput.isNotBlank() && passwordInput.isNotBlank(),
-                ) {
-                    Text(stringResource(if (lastfmLoading) R.string.bitchord_android_signing_in else R.string.bitchord_android_sign_in))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showLastfmLoginDialog = false }, enabled = !lastfmLoading) {
                     Text(stringResource(R.string.bitchord_android_cancel))
                 }
             },

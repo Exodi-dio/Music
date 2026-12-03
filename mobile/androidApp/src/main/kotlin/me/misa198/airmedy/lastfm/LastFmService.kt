@@ -36,6 +36,7 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.misa198.airmedy.BuildConfig
+import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.lastfm.LastFmPlaybackEvent.NowPlaying
 import me.misa198.airmedy.lastfm.LastFmPlaybackEvent.Scrobble
 import me.misa198.airmedy.sync.AndroidLibrarySyncStore
@@ -68,6 +69,22 @@ data class LastFmTrack(
     val trackNumber: Int = 0,
 )
 
+data class LastFmOptions(
+    val enabled: Boolean = true,
+    val scrobbleEnabled: Boolean = true,
+    val nowPlayingEnabled: Boolean = true,
+    val primaryArtistOnly: Boolean = false,
+    val policy: LastFmScrobblePolicy = LastFmScrobblePolicy(),
+) {
+    fun permits(event: LastFmPlaybackEvent): Boolean = enabled && when (event) {
+        NowPlaying -> nowPlayingEnabled
+        Scrobble -> scrobbleEnabled
+    }
+}
+
+internal fun LastFmTrack.withPrimaryArtistOnly(enabled: Boolean): LastFmTrack =
+    if (enabled) copy(artist = artist.substringBefore(';').substringBefore(',').trim()) else this
+
 internal object AndroidLastFmRuntime {
     private var service: LastFmService? = null
 
@@ -77,6 +94,7 @@ internal object AndroidLastFmRuntime {
                 context.applicationContext,
                 BuildConfig.LASTFM_API_KEY,
                 BuildConfig.LASTFM_API_SECRET,
+                options = { AppSettings.lastFmOptions() },
             ) { trackId -> library.lastFmTrack(trackId) }.also { service = it }
         }
 
@@ -86,6 +104,7 @@ class LastFmService internal constructor(
     private val context: Context,
     private val apiKey: String,
     private val apiSecret: String,
+    private val options: () -> LastFmOptions = { LastFmOptions() },
     private val resolveTrack: suspend (String) -> LastFmTrack?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -162,12 +181,16 @@ class LastFmService internal constructor(
 
     fun reportPlayback(track: LastFmTrack, positionMs: Long, durationMs: Long) {
         if (sessionKey.isBlank()) return
+        val options = options()
+        if (!options.enabled) return
+        val submittedTrack = track.withPrimaryArtistOnly(options.primaryArtistOnly)
         val startedAt = playbackStartedAtSeconds
-        tracker.update(track.id, positionMs, durationMs, playing = true).forEach { event ->
+        tracker.update(track.id, positionMs, durationMs, playing = true, policy = options.policy).forEach { event ->
+            if (!options.permits(event)) return@forEach
             scope.launch {
                 when (event) {
-                    NowPlaying -> submit("track.updateNowPlaying", track, durationMs)
-                    Scrobble -> submit("track.scrobble", track, durationMs, startedAt)
+                    NowPlaying -> submit("track.updateNowPlaying", submittedTrack, durationMs)
+                    Scrobble -> submit("track.scrobble", submittedTrack, durationMs, startedAt)
                 }
             }
         }

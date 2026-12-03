@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.misa198.airmedy.bitchord.lyrics.LyricLine
 import me.misa198.airmedy.bitchord.lyrics.LyricsSource
+import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.playback.PlaybackPosition
 import me.misa198.airmedy.bitchord.LyricsProviderState
@@ -42,8 +43,10 @@ fun LyricsSidePanel(
     position: PlaybackPosition,
     lyrics: List<LyricLine>?,
     lyricsSource: LyricsSource?,
-    lyricsProviderStates: Map<LyricsSource, LyricsProviderState>,
-    onSelectLyricsProvider: (LyricsSource) -> Unit,
+    lyricsProviders: List<LyricsProviderOption>,
+    currentLyricsProviderId: String?,
+    lyricsProviderStates: Map<String, LyricsProviderState>,
+    onSelectLyricsProvider: (LyricsProviderOption) -> Unit,
     lyricsUnavailable: Boolean,
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -127,7 +130,8 @@ fun LyricsSidePanel(
         if (showLyricsProviders) {
             LyricsProviderSheet(
                 hazeState = haze,
-                currentSource = lyricsSource,
+                providers = lyricsProviders,
+                currentProviderId = currentLyricsProviderId,
                 states = lyricsProviderStates,
                 onSelect = onSelectLyricsProvider,
                 onDismiss = { showLyricsProviders = false },
