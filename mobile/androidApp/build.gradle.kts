@@ -83,6 +83,10 @@ val lyricsPluginAssets = tasks.register<Sync>("lyricsPluginAssets") {
 tasks.named("preBuild") { dependsOn(subsetMaterialSymbolsFont, lyricsPluginAssets) }
 
 tasks.withType<Test>().configureEach {
+    testLogging {
+        showStandardStreams = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     systemProperty("airmedy.lyrics.bundle", rootProject.file("../Airmedy/Resources/LyricsPlugins.bundle").absolutePath)
     providers.gradleProperty("lyricsHostLibrary").orNull?.let {
         systemProperty("airmedy.lyrics.hostLibrary", rootProject.file(it).absolutePath)
