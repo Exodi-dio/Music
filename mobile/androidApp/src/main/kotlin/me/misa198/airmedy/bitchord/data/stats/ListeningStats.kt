@@ -268,15 +268,17 @@ internal fun buildReplaySummary(
         RankedEntry(name, null, genreArt[name], null, values[0], values[1].toInt())
     }.sortedWith(compareByDescending<RankedEntry> { it.ms }.thenByDescending { it.plays })
 
+    val localTrackIds = totals.mapTo(HashSet()) { it.track.id }
     val zone = ZoneId.systemDefault()
     val hours = LongArray(24)
     sessions.forEach { session ->
         val date = Instant.ofEpochMilli(session.startedAt).atZone(zone).toLocalDate()
-        if (range == null || (date >= range.first && date <= range.second)) {
+        if (session.trackId in localTrackIds && (range == null || (date >= range.first && date <= range.second))) {
             hours[date.atStartOfDay(zone).hour] += session.listenedSeconds * 1_000L
         }
     }
-    val dayTotals = filtered.groupBy { it.localDate }.mapValues { (_, rows) -> rows.sumOf { it.listenedSeconds * 1_000L } }
+    val dayTotals = filtered.filter { it.trackId in localTrackIds }
+        .groupBy { it.localDate }.mapValues { (_, rows) -> rows.sumOf { it.listenedSeconds * 1_000L } }
     val busiest = dayTotals.maxByOrNull { it.value }
     val earliest = daily.mapNotNull { runCatching { LocalDate.parse(it.localDate.take(7) + "-01") }.getOrNull() }
         .minOrNull()?.toString()?.take(7)
