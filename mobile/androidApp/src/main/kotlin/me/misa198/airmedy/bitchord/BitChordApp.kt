@@ -32,6 +32,7 @@ import me.misa198.airmedy.bitchord.adapter.MusicDetailAdapter
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
 import me.misa198.airmedy.bitchord.components.AppLanguageDialog
 import me.misa198.airmedy.bitchord.components.BottomTab
+import me.misa198.airmedy.bitchord.components.ConfirmationAlert
 import me.misa198.airmedy.bitchord.components.FloatingBottomBar
 import me.misa198.airmedy.bitchord.components.LyricsSourcesDialog
 import me.misa198.airmedy.bitchord.components.TranslationLanguageDialog
@@ -75,6 +76,7 @@ import me.misa198.airmedy.bitchord.replay.ReplayStories
 import me.misa198.airmedy.bitchord.replay.ReplayStoryPage
 import me.misa198.airmedy.bitchord.replay.rememberReplayState
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.bitchord.settings.BitPerfectMode
 import me.misa198.airmedy.ui.screens.isFavorite
 import me.misa198.airmedy.bitchord.screens.DetailScreen
 import me.misa198.airmedy.bitchord.screens.ExploreScreen
@@ -155,6 +157,8 @@ internal fun BitChordApp(
             var menuSong by remember { mutableStateOf<Song?>(null) }
             var playlistTargets by remember { mutableStateOf<List<Song>?>(null) }
             var creatingPlaylist by remember { mutableStateOf(false) }
+            var confirmBitPerfect by remember { mutableStateOf<BitPerfectMode?>(null) }
+            var confirmFixedVolume by remember { mutableStateOf(false) }
             LaunchedEffect(destinations.settings.lastFmStatus) {
                 AppSettings.syncLastFmStatus(destinations.settings.lastFmStatus)
             }
@@ -324,8 +328,8 @@ internal fun BitChordApp(
                         onSpotifyCanvasAuth = { showSpotifyCanvasAuth = true },
                         onAppLanguage = { showAppLanguage = true },
                         onEditSignatureApi = { showSignatureApiEditor = true },
-                        onConfirmBitPerfect = {},
-                        onConfirmFixedVolume = {},
+                        onConfirmBitPerfect = { confirmBitPerfect = it },
+                        onConfirmFixedVolume = { confirmFixedVolume = true },
                         section = settingsSection,
                         onOpenSection = { settingsSection = it },
                         onOpenChoice = { settingsChoice = it },
@@ -405,7 +409,7 @@ internal fun BitChordApp(
                     me.misa198.airmedy.bitchord.screens.SettingsChoicePage(
                         choice = settingsChoice!!,
                         onChosen = { settingsChoice = null },
-                        onConfirmBitPerfect = {},
+                        onConfirmBitPerfect = { confirmBitPerfect = it },
                         contentPadding = listPadding,
                     )
                 }
@@ -505,6 +509,32 @@ internal fun BitChordApp(
                             )
                         }
                     }
+                }
+                confirmBitPerfect?.let { mode ->
+                    ConfirmationAlert(
+                        hazeState = hazeState,
+                        title = androidx.compose.ui.res.stringResource(R.string.bitchord_android_bit_perfect_confirm_title),
+                        description = androidx.compose.ui.res.stringResource(R.string.bitchord_android_bit_perfect_confirm_message),
+                        confirmLabel = androidx.compose.ui.res.stringResource(R.string.bitchord_android_enable),
+                        onConfirm = {
+                            AppSettings.setBitPerfectMode(mode)
+                            confirmBitPerfect = null
+                        },
+                        onDismiss = { confirmBitPerfect = null },
+                    )
+                }
+                if (confirmFixedVolume) {
+                    ConfirmationAlert(
+                        hazeState = hazeState,
+                        title = androidx.compose.ui.res.stringResource(R.string.bitchord_android_usb_allow_fixed_volume_confirm_title),
+                        description = androidx.compose.ui.res.stringResource(R.string.bitchord_android_usb_allow_fixed_volume_confirm_message),
+                        confirmLabel = androidx.compose.ui.res.stringResource(R.string.bitchord_android_enable),
+                        onConfirm = {
+                            AppSettings.setUsbAllowFixedVolume(true)
+                            confirmFixedVolume = false
+                        },
+                        onDismiss = { confirmFixedVolume = false },
+                    )
                 }
                 if (playlistTargets != null || creatingPlaylist) {
                     val targets = playlistTargets.orEmpty()
