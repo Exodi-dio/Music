@@ -809,7 +809,7 @@ private fun BitChordDetailPage(
 ) {
     val tracks = (page.songs as? UiState.Success)?.data.orEmpty()
     DetailScreen(
-        page = page,
+        initialPage = page,
         currentSong = currentSong,
         isPlaying = playback.state is MusicPlaybackState.Playing,
         onSongClick = { songs, index ->

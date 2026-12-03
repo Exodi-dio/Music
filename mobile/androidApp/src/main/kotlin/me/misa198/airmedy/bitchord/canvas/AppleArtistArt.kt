@@ -44,10 +44,10 @@ object AppleArtistArtRepository {
         return cache.read(browseId, name)?.toAppleArt()
     }
 
-    fun cachedEnrichment(browseId: String, artistName: String): CachedArtistEnrichment? =
+    internal fun cachedEnrichment(browseId: String, artistName: String): CachedArtistEnrichment? =
         cache.read(browseId, artistName)
 
-    suspend fun enrichmentFor(browseId: String, artistName: String, page: DetailPage): CachedArtistEnrichment? {
+    internal suspend fun enrichmentFor(browseId: String, artistName: String, page: DetailPage): CachedArtistEnrichment? {
         names[browseId] = artistName
         val result = source.artist(
             localArtistId = browseId,
