@@ -67,6 +67,7 @@ import me.misa198.airmedy.bitchord.model.UiState
 import me.misa198.airmedy.bitchord.model.UserPlaylist
 import me.misa198.airmedy.bitchord.model.WatchTarget
 import me.misa198.airmedy.bitchord.player.MusicNowPlaying
+import me.misa198.airmedy.bitchord.replay.ReplayCreditCard
 import me.misa198.airmedy.bitchord.replay.ReplayScreen
 import me.misa198.airmedy.bitchord.replay.ReplayShareSheet
 import me.misa198.airmedy.bitchord.replay.ReplayStories
@@ -295,6 +296,7 @@ internal fun BitChordApp(
                                 currentSong = currentSong,
                                 playback = playback,
                                 onPlayTracks = playTracks,
+                                onSongMenu = { menuSong = it },
                                 onOpenDetail = openDetail,
                                 onBack = { detailRequest = null },
                                 contentPadding = listPadding,
@@ -344,7 +346,7 @@ internal fun BitChordApp(
                             onCreatePlaylist = { creatingPlaylist = true },
                             contentPadding = listPadding,
                         )
-                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it })
+                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it }, { menuSong = it })
                     }
                 }
                 if (specialRoute != null) {
@@ -786,7 +788,18 @@ private fun BitChordLibrary(
         },
         onNewPlaylist = onCreatePlaylist,
         onShowAll = onShowAll,
-        replay = onReplay,
+        replay = {
+            ReplayCreditCard(
+                label = "Replay",
+                value = "Your listening",
+                detail = null,
+                artworkUrl = null,
+                holder = "",
+                memberSince = null,
+                onClick = onReplay,
+                modifier = Modifier.width(260.dp),
+            )
+        },
         onSignIn = {},
         onRetry = destinations.settings.onReconcileLocalLibrary,
         refreshing = false,
@@ -807,6 +820,7 @@ private fun BitChordSearch(
     padding: PaddingValues,
     playback: PlaybackModel,
     onPlaylist: (List<Song>) -> Unit,
+    onSongMenu: (Song) -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val historyStore = remember(context) { MusicSearchHistory(context) }
@@ -849,7 +863,7 @@ private fun BitChordSearch(
         focusRequested = false,
         onFocusHandled = {},
         onSongClick = { songs, index -> songs.getOrNull(index)?.let { song -> playTracks(tracks, song.videoId) } },
-        onSongLongPress = { menuSong = it },
+        onSongLongPress = onSongMenu,
         onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
         onTopResultPlay = { song -> playTracks(tracks, song.videoId) },
         onTopResultPlaylist = { song -> onPlaylist(listOf(song)) },
@@ -887,6 +901,7 @@ private fun BitChordDetailPage(
     currentSong: Song?,
     playback: PlaybackModel,
     onPlayTracks: (List<LibraryTrack>, String) -> Unit,
+    onSongMenu: (Song) -> Unit,
     onOpenDetail: (BrowseType, String) -> Unit,
     onBack: () -> Unit,
     contentPadding: PaddingValues,
@@ -900,7 +915,7 @@ private fun BitChordDetailPage(
         onSongClick = { songs, index ->
             songs.getOrNull(index)?.let { song -> onPlayTracks(localTracks, song.videoId) }
         },
-        onSongLongPress = { menuSong = it },
+        onSongLongPress = onSongMenu,
         onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
         onShuffle = { songs -> playback.onShuffleTracks(songs.map { it.videoId }) },
         onPlay = { songs -> songs.firstOrNull()?.let { onPlayTracks(localTracks, it.videoId) } },
