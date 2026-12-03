@@ -128,6 +128,8 @@ fun SongActionsMenu(
      * passes one only while the cache actually holds some of it.
      */
     onRemoveFromCache: (() -> Unit)? = null,
+    /** Permanently deletes a local document after the caller confirms it. */
+    onDeleteTrack: (() -> Unit)? = null,
     /**
      * Removes this track from the account's listening history. Null hides the
      * row — the History screen passes one only when the menu is opened there.
@@ -338,6 +340,14 @@ fun SongActionsMenu(
             )
         }
         DownloadRow(song, palette, isOffline, onDownload)
+        onDeleteTrack?.let {
+            ActionRow(
+                icon = SfIcons.Trash,
+                label = stringResource(R.string.track_context_delete_track),
+                accent = palette.accent,
+                onClick = it,
+            )
+        }
         onRemoveFromCache?.let {
             ActionRow(
                 icon = SfIcons.Trash,

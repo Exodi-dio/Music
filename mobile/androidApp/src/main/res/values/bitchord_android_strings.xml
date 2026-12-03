@@ -1503,4 +1503,7 @@
     <string name="bitchord_android_show_in_navigation">Show in navigation</string>
     <string name="bitchord_android_move_up">Move up</string>
     <string name="bitchord_android_move_down">Move down</string>
+    <string name="bitchord_android_delete_track_confirm_title">Delete “%1$s”?</string>
+    <string name="bitchord_android_delete_track_confirm_body">This permanently deletes the audio file from your device. This can’t be undone.</string>
+    <string name="bitchord_android_delete_track_action">Delete track</string>
 </resources>

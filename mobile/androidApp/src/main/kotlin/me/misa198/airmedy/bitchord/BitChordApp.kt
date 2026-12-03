@@ -164,6 +164,7 @@ internal fun BitChordApp(
             var creatingPlaylist by remember { mutableStateOf(false) }
             var confirmBitPerfect by remember { mutableStateOf<BitPerfectMode?>(null) }
             var confirmFixedVolume by remember { mutableStateOf(false) }
+            var deleteSong by remember { mutableStateOf<Song?>(null) }
             LaunchedEffect(destinations.settings.lastFmStatus) {
                 AppSettings.syncLastFmStatus(destinations.settings.lastFmStatus)
             }
@@ -471,6 +472,7 @@ internal fun BitChordApp(
                     onQueueAddAllToPlaylist = { songs ->
                         playlistTargets = songs
                     },
+                    onDeleteTrack = { deleteSong = it },
                 )
                 if (showLyricsSources) {
                     LyricsSourcesDialog(hazeState = hazeState, onDismiss = { showLyricsSources = false })
@@ -541,6 +543,19 @@ internal fun BitChordApp(
                         onDismiss = { confirmFixedVolume = false },
                     )
                 }
+                deleteSong?.let { song ->
+                    ConfirmationAlert(
+                        hazeState = hazeState,
+                        title = androidx.compose.ui.res.stringResource(R.string.bitchord_android_delete_track_confirm_title, song.title),
+                        description = androidx.compose.ui.res.stringResource(R.string.bitchord_android_delete_track_confirm_body),
+                        confirmLabel = androidx.compose.ui.res.stringResource(R.string.bitchord_android_delete_track_action),
+                        onConfirm = {
+                            destinations.library.tracks.onDeleteTrack(song.videoId)
+                            deleteSong = null
+                        },
+                        onDismiss = { deleteSong = null },
+                    )
+                }
                 if (playlistTargets != null || creatingPlaylist) {
                     val targets = playlistTargets.orEmpty()
                     val choices = destinations.library.playlists.state.playlists.map { playlist ->
@@ -601,6 +616,7 @@ internal fun BitChordApp(
                         }?.id
                         artistId?.let { openDetail(BrowseType.ARTIST, it) }
                     },
+                    onDeleteTrack = { deleteSong = it },
                 )
                 appUpdate?.let { update ->
                     UpdateAvailableDialog(

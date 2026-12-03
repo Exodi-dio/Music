@@ -21,6 +21,7 @@ internal fun LocalSongMenuHost(
     onAddToPlaylist: (Song) -> Unit,
     onOpenAlbum: (String) -> Unit,
     onOpenArtist: (String?, String) -> Unit,
+    onDeleteTrack: ((Song) -> Unit)? = null,
 ) {
     if (song == null) return
     val selectedTrack = tracks.firstOrNull { it.id == song.videoId }
@@ -61,6 +62,12 @@ internal fun LocalSongMenuHost(
             onOpenArtist = { artistId ->
                 onOpenArtist(artistId, selected.artist)
                 onDismiss()
+            },
+            onDeleteTrack = onDeleteTrack?.let { delete ->
+                {
+                    delete(selected)
+                    onDismiss()
+                }
             },
         )
     }

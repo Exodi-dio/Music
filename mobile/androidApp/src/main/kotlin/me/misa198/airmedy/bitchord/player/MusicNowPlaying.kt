@@ -80,6 +80,7 @@ internal fun MusicNowPlaying(
     onOpenPlaybackSource: () -> Unit,
     onListenTogether: () -> Unit,
     onQueueAddAllToPlaylist: (List<Song>) -> Unit,
+    onDeleteTrack: ((Song) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -374,6 +375,12 @@ internal fun MusicNowPlaying(
                         onOpenArtist = { artistId ->
                             menuSong = null
                             onOpenArtist(artistId, selected.artist)
+                        },
+                        onDeleteTrack = onDeleteTrack?.let { delete ->
+                            {
+                                delete(selected)
+                                menuSong = null
+                            }
                         },
                         showSleepTimer = true,
                         onLyricsOffset = {
