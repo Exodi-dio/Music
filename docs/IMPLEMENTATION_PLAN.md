@@ -50,8 +50,8 @@
 - **Cloud-verified song-action slice:** `6be4ec0` passed Mobile CI run `47084675848`, including shared tests, Android host tests, debug assembly and artifact upload. Original song menus and playlist picker now use real local actions/membership/favorites, multi-song/Queue selections and explicit-only creation. Earlier call-site/filter/width compile failures were corrected before this green run.
 - **Cloud-verified confirmation slice:** `98f52cd` passed Mobile CI run `47088161629`, including shared tests, Android host tests, debug assembly and artifact upload. Bit-perfect and fixed-volume actions now use BitChord confirmations and real preference writes.
 - **Cloud-verified navigation slice:** `4468424` passed Mobile CI run `47097361755`, including shared tests, Android host tests, debug assembly and artifact upload. Persisted tab visibility/reordering changes the real shell immediately and repairs hidden selections; invariant tests pass.
-- **Cloud-verified delete slice:** `3ed58c7` passed Mobile CI run `47105237959`, including shared tests, Android host tests, debug assembly and artifact upload. Library/fullscreen Delete track uses BitChord confirmation and Music's real SAF deletion/error path. `LocalDeletionActionTest` now additionally proves presentation/dismissal performs no write and confirmation deletes only the selected ID.
-- **Current tag-writing slice (working tree, unverified):** implement MP3/FLAC editing with unknown-metadata preservation, field validation, artwork updates, byte-level verification and explicit unsupported-format failures. Old-UI cleanup and final settings audit remain open. The sole monitor remains active when its provider is reachable; no additional implementation workers are running.
+- **Cloud-verified delete slice:** confirmed SAF deletion passed at `3ed58c7` / run `47105237959`; the explicit `LocalDeletionAction` gate and its tests passed at `7bc324e` / run `47109056684`. Presentation/dismissal performs no write and confirmation deletes only the selected ID, with provider errors surfaced by the existing host.
+- **2026-12-03 owner scope refinement:** the owner explicitly scrapped the tag editor and excluded ListenBrainz/Discord. Uncommitted tag codec/test files were deleted; no tag-writing work remains. ListenBrainz preferences/dialog and the Discord route are removed, Last.fm is the sole scrobbling integration, and the Account footer is Last.fm-only. Settings colophon/updater locales now use Music identity. Remaining work is settings-effect review and old Airmedy/Retro cleanup, not tag writing. The sole monitor remains active when its provider is reachable; no additional implementation workers are running.
 
 ## 2. Status vocabulary
 
@@ -80,7 +80,7 @@ Music Android app (standalone, local first)
       +-- Local data layer
       |     SAF trees -> live observer + reconciliation -> metadata/artwork
       |     -> Room entities/relations -> reactive repositories
-      |     -> tag editor / custom artist art / deletion
+      |     -> metadata reading / custom artist art / confirmed deletion
       |
       +-- Playback layer
       |     Native FFmpeg/AAudio service + persistent local queue + audio focus
@@ -226,7 +226,7 @@ Music Android app (standalone, local first)
 ### Phase 5 — Advanced local media features
 
 - [ ] Implement metadata/artwork source precedence and bounded caches.
-- [ ] Implement tag editor and immediate reactive refresh after writes.
+- [x] Owner explicitly removed the tag editor on 2026-12-03; keep metadata reading and confirmed deletion, with no tag-writing surface.
 - [ ] Implement custom artist image selection/crop/reset.
 - [ ] Implement safe track deletion and associated library/queue/playlist cleanup.
 - [ ] Implement embedded and sidecar lyrics source priority.
@@ -295,5 +295,5 @@ New delegates must receive the relevant requirements, current plan section, exac
 1. Execute the seven slices in [`BITCHORD_FULL_MIGRATION.md`](BITCHORD_FULL_MIGRATION.md): audits/foundations → BitChord shell/core screens → player/Lyrics/Queue → online detail/permanent artist cache → full customization/supporting screens → old-UI removal/traceability audit → cloud release.
 2. Preserve 2.0.5's direct-descriptor FFmpeg playback and broaden format coverage beneath the new UI. If the owner reports another playback error, obtain its exact FFmpeg detail/file format; do not claim device verification without evidence.
 3. Keep the full route/component matrix and audit documents current after every integrated slice. Do not publish a partial approximation as the completed full migration.
-4. Retain local tag/deletion/lyrics/queue/library functionality while replacing the compatibility UI; add any still-missing local feature before final completion.
+4. Retain local metadata/deletion/lyrics/queue/library functionality while replacing the compatibility UI; add any still-missing local feature before final completion. Do not reintroduce the owner-rejected tag editor.
 5. Keep commits/pushes and every build/test on the owner-authorized GitHub cloud path; the dedicated monitor should be consulted after each major slice and whenever work stalls.

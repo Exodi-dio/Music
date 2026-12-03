@@ -112,10 +112,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">Dolby Atmos ayarları açılamadı</string>
     <string name="bitchord_android_update_available">Güncelleme mevcut: v%1$s</string>
     <string name="bitchord_android_software_update">Yazılım Güncellemesi</string>
-    <string name="bitchord_android_update_available_body">bitchord %1$s indirilmeye hazır.</string>
-    <string name="bitchord_android_update_downloading_body">bitchord %1$s indiriliyor…</string>
-    <string name="bitchord_android_update_ready_body">bitchord %1$s yüklenmeye hazır.</string>
-    <string name="bitchord_android_update_failed_body">bitchord %1$s indirilemedi.</string>
+    <string name="bitchord_android_update_available_body">Music %1$s indirilmeye hazır.</string>
+    <string name="bitchord_android_update_downloading_body">Music %1$s indiriliyor…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s yüklenmeye hazır.</string>
+    <string name="bitchord_android_update_failed_body">Music %1$s indirilemedi.</string>
     <string name="bitchord_android_download_now">Şimdi İndir</string>
     <string name="bitchord_android_install_now">Şimdi Yükle</string>
     <string name="bitchord_android_later">Daha sonra</string>

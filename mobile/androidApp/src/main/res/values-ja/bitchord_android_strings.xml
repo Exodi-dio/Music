@@ -102,10 +102,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">Dolby Atmosの設定を開けませんでした</string>
     <string name="bitchord_android_update_available">アップデートが利用可能です：v%1$s</string>
     <string name="bitchord_android_software_update">ソフトウェアアップデート</string>
-    <string name="bitchord_android_update_available_body">bitchord %1$s がダウンロード可能です。</string>
-    <string name="bitchord_android_update_downloading_body">bitchord %1$s をダウンロード中…</string>
-    <string name="bitchord_android_update_ready_body">bitchord %1$s のインストール準備ができました。</string>
-    <string name="bitchord_android_update_failed_body">bitchord %1$s をダウンロードできませんでした。</string>
+    <string name="bitchord_android_update_available_body">Music %1$s がダウンロード可能です。</string>
+    <string name="bitchord_android_update_downloading_body">Music %1$s をダウンロード中…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s のインストール準備ができました。</string>
+    <string name="bitchord_android_update_failed_body">Music %1$s をダウンロードできませんでした。</string>
     <string name="bitchord_android_download_now">今すぐダウンロード</string>
     <string name="bitchord_android_install_now">今すぐインストール</string>
     <string name="bitchord_android_later">後で</string>

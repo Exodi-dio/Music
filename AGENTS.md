@@ -14,7 +14,7 @@
 - Remove PC/desktop pairing and sync, but preserve Airmedy's non-PC online lyrics/integrations.
 - Faithfully port the requested BitChord screens/assets/motion and adapt Retro Music Home/profile/banner as documented.
 - Monochrome accents, light/dark/AMOLED, adaptive and Material You themed icons, live appearance updates.
-- Local folders with automatic live synchronization, metadata/art/lyrics/word karaoke, navigation settings, tag editing, custom artist images, deletion, and useful offline-player options.
+- Local folders with automatic live synchronization, metadata/art/lyrics/word karaoke, navigation settings, custom artist images, confirmed deletion, and useful offline-player options. The owner has explicitly excluded tag editing, ListenBrainz, and Discord; Last.fm is the only scrobbling integration.
 - All compilation, tests, packaging, and releases run on GitHub-hosted cloud infrastructure. Never use a local emulator or physical device. The owner tests published APKs.
 - Keep the requirements and living plan in GitHub. Update the plan after meaningful decisions/work so a compacted session can resume without chat history.
 - Use Kimi K3.1 Pro subagents with the `max` variant and maximum available context for delegated work.

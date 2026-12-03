@@ -51,7 +51,7 @@ fun AccountAndScrobblingScreen(
 
         SettingsGroup(
             header = stringResource(R.string.bitchord_android_scrobbling),
-            footer = stringResource(R.string.bitchord_android_scrobbling_footer),
+            footer = stringResource(R.string.bitchord_android_lastfm_scrobbling_footer),
             topSpacing = 0.dp,
         ) {
             SettingsRow(

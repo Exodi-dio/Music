@@ -102,10 +102,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">無法開啟杜比全景聲設定</string>
     <string name="bitchord_android_update_available">有可用更新：v%1$s</string>
     <string name="bitchord_android_software_update">軟體更新</string>
-    <string name="bitchord_android_update_available_body">bitchord %1$s 現已可供下載。</string>
-    <string name="bitchord_android_update_downloading_body">正在下載 bitchord %1$s…</string>
-    <string name="bitchord_android_update_ready_body">bitchord %1$s 已準備好安裝。</string>
-    <string name="bitchord_android_update_failed_body">無法下載 bitchord %1$s。</string>
+    <string name="bitchord_android_update_available_body">Music %1$s 現已可供下載。</string>
+    <string name="bitchord_android_update_downloading_body">正在下載 Music %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s 已準備好安裝。</string>
+    <string name="bitchord_android_update_failed_body">無法下載 Music %1$s。</string>
     <string name="bitchord_android_download_now">立即下載</string>
     <string name="bitchord_android_install_now">立即安裝</string>
     <string name="bitchord_android_later">以後再說</string>

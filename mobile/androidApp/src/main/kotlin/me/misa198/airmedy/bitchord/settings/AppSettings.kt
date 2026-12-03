@@ -106,8 +106,6 @@ object AppSettings {
     val lastfmSessionKey get() = store.lastfmSessionKey
     val lastfmApiKey get() = store.lastfmApiKey
     val lastfmSecret get() = store.lastfmSecret
-    val listenBrainzEnabled get() = store.listenBrainzEnabled
-    val listenBrainzToken get() = store.listenBrainzToken
     val scrobbleMinDuration get() = store.scrobbleMinDuration
     val scrobbleDelayPercent get() = store.scrobbleDelayPercent
     val scrobbleDelaySeconds get() = store.scrobbleDelaySeconds
@@ -186,8 +184,6 @@ object AppSettings {
     fun setLastfmSessionKey(value: String) { store.lastfmSessionKey.value = value }
     fun setLastfmApiKey(value: String) { store.lastfmApiKey.value = value }
     fun setLastfmSecret(value: String) { store.lastfmSecret.value = value }
-    fun setListenBrainzEnabled(value: Boolean) { store.listenBrainzEnabled.value = value }
-    fun setListenBrainzToken(value: String) { store.listenBrainzToken.value = value }
     fun setScrobbleMinDuration(value: Int) { store.scrobbleMinDuration.value = value }
     fun setScrobbleDelayPercent(value: Float) { store.scrobbleDelayPercent.value = value }
     fun setScrobbleDelaySeconds(value: Int) { store.scrobbleDelaySeconds.value = value }
@@ -329,8 +325,6 @@ object AppSettings {
         val lastfmSessionKey = persistedString("lastfmSessionKey", "")
         val lastfmApiKey = persistedString("lastfmApiKey", BuildConfig.LASTFM_API_KEY)
         val lastfmSecret = persistedString("lastfmSecret", BuildConfig.LASTFM_API_SECRET)
-        val listenBrainzEnabled = persisted("listenBrainzEnabled", false)
-        val listenBrainzToken = persistedString("listenBrainzToken", "")
         val scrobbleMinDuration = persistedInt("scrobbleMinDuration", 30)
         val scrobbleDelayPercent = persistedFloat("scrobbleDelayPercent", 0.5f)
         val scrobbleDelaySeconds = persistedInt("scrobbleDelaySeconds", 180)

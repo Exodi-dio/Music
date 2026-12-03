@@ -209,3 +209,19 @@ The product is not considered complete merely because an APK assembles. Completi
 ## 8. Change control for this brief
 
 The owner may refine requirements in later messages. Append material changes with dates and update the implementation plan in the same change. Do not silently remove a requirement. Mark any technically impossible, platform-limited, licensing-blocked, or deferred item with evidence and an explicit status.
+
+## 9. Scope refinements — 2026-12-03
+
+The owner explicitly removed tag editing from the product scope:
+
+> You can scrap the tageditor, I won't use it anyway
+
+The owner also excluded ListenBrainz and Discord as unnecessary for the intended two-person/local use case:
+
+> Also while you delete I'm curios about one of the integration, the listenbrainz and discord, I don't think it'll be necessary no? Only me and a friend of mine will use this app
+
+Accordingly:
+
+- Do not build or expose a tag editor. Keep reading local metadata/artwork/lyrics and keep confirmed track deletion.
+- Do not add ListenBrainz or Discord accounts, routes, preferences, network services, or placeholder settings. **Last.fm is the sole scrobbling integration.**
+- Earlier tag-editor and ListenBrainz/Discord requirements are superseded. This does not reduce the remaining full BitChord UI, local playback, permanent-cache, settings, cleanup, or verification requirements.

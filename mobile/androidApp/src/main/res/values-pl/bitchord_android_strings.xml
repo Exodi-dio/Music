@@ -110,10 +110,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">Nie można było otworzyć ustawień Dolby Atmos</string>
     <string name="bitchord_android_update_available">Dostępna aktualizacja: v%1$s</string>
     <string name="bitchord_android_software_update">Aktualizacja oprogramowania</string>
-    <string name="bitchord_android_update_available_body">bitchord %1$s jest dostępny do pobrania.</string>
-    <string name="bitchord_android_update_downloading_body">Pobieranie bitchord %1$s…</string>
-    <string name="bitchord_android_update_ready_body">bitchord %1$s jest gotowy do zainstalowania.</string>
-    <string name="bitchord_android_update_failed_body">Nie udało się pobrać bitchord %1$s.</string>
+    <string name="bitchord_android_update_available_body">Music %1$s jest dostępny do pobrania.</string>
+    <string name="bitchord_android_update_downloading_body">Pobieranie Music %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s jest gotowy do zainstalowania.</string>
+    <string name="bitchord_android_update_failed_body">Nie udało się pobrać Music %1$s.</string>
     <string name="bitchord_android_download_now">Pobierz teraz</string>
     <string name="bitchord_android_install_now">Zainstaluj teraz</string>
     <string name="bitchord_android_later">Później</string>
