@@ -120,7 +120,7 @@ object ListeningStats {
         .firstOrNull { it.isNotBlank() }?.trim()?.takeIf { it.isNotEmpty() }
 
     private val CREDIT_SEPARATORS = Regex(
-        """\s*,\s*|\s+&\s+|\s+x\s+|\s+feat\.?\s+|\s+ft\.?\s+|\s+featuring\s+""",
+        """\s*,\s*|\s*;\s*|\s+&\s+|\s+x\s+|\s+feat\.?\s+|\s+ft\.?\s+|\s+featuring\s+""",
         RegexOption.IGNORE_CASE,
     )
 }

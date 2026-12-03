@@ -373,7 +373,7 @@ internal fun BitChordApp(
                     )
                     settingsOpen -> Unit
                     else -> when (activeTab) {
-                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, replayYearBadge, listPadding)
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, replayYearBadge, { selectedTab = TabExplore }, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
                         TabLibrary -> BitChordLibrary(
@@ -705,6 +705,7 @@ private fun BitChordHome(
     openDetail: (BrowseType, String) -> Unit,
     onSongMenu: (Song) -> Unit,
     replayYearBadge: ReplayYearBadge?,
+    onExplore: () -> Unit,
     padding: PaddingValues,
 ) {
     val state = destinations.home.state
@@ -736,7 +737,8 @@ private fun BitChordHome(
         topPicks = topPicks,
         replayYear = replayYearBadge,
         onTopPickClick = { pick, _ -> pick.browseId?.let { openDetail(BrowseType.ALBUM, it) } },
-        onMoodClick = { _, _ -> },
+        onMoodClick = { _, _ -> onExplore() },
+        onMoodsShowAll = onExplore,
         currentSong = null,
         contentPadding = padding,
         onItemLongPress = { item ->

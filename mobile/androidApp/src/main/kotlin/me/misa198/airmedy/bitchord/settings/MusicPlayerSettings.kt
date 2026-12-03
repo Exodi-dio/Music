@@ -57,7 +57,7 @@ internal class MusicPlayerSettings(
     override val disableBlendEffects = persistedBoolean("disableBlendEffects", false)
     override val showNerdStats = persistedBoolean("showNerdStats", false)
     override val showBestPart = persistedBoolean("showBestPart", true)
-    override val showListenTogetherButton = persistedBoolean("showListenTogetherButton", false)
+    override val showListenTogetherButton = MutableStateFlow(false)
     override val smartAnalysis = MutableStateFlow(SmartAnalysis())
     override val automixDetail = MutableStateFlow<String?>(null)
     override val smartFadeEnabled = persistedBoolean("smartFadeEnabled", false)
