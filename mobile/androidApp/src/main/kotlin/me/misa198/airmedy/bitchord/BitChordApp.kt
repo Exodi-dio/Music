@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import me.misa198.airmedy.R
 import me.misa198.airmedy.AppDestinationModels
 import me.misa198.airmedy.AppIntent
 import me.misa198.airmedy.AppUiState
