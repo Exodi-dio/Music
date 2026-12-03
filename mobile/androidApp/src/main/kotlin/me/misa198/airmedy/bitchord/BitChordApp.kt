@@ -39,6 +39,7 @@ import me.misa198.airmedy.bitchord.components.GlassNavBar
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
 import me.misa198.airmedy.bitchord.components.LocalAppBackdrop
 import me.misa198.airmedy.bitchord.components.MiniPlayer
+import me.misa198.airmedy.bitchord.components.PlaylistPickerSheet
 import me.misa198.airmedy.bitchord.components.backdrop.backdrops.rememberLayerBackdrop
 import me.misa198.airmedy.bitchord.components.floatingtabbar.rememberFloatingTabBarScrollConnection
 import me.misa198.airmedy.bitchord.data.MusicSearchHistory
@@ -63,6 +64,7 @@ import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.model.TopPick
 import me.misa198.airmedy.bitchord.model.TopPickKind
 import me.misa198.airmedy.bitchord.model.UiState
+import me.misa198.airmedy.bitchord.model.UserPlaylist
 import me.misa198.airmedy.bitchord.model.WatchTarget
 import me.misa198.airmedy.bitchord.player.MusicNowPlaying
 import me.misa198.airmedy.bitchord.replay.ReplayScreen
@@ -148,6 +150,9 @@ internal fun BitChordApp(
             var showAppLanguage by remember { mutableStateOf(false) }
             var showSignatureApiEditor by remember { mutableStateOf(false) }
             var showSpotifyCanvasAuth by remember { mutableStateOf(false) }
+            var menuSong by remember { mutableStateOf<Song?>(null) }
+            var playlistTargets by remember { mutableStateOf<List<Song>?>(null) }
+            var creatingPlaylist by remember { mutableStateOf(false) }
             LaunchedEffect(destinations.settings.lastFmStatus) {
                 AppSettings.syncLastFmStatus(destinations.settings.lastFmStatus)
             }
@@ -192,9 +197,9 @@ internal fun BitChordApp(
                             onSongClick = { songs, index ->
                                 songs.getOrNull(index)?.let { playTracks(destinations.home.state.keepListeningTracks, it.videoId) }
                             },
-                            onSongLongPress = {},
+                            onSongLongPress = { menuSong = it },
                             onSongSwipe = { playback.onTrackPlayNext(it.videoId) },
-                            onRetry = {},
+                            onRetry = destinations.settings.onReconcileLocalLibrary,
                             contentPadding = listPadding,
                         )
                         AppRoute.Equalizer -> me.misa198.airmedy.bitchord.screens.EqualizerScreen(
@@ -258,7 +263,12 @@ internal fun BitChordApp(
                                 item.videoId?.let { id -> playTracks(destinations.library.tracks.state.tracks, id) }
                                     ?: item.browseId?.let { id -> openDetail(BrowseType.ALBUM, id) }
                             },
-                            onItemLongPress = {},
+                            onItemLongPress = { item ->
+                                item.videoId?.let { id ->
+                                    destinations.library.tracks.state.tracks.firstOrNull { it.id == id }
+                                        ?.let { menuSong = songAdapter.song(it) }
+                                }
+                            },
                             contentPadding = listPadding,
                         )
                         FrostedTopBar(
@@ -320,7 +330,7 @@ internal fun BitChordApp(
                     )
                     settingsOpen -> Unit
                     else -> when (selectedTab) {
-                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, listPadding)
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
                         TabLibrary -> BitChordLibrary(
@@ -329,9 +339,12 @@ internal fun BitChordApp(
                             onOpenDetail = openDetail,
                             onShowAll = { showAllShelf = it },
                             onPlayTracks = playTracks,
+                            onSongMenu = { menuSong = it },
+                            onReplay = { specialRoute = AppRoute.Replay },
+                            onCreatePlaylist = { creatingPlaylist = true },
                             contentPadding = listPadding,
                         )
-                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback)
+                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it })
                     }
                 }
                 if (specialRoute != null) {
@@ -444,7 +457,7 @@ internal fun BitChordApp(
                     onOpenPlaybackSource = { showNowPlaying = false },
                     onListenTogether = {},
                     onQueueAddAllToPlaylist = { songs ->
-                        destinations.library.playlists.onCreateWithTracks("New playlist", null, songs.map { it.videoId })
+                        playlistTargets = songs
                     },
                 )
                 if (showLyricsSources) {
@@ -490,6 +503,67 @@ internal fun BitChordApp(
                         }
                     }
                 }
+                if (playlistTargets != null || creatingPlaylist) {
+                    val targets = playlistTargets.orEmpty()
+                    val choices = destinations.library.playlists.state.playlists.map { playlist ->
+                        UserPlaylist(
+                            playlistId = playlist.id,
+                            title = playlist.name,
+                            subtitle = "${playlist.trackIds.size} songs",
+                            thumbnailUrl = if (playlist.isFavorite) null else songAdapter.artworkUrl(playlist.customArtworkPath ?: playlist.artworkPaths.firstOrNull()),
+                        )
+                    }
+                    PlaylistPickerSheet(
+                        playlists = choices,
+                        loading = false,
+                        song = targets.singleOrNull(),
+                        songs = targets.takeIf { it.size > 1 }.orEmpty(),
+                        startCreating = creatingPlaylist,
+                        offline = true,
+                        onDismiss = {
+                            playlistTargets = null
+                            creatingPlaylist = false
+                        },
+                        onAdd = { picked ->
+                            picked.forEach { playlist ->
+                                addSongsToMusicPlaylist(
+                                    playlistId = playlist.playlistId,
+                                    favoritesPlaylistId = me.misa198.airmedy.ui.screens.FavoritesPlaylistId,
+                                    songs = targets,
+                                    onMembershipChange = destinations.library.playlists.onMembershipChange,
+                                    onFavoriteToggle = playback.onFavoriteToggle,
+                                )
+                            }
+                        },
+                        onCreate = { title, _ ->
+                            createMusicPlaylist(
+                                rawTitle = title,
+                                songs = targets,
+                                onCreate = { destinations.library.playlists.onCreate(it, null) },
+                                onCreateWithTracks = { name, ids ->
+                                    destinations.library.playlists.onCreateWithTracks(name, null, ids)
+                                },
+                            )
+                        },
+                    )
+                }
+                LocalSongMenuHost(
+                    song = menuSong,
+                    tracks = destinations.library.tracks.state.tracks,
+                    playback = playback,
+                    hazeState = hazeState,
+                    onDismiss = { menuSong = null },
+                    onAddToPlaylist = { selected ->
+                        playlistTargets = listOf(selected)
+                    },
+                    onOpenAlbum = { openDetail(BrowseType.ALBUM, it) },
+                    onOpenArtist = { id, name ->
+                        val artistId = id ?: destinations.library.artists.state.artists.firstOrNull {
+                            it.name.equals(name, ignoreCase = true)
+                        }?.id
+                        artistId?.let { openDetail(BrowseType.ARTIST, it) }
+                    },
+                )
                 appUpdate?.let { update ->
                     UpdateAvailableDialog(
                         version = update.version,
@@ -537,6 +611,7 @@ private fun BitChordHome(
     onItem: (LocalShelf, ShelfItem) -> Unit,
     playTracks: (List<LibraryTrack>, String) -> Unit,
     openDetail: (BrowseType, String) -> Unit,
+    onSongMenu: (Song) -> Unit,
     padding: PaddingValues,
 ) {
     val state = destinations.home.state
@@ -559,9 +634,9 @@ private fun BitChordHome(
             val shelf = shelves.firstOrNull { it.shelf.title == title } ?: return@HomeScreen
             onItem(shelf, item)
         },
-        onRetry = {},
+        onRetry = destinations.settings.onReconcileLocalLibrary,
         refreshing = false,
-        onRefresh = {},
+        onRefresh = destinations.settings.onReconcileLocalLibrary,
         pullState = rememberPullToRefreshState(),
         title = "Music",
         signedIn = false,
@@ -571,7 +646,9 @@ private fun BitChordHome(
         currentSong = null,
         contentPadding = padding,
         onItemLongPress = { item ->
-            item.videoId?.let { id -> playTracks(current, id) }
+            item.videoId?.let { id ->
+                current.firstOrNull { it.id == id }?.let { onSongMenu(songAdapter.song(it)) }
+            }
         },
     )
 }
@@ -594,9 +671,9 @@ private fun BitChordExplore(destinations: AppDestinationModels, openDetail: (Bro
         )),
         listState = androidx.compose.foundation.lazy.rememberLazyListState(),
         onCategoryClick = { openDetail(BrowseType.OTHER, it.browseId) },
-        onRetry = {},
+        onRetry = destinations.settings.onReconcileLocalLibrary,
         refreshing = false,
-        onRefresh = {},
+        onRefresh = destinations.settings.onReconcileLocalLibrary,
         pullState = rememberPullToRefreshState(),
         contentPadding = padding,
     )
@@ -647,10 +724,10 @@ private fun BitChordRadio(
                     openDetail(if (home.topArtists.any { it.id == id }) BrowseType.ARTIST else BrowseType.ALBUM, id)
                 }
         },
-        onRetry = {},
+        onRetry = destinations.settings.onReconcileLocalLibrary,
         onSignIn = {},
         refreshing = false,
-        onRefresh = {},
+        onRefresh = destinations.settings.onReconcileLocalLibrary,
         pullState = rememberPullToRefreshState(),
         contentPadding = padding,
     )
@@ -663,6 +740,9 @@ private fun BitChordLibrary(
     onOpenDetail: (BrowseType, String) -> Unit,
     onShowAll: (HomeShelf) -> Unit,
     onPlayTracks: (List<LibraryTrack>, String) -> Unit,
+    onSongMenu: (Song) -> Unit,
+    onReplay: () -> Unit,
+    onCreatePlaylist: () -> Unit,
     contentPadding: PaddingValues,
 ) {
     val tracks = destinations.library.tracks.state.tracks
@@ -699,14 +779,18 @@ private fun BitChordLibrary(
                     }
                 }
         },
-        onShelfItemLongPress = {},
-        onNewPlaylist = { destinations.library.playlists.onCreate("New playlist", null) },
+        onShelfItemLongPress = { item ->
+            item.videoId?.let { id ->
+                tracks.firstOrNull { it.id == id }?.let { onSongMenu(adapter.song(it)) }
+            }
+        },
+        onNewPlaylist = onCreatePlaylist,
         onShowAll = onShowAll,
-        replay = {},
+        replay = onReplay,
         onSignIn = {},
-        onRetry = {},
+        onRetry = destinations.settings.onReconcileLocalLibrary,
         refreshing = false,
-        onRefresh = {},
+        onRefresh = destinations.settings.onReconcileLocalLibrary,
         pullState = rememberPullToRefreshState(),
         contentPadding = contentPadding,
         links = emptyList(),
@@ -722,6 +806,7 @@ private fun BitChordSearch(
     openDetail: (BrowseType, String) -> Unit,
     padding: PaddingValues,
     playback: PlaybackModel,
+    onPlaylist: (List<Song>) -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val historyStore = remember(context) { MusicSearchHistory(context) }
@@ -764,10 +849,10 @@ private fun BitChordSearch(
         focusRequested = false,
         onFocusHandled = {},
         onSongClick = { songs, index -> songs.getOrNull(index)?.let { song -> playTracks(tracks, song.videoId) } },
-        onSongLongPress = {},
+        onSongLongPress = { menuSong = it },
         onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
         onTopResultPlay = { song -> playTracks(tracks, song.videoId) },
-        onTopResultPlaylist = { song -> destinations.library.playlists.onCreateWithTracks("New playlist", null, listOf(song.videoId)) },
+        onTopResultPlaylist = { song -> onPlaylist(listOf(song)) },
         onBrowseClick = { item -> openDetail(item.type, item.browseId) },
         history = history,
         suggestions = history.map { it.title }.filter { it.startsWith(state.query, ignoreCase = true) }.distinct().take(8),
@@ -815,7 +900,7 @@ private fun BitChordDetailPage(
         onSongClick = { songs, index ->
             songs.getOrNull(index)?.let { song -> onPlayTracks(localTracks, song.videoId) }
         },
-        onSongLongPress = {},
+        onSongLongPress = { menuSong = it },
         onSongSwipe = { song -> playback.onTrackPlayNext(song.videoId) },
         onShuffle = { songs -> playback.onShuffleTracks(songs.map { it.videoId }) },
         onPlay = { songs -> songs.firstOrNull()?.let { onPlayTracks(localTracks, it.videoId) } },
