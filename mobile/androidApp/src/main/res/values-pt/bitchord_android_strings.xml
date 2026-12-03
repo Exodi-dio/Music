@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="bitchord_android_app_name">BitChord</string>
+    <string name="bitchord_android_app_name">Music</string>
     <string name="bitchord_android_playback_channel_name">Tocando agora</string>
     <string name="bitchord_android_download_channel_name">Downloads</string>
     <string name="bitchord_android_download_channel_description">Músicas sendo salvas na sua pasta de Música</string>
@@ -140,7 +140,7 @@
     <string name="bitchord_android_widget_previous">Anterior</string>
     <string name="bitchord_android_widget_artwork">Capa do álbum</string>
     <string name="bitchord_android_widget_nothing_played">Nada foi tocado ainda</string>
-    <string name="bitchord_android_widget_open_bitchord">Abrir BitChord</string>
+    <string name="bitchord_android_widget_open_bitchord">Abrir Music</string>
     <string name="bitchord_android_widget_preview_title">Título da música</string>
     <string name="bitchord_android_widget_preview_artist">Artista</string>
     <string name="bitchord_android_widget_pill_label">Tocando agora 4×1</string>
@@ -167,7 +167,7 @@
     <string name="bitchord_android_cancel_all">Cancelar tudo</string>
     <string name="bitchord_android_language">Idioma</string>
     <string name="bitchord_android_app_language">Idioma do aplicativo</string>
-    <string name="bitchord_android_app_language_description">Escolha o idioma usado pelo BitChord.</string>
+    <string name="bitchord_android_app_language_description">Escolha o idioma usado pelo Music.</string>
     <string name="bitchord_android_english">Inglês</string>
     <string name="bitchord_android_spanish">Espanhol</string>
     <string name="bitchord_android_french">Francês</string>
@@ -264,10 +264,10 @@
     <string name="bitchord_android_beta">Beta</string>
     <string name="bitchord_android_refresh_rate">Taxa de atualização</string>
     <string name="bitchord_android_high_performance_before_enabling">Antes de ativar</string>
-    <string name="bitchord_android_high_performance_battery_warning">Primeiro, defina o uso da bateria do BitChord como Irrestrito. Taxas de atualização mais altas usam mais bateria, CPU e GPU, e podem aquecer seu dispositivo.</string>
+    <string name="bitchord_android_high_performance_battery_warning">Primeiro, defina o uso da bateria do Music como Irrestrito. Taxas de atualização mais altas usam mais bateria, CPU e GPU, e podem aquecer seu dispositivo.</string>
     <string name="bitchord_android_open_battery_settings">Abrir configurações da bateria</string>
     <string name="bitchord_android_enable_high_performance_title">Ativar modo de alto desempenho?</string>
-    <string name="bitchord_android_enable_high_performance_confirmation">Ative apenas se o uso de bateria do BitChord estiver definido como Irrestrito. O Android ainda pode limitar a taxa de atualização quando o dispositivo estiver quente ou com pouca bateria.</string>
+    <string name="bitchord_android_enable_high_performance_confirmation">Ative apenas se o uso de bateria do Music estiver definido como Irrestrito. O Android ainda pode limitar a taxa de atualização quando o dispositivo estiver quente ou com pouca bateria.</string>
     <string name="bitchord_android_enable">Ativar</string>
     <string name="bitchord_android_not_yet">Ainda não</string>
     <string name="bitchord_android_activity">Atividade</string>
@@ -302,7 +302,7 @@
     <string name="bitchord_android_discord_presence_footer">O cartão é atualizado quando a faixa, a posição ou o estado de reprodução mudam. Ele é limpo quando a reprodução para.</string>
     <string name="bitchord_android_discord_show_audio_quality">Mostrar qualidade de áudio</string>
     <string name="bitchord_android_discord_show_audio_quality_subtitle">Especificações Hi-Res, lossless e Dolby no cartão de status</string>
-    <string name="bitchord_android_discord_sign_in_footer">O login abre a página de login do Discord. Nada é digitado no BitChord.</string>
+    <string name="bitchord_android_discord_sign_in_footer">O login abre a página de login do Discord. Nada é digitado no Music.</string>
     <string name="bitchord_android_discord_token">Token do Discord</string>
     <string name="bitchord_android_discord_token_description">Cole o token da sua conta do Discord. Ele permanece criptografado neste dispositivo e é enviado apenas para o Discord.</string>
     <string name="bitchord_android_discord_token_rejected">O Discord rejeitou esse token.</string>
@@ -337,7 +337,7 @@
     <string name="bitchord_android_downloads_finished">Downloads · concluídos</string>
     <string name="bitchord_android_downloading_progress">Baixando · %1$d%%</string>
     <string name="bitchord_android_starting">Iniciando</string>
-    <string name="bitchord_android_saved_to_bitchord_folder">Salvo em Música/BitChord</string>
+    <string name="bitchord_android_saved_to_bitchord_folder">Salvo em Música/Music</string>
     <string name="bitchord_android_nothing_downloading">Nenhum download em andamento</string>
     <string name="bitchord_android_nothing_to_explore">Nada para explorar agora</string>
     <string name="bitchord_android_no_youtube_music_results">Sem resultados do YouTube Music</string>
@@ -429,7 +429,7 @@
     <string name="bitchord_android_sleep_timer_custom">Personalizado</string>
     <string name="bitchord_android_start_sleep_timer">Iniciar temporizador</string>
     <string name="bitchord_android_sources_no_lossless">Nenhuma fonte habilitada pode fornecer áudio lossless. Adicione um módulo personalizado para tocar arquivos lossless sem transcodificação.</string>
-    <string name="bitchord_android_sources_order_footer">Se uma fonte não tiver a faixa, o BitChord tenta a próxima. Fontes acima do YouTube podem substituí-lo quando encontram uma versão melhor.</string>
+    <string name="bitchord_android_sources_order_footer">Se uma fonte não tiver a faixa, o Music tenta a próxima. Fontes acima do YouTube podem substituí-lo quando encontram uma versão melhor.</string>
     <string name="bitchord_android_sources_order_header">Fontes, tentadas nesta ordem</string>
     <string name="bitchord_android_sources_quality_capped">Esta conexão está definida abaixo de Alta qualidade, então os fluxos são transcodificados. Downloads não são afetados.</string>
     <string name="bitchord_android_jiosaavn_mismatch_warning">Pode encontrar a versão errada de uma música. Ative por sua conta e risco.</string>
@@ -474,7 +474,7 @@
     <string name="bitchord_android_biggest_day_note">Seu maior dia foi %1$s com %2$s de música.</string>
     <string name="bitchord_android_close_replay">Fechar Replay</string>
     <string name="bitchord_android_couldnt_draw_picture">Não foi possível criar a imagem</string>
-    <string name="bitchord_android_default_replay_holder">Ouvinte BitChord</string>
+    <string name="bitchord_android_default_replay_holder">Ouvinte Music</string>
     <string name="bitchord_android_different_albums">Álbuns diferentes</string>
     <string name="bitchord_android_genres_pending">Gêneros aparecerão conforme seu histórico cresce</string>
     <string name="bitchord_android_hour_am">%1$d AM</string>
@@ -490,7 +490,7 @@
     <string name="bitchord_android_lyrics_share_image">Imagem</string>
     <string name="bitchord_android_lyrics_share_saving">Salvando…</string>
     <string name="bitchord_android_lyrics_share_gradient">Gradiente</string>
-    <string name="bitchord_android_lyrics_share_show_logo">Mostrar logo do BitChord</string>
+    <string name="bitchord_android_lyrics_share_show_logo">Mostrar logo do Music</string>
     <string name="bitchord_android_listening_shape">Seu padrão de escuta</string>
     <string name="bitchord_android_member_since">Membro desde</string>
     <string name="bitchord_android_member_since_value">Membro desde %1$s</string>
@@ -510,7 +510,7 @@
     <string name="bitchord_android_replay_artist_end"> continuou voltando.</string>
     <string name="bitchord_android_replay_artist_focus">Um artista</string>
     <string name="bitchord_android_replay_artist_start">Todo o mês, </string>
-    <string name="bitchord_android_replay_empty_description">Ouça um pouco mais e o BitChord criará um Replay.</string>
+    <string name="bitchord_android_replay_empty_description">Ouça um pouco mais e o Music criará um Replay.</string>
     <string name="bitchord_android_replay_genre_end"> moldaram seu som.</string>
     <string name="bitchord_android_replay_genre_focus">Seus gêneros</string>
     <string name="bitchord_android_replay_genre_start">Juntos, </string>
@@ -563,7 +563,7 @@
     <string name="bitchord_android_webdav_subtitle">Música no seu servidor</string>
     <string name="bitchord_android_webdav_not_configured">Conecte um servidor em Fontes</string>
     <string name="bitchord_android_webdav_empty">Nenhum arquivo de áudio encontrado no servidor WebDAV. Verifique a URL nas Configurações.</string>
-    <string name="bitchord_android_webdav_description">Conecte o BitChord a uma pasta de música WebDAV: seu diretório de Música do Nextcloud ou qualquer servidor compatível com WebDAV.</string>
+    <string name="bitchord_android_webdav_description">Conecte o Music a uma pasta de música WebDAV: seu diretório de Música do Nextcloud ou qualquer servidor compatível com WebDAV.</string>
     <string name="bitchord_android_webdav_server_url">URL do servidor</string>
     <string name="bitchord_android_webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="bitchord_android_webdav_disconnect">Desconectar</string>
@@ -580,7 +580,7 @@
     <string name="bitchord_android_smb_subtitle">Música em um compartilhamento de rede</string>
     <string name="bitchord_android_smb_not_configured">Conecte um compartilhamento em Fontes</string>
     <string name="bitchord_android_smb_empty">Nenhum arquivo de áudio encontrado no compartilhamento SMB. Verifique o servidor em Fontes.</string>
-    <string name="bitchord_android_smb_description">Conecte o BitChord a uma pasta de música compartilhada: um NAS ou compartilhamento do Windows via SMB.</string>
+    <string name="bitchord_android_smb_description">Conecte o Music a uma pasta de música compartilhada: um NAS ou compartilhamento do Windows via SMB.</string>
     <string name="bitchord_android_smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="bitchord_android_smb_share_hint">Nome do compartilhamento, ex. Music</string>
     <string name="bitchord_android_smb_folder_hint">Pasta (opcional)</string>
@@ -633,7 +633,7 @@
     <string name="bitchord_android_no_listening_history">sem histórico</string>
     <string name="bitchord_android_no_local_albums">Nenhum álbum ou playlist ainda. Baixe um álbum e ele aparecerá aqui.</string>
     <string name="bitchord_android_play_your_replay">Tocar seu Replay</string>
-    <string name="bitchord_android_counted_on_device_with_bitchord">Contabilizado neste dispositivo com BitChord</string>
+    <string name="bitchord_android_counted_on_device_with_bitchord">Contabilizado neste dispositivo com Music</string>
     <string name="bitchord_android_this_month">Este mês</string>
     <string name="bitchord_android_this_year">Este ano</string>
     <string name="bitchord_android_all_time">Todo o tempo</string>
@@ -740,7 +740,7 @@
     <string name="bitchord_android_listen_together_code">Código da festa</string>
     <string name="bitchord_android_listen_together_code_footer">Leia em voz alta ou envie. O e I não são usados, então um “ó” é sempre zero.</string>
     <string name="bitchord_android_copy_code">Copiar código</string>
-    <string name="bitchord_android_listen_together_share_text">Ouça comigo no BitChord — código da festa %1$s</string>
+    <string name="bitchord_android_listen_together_share_text">Ouça comigo no Music — código da festa %1$s</string>
     <string name="bitchord_android_listen_together_now_playing">Tocando agora</string>
     <string name="bitchord_android_listen_together_nothing_playing">Nada tocando ainda</string>
     <string name="bitchord_android_listen_together_listening">Ouvindo · %1$d de %2$d</string>
@@ -777,7 +777,7 @@
     <string name="bitchord_android_listen_together_custom_server_dialog_message">Esta festa está hospedada em um servidor externo:\n\n%1$s\n\nQuer trocar seu servidor de festas e entrar na festa %2$s?</string>
     <string name="bitchord_android_listen_together_custom_server_switch_and_join">Trocar e entrar</string>
     <string name="bitchord_android_listen_together_official_server_dialog_title">Mudar para o servidor oficial?</string>
-    <string name="bitchord_android_listen_together_official_server_dialog_message">Esta festa está hospedada no servidor oficial do BitChord.\n\nQuer voltar ao servidor oficial e entrar na festa %1$s?</string>
+    <string name="bitchord_android_listen_together_official_server_dialog_message">Esta festa está hospedada no servidor oficial do Music.\n\nQuer voltar ao servidor oficial e entrar na festa %1$s?</string>
     <string name="bitchord_android_listen_together_switch_failed_stayed_in_party">Não foi possível entrar na festa: %1$s. Você continua na festa %2$s.</string>
     <string name="bitchord_android_listen_together_switch_failed">Não foi possível entrar na festa: %1$s.</string>
     <string name="bitchord_android_listen_together_ping">%1$d ms</string>
@@ -814,9 +814,9 @@
 
     <string name="bitchord_android_add_addon">Adicionar extensão</string>
 
-    <string name="bitchord_android_add_addon_detail">Aponte o BitChord para um servidor de extensão que você hospeda ou recebeu um link</string>
+    <string name="bitchord_android_add_addon_detail">Aponte o Music para um servidor de extensão que você hospeda ou recebeu um link</string>
 
-    <string name="bitchord_android_addon_url_description">Cole a URL da extensão — raiz ou manifest.json. O BitChord lerá os conteúdos disponíveis.</string>
+    <string name="bitchord_android_addon_url_description">Cole a URL da extensão — raiz ou manifest.json. O Music lerá os conteúdos disponíveis.</string>
 
 
     <string name="bitchord_android_automix_mode_balanced">Equilibrado</string>
@@ -1035,7 +1035,7 @@
 
     <string name="bitchord_android_source_skipped_by_quality">Não usado em %1$s · qualidade definida para %2$s</string>
 
-    <string name="bitchord_android_source_unrecognised">O BitChord não reconheceu esse link</string>
+    <string name="bitchord_android_source_unrecognised">O Music não reconheceu esse link</string>
 
     <string name="bitchord_android_start_radio">Iniciar rádio</string>
 
@@ -1070,7 +1070,7 @@
 
     <string name="bitchord_android_auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="bitchord_android_auto_login_subtitle">Open BitChord on your phone to sign in</string>
+    <string name="bitchord_android_auto_login_subtitle">Open Music on your phone to sign in</string>
 
     <string name="bitchord_android_auto_empty_recents_title">No recent songs</string>
 
@@ -1114,7 +1114,7 @@
     <string name="bitchord_android_smart_version_alignment">Alinhamento de áudio inteligente</string>
     <string name="bitchord_android_smart_version_alignment_subtitle">Analisa as formas de onda para encontrar o momento exato de reprodução correspondente</string>
 
-    <string name="bitchord_android_equalizer_footer">Shapes the sound inside BitChord, before it reaches the system.</string>
+    <string name="bitchord_android_equalizer_footer">Shapes the sound inside Music, before it reaches the system.</string>
 
     <string name="bitchord_android_equalizer_dynamic">Dynamic</string>
 
@@ -1157,7 +1157,7 @@
 
     <string name="bitchord_android_system_equalizer_subtitle">Your device\'s own panel</string>
 
-    <string name="bitchord_android_system_equalizer_footer">Runs after BitChord\'s, on the whole audio session. Using both applies both.</string>
+    <string name="bitchord_android_system_equalizer_footer">Runs after Music\'s, on the whole audio session. Using both applies both.</string>
 
     <string name="bitchord_android_eq_preset_flat">Flat</string>
 
@@ -1364,7 +1364,7 @@
     <string name="bitchord_android_replay_period_monthly">Mensal</string>
     <string name="bitchord_android_replay_period_yearly">Anual</string>
     <string name="bitchord_android_replay_period_lifetime">Sempre</string>
-    <string name="bitchord_android_onboarding_title">Milhões de músicas, em streaming no BitChord</string>
+    <string name="bitchord_android_onboarding_title">Milhões de músicas, em streaming no Music</string>
     <string name="bitchord_android_onboarding_name_prompt">Como devemos chamar você?</string>
     <string name="bitchord_android_onboarding_name_hint">Seu nome</string>
     <string name="bitchord_android_onboarding_name_footer">Seus amigos veem isso no Ouvir juntos. Você pode mudar depois em Configurações.</string>
@@ -1374,7 +1374,7 @@
     <string name="bitchord_android_onboarding_sign_in_google">Entrar com o Google</string>
     <string name="bitchord_android_onboarding_skip_sign_in">Pular login</string>
     <string name="bitchord_android_onboarding_back">Voltar</string>
-    <string name="bitchord_android_wear_os_section">BitChord para Wear OS</string>
+    <string name="bitchord_android_wear_os_section">Music para Wear OS</string>
     <string name="bitchord_android_wear_os_page_title">Wear OS</string>
     <string name="bitchord_android_wear_os_your_watches">Seus relógios</string>
     <string name="bitchord_android_wear_os_value_none">Nenhum relógio</string>
@@ -1384,7 +1384,7 @@
     <string name="bitchord_android_wear_os_no_watch">Nenhum relógio conectado</string>
     <string name="bitchord_android_wear_os_no_watch_subtitle">Primeiro, pareie um relógio Wear OS com este telefone no app complementar dele.</string>
     <string name="bitchord_android_wear_os_checking">Verificando…</string>
-    <string name="bitchord_android_wear_os_not_installed">O BitChord não está neste relógio</string>
+    <string name="bitchord_android_wear_os_not_installed">O Music não está neste relógio</string>
     <string name="bitchord_android_wear_os_up_to_date">Atualizado · %1$s</string>
     <string name="bitchord_android_wear_os_update_available">Atualização disponível</string>
     <string name="bitchord_android_wear_os_unknown">Instalado · não foi possível verificar a versão</string>
@@ -1401,7 +1401,7 @@
     <string name="bitchord_android_wear_os_searching">Procurando seu relógio no Wi-Fi…</string>
     <string name="bitchord_android_wear_os_found">Relógio encontrado</string>
     <string name="bitchord_android_wear_os_pairing">Pareando…</string>
-    <string name="bitchord_android_wear_os_installing">Instalando o BitChord no seu relógio…</string>
+    <string name="bitchord_android_wear_os_installing">Instalando o Music no seu relógio…</string>
     <string name="bitchord_android_wear_os_installed">Instalado. Você pode desativar a depuração sem fio novamente.</string>
     <string name="bitchord_android_wear_os_failed">Não deu certo (%1$s). Verifique o código e tente de novo.</string>
     <string name="bitchord_android_wear_os_unsupported">Instalar em um relógio exige Android 11 ou superior neste telefone.</string>
@@ -1450,8 +1450,8 @@
     <string name="bitchord_android_font_footer">Clássica traz de volta a letra mais grossa e compacta que o app usava antes de ser alinhado ao Apple Music.</string>
     <string name="bitchord_android_bit_perfect_output">Saída bit-perfect</string>
     <string name="bitchord_android_bit_perfect_bypassed_footer">A saída bit-perfect está pronta, então os ajustes esmaecidos são ignorados e as versões Dolby Atmos não são solicitadas. Eles voltam a funcionar quando o DAC é desconectado ou o modo é desativado.</string>
-    <string name="bitchord_android_bit_perfect_sheet_warning">Envia a faixa ao DAC sem alterações. O equalizador, a normalização de volume, o fade cruzado, o Automix, a velocidade de reprodução e o volume do BitChord são ignorados.</string>
-    <string name="bitchord_android_bit_perfect_mode_off_subtitle">O áudio passa pelo mixer do Android e pelos efeitos do BitChord.</string>
+    <string name="bitchord_android_bit_perfect_sheet_warning">Envia a faixa ao DAC sem alterações. O equalizador, a normalização de volume, o fade cruzado, o Automix, a velocidade de reprodução e o volume do Music são ignorados.</string>
+    <string name="bitchord_android_bit_perfect_mode_off_subtitle">O áudio passa pelo mixer do Android e pelos efeitos do Music.</string>
     <string name="bitchord_android_bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bitchord_android_bit_perfect_mode_usb_android_subtitle">O Android 14 abre o DAC na taxa e na profundidade de bits de cada faixa, sem mixagem nem reamostragem.</string>
     <string name="bitchord_android_bit_perfect_requires_android_14">Requer Android 14 ou posterior</string>
@@ -1459,13 +1459,13 @@
     <string name="bitchord_android_bit_perfect_mode_dap_exclusive_subtitle">Para players de música com DAC próprio. Abre a saída de fones ou de linha com exclusividade na taxa de cada faixa. Nem todo dispositivo concede o modo exclusivo.</string>
     <string name="bitchord_android_bit_perfect_requires_android_8_1">Requer Android 8.1 ou posterior</string>
     <string name="bitchord_android_bit_perfect_mode_usb_direct">DAC USB (driver direto)</string>
-    <string name="bitchord_android_bit_perfect_mode_usb_direct_subtitle">O BitChord controla o DAC diretamente, em qualquer versão do Android, e define o volume no próprio DAC. Pede permissão de USB. Pode ser bem mais alto que a saída normal.</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_direct_subtitle">O Music controla o DAC diretamente, em qualquer versão do Android, e define o volume no próprio DAC. Pede permissão de USB. Pode ser bem mais alto que a saída normal.</string>
     <string name="bitchord_android_dac_volume">Volume do DAC</string>
     <string name="bitchord_android_dac_volume_subtitle">Definido no próprio DAC; a música não é escalonada</string>
     <string name="bitchord_android_usb_allow_fixed_volume">Permitir DACs sem controle de volume</string>
     <string name="bitchord_android_usb_allow_fixed_volume_subtitle">Caso contrário, esse DAC toca pela saída normal</string>
     <string name="bitchord_android_usb_allow_fixed_volume_confirm_title">Tocar em escala total?</string>
-    <string name="bitchord_android_usb_allow_fixed_volume_confirm_message">O BitChord não consegue definir o volume desse tipo de DAC, então ele toca em escala total e só o botão do próprio DAC, se houver, controla o nível. Isso pode ser perigosamente alto com fones sensíveis.</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_confirm_message">O Music não consegue definir o volume desse tipo de DAC, então ele toca em escala total e só o botão do próprio DAC, se houver, controla o nível. Isso pode ser perigosamente alto com fones sensíveis.</string>
     <string name="bitchord_android_convert_for_limited_dac">Converter para DACs mais limitados</string>
     <string name="bitchord_android_convert_for_limited_dac_subtitle">Converte faixas acima do limite do seu DAC para o formato mais alto dele. As faixas podem demorar mais para começar e não serão bit-perfect em relação ao original.</string>
     <string name="bitchord_android_bit_perfect_confirm_title">Ativar a saída bit-perfect?</string>
@@ -1568,7 +1568,7 @@
     <string name="bitchord_android_replay_year_open">Abrir seu Replay %1$s</string>
     <string name="bitchord_android_replay_year_building">Montando seu ano…</string>
     <string name="bitchord_android_replay_year_opener_start">Seu</string>
-    <string name="bitchord_android_replay_year_opener_end">no BitChord</string>
+    <string name="bitchord_android_replay_year_opener_end">no Music</string>
     <string name="bitchord_android_replay_year_opener_detail">Vamos relembrar o que você ouviu.</string>
     <string name="bitchord_android_replay_year_minutes_start">Este ano você ouviu por</string>
     <plurals name="bitchord_android_replay_year_minutes_word">
