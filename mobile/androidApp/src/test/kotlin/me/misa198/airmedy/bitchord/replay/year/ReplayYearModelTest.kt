@@ -46,6 +46,20 @@ class ReplayYearModelTest {
     }
 
     @Test
+    fun `rapid transitions and close only publish the latest deck preparation`() {
+        val gate = YearDeckLoadGate()
+        val first = gate.next()
+        val second = gate.next()
+        val latest = gate.next()
+
+        assertEquals(false, gate.isCurrent(first))
+        assertEquals(false, gate.isCurrent(second))
+        assertEquals(true, gate.isCurrent(latest))
+        gate.next() // close during preparation
+        assertEquals(false, gate.isCurrent(latest))
+    }
+
+    @Test
     fun `best part fallback stays within the song`() {
         assertEquals(BestPartStart(36_000, BestPartStart.Source.FALLBACK), BestPart.pick(null, emptyList(), 120_000))
         assertEquals(45_000L, BestPart.fallbackMs(0))

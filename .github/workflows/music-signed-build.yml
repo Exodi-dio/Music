@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.5
+        default: 3.0.0
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.5
+        default: music-3.0.0
         type: string
 
 permissions:
@@ -183,11 +183,12 @@ jobs:
           generate_release_notes: true
           body: |
             ## What's new
-            - More reliable local playback through direct FFmpeg descriptor I/O, plus Dolby Digital/Atmos, DTS, Matroska, and broader audio-format indexing.
-            - Profile picture and banner crop editor with drag, pinch, and zoom controls.
-            - Subtle banner/avatar color blending across the app and frosted surfaces while retaining the monochrome UI.
-            - Check for updates from About, with release notes, in-app download progress, and installation.
-            - Expanded audio-format and crop/update host tests.
+            - Full BitChord interface and behavior: five configurable tabs, original Now Playing, Lyrics, Queue, menus, settings, effects, and Replay.
+            - Replay Year stories with isolated native FFmpeg clip playback and local best-part timing.
+            - Online Artist/Album/Playlist details anchored to local tags, with complete structured artist pages and artwork cached permanently for offline use.
+            - Dynamic installed lyric providers, real playlist membership/picker, confirmed track deletion, Last.fm options, and persistent navigation customization.
+            - Local SAF folders and native FFmpeg/AAudio playback remain; no streaming playback dependency. Check for updates from About with in-app download and installation.
+            - Cloud host tests, debug assembly, and release APK signature/ARM64 verification.
 
             Commit: `${{ github.sha }}`
             Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

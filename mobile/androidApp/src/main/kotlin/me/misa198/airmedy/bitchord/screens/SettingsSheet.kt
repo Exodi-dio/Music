@@ -160,6 +160,7 @@ import me.misa198.airmedy.bitchord.performance.supportedPerformanceRefreshRates
 import me.misa198.airmedy.bitchord.model.Account
 import me.misa198.airmedy.lastfm.LastFmStatus
 import me.misa198.airmedy.local.LocalLibraryUiState
+import me.misa198.airmedy.update.AppUpdateCheckStatus
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.bitchord.settings.NavigationTabs
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
@@ -202,6 +203,9 @@ internal fun SettingsScreen(
     account: Account?,
     lastFmStatus: LastFmStatus = LastFmStatus(),
     localLibrary: LocalLibraryUiState = LocalLibraryUiState(),
+    appUpdateCheckState: AppUpdateCheckStatus = AppUpdateCheckStatus.Idle,
+    onCheckAppUpdate: () -> Unit = {},
+    onOpenExternalUrl: (String) -> Unit = {},
     onAddAudioFolder: () -> Unit = {},
     onRemoveAudioFolder: (String) -> Unit = {},
     onReconcileLocalLibrary: () -> Unit = {},
@@ -1641,6 +1645,39 @@ internal fun SettingsScreen(
             }
         }
 
+        if (shows(SettingsCategory.ABOUT)) SearchableSettingsGroup(search, header = stringResource(R.string.about_title)) {
+            val updateTitle = stringResource(R.string.about_check_updates)
+            row(updateTitle, "update", "version", "download") {
+                SettingsRow(
+                    icon = SfIcons.Cached,
+                    title = updateTitle,
+                    subtitle = when (appUpdateCheckState) {
+                        AppUpdateCheckStatus.Checking -> stringResource(R.string.app_update_checking)
+                        AppUpdateCheckStatus.UpToDate -> stringResource(R.string.app_update_up_to_date)
+                        AppUpdateCheckStatus.Failed -> stringResource(R.string.app_update_check_failed)
+                        AppUpdateCheckStatus.Idle -> "Music $version"
+                    },
+                    enabled = appUpdateCheckState != AppUpdateCheckStatus.Checking,
+                    onClick = onCheckAppUpdate,
+                )
+            }
+            row("GitHub", "source", "licenses") {
+                SettingsRow(
+                    icon = SfIcons.Open,
+                    title = "GitHub",
+                    subtitle = "Exodi-dio/Music",
+                    onClick = { onOpenExternalUrl("https://github.com/Exodi-dio/Music") },
+                )
+            }
+            row(stringResource(R.string.about_third_party_licenses), "licenses", "notices") {
+                SettingsRow(
+                    icon = SfIcons.Notes,
+                    title = stringResource(R.string.about_third_party_licenses),
+                    onClick = { onOpenExternalUrl("https://github.com/Exodi-dio/Music/blob/main/NOTICES") },
+                )
+            }
+        }
+
         if (shows(SettingsCategory.LANGUAGE)) SearchableSettingsGroup(search, header = stringResource(R.string.bitchord_android_language)) {
             val appLanguageTitle = stringResource(R.string.bitchord_android_app_language)
             row(appLanguageTitle, "locale", "translate") {
@@ -2669,6 +2706,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
     YOUR_DATA(R.string.bitchord_android_your_data),
     MISCELLANEOUS(R.string.bitchord_android_miscellaneous),
     LANGUAGE(R.string.bitchord_android_language),
+    ABOUT(R.string.about_title),
     ;
 
     val icon: ImageVector
@@ -2684,6 +2722,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
             YOUR_DATA -> SfIcons.YourData
             MISCELLANEOUS -> SfIcons.Miscellaneous
             LANGUAGE -> SfIcons.Language
+            ABOUT -> SfIcons.Info
         }
 }
 

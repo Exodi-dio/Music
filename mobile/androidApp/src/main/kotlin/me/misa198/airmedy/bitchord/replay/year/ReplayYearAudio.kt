@@ -7,8 +7,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.player.FfmpegDecoder
+
+/** Latest-prepare-wins gate, shared with host tests for rapid transitions/close. */
+internal class YearDeckLoadGate {
+    private var generation = 0L
+    fun next(): Long = ++generation
+    fun isCurrent(token: Long): Boolean = token == generation
+}
 
 /** Two isolated native decks for Replay Year clips; no queue/history side effects. */
 class YearClipPlayer(private val context: Context, private val scope: CoroutineScope) {
@@ -16,7 +24,9 @@ class YearClipPlayer(private val context: Context, private val scope: CoroutineS
     private class Deck(val player: FfmpegDecoder) {
         var key: String? = null
         var fade: Job? = null
+        var preparing: Job? = null
         var volume: Float = 0f
+        val loadGate = YearDeckLoadGate()
     }
 
     private val decks = Array(2) { Deck(FfmpegDecoder()) }
@@ -39,10 +49,10 @@ class YearClipPlayer(private val context: Context, private val scope: CoroutineS
         if (clip == null || decks[live].key == clip.key) return
         val deck = decks[1 - live]
         if (deck.key == clip.key) return
-        val fading = deck.fade
+        val previous = deck.preparing
         scope.launch {
-            fading?.join()
-            if (decks[live] !== deck && deck.key != clip.key) load(deck, clip)
+            previous?.join()
+            if (deck.key != clip.key) load(deck, clip)
         }
     }
 
@@ -57,10 +67,14 @@ class YearClipPlayer(private val context: Context, private val scope: CoroutineS
         val next = decks[1 - live]
         if (next.key != clip.key) load(next, clip)
         live = 1 - live
-        next.player.setFocusGain(0f)
-        next.volume = 0f
-        if (!held) next.player.play()
-        fade(next, if (muted) 0f else 1f, FADE_IN_MS)
+        scope.launch {
+            next.preparing?.join()
+            if (next.key != clip.key || decks[live] !== next) return@launch
+            next.player.setFocusGain(0f)
+            next.volume = 0f
+            if (!held) next.player.play()
+            fade(next, if (muted) 0f else 1f, FADE_IN_MS)
+        }
     }
 
     fun hold(holding: Boolean) {
@@ -74,29 +88,42 @@ class YearClipPlayer(private val context: Context, private val scope: CoroutineS
     fun release() {
         val after = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         decks.forEach { deck ->
+            deck.loadGate.next()
             deck.fade?.cancel()
-            val player = deck.player
             after.launch {
-                try {
-                    ramp(deck, 0f, FADE_OUT_MS)
-                } finally {
-                    player.close()
-                }
+                // Native prepare cannot be interrupted mid-call. Wait for it to
+                // return, then close only after the stale publication is blocked.
+                deck.preparing?.join()
+                ramp(deck, 0f, FADE_OUT_MS)
+                deck.player.close()
             }
         }
     }
 
     private fun load(deck: Deck, clip: Clip) {
-        deck.fade?.cancel()
-        deck.player.stop()
-        deck.player.prepare(context, clip.source)
-        deck.player.seekTo(clip.startMs)
-        deck.player.setFocusGain(0f)
-        deck.volume = 0f
-        deck.key = clip.key
+        val token = deck.loadGate.next()
+        val previous = deck.preparing
+        deck.preparing = scope.launch(Dispatchers.IO) {
+            previous?.join()
+            if (!deck.loadGate.isCurrent(token)) return@launch
+            try {
+                deck.player.prepare(context, clip.source)
+                deck.player.seekTo(clip.startMs)
+                withContext(Dispatchers.Main.immediate) {
+                    if (!deck.loadGate.isCurrent(token)) return@withContext
+                    deck.player.setFocusGain(0f)
+                    deck.volume = 0f
+                    deck.key = clip.key
+                }
+            } catch (_: Exception) {
+                // Provider/decoder failure leaves this deck unpublished and silent.
+            }
+        }
     }
 
     private fun stop(deck: Deck, millis: Long) {
+        deck.loadGate.next()
+        deck.preparing?.cancel()
         if (deck.key == null) return
         deck.fade?.cancel()
         deck.fade = scope.launch {

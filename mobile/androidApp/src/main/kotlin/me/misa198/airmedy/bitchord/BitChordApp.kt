@@ -344,6 +344,9 @@ internal fun BitChordApp(
                         account = null,
                         lastFmStatus = destinations.settings.lastFmStatus,
                         localLibrary = destinations.settings.localLibrary,
+                        appUpdateCheckState = destinations.settings.appUpdateCheckState,
+                        onCheckAppUpdate = destinations.settings.onCheckAppUpdate,
+                        onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                         onAddAudioFolder = destinations.settings.onAddAudioFolder,
                         onRemoveAudioFolder = destinations.settings.onRemoveAudioFolder,
                         onReconcileLocalLibrary = destinations.settings.onReconcileLocalLibrary,
@@ -370,7 +373,7 @@ internal fun BitChordApp(
                     )
                     settingsOpen -> Unit
                     else -> when (activeTab) {
-                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, listPadding)
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { menuSong = it }, replayYearBadge, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
                         TabLibrary -> BitChordLibrary(
@@ -701,6 +704,7 @@ private fun BitChordHome(
     playTracks: (List<LibraryTrack>, String) -> Unit,
     openDetail: (BrowseType, String) -> Unit,
     onSongMenu: (Song) -> Unit,
+    replayYearBadge: ReplayYearBadge?,
     padding: PaddingValues,
 ) {
     val state = destinations.home.state
