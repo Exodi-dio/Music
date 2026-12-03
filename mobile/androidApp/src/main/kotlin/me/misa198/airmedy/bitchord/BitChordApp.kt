@@ -550,7 +550,7 @@ internal fun BitChordApp(
                         description = androidx.compose.ui.res.stringResource(R.string.bitchord_android_delete_track_confirm_body),
                         confirmLabel = androidx.compose.ui.res.stringResource(R.string.bitchord_android_delete_track_action),
                         onConfirm = {
-                            destinations.library.tracks.onDeleteTrack(song.videoId)
+                            confirmTrackDeletion(true, song, destinations.library.tracks.onDeleteTrack)
                             deleteSong = null
                         },
                         onDismiss = { deleteSong = null },
