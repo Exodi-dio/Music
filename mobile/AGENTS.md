@@ -103,19 +103,16 @@ intent using native Android Compose.
 
 ### Glass navigation
 
-- The app shell owns the only bottom navigation: Home, Library, Search, and
-  Settings. It floats above the navigation-bar safe area and must not be
-  replaced by a standard docked `NavigationBar`.
-- It is a true capsule: 72dp high, 36dp outer radius, 4dp inset, and a 64dp
-  inner selection pill with 32dp radius. Preserve this radius relationship.
-- Use Haze backdrop blur only with a corresponding `hazeSource`. Keep the
-  strong 30dp blur scoped to this persistent nav rather than adding expensive
-  blur effects to every list item or card.
-- Icons are Material Symbols Rounded font glyphs via the `MaterialSymbol` composable (`me.misa198.airmedy.ui.components.MaterialSymbol`), loaded from `res/font/material_symbols_rounded.ttf`, never raw SVGs or legacy Material Icons. Pair each with its text label and provide Compose semantics/content descriptions.
-- The selected pill is a single shared layer. It slides between tab slots with
-  a soft, non-bouncy spring; it follows horizontal dragging continuously and
-  selection changes only when the gesture ends in a tab's slot. Tapping a tab
-  remains supported.
+- The active shell is the full BitChord five-tab interface: Home, Explore,
+  Radio, Library, and Search. Visibility and order are persisted through
+  `AppSettings.navigationTabIds`; invalid or empty selections are repaired, and
+  Settings remains reachable from the top bar. Do not restore Airmedy's old
+  four-tab navigation or Retro profile/banner UI.
+- Use BitChord's own `GlassNavBar`/`FloatingBottomBar`, SF icons, labels,
+  semantics, blur, motion, and selection behavior rather than Airmedy capsules
+  or Material Symbol substitutes.
+- Use Haze backdrop blur only with a corresponding `hazeSource`. Keep expensive
+  blur scoped to the intended BitChord chrome rather than every row or card.
 
 ### Interaction and accessibility
 

@@ -358,7 +358,8 @@ internal fun InlineQueue(
     undoNotice: @Composable (HazeState) -> Unit = {},
     selection: QueueSelectionState? = null,
     onBulkAction: suspend (List<Song>, QueueBulkAction) -> Boolean = { _, _ -> false },
-    onRemoveSelected: suspend (List<QueueEntryIdentity>) -> Unit = {},
+    onRemoveSelected: suspend (List<QueueEntryIdentity>) -> Boolean = { false },
+    downloadEnabled: Boolean = true,
     /** Null hides the sections' Add all to playlist buttons rather than leaving them inert. */
     onAddAllToPlaylist: ((List<Song>) -> Unit)? = null,
     /** Prewarmed/offscreen queue panes must not accept or finish a swipe. */
@@ -678,6 +679,7 @@ internal fun InlineQueue(
                     onBulkAction,
                     onRemoveSelected,
                     hazeState,
+                    downloadEnabled = downloadEnabled,
                 )
             }
         }

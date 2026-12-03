@@ -12,7 +12,7 @@
 
 - App name: **Music**. Standalone local-first Android player derived from Airmedy.
 - Remove PC/desktop pairing and sync, but preserve Airmedy's non-PC online lyrics/integrations.
-- Faithfully port the requested BitChord screens/assets/motion and adapt Retro Music Home/profile/banner as documented.
+- Replace the active UI with BitChord's full screens/assets/motion and logic. Retro Home/profile/banner UI is explicitly removed and must not return.
 - Monochrome accents, light/dark/AMOLED, adaptive and Material You themed icons, live appearance updates.
 - Local folders with automatic live synchronization, metadata/art/lyrics/word karaoke, navigation settings, custom artist images, confirmed deletion, and useful offline-player options. The owner has explicitly excluded tag editing, ListenBrainz, and Discord; Last.fm is the only scrobbling integration.
 - All compilation, tests, packaging, and releases run on GitHub-hosted cloud infrastructure. Never use a local emulator or physical device. The owner tests published APKs.

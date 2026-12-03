@@ -259,6 +259,11 @@ internal fun BitChordApp(
                                 }?.id
                                 albumId?.let { openDetail(BrowseType.ALBUM, it) }
                             },
+                            onOpenGenre = { name ->
+                                destinations.library.genres.state.genres.firstOrNull {
+                                    it.name.equals(name, ignoreCase = true)
+                                }?.let { openDetail(BrowseType.OTHER, it.id) }
+                            },
                             onShare = {
                                 replaySharePage = null
                                 showReplayShare = true

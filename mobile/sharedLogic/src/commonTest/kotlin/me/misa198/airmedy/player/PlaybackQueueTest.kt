@@ -162,4 +162,20 @@ class PlaybackQueueTest {
         assertEquals(QueueTransition.Stop, queue.clear())
         assertEquals(PlaybackQueueSnapshot(), queue.snapshot())
     }
+
+    @Test
+    fun `bulk native removals preserve shuffled order and recover current selection`() {
+        val queue = PlaybackQueue(Random(1))
+        queue.play(PlaybackRequest(listOf("a", "b", "c", "d"), 1))
+        queue.setShuffle(true)
+
+        listOf("b", "c").forEach(queue::removeFromQueue)
+        val snapshot = queue.snapshot()
+
+        assertEquals(listOf("a", "d"), snapshot.originalTrackIds)
+        assertEquals(setOf("a", "d"), snapshot.activeTrackIds.toSet())
+        assertEquals(snapshot.originalTrackIds.toSet(), snapshot.activeTrackIds.toSet())
+        assertEquals(snapshot.currentTrackId, snapshot.activeTrackIds[snapshot.currentIndex])
+        assertEquals(true, snapshot.shuffle)
+    }
 }

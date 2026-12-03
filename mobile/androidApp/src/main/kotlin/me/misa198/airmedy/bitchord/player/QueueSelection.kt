@@ -134,8 +134,9 @@ internal fun QueueSelectionBar(
     timeline: List<Song>,
     reduceAnimation: Boolean,
     onAction: suspend (List<Song>, QueueBulkAction) -> Boolean,
-    onRemoveSelected: suspend (List<QueueEntryIdentity>) -> Unit,
+    onRemoveSelected: suspend (List<QueueEntryIdentity>) -> Boolean,
     hazeState: HazeState,
+    downloadEnabled: Boolean = true,
 ) {
     val scope = rememberCoroutineScope()
     AnimatedVisibility(
@@ -178,10 +179,12 @@ internal fun QueueSelectionBar(
                 }
                 BulkActionButton(Icons.Rounded.Delete, stringResource(Res.string.queue_selection_remove), enabled) {
                     val identities = selectedQueueEntryIdentities(selected, timeline)
-                    run { onRemoveSelected(identities); true }
+                    run { onRemoveSelected(identities) }
                 }
-                BulkActionButton(BitChordIcons.Download, stringResource(Res.string.queue_download), enabled) {
-                    run { onAction(songs, QueueBulkAction.DOWNLOAD) }
+                if (downloadEnabled) {
+                    BulkActionButton(BitChordIcons.Download, stringResource(Res.string.queue_download), enabled) {
+                        run { onAction(songs, QueueBulkAction.DOWNLOAD) }
+                    }
                 }
             }
         }

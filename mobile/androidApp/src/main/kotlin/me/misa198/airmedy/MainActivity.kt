@@ -61,8 +61,6 @@ import me.misa198.airmedy.player.AndroidPlaybackSession
 import me.misa198.airmedy.player.PlaybackService
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.player.PlaybackRequest
-import me.misa198.airmedy.profile.HomeProfile
-import me.misa198.airmedy.profile.ProfilePreferences
 import me.misa198.airmedy.lastfm.AndroidLastFmRuntime
 import me.misa198.airmedy.lastfm.LastFmService
 import me.misa198.airmedy.lastfm.isLastFmAuthCallback
@@ -304,8 +302,6 @@ class MainActivity : ComponentActivity() {
             val normalizationPreferences = remember { me.misa198.airmedy.player.NormalizationPreferences(applicationContext) }
             val equalizerPreferences = remember { me.misa198.airmedy.player.EqualizerPreferences(applicationContext) }
             val lyricsPreferences = remember { LyricsPreferences(applicationContext) }
-            val profilePreferences = remember { ProfilePreferences(applicationContext) }
-            val homeProfile by profilePreferences.profile.collectAsStateWithLifecycle(initialValue = HomeProfile())
             val lyricsLibrary = AndroidSyncRuntime.syncStore()
             val lyricsService = remember(lyricsLibrary) {
                 AndroidLyricsService(lyricsLibrary, (application as AirmedyApplication).lyricsPlugins)
@@ -433,7 +429,6 @@ class MainActivity : ComponentActivity() {
             val destinations = AppDestinationModels(
                 home = HomeDestinationModel(
                     state = homeUiState,
-                    profile = homeProfile,
                     onTrackClick = tracksViewModel::playHomeTrack,
                     onQuickAction = { action ->
                         when (action) {
@@ -453,22 +448,6 @@ class MainActivity : ComponentActivity() {
                             }
                             HomeQuickAction.Favorites -> {
                                 viewModel.dispatch(AppIntent.OpenPlaylistDetails(FavoritesPlaylistId))
-                            }
-                        }
-                    },
-                    onUpdateProfile = { name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner ->
-                        preferenceScope.launch {
-                            runCatching {
-                                profilePreferences.update(
-                                    displayName = name,
-                                    avatarUri = avatarUri,
-                                    bannerUri = bannerUri,
-                                    removeAvatar = removeAvatar,
-                                    removeBanner = removeBanner,
-                                    bannerEnabled = showBanner,
-                                )
-                            }.onFailure { error ->
-                                android.util.Log.w("HomeProfile", "Could not save Home profile", error)
                             }
                         }
                     },

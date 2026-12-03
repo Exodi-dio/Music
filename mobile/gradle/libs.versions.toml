@@ -33,7 +33,6 @@ room = "2.8.4"
 ksp = "2.3.11"
 reorderable = "3.1.0"
 vico = "3.2.1"
-markwon = "4.6.2"
 richtext = "0.20.0"
 media3 = "1.11.0"
 protobuf = "4.35.0"
@@ -88,12 +87,6 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 vico-compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "vico" }
-markwon-core = { module = "io.noties.markwon:core", version.ref = "markwon" }
-markwon-image = { module = "io.noties.markwon:image", version.ref = "markwon" }
-markwon-html = { module = "io.noties.markwon:html", version.ref = "markwon" }
-markwon-strikethrough = { module = "io.noties.markwon:ext-strikethrough", version.ref = "markwon" }
-markwon-tables = { module = "io.noties.markwon:ext-tables", version.ref = "markwon" }
-markwon-tasklist = { module = "io.noties.markwon:ext-tasklist", version.ref = "markwon" }
 richtext-ui-material3 = { module = "com.halilibo.compose-richtext:richtext-ui-material3", version.ref = "richtext" }
 richtext-commonmark = { module = "com.halilibo.compose-richtext:richtext-commonmark", version.ref = "richtext" }
 androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }

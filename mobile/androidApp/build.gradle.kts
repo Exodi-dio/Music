@@ -99,13 +99,6 @@ kotlin {
     }
 }
 
-// Markwon 4.6.2 and compose-richtext publish the same CommonMark classes under
-// old and new Maven groups. Keep one org.commonmark implementation rather than
-// packaging both copies; the existing Markwon host suite covers the shared path.
-configurations.configureEach {
-    exclude(group = "com.atlassian.commonmark")
-}
-
 dependencies {
     implementation(project(":sharedLogic"))
 
@@ -146,12 +139,6 @@ dependencies {
     implementation(libs.room.ktx)
     implementation(libs.reorderable)
     implementation(libs.vico.compose)
-    implementation(libs.markwon.core)
-    implementation(libs.markwon.image)
-    implementation(libs.markwon.html)
-    implementation(libs.markwon.strikethrough)
-    implementation(libs.markwon.tables)
-    implementation(libs.markwon.tasklist)
     implementation(libs.richtext.ui.material3)
     implementation(libs.richtext.commonmark)
     implementation(libs.androidsvg)

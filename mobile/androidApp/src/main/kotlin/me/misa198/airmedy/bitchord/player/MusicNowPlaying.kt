@@ -48,6 +48,7 @@ import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import me.misa198.airmedy.PlaybackModel
+import me.misa198.airmedy.bitchord.AppUi
 import me.misa198.airmedy.bitchord.LyricsProviderState
 import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
 import me.misa198.airmedy.bitchord.lyrics.lyricsProviderIdFromSource
@@ -296,6 +297,33 @@ internal fun MusicNowPlaying(
                         }
                     },
                     onClearQueue = playback.onClearQueue,
+                    onQueueSwipeToQueue = { _, queuedSong ->
+                        addSongToQueue(
+                            trackId = queuedSong.videoId,
+                            playNext = AppUi.host.swipeToPlayNext.value,
+                            onPlayNext = playback.onTrackPlayNext,
+                            onAppend = playback.onTrackAddToQueue,
+                        )
+                        true
+                    },
+                    onQueueBulkAction = { songs, action ->
+                        when (action) {
+                            QueueBulkAction.PLAYLIST -> {
+                                onQueueAddAllToPlaylist(songs)
+                                true
+                            }
+                            QueueBulkAction.DOWNLOAD -> false
+                        }
+                    },
+                    onQueueRemoveEntries = { entries ->
+                        val ids = queueTrackIdsForRemoval(playback.queue.activeTrackIds, entries)
+                        if (ids.isEmpty()) {
+                            false
+                        } else {
+                            ids.forEach(playback.onQueueTrackRemoved)
+                            true
+                        }
+                    },
                     onQueueSongMenu = { _, queueSong -> menuSong = queueSong },
                     onQueueAddAllToPlaylist = onQueueAddAllToPlaylist,
                     onOpenMenu = { menuSong = song },

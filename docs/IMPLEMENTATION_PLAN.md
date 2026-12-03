@@ -51,7 +51,8 @@
 - **Cloud-verified confirmation slice:** `98f52cd` passed Mobile CI run `47088161629`, including shared tests, Android host tests, debug assembly and artifact upload. Bit-perfect and fixed-volume actions now use BitChord confirmations and real preference writes.
 - **Cloud-verified navigation slice:** `4468424` passed Mobile CI run `47097361755`, including shared tests, Android host tests, debug assembly and artifact upload. Persisted tab visibility/reordering changes the real shell immediately and repairs hidden selections; invariant tests pass.
 - **Cloud-verified delete slice:** confirmed SAF deletion passed at `3ed58c7` / run `47105237959`; the explicit `LocalDeletionAction` gate and its tests passed at `7bc324e` / run `47109056684`. Presentation/dismissal performs no write and confirmation deletes only the selected ID, with provider errors surfaced by the existing host.
-- **2026-12-03 owner scope refinement:** the owner explicitly scrapped the tag editor and excluded ListenBrainz/Discord. Uncommitted tag codec/test files were deleted; no tag-writing work remains. ListenBrainz preferences/dialog and the Discord route are removed, Last.fm is the sole scrobbling integration, and the Account footer is Last.fm-only. Settings colophon/updater locales now use Music identity. Remaining work is settings-effect review and old Airmedy/Retro cleanup, not tag writing. The sole monitor remains active when its provider is reachable; no additional implementation workers are running.
+- **Cloud-verified owner scope refinement:** `6afb66c` passed Mobile CI run `47124429210`. The owner explicitly scrapped the tag editor and excluded ListenBrainz/Discord; uncommitted tag codec/test files were deleted. ListenBrainz preferences/dialog and the Discord route are removed, Last.fm is the sole scrobbling integration, and Settings/updater locales use Music identity.
+- **Current consolidated cleanup/queue slice (working tree, unverified):** unreachable Airmedy `App.kt`, `AppDestinationContent`, Retro Home/profile editor/accent and duplicate Markwon updater/tests are removed; Retro profile collection is disconnected from `MainActivity`; unused Markwon dependencies are removed. Queue bulk removal now dispatches real native remove transitions with success-aware selection, swipe honors `swipeToPlayNext`, playlist bulk actions use the real picker, Download is hidden, and Replay genres open local detail. Pure callback tests plus shared shuffled-order/current-recovery coverage are included. Final settings-effect audit and production packaging remain. The monitor is rate-limited intermittently; no additional implementation workers are running.
 
 ## 2. Status vocabulary
 
@@ -71,11 +72,10 @@ GitHub Actions (tests, lint, native dependencies, APK, release)
                               |
                               v
 Music Android app (standalone, local first)
-  Compose shell + monochrome/AMOLED themes + configurable navigation
-      |-- Home: Retro-derived layout, local history, profile/banner
-      |-- Library: redesigned local collection landing page
-      |-- Local Artists / Albums / Playlists: BitChord-derived UI adapters
-      |-- Search / Folders / Insights / Settings as retained and configured
+  BitChord five-tab shell + monochrome/AMOLED themes + configurable navigation
+      |-- Home / Explore / Radio / Library / Search: BitChord UI + local data
+      |-- Online Artist / Album / Playlist detail: BitChord UI adapters
+      |-- Replay / History / Settings: BitChord UI + Music services
       |
       +-- Local data layer
       |     SAF trees -> live observer + reconciliation -> metadata/artwork
@@ -152,7 +152,7 @@ Music Android app (standalone, local first)
 |---|---|---|---|---|
 | D-001 | 2026-11-29 | Base the product on Airmedy Android, not its current macOS desktop. | Owner requested Airmedy mobile transformation; Android Compose code is the relevant base. | Active |
 | D-002 | 2026-11-29 | Build a standalone local app and remove the entire PC companion path, while preserving non-PC online integrations. | Explicit owner requirement; avoids retaining dead pairing/sync infrastructure. | Active |
-| D-003 | 2026-11-29 | Use a hybrid of general Airmedy shell, BitChord screen experiences, and Retro Home information architecture rather than replacing the whole app with another upstream. | Preserves requested UI identity and reduces unrelated rewrites. | Active |
+| D-003 | 2026-11-29 | Use a hybrid of general Airmedy shell, BitChord screen experiences, and Retro Home information architecture rather than replacing the whole app with another upstream. | Preserves requested UI identity and reduces unrelated rewrites. | Superseded 2026-12-02: full BitChord shell replacement; Retro profile/banner removed |
 | D-004 | 2026-11-29 | Treat live folder sync as observation plus periodic reconciliation. | SAF/document providers do not uniformly provide reliable recursive filesystem events; safety reconciliation prevents missed changes without manual scans. | Provisional |
 | D-005 | 2026-11-29 | Distinguish true word-timed lyrics from estimated word highlighting. | Timing accuracy and honest UX are required. | Active |
 | D-006 | 2026-11-29 | Do not promise automatic launcher-icon switching until Android/launcher capabilities are verified. | Adaptive monochrome icons and in-app dark themes are platform-supported; launcher icon resource refresh varies by Android/launcher. | Resolved: adaptive/monochrome/night resources plus documented caching limit; selector fallback if device testing requires it |
