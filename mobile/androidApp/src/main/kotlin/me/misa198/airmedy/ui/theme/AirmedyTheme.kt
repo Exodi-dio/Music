@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.isSystemInDarkTheme
 import me.misa198.airmedy.settings.ThemeMode
 
@@ -98,26 +97,9 @@ internal val OledColors = DarkColors.copy(
 
 val LocalAirmedyColors = staticCompositionLocalOf { LightColors }
 
-private fun AirmedyColors.withProfileAccent(accent: Color?): AirmedyColors {
-    if (accent == null) return this
-    fun Color.blend(amount: Float): Color = lerp(this, accent, amount).copy(alpha = alpha)
-    return copy(
-        background = background.blend(0.075f),
-        playerBackdrop = playerBackdrop.blend(0.035f),
-        card = card.blend(0.05f),
-        glass = glass.blend(0.085f),
-        glassOpaque = glassOpaque.blend(0.065f),
-        glassElevated = glassElevated.blend(0.075f),
-        buttonSecondary = buttonSecondary.blend(0.06f),
-        textFieldClear = textFieldClear.blend(0.04f),
-        navigationActive = navigationActive.blend(0.09f),
-    )
-}
-
 @Composable
 fun AirmedyTheme(
     themeMode: ThemeMode,
-    profileAccent: Color? = null,
     content: @Composable () -> Unit,
 ) {
     val darkTheme = when (themeMode) {
@@ -129,7 +111,7 @@ fun AirmedyTheme(
         themeMode == ThemeMode.Oled -> OledColors
         darkTheme -> DarkColors
         else -> LightColors
-    }.withProfileAccent(profileAccent)
+    }
     val colorScheme = if (darkTheme) {
         darkColorScheme(
             primary = colors.primary,

@@ -88,22 +88,6 @@ checking/up-to-date/failure status in the row; an available release uses the sam
 in-app dialog. Android host tests cover source parsing, manual rechecks, state
 and history.
 
-`ReleaseNotesMarkdown` uses Markwon in a native Android `TextView`, with HTML,
-image, table, task-list and strikethrough plugins. Standard headings, emphasis,
-lists, quotes, links and code are supported. Markdown images and HTML `<img>`
-load asynchronously (including SVG through AndroidSVG) and fit the available
-width even when HTML specifies an oversized width; relative image paths resolve
-against the repository at the mobile release tag. Text, links, code, tables and
-checkboxes follow `AirmedyColors`, including after theme changes. Only HTTP(S)
-image/link destinations are accepted. Links use the existing external-URL host
-action, with no embedded browser or JavaScript. Failed Markdown images retain
-alternative text while notes remain usable. Removing the view cancels Markwon's image/table
-callbacks and shuts down its image executor; network waits are bounded.
-`ReleaseNotesUrlTest` guards destination resolution; `ReleaseNotesMarkdownTest`
-covers formatted spans, links, theme changes and both Markdown/HTML images using
-a local test server, including an image failure. These UI tests require explicit
-device/emulator authorization to run; compiling their APK remains host-only.
-
 `AirmedyDialog` caps its surface width at 420dp and height at 85% of the configured
 screen height. Its title/body region scrolls while the action buttons remain
 outside that region, so long release notes do not hide the actions.

@@ -41,7 +41,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.flowOf
@@ -805,12 +804,6 @@ internal fun showSystemOutputSwitcher(router: MediaRouter2, sessionToken: MediaS
         }
     }
     return router.showSystemOutputSwitcher()
-}
-
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
 }
 
 internal fun appRequestedOrientation(smallestScreenWidthDp: Int): Int =
