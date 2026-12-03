@@ -1,5 +1,6 @@
 package me.misa198.airmedy.bitchord
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +65,11 @@ import me.misa198.airmedy.bitchord.model.TopPickKind
 import me.misa198.airmedy.bitchord.model.UiState
 import me.misa198.airmedy.bitchord.model.WatchTarget
 import me.misa198.airmedy.bitchord.player.MusicNowPlaying
+import me.misa198.airmedy.bitchord.replay.ReplayScreen
+import me.misa198.airmedy.bitchord.replay.ReplayShareSheet
+import me.misa198.airmedy.bitchord.replay.ReplayStories
+import me.misa198.airmedy.bitchord.replay.ReplayStoryPage
+import me.misa198.airmedy.bitchord.replay.rememberReplayState
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.screens.isFavorite
 import me.misa198.airmedy.bitchord.screens.DetailScreen
@@ -100,6 +106,7 @@ private data class DetailRequest(val type: BrowseType, val id: String)
 private data class LocalShelf(val shelf: HomeShelf, val tracks: List<LibraryTrack>, val type: BrowseType)
 
 /** Full BitChord shell over Music's local library and native playback. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun BitChordApp(
     uiState: AppUiState,
@@ -150,6 +157,13 @@ internal fun BitChordApp(
                     installedLyricsProviderOptions(it.providers, pluginSettings.providerNames)
                 } ?: defaultLyricsProviderOptions()
             }
+            var replayStory by remember { mutableStateOf<ReplayStoryPage?>(null) }
+            var replaySharePage by remember { mutableStateOf<ReplayStoryPage?>(null) }
+            var showReplayShare by remember { mutableStateOf(false) }
+            val replayOpen = specialRoute == AppRoute.Replay || replayStory != null || showReplayShare
+            val (replay, setReplayPeriod) = rememberReplayState(active = replayOpen, pageOpen = replayOpen)
+            BackHandler(enabled = replayStory != null && !showReplayShare) { replayStory = null }
+            BackHandler(enabled = showReplayShare) { showReplayShare = false }
             val currentSong = playback.currentBitChordSong(songAdapter)
             val currentTrack = playback.currentLibraryTrack()
             val openDetail: (BrowseType, String) -> Unit = { type, id ->
@@ -200,6 +214,37 @@ internal fun BitChordApp(
                             onDisconnect = {
                                 destinations.settings.onLastFmDisconnect()
                                 AppSettings.clearLastFmConnection()
+                            },
+                            contentPadding = listPadding,
+                        )
+                        AppRoute.Replay -> ReplayScreen(
+                            state = replay,
+                            holder = "",
+                            onPeriodChange = setReplayPeriod,
+                            onOpenStory = { replayStory = it },
+                            onPlaySong = { song ->
+                                if (song.videoId in playback.moodRadioEligibleTrackIds) {
+                                    playback.onStartMoodRadio(song.videoId)
+                                } else {
+                                    playTracks(destinations.library.tracks.state.tracks, song.videoId)
+                                }
+                            },
+                            onOpenArtist = { id, name ->
+                                val artistId = id ?: destinations.library.artists.state.artists.firstOrNull {
+                                    it.name.equals(name, ignoreCase = true)
+                                }?.id
+                                artistId?.let { openDetail(BrowseType.ARTIST, it) }
+                            },
+                            onOpenAlbum = { id, title, artist, _ ->
+                                val albumId = id ?: destinations.library.albums.state.albums.firstOrNull {
+                                    it.title.equals(title, ignoreCase = true) &&
+                                        (artist == null || it.artist.equals(artist, ignoreCase = true))
+                                }?.id
+                                albumId?.let { openDetail(BrowseType.ALBUM, it) }
+                            },
+                            onShare = {
+                                replaySharePage = null
+                                showReplayShare = true
                             },
                             contentPadding = listPadding,
                         )
@@ -413,6 +458,37 @@ internal fun BitChordApp(
                 }
                 if (showSignatureApiEditor) {
                     SignatureApiEditor(hazeState = hazeState, onDismiss = { showSignatureApiEditor = false })
+                }
+                replayStory?.let { start ->
+                    replay.summary?.takeUnless { it.isEmpty }?.let { summary ->
+                        ReplayStories(
+                            summary = summary,
+                            start = start,
+                            onClose = { replayStory = null },
+                            onShare = { card ->
+                                replaySharePage = card
+                                showReplayShare = true
+                            },
+                            paused = showReplayShare,
+                        )
+                    }
+                }
+                if (showReplayShare) {
+                    replay.summary?.takeUnless { it.isEmpty }?.let { summary ->
+                        androidx.compose.material3.ModalBottomSheet(
+                            onDismissRequest = { showReplayShare = false },
+                            sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                            containerColor = MaterialTheme.colorScheme.background,
+                        ) {
+                            ReplayShareSheet(
+                                summary = summary,
+                                holder = "",
+                                memberSince = replay.memberSince,
+                                page = replaySharePage,
+                                onDismiss = { showReplayShare = false },
+                            )
+                        }
+                    }
                 }
                 appUpdate?.let { update ->
                     UpdateAvailableDialog(

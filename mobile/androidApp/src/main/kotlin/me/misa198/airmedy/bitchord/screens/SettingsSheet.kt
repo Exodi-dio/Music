@@ -1573,6 +1573,15 @@ fun SettingsScreen(
         }
 
         if (shows(SettingsCategory.YOUR_DATA)) SearchableSettingsGroup(search, header = stringResource(R.string.bitchord_android_your_data)) {
+            val replayTitle = stringResource(R.string.bitchord_android_replay)
+            row(replayTitle, "stats", "history", "wrapped") {
+                SettingsRow(
+                    icon = SfIcons.BarChart,
+                    title = replayTitle,
+                    subtitle = stringResource(R.string.bitchord_android_replay_subtitle),
+                    onClick = onOpenReplay,
+                )
+            }
             val workOutGenresTitle = stringResource(R.string.bitchord_android_work_out_genres)
             row(workOutGenresTitle, "genre", "replay") {
                 SettingsRow(

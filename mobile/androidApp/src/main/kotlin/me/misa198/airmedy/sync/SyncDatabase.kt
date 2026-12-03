@@ -638,6 +638,11 @@ internal class AndroidLibrarySyncStore(
     val dailyPlaybackAttemptStats: Flow<List<DailyPlaybackAttemptStat>> = dao.observeDailyAttemptStats().map { rows ->
         rows.map { DailyPlaybackAttemptStat(it.sourceDeviceId, it.localDate, it.attempts, it.completed, it.skipped, it.stopped, it.listenedSeconds) }
     }
+
+    suspend fun listeningSessionsForReplay(): List<ListeningSession> =
+        dao.listeningSessionsSince(0L).map {
+            ListeningSession(it.id, it.sourceDeviceId, it.trackId, it.startedAt, it.endedAt, it.listenedSeconds, it.qualifiedPlay)
+        }
     val lastListenedAt: Flow<Map<String, Long>> = dao.observeLastListenedTracks().map { rows ->
         rows.associate { it.trackId to it.lastListenedAt }
     }
