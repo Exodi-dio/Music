@@ -67,8 +67,8 @@ object ArtistSignatureRepository {
             signatureUrl = signature?.imageUrl,
             signatureAspect = signature?.aspect ?: 2.5f,
         )
-        cache.write(record)
         val downloaded = cache.cacheArtwork(record)
+        if (signature == null || cache.requiredArtworkCached(downloaded)) cache.write(downloaded)
         updateState.value++
         return downloaded.toSignature()
     }

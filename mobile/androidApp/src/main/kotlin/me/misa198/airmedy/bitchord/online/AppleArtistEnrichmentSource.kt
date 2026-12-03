@@ -12,6 +12,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import me.misa198.airmedy.bitchord.model.DetailPage
 
 /**
  * BitChord's unauthenticated Apple artist source, made persistent and driven by
@@ -30,8 +31,9 @@ internal class AppleArtistEnrichmentSource(
         artistName: String,
         localTitles: Collection<String>,
         refresh: Boolean = false,
+        localPage: DetailPage? = null,
     ): CachedArtistEnrichment? = try {
-        loadArtist(localArtistId, artistName, localTitles, refresh)
+        loadArtist(localArtistId, artistName, localTitles, refresh, localPage)
     } catch (cancelled: kotlinx.coroutines.CancellationException) {
         throw cancelled
     } catch (_: Exception) {
@@ -44,6 +46,7 @@ internal class AppleArtistEnrichmentSource(
         artistName: String,
         localTitles: Collection<String>,
         refresh: Boolean,
+        localPage: DetailPage?,
     ): CachedArtistEnrichment? {
         val key = cache.keyFor(localArtistId, artistName)
         val previous = cache.read(key)
@@ -57,6 +60,7 @@ internal class AppleArtistEnrichmentSource(
         val results = json.parseToJsonElement(fetch(searchUrl)).objectArray("results")
         var match: JsonObject? = null
         var matchedId: Long? = null
+        var matchedOnlineTitles: List<String> = emptyList()
         for (candidate in results) {
             val id = candidate.long("artistId") ?: continue
             if (ArtistMetadataMatcher.nameKey(candidate.string("artistName").orEmpty()) != nameKey) continue
@@ -69,6 +73,7 @@ internal class AppleArtistEnrichmentSource(
             if (ArtistMetadataMatcher.sharesTitle(localTitles, onlineTitles)) {
                 match = candidate
                 matchedId = id
+                matchedOnlineTitles = onlineTitles
                 break
             }
         }
@@ -86,7 +91,16 @@ internal class AppleArtistEnrichmentSource(
 
         val pageUrl = match.string("artistLinkUrl")?.substringBefore('?')?.takeIf(String::isNotBlank)
             ?: "https://music.apple.com/us/artist/$matchedId"
-        val art = parseApplePage(fetch(pageUrl))
+        val art = parseApplePage(fetch(pageUrl)) ?: return previous
+        val onlinePage = CachedOnlineArtistPage(
+            key = key,
+            provider = SourceName,
+            providerArtistId = matchedId.toString(),
+            providerResponseJson = art.providerResponseJson,
+            localTitleEvidence = localTitles.toList(),
+            providerTitleEvidence = matchedOnlineTitles,
+            localPage = localPage?.toCachedLocalPage(),
+        )
         val record = CachedArtistEnrichment(
             key = key,
             artistName = artistName,
@@ -94,18 +108,24 @@ internal class AppleArtistEnrichmentSource(
             source = SourceName,
             sourceArtistId = matchedId.toString(),
             fetchedAtMs = clock(),
-            heroUrl = art?.heroUrl,
-            logoUrl = art?.logoUrl,
-            logoAspect = art?.logoAspect ?: 1f,
-            videoUrl = art?.videoUrl,
-            background = art?.background,
-            accent = art?.accent,
-            keyColor = art?.keyColor,
+            heroUrl = art.heroUrl,
+            logoUrl = art.logoUrl,
+            logoAspect = art.logoAspect,
+            videoUrl = art.videoUrl,
+            background = art.background,
+            accent = art.accent,
+            keyColor = art.keyColor,
+            description = art.description,
+            subscriberCountText = art.subscriberCountText,
+            monthlyListenerCount = art.monthlyListenerCount,
+            onlinePageJson = json.encodeToString(CachedOnlineArtistPage.serializer(), onlinePage),
             heroFile = previous?.takeIf { it.sourceArtistId == matchedId.toString() }?.heroFile,
             logoFile = previous?.takeIf { it.sourceArtistId == matchedId.toString() }?.logoFile,
         )
-        cache.write(record)
-        return cacheImages(record)
+        val cached = cacheImages(record)
+        if (!cache.requiredArtworkCached(cached)) return previous
+        cache.write(cached)
+        return cached
     }
 
     private fun parseApplePage(html: String): AppleArt? {
@@ -148,6 +168,12 @@ internal class AppleArtistEnrichmentSource(
             background = background,
             accent = colors.string("textColor1").appleColor() ?: background,
             keyColor = header.string("keyColor").appleColor(),
+            description = header.string("description")
+                ?: header.obj("editorialNotes")?.string("standard")
+                ?: header.obj("artistBio")?.string("description"),
+            subscriberCountText = header.string("subscriberCountText") ?: header.string("subscriberCount"),
+            monthlyListenerCount = header.string("monthlyListenerCount") ?: header.string("monthlyListeners"),
+            providerResponseJson = root.toString(),
         )
     }
 
@@ -183,6 +209,10 @@ private data class AppleArt(
     val background: Int,
     val accent: Int,
     val keyColor: Int?,
+    val description: String?,
+    val subscriberCountText: String?,
+    val monthlyListenerCount: String?,
+    val providerResponseJson: String,
 )
 
 private fun String?.fillArtworkUrl(width: Int, height: Int, format: String): String? {

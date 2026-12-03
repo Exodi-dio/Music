@@ -135,6 +135,7 @@ import me.misa198.airmedy.bitchord.components.CoverPlaceholder
 import me.misa198.airmedy.bitchord.canvas.AppleArtistArt
 import me.misa198.airmedy.bitchord.data.DebugLog as Log
 import me.misa198.airmedy.bitchord.canvas.AppleArtistArtRepository
+import me.misa198.airmedy.bitchord.canvas.AppleArtistArtRepository.toAppleArt
 import me.misa198.airmedy.bitchord.canvas.appleCatalogue
 import me.misa198.airmedy.bitchord.canvas.ArtistSignature
 import me.misa198.airmedy.bitchord.canvas.ArtistSignatureRepository
@@ -299,7 +300,7 @@ private fun String.looksLikeCredit() = CREDIT_SEPARATOR.containsMatchIn(this)
  */
 @Composable
 fun DetailScreen(
-    page: DetailPage,
+    initialPage: DetailPage,
     currentSong: Song?,
     isPlaying: Boolean,
     onSongClick: (List<Song>, Int) -> Unit,
@@ -370,6 +371,14 @@ fun DetailScreen(
      */
     reorder: (@Composable (ArtworkPalette) -> Unit)? = null,
 ) {
+    var page by remember(initialPage.browseId) { mutableStateOf(initialPage) }
+    LaunchedEffect(initialPage) {
+        page = initialPage.copy(
+            description = initialPage.description ?: page.description,
+            subscriberCountText = initialPage.subscriberCountText ?: page.subscriberCountText,
+            monthlyListenerCount = initialPage.monthlyListenerCount ?: page.monthlyListenerCount,
+        )
+    }
     val rawSongs = (page.songs as? UiState.Success)?.data.orEmpty()
     // A folder keeps its own sort — the one its top bar menu sets — rather
     // than the per-page one a release takes.
@@ -396,12 +405,25 @@ fun DetailScreen(
     // page's songs. Null until (and unless) it arrives; the YouTube header
     // stands in meanwhile.
     var appleArt by remember(page.browseId) {
-        mutableStateOf(if (isArtist) AppleArtistArtRepository.cached(page.browseId) else null)
+        mutableStateOf(
+            if (isArtist) {
+                AppleArtistArtRepository.cachedEnrichment(page.browseId, page.title)?.toAppleArt()
+            } else null,
+        )
     }
     val songsLoading = page.songs is UiState.Loading
-    LaunchedEffect(page.browseId, page.title, songsLoading) {
+    val catalogueEvidence = remember(page.songs, page.sections) { page.appleCatalogue() }
+    LaunchedEffect(page.browseId, page.title, songsLoading, catalogueEvidence) {
         if (isArtist && !songsLoading) {
-            appleArt = AppleArtistArtRepository.artFor(page.browseId, page.title) { page.appleCatalogue() } ?: appleArt
+            val enrichment = AppleArtistArtRepository.enrichmentFor(page.browseId, page.title, page)
+            appleArt = enrichment?.toAppleArt() ?: appleArt
+            if (enrichment != null) {
+                page = page.copy(
+                    description = enrichment.description ?: page.description,
+                    subscriberCountText = enrichment.subscriberCountText ?: page.subscriberCountText,
+                    monthlyListenerCount = enrichment.monthlyListenerCount ?: page.monthlyListenerCount,
+                )
+            }
         }
     }
     // Secondary provider: handwritten signature from the user's own

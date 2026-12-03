@@ -44,6 +44,21 @@ object AppleArtistArtRepository {
         return cache.read(browseId, name)?.toAppleArt()
     }
 
+    fun cachedEnrichment(browseId: String, artistName: String): CachedArtistEnrichment? =
+        cache.read(browseId, artistName)
+
+    suspend fun enrichmentFor(browseId: String, artistName: String, page: DetailPage): CachedArtistEnrichment? {
+        names[browseId] = artistName
+        val result = source.artist(
+            localArtistId = browseId,
+            artistName = artistName,
+            localTitles = page.appleCatalogue(),
+            localPage = page,
+        )
+        updateState.value++
+        return result
+    }
+
     suspend fun artFor(
         browseId: String,
         artistName: String,
@@ -55,7 +70,7 @@ object AppleArtistArtRepository {
         return result?.toAppleArt()
     }
 
-    private fun CachedArtistEnrichment.toAppleArt(): AppleArtistArt? {
+    internal fun CachedArtistEnrichment.toAppleArt(): AppleArtistArt? {
         if (status != ArtistEnrichmentStatus.MATCHED) return null
         val hero = cache.artworkLocation(this, ArtistArtworkKind.Hero) ?: return null
         return AppleArtistArt(

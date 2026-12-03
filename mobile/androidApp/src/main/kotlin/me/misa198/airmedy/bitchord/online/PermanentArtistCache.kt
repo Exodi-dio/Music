@@ -83,6 +83,14 @@ internal class PermanentArtistCache(private val root: File) {
         }.getOrNull()
     }
 
+    fun onlinePage(record: CachedArtistEnrichment): CachedOnlineArtistPage? {
+        val encoded = record.onlinePageJson ?: return null
+        return runCatching {
+            json.decodeFromString<CachedOnlineArtistPage>(encoded)
+                .takeIf { it.schemaVersion == 1 && it.key == record.key }
+        }.getOrNull()
+    }
+
     fun write(record: CachedArtistEnrichment): CachedArtistEnrichment {
         require(record.schemaVersion == 1)
         require(record.key.isNotBlank())
@@ -114,16 +122,44 @@ internal class PermanentArtistCache(private val root: File) {
         }
     }
 
+    /** Whether every provider-supplied image has a real permanent local file. */
+    fun requiredArtworkCached(record: CachedArtistEnrichment): Boolean =
+        ArtistArtworkKind.entries.all { kind ->
+            val remote = when (kind) {
+                ArtistArtworkKind.Hero -> record.heroUrl
+                ArtistArtworkKind.Logo -> record.logoUrl
+                ArtistArtworkKind.Signature -> record.signatureUrl
+            }
+            val relative = when (kind) {
+                ArtistArtworkKind.Hero -> record.heroFile
+                ArtistArtworkKind.Logo -> record.logoFile
+                ArtistArtworkKind.Signature -> record.signatureFile
+            }
+            remote == null || (relative != null && File(artistDirectory(record.key), relative).isFile)
+        }
+
     /**
-     * Downloads missing artwork atomically and persists whichever assets finish.
-     * A failed refresh never deletes the previous record or its cached images.
+     * Commits the structured record only after every supplied image is durable.
+     * Partial downloads remain unreferenced, and a previous complete record is
+     * never replaced by a refresh whose artwork did not finish.
      */
     suspend fun cacheArtwork(record: CachedArtistEnrichment): CachedArtistEnrichment = withContext(Dispatchers.IO) {
         var updated = record
-        updated = cacheOne(updated, ArtistArtworkKind.Hero, record.heroUrl)
-        updated = cacheOne(updated, ArtistArtworkKind.Logo, record.logoUrl)
-        updated = cacheOne(updated, ArtistArtworkKind.Signature, record.signatureUrl)
-        if (updated != record) write(updated)
+        ArtistArtworkKind.entries.forEach { kind ->
+            val remote = when (kind) {
+                ArtistArtworkKind.Hero -> record.heroUrl
+                ArtistArtworkKind.Logo -> record.logoUrl
+                ArtistArtworkKind.Signature -> record.signatureUrl
+            }
+            try {
+                updated = cacheOne(updated, kind, remote)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Keep the uncommitted state; requiredArtworkCached below rejects it.
+            }
+        }
+        if (requiredArtworkCached(updated)) write(updated)
         updated
     }
 
@@ -156,10 +192,6 @@ internal class PermanentArtistCache(private val root: File) {
                 ArtistArtworkKind.Logo -> record.copy(logoFile = fileName)
                 ArtistArtworkKind.Signature -> record.copy(signatureFile = fileName)
             }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            record
         } finally {
             temporary.delete()
         }
