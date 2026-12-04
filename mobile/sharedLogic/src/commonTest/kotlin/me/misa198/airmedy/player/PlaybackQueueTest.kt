@@ -178,4 +178,123 @@ class PlaybackQueueTest {
         assertEquals(snapshot.currentTrackId, snapshot.activeTrackIds[snapshot.currentIndex])
         assertEquals(true, snapshot.shuffle)
     }
+
+    @Test
+    fun `user insertion stays ahead of context and autoplay and survives restore`() {
+        val queue = PlaybackQueue()
+        queue.play(
+            PlaybackRequest(listOf("now", "context", "radio")),
+            autoplayTrackIds = setOf("radio"),
+        )
+        queue.playNext("user-1")
+        queue.append(listOf("user-2"))
+
+        assertEquals(listOf("now", "user-1", "user-2", "context", "radio"), queue.snapshot().activeTrackIds)
+        assertEquals(setOf("user-1", "user-2"), queue.snapshot().userTrackIds)
+        assertEquals(setOf("radio"), queue.snapshot().autoplayTrackIds)
+
+        val restored = PlaybackQueue().apply { restore(queue.snapshot()) }
+        assertEquals(queue.snapshot(), restored.snapshot())
+    }
+
+    @Test
+    fun `clear removes only upcoming user entries and consumption prunes played ones`() {
+        val queue = PlaybackQueue()
+        queue.play(
+            PlaybackRequest(listOf("now", "context", "radio")),
+            autoplayTrackIds = setOf("radio"),
+        )
+        queue.playNext("played-user")
+        queue.append(listOf("upcoming-user"))
+        queue.next()
+
+        queue.clearUserQueue()
+        assertEquals(listOf("now", "played-user", "context", "radio"), queue.snapshot().activeTrackIds)
+        assertEquals(setOf("played-user"), queue.snapshot().userTrackIds)
+        assertEquals(setOf("radio"), queue.snapshot().autoplayTrackIds)
+
+        queue.next()
+        queue.consumePlayedUserQueue()
+        assertEquals(listOf("now", "context", "radio"), queue.snapshot().activeTrackIds)
+        assertEquals("context", queue.snapshot().currentTrackId)
+        assertEquals(emptySet<String>(), queue.snapshot().userTrackIds)
+        assertEquals(setOf("radio"), queue.snapshot().autoplayTrackIds)
+    }
+
+    @Test
+    fun `jumping to later user entry prunes bypassed manual entries`() {
+        val queue = tieredQueue()
+
+        assertEquals(QueueTransition.Play("user-2"), queue.select("user-2"))
+
+        assertEquals(listOf("now", "user-2", "context", "radio"), queue.snapshot().activeTrackIds)
+        assertEquals("user-2", queue.snapshot().currentTrackId)
+        assertEquals(setOf("user-2"), queue.snapshot().userTrackIds)
+        assertEquals(setOf("radio"), queue.snapshot().autoplayTrackIds)
+    }
+
+    @Test
+    fun `jumping over user entries pins them after the selected context`() {
+        val queue = tieredQueue()
+
+        assertEquals(QueueTransition.Play("context"), queue.select("context"))
+
+        assertEquals(listOf("now", "context", "user-1", "user-2", "radio"), queue.snapshot().activeTrackIds)
+        assertEquals(1, queue.snapshot().currentIndex)
+        assertEquals(setOf("user-1", "user-2"), queue.snapshot().userTrackIds)
+    }
+
+    @Test
+    fun `jumping to autoplay promotes only its target and preserves user entries`() {
+        val queue = tieredQueue()
+
+        assertEquals(QueueTransition.Play("radio"), queue.select("radio"))
+
+        assertEquals(listOf("now", "radio", "user-1", "user-2"), queue.snapshot().activeTrackIds)
+        assertEquals(setOf("user-1", "user-2"), queue.snapshot().userTrackIds)
+        assertEquals(emptySet<String>(), queue.snapshot().autoplayTrackIds)
+    }
+
+    @Test
+    fun `history replay keeps later history behind the new playhead`() {
+        val queue = PlaybackQueue()
+        queue.play(PlaybackRequest(listOf("first", "second", "third", "fourth")))
+        queue.next()
+        queue.next()
+
+        assertEquals(QueueTransition.Play("first"), queue.select("first"))
+
+        assertEquals(listOf("second", "third", "first", "fourth"), queue.snapshot().activeTrackIds)
+        assertEquals("first", queue.snapshot().currentTrackId)
+        assertEquals(2, queue.snapshot().currentIndex)
+    }
+
+    @Test
+    fun `shuffle keeps user entries pinned and sections stable through restore`() {
+        val queue = PlaybackQueue(Random(4))
+        queue.play(
+            PlaybackRequest(listOf("now", "context-1", "context-2", "radio-1", "radio-2")),
+            autoplayTrackIds = setOf("radio-1", "radio-2"),
+        )
+        queue.playNext(listOf("user-1", "user-2"))
+
+        queue.setShuffle(true)
+        val shuffled = queue.snapshot()
+        assertEquals(listOf("user-1", "user-2"), shuffled.activeTrackIds.subList(1, 3))
+        assertEquals(setOf("context-1", "context-2"), shuffled.activeTrackIds.subList(3, 5).toSet())
+        assertEquals(setOf("radio-1", "radio-2"), shuffled.activeTrackIds.subList(5, 7).toSet())
+        assertEquals(setOf("user-1", "user-2"), shuffled.userTrackIds)
+        assertEquals(setOf("radio-1", "radio-2"), shuffled.autoplayTrackIds)
+
+        val restored = PlaybackQueue().apply { restore(shuffled) }
+        assertEquals(shuffled, restored.snapshot())
+    }
+
+    private fun tieredQueue(): PlaybackQueue = PlaybackQueue().apply {
+        play(
+            PlaybackRequest(listOf("now", "context", "radio")),
+            autoplayTrackIds = setOf("radio"),
+        )
+        playNext(listOf("user-1", "user-2"))
+    }
 }

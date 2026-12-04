@@ -2,6 +2,13 @@
 
 > **Active migration note (2026-12-04):** The active UI is the full BitChord five-tab shell (`bitchord/BitChordApp.kt`) with its original player, detail, settings, menus, and Replay. Airmedy's `App.kt`, `AppDestinationContent`, Retro Home/profile/banner editor, and duplicate Markwon updater were removed. Navigation visibility/order persists through `AppSettings.navigationTabIds`. The owner excluded tag editing, ListenBrainz, and Discord; Last.fm is the sole scrobbling integration. Older Airmedy screen contracts below are retained only for temporary model/test compatibility and are not the active presentation.
 
+### Active native queue contract
+
+- `PlaybackQueueSnapshot` persists independent `userTrackIds` and `autoplayTrackIds`; older sessions restore with empty markers. `MusicNowPlaying` projects those identities directly instead of inferring them from the global Mood Radio switch. User identity wins if a legacy/corrupt snapshot contains both markers.
+- Shared `PlaybackQueue`/`PlaybackQueueTimeline` adapt BitChord's insertion and jump rules: Play Next leads the upcoming user block, Add to Queue follows user entries but precedes context/autoplay, and forward jumps preserve/prune/promote by tier. History replay keeps later played rows behind the new playhead. Shuffle pins user order and shuffles context/autoplay separately.
+- BitChord's user-queue Clear dispatches `onClearUserQueue`, removing only upcoming user entries while preserving played history, the current track, context and autoplay. The destructive `onClearQueue` action remains separate. Entering context consumes played user entries so repeat-all does not resurrect them. Native queue changes do not alter the FFmpeg/AAudio decoder boundary.
+- Shared tests cover insertion, all jump types, history replay, upcoming-only Clear, consumed users, tiered shuffle and snapshot restoration. Android tests cover tier projection, serialization and removal-from-library filtering.
+
 ### Active Library and release-detail contracts
 
 - Local Library and Radio pass the original screens' content-available state, not a streaming-account sign-in state; no local collection is hidden behind a dead sign-in action. Library Show all resolves album, artist and playlist IDs to their real detail type, and its original top-bar sort menu writes `AppUi.host.librarySort` for immediate persisted reordering.

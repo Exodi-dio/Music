@@ -18,6 +18,8 @@ internal fun queueForAvailableTracks(
 ): PlaybackQueueSnapshot = snapshot.copy(
     originalTrackIds = snapshot.originalTrackIds.filter(availableTrackIds::contains),
     activeTrackIds = snapshot.activeTrackIds.filter(availableTrackIds::contains),
+    userTrackIds = snapshot.userTrackIds.intersect(availableTrackIds),
+    autoplayTrackIds = snapshot.autoplayTrackIds.intersect(availableTrackIds),
 )
 
 /** Android sends this action when the current music output is about to become audible. */

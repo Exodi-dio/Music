@@ -68,6 +68,16 @@ import me.misa198.airmedy.player.RepeatMode
 import me.misa198.airmedy.sync.LibraryTrack
 import me.misa198.airmedy.ui.screens.isFavorite
 
+internal fun musicQueueTier(
+    trackId: String,
+    userTrackIds: Set<String>,
+    autoplayTrackIds: Set<String>,
+): QueueTier = when {
+    trackId in userTrackIds -> QueueTier.USER_QUEUE
+    trackId in autoplayTrackIds -> QueueTier.AUTOPLAY
+    else -> QueueTier.CONTEXT
+}
+
 /** Mounts BitChord's real player and sheet motion over Music's local engine. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,7 +122,9 @@ internal fun MusicNowPlaying(
     )
     val tracksById = remember(queueTracks) { queueTracks.associateBy(LibraryTrack::id) }
     val queue = playback.queue.activeTrackIds.mapNotNull { id ->
-        tracksById[id]?.let { adapter.song(it, if (playback.moodRadioActive) QueueTier.AUTOPLAY else QueueTier.CONTEXT) }
+        tracksById[id]?.let {
+            adapter.song(it, musicQueueTier(id, playback.queue.userTrackIds, playback.queue.autoplayTrackIds))
+        }
     }
     val queueIndex = playback.queue.currentIndex
     val isPlaying = state is PlaybackState.Playing
@@ -296,7 +308,7 @@ internal fun MusicNowPlaying(
                             playback.onQueueReordered(ids)
                         }
                     },
-                    onClearQueue = playback.onClearQueue,
+                    onClearQueue = playback.onClearUserQueue,
                     onQueueSwipeToQueue = { _, queuedSong ->
                         addSongToQueue(
                             trackId = queuedSong.videoId,

@@ -245,6 +245,7 @@ internal data class PlaybackModel(
     val onQueueReordered: (List<String>) -> Unit = {},
     val onQueueTrackRemoved: (String) -> Unit = {},
     val onClearQueue: () -> Unit = {},
+    val onClearUserQueue: () -> Unit = {},
     val onShuffleChange: (Boolean) -> Unit = {},
     val onRepeatModeChange: (RepeatMode) -> Unit = {},
     val onSystemVolumeChange: (Float) -> Unit = {},

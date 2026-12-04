@@ -51,7 +51,13 @@ class PlaybackModelsTest {
     @Test
     fun `playback session persists queue and paused position`() {
         val session = PlaybackSession(
-            queue = PlaybackQueueSnapshot(originalTrackIds = listOf("track-1"), activeTrackIds = listOf("track-1"), currentIndex = 0),
+            queue = PlaybackQueueSnapshot(
+                originalTrackIds = listOf("track-1", "radio-1"),
+                activeTrackIds = listOf("track-1", "radio-1"),
+                currentIndex = 0,
+                userTrackIds = setOf("track-1"),
+                autoplayTrackIds = setOf("radio-1"),
+            ),
             positionMs = 42_000L,
         )
 
@@ -76,12 +82,16 @@ class PlaybackModelsTest {
                 originalTrackIds = listOf("kept", "deleted"),
                 activeTrackIds = listOf("deleted", "kept"),
                 currentIndex = 0,
+                userTrackIds = setOf("deleted"),
+                autoplayTrackIds = setOf("kept", "deleted"),
             ),
             availableTrackIds = setOf("kept"),
         )
 
         assertEquals(listOf("kept"), filtered.originalTrackIds)
         assertEquals(listOf("kept"), filtered.activeTrackIds)
+        assertEquals(emptySet<String>(), filtered.userTrackIds)
+        assertEquals(setOf("kept"), filtered.autoplayTrackIds)
     }
 
     @Test

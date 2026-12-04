@@ -352,6 +352,7 @@ class PlaybackService : Service() {
                 }
                 ActionStop -> stopPlayback()
                 ActionClearQueue -> handleTransition(queue.clear())
+                ActionClearUserQueue -> queue.clearUserQueue()
                 ActionNext -> handleTransition(queue.next(), PlaybackEndReason.SKIPPED, preservePlaybackState = true)
                 ActionPrevious -> {
                     if ((decoder?.positionMs() ?: 0L) > PreviousRestartThresholdMs) seekCurrent(0L)
@@ -402,8 +403,15 @@ class PlaybackService : Service() {
         moodRadioSeedId = seedId
         moodRadioLastRefillAttempt = null
         moodRadioActive.value = true
-        if (queue.snapshot().currentTrackId == seedId) queue.replaceKeepingCurrent(listOf(seedId) + selected.map { it.id })
-        else handleTransition(queue.play(PlaybackRequest(listOf(seedId) + selected.map { it.id })), PlaybackEndReason.SKIPPED)
+        val autoplayIds = selected.mapTo(mutableSetOf()) { it.id }
+        if (queue.snapshot().currentTrackId == seedId) {
+            queue.replaceKeepingCurrent(listOf(seedId) + selected.map { it.id }, autoplayIds)
+        } else {
+            handleTransition(
+                queue.play(PlaybackRequest(listOf(seedId) + selected.map { it.id }), autoplayIds),
+                PlaybackEndReason.SKIPPED,
+            )
+        }
         Log.d(PlaybackLogTag, "Mood Radio started seed=$seedId added=${selected.size} queueSize=${queue.snapshot().activeTrackIds.size}")
     }
 
@@ -418,7 +426,7 @@ class PlaybackService : Service() {
         if (!store.libraryAnalysisEnabled.first()) return false
         val selected = selectMoodRadio(seedId, store.moodRadioTracks(), snapshot.activeTrackIds.toSet(), MoodRadioBatchSize)
         if (selected.isEmpty()) return false
-        queue.append(selected.map { it.id })
+        queue.append(selected.map { it.id }, PlaybackQueueTier.AUTOPLAY)
         Log.d(PlaybackLogTag, "Mood Radio refilled seed=$seedId added=${selected.size} queueSize=${queue.snapshot().activeTrackIds.size}")
         return true
     }
@@ -432,6 +440,7 @@ class PlaybackService : Service() {
     ) {
         when (transition) {
             is QueueTransition.Play -> {
+                queue.consumePlayedUserQueue()
                 finishListeningCrossfade()
                 enqueueListening(listeningTracker.finish(previousReason, System.currentTimeMillis(), SystemClock.elapsedRealtime()))
                 playCurrent(startPaused = preservePlaybackState && state.value is PlaybackState.Paused)
@@ -1023,6 +1032,7 @@ class PlaybackService : Service() {
         internal const val ActionResume = "me.misa198.airmedy.player.RESUME"
         internal const val ActionStop = "me.misa198.airmedy.player.STOP"
         internal const val ActionClearQueue = "me.misa198.airmedy.player.CLEAR_QUEUE"
+        internal const val ActionClearUserQueue = "me.misa198.airmedy.player.CLEAR_USER_QUEUE"
         internal const val ActionNext = "me.misa198.airmedy.player.NEXT"
         internal const val ActionPrevious = "me.misa198.airmedy.player.PREVIOUS"
         internal const val ActionSeek = "me.misa198.airmedy.player.SEEK"
@@ -1048,7 +1058,7 @@ class PlaybackService : Service() {
         private const val NowPlayingArtworkSizePx = 512
         private const val ListeningRetentionMs = 180L * 24 * 60 * 60 * 1_000
         private val PreloadResyncActions = setOf(
-            ActionSetShuffle, ActionSetRepeat, ActionPlayNext, ActionRemove, ActionReorder, ActionStartMoodRadio,
+            ActionSetShuffle, ActionSetRepeat, ActionPlayNext, ActionRemove, ActionReorder, ActionStartMoodRadio, ActionClearUserQueue,
         )
         private val MoodRadioStoppingActions = setOf(
             ActionPlay, ActionShuffle, ActionStop, ActionClearQueue, ActionPlayNext, ActionAppend, ActionRemove, ActionReorder,

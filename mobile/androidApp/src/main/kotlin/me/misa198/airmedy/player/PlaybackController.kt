@@ -36,6 +36,7 @@ internal class PlaybackController(
     fun resume() = command(PlaybackService.ActionResume)
     fun stop() = command(PlaybackService.ActionStop)
     fun clearQueue() = command(PlaybackService.ActionClearQueue)
+    fun clearUserQueue() = command(PlaybackService.ActionClearUserQueue)
     fun next() = command(PlaybackService.ActionNext)
     fun previous() = command(PlaybackService.ActionPrevious)
     fun shuffle(request: PlaybackRequest) = context.startForegroundService(

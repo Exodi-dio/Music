@@ -643,6 +643,7 @@ class MainActivity : ComponentActivity() {
                 onQueueReordered = playbackController::reorderQueue,
                 onQueueTrackRemoved = playbackController::removeFromQueue,
                 onClearQueue = playbackController::clearQueue,
+                onClearUserQueue = playbackController::clearUserQueue,
                 onShuffleChange = playbackController::setShuffle,
                 onRepeatModeChange = playbackController::setRepeatMode,
                 onFavoriteToggle = { trackId, favorite ->
