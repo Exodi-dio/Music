@@ -1,6 +1,6 @@
 # Music — Full BitChord Experience Migration
 
-**Status:** Music 3.0.0 acceptance candidate published; owner device verification pending
+**Status:** Stopped by owner decision on 2026-12-05; Music 2.0.5 restored as the stable build
 **Created:** 2026-12-02  
 **BitChord source:** `kushagrasinghx/BitChord` commit `a085ac6fa7690f017f10ad49a22992c68061cd5f`  
 **Reference tree:** `.upstream/src/bitchord`  
@@ -155,4 +155,5 @@ Each slice must remain buildable and cloud-tested on `main`; **do not publish a 
 - **Cloud-verified Appearance/effects closure:** `8a3664c` passed full Mobile CI run `47345515053`. Real `TopFadeBlur`, `BottomFadeScrim` and `FloatingBarsTapGuard` are mounted with root `hazeSource`, Home/artist scroll alpha, detail-palette chrome and measured bar height. Progressive Blur uses Music's Haze mask API and has a complete preference-gate test. Earlier `47343332357` exposed a constructor ambiguity and was repaired. Owner visual/device acceptance remains separate.
 - **Music 3.0.0 published:** signed run `47353320514` succeeded at `92ea5d5` and published https://github.com/Exodi-dio/Music/releases/tag/music-3.0.0 . The minified APK is 32,844,450 bytes, SHA-256 `92b63bc18e57afc0ec14e89322501a42f41daf0a53e0b2d9e02f9745eb71a65d`; the unminified APK is 184,503,845 bytes, SHA-256 `9ff7a30aabc653a559975d9bfdc99c15201563bb68784ce3fff38bcf74fdbac8`. Manifest `versionCode 20` / `3.0.0`, no `testOnly`, stable v1+v2 certificate, ARM64 FFmpeg and 16 KB alignment passed before publication. Downloaded assets passed `sha256sum -c SHA256SUMS`. Earlier `47347491658` released nothing because its expected digest format was wrong.
 - **2026-12-05 acceptance blocker:** both release variants close before UI on the owner's Android 14 device after the splash/permission phase. The unminified build fails identically, ruling out minification; native FFmpeg libraries are present. The video does not expose the exception, so the root cause remains unconfirmed and no fix is claimed. A device `FATAL EXCEPTION` stack trace is required before a targeted repair.
-- **Next:** diagnose the startup exception, ship a focused cloud-verified fix and updater, then repeat owner acceptance across the checklist in section 6. The migration has implementation and cloud evidence, but is not device-verified.
+- **2026-12-05 owner rollback decision:** the owner explicitly chose to scratch the migration build and remain on Music 2.0.5. No further migration fix or updater is authorized. Music 2.0.5 is again the recommended build; published history and artifacts remain intact, and 3.0.0 is not accepted.
+- **Next:** stop migration work. Resume only if the owner explicitly reopens the effort with new requirements. Music 2.0.5 remains available at https://github.com/Exodi-dio/Music/releases/tag/music-2.0.5 with SHA-256 `0932a0139995d6e99195c5a6fb45a23419e5e111ee1f8dabb11f9192e5de263e`.

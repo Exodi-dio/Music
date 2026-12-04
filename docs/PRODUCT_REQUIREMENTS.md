@@ -225,3 +225,11 @@ Accordingly:
 - Do not build or expose a tag editor. Keep reading local metadata/artwork/lyrics and keep confirmed track deletion.
 - Do not add ListenBrainz or Discord accounts, routes, preferences, network services, or placeholder settings. **Last.fm is the sole scrobbling integration.**
 - Earlier tag-editor and ListenBrainz/Discord requirements are superseded. This does not reduce the remaining full BitChord UI, local playback, permanent-cache, settings, cleanup, or verification requirements.
+
+## 10. Owner rollback decision — 2026-12-05
+
+After both Music 3.0.0 variants closed before UI on the owner's Android 14 device, the owner chose to abandon the migration build and remain on Music 2.0.5:
+
+> Haa. Yk what, scratch this build let's stick with the previous build. V2.0.5
+
+Accordingly, Music 2.0.5 is again the owner-selected stable build. The 3.0.0 migration is not accepted and further migration work is stopped. This decision does not rewrite Git history or delete published artifacts; it records which build the owner wants to use. The startup failure remains unverified at root-cause level and must not be presented as fixed.
