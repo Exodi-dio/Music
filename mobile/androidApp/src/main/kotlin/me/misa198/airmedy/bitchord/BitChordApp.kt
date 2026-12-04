@@ -132,6 +132,12 @@ private const val TabSearch = "search"
 private data class DetailRequest(val type: BrowseType, val id: String)
 private data class SongMenuRequest(val song: Song, val playlistId: String? = null)
 
+internal fun playbackAlbumSourceId(track: LibraryTrack?): String? =
+    track?.albumId?.takeIf(String::isNotBlank)
+
+internal fun localMoodRadioSeed(candidateTrackIds: List<String>, eligibleTrackIds: Set<String>): String? =
+    candidateTrackIds.firstOrNull { it in eligibleTrackIds }
+
 internal fun detailPlaybackQueue(songs: List<Song>, tracksById: Map<String, LibraryTrack>): List<LibraryTrack> =
     songs.mapNotNull { tracksById[it.videoId] }
 
@@ -170,6 +176,7 @@ internal fun BitChordApp(
             var selectedTab by rememberSaveable { mutableStateOf(TabHome) }
             val navigationTabIds by AppSettings.navigationTabIds.collectAsStateWithLifecycle()
             val librarySort by AppUi.host.librarySort.collectAsStateWithLifecycle()
+            val pinnedPlaylists by AppUi.host.pinnedPlaylists.collectAsStateWithLifecycle()
             var librarySortMenuOpen by remember { mutableStateOf(false) }
             val activeTab = selectedTab.takeIf { it in navigationTabIds } ?: navigationTabIds.first()
             LaunchedEffect(navigationTabIds) {
@@ -188,6 +195,8 @@ internal fun BitChordApp(
             var showSignatureApiEditor by remember { mutableStateOf(false) }
             var showSpotifyCanvasAuth by remember { mutableStateOf(false) }
             var songMenu by remember { mutableStateOf<SongMenuRequest?>(null) }
+            var collectionMenu by remember { mutableStateOf<BrowseTarget?>(null) }
+            var reorderPlaylistRequest by remember { mutableStateOf<String?>(null) }
             var playlistTargets by remember { mutableStateOf<List<Song>?>(null) }
             var creatingPlaylist by remember { mutableStateOf(false) }
             var confirmBitPerfect by remember { mutableStateOf<BitPerfectMode?>(null) }
@@ -230,6 +239,38 @@ internal fun BitChordApp(
                 settingsOpen = false
                 showAllShelf = null
                 detailRequest = DetailRequest(type, id)
+            }
+            val detailPageFor: (BrowseType, String) -> DetailPage? = { type, id ->
+                when (type) {
+                    BrowseType.ARTIST -> detailAdapter.artist(destinations.library.details.artists, id)
+                    BrowseType.ALBUM -> detailAdapter.album(destinations.library.details.albums, id)
+                    BrowseType.PLAYLIST -> detailAdapter.playlist(destinations.library.details.playlists, id)
+                    BrowseType.OTHER -> detailAdapter.genre(destinations.library.details.genres, id)
+                }
+            }
+            val openCollectionMenu: (BrowseType, String) -> Unit = { type, id ->
+                detailPageFor(type, id)?.let { page ->
+                    val editablePlaylistId = id.takeIf {
+                        type == BrowseType.PLAYLIST && it != me.misa198.airmedy.ui.screens.FavoritesPlaylistId
+                    }
+                    collectionMenu = BrowseTarget(
+                        browseId = id,
+                        title = page.title,
+                        subtitle = page.subtitle,
+                        thumbnailUrl = page.thumbnailUrl,
+                        type = type,
+                        songs = (page.songs as? UiState.Success)?.data.orEmpty(),
+                        playlist = editablePlaylistId?.let { playlistId ->
+                            UserPlaylist(playlistId, page.title, page.subtitle, page.thumbnailUrl)
+                        },
+                        fromCard = true,
+                    )
+                }
+            }
+            val openPlayerDetail: (BrowseType, String) -> Unit = { type, id ->
+                showNowPlaying = false
+                onFullScreenPlayerVisibilityChanged(false)
+                openDetail(type, id)
             }
             val playTracks: (List<LibraryTrack>, String) -> Unit = { tracks, id ->
                 destinations.home.onTrackClick(tracks, id)
@@ -335,6 +376,13 @@ internal fun BitChordApp(
                                 item.videoId?.let { id ->
                                     destinations.library.tracks.state.tracks.firstOrNull { it.id == id }
                                         ?.let { songMenu = SongMenuRequest(songAdapter.song(it)) }
+                                } ?: item.browseId?.let { id ->
+                                    val type = when (id) {
+                                        in destinations.library.albums.state.albums.map { it.id } -> BrowseType.ALBUM
+                                        in destinations.library.artists.state.artists.map { it.id } -> BrowseType.ARTIST
+                                        else -> BrowseType.PLAYLIST
+                                    }
+                                    openCollectionMenu(type, id)
                                 }
                             },
                             onNewPlaylist = if (shelf.title == "Playlists") {
@@ -384,12 +432,7 @@ internal fun BitChordApp(
                     }
                     detailRequest != null -> {
                         val request = detailRequest!!
-                        val page = when (request.type) {
-                            BrowseType.ARTIST -> detailAdapter.artist(destinations.library.details.artists, request.id)
-                            BrowseType.ALBUM -> detailAdapter.album(destinations.library.details.albums, request.id)
-                            BrowseType.PLAYLIST -> detailAdapter.playlist(destinations.library.details.playlists, request.id)
-                            BrowseType.OTHER -> detailAdapter.genre(destinations.library.details.genres, request.id)
-                        }
+                        val page = detailPageFor(request.type, request.id)
                         if (page == null) {
                             detailRequest = null
                         } else {
@@ -404,7 +447,12 @@ internal fun BitChordApp(
                                 onPlayTracks = playTracks,
                                 onSongMenu = { songMenu = SongMenuRequest(it, editablePlaylistId) },
                                 onOpenDetail = openDetail,
-                                onBack = { detailRequest = null },
+                                onBack = {
+                                    detailRequest = null
+                                    reorderPlaylistRequest = null
+                                },
+                                reorderRequested = reorderPlaylistRequest == request.id,
+                                onReorderRequestHandled = { reorderPlaylistRequest = null },
                                 contentPadding = listPadding,
                                 localTracks = destinations.library.tracks.state.tracks,
                                 editablePlaylistId = editablePlaylistId,
@@ -453,9 +501,9 @@ internal fun BitChordApp(
                     )
                     settingsOpen -> Unit
                     else -> when (activeTab) {
-                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { songMenu = SongMenuRequest(it) }, replayYearBadge, { selectedTab = TabExplore }, listPadding)
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { songMenu = SongMenuRequest(it) }, openCollectionMenu, replayYearBadge, { selectedTab = TabExplore }, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
-                        TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, listPadding)
+                        TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, playback, listPadding)
                         TabLibrary -> BitChordLibrary(
                             destinations = destinations,
                             adapter = songAdapter,
@@ -463,11 +511,12 @@ internal fun BitChordApp(
                             onShowAll = { showAllShelf = it },
                             onPlayTracks = playTracks,
                             onSongMenu = { songMenu = SongMenuRequest(it) },
+                            onCollectionMenu = openCollectionMenu,
                             onReplay = { specialRoute = AppRoute.Replay },
                             onCreatePlaylist = { creatingPlaylist = true },
                             contentPadding = listPadding,
                         )
-                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it }, { songMenu = SongMenuRequest(it) })
+                        else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it }, { songMenu = SongMenuRequest(it) }, openCollectionMenu)
                     }
                 }
                 if (specialRoute != null) {
@@ -575,9 +624,22 @@ internal fun BitChordApp(
                         showNowPlaying = false
                         onFullScreenPlayerVisibilityChanged(false)
                     },
-                    onOpenAlbum = { openDetail(BrowseType.ALBUM, it) },
-                    onOpenArtist = { id, _ -> id?.let { openDetail(BrowseType.ARTIST, it) } },
-                    onOpenPlaybackSource = { showNowPlaying = false },
+                    onOpenAlbum = { openPlayerDetail(BrowseType.ALBUM, it) },
+                    onOpenArtist = { id, name ->
+                        val artistId = id ?: destinations.library.artists.state.artists.firstOrNull {
+                            it.name.equals(name, ignoreCase = true)
+                        }?.id
+                        artistId?.let { openPlayerDetail(BrowseType.ARTIST, it) }
+                    },
+                    onOpenPlaybackSource = {
+                        val albumId = playbackAlbumSourceId(currentTrack)
+                        if (albumId != null) {
+                            openPlayerDetail(BrowseType.ALBUM, albumId)
+                        } else {
+                            showNowPlaying = false
+                            onFullScreenPlayerVisibilityChanged(false)
+                        }
+                    },
                     onListenTogether = {},
                     onQueueAddAllToPlaylist = { songs ->
                         playlistTargets = songs
@@ -736,6 +798,89 @@ internal fun BitChordApp(
                         { song -> destinations.library.playlists.onTrackRemove(playlistId, song.videoId) }
                     },
                 )
+                IosMenuPopover(
+                    item = collectionMenu,
+                    anchor = null,
+                    onDismiss = { collectionMenu = null },
+                    hazeState = hazeState,
+                ) { target ->
+                    BrowseActionsMenu(
+                        target = target,
+                        onPlayNext = target.songs.takeIf { it.isNotEmpty() }?.let { songs ->
+                            {
+                                destinations.library.playlists.onPlayNext(songs.map { it.videoId })
+                                collectionMenu = null
+                            }
+                        },
+                        onAddToQueue = target.songs.takeIf { it.isNotEmpty() }?.let { songs ->
+                            {
+                                destinations.library.playlists.onAddToQueue(songs.map { it.videoId })
+                                collectionMenu = null
+                            }
+                        },
+                        onPlay = target.songs.takeIf { it.isNotEmpty() }?.let { songs ->
+                            {
+                                playback.onPlayTracks(songs.map { it.videoId })
+                                collectionMenu = null
+                            }
+                        },
+                        onShuffle = target.songs.takeIf { it.isNotEmpty() }?.let { songs ->
+                            {
+                                playback.onShuffleTracks(songs.map { it.videoId })
+                                collectionMenu = null
+                            }
+                        },
+                        onAddToPlaylists = target.songs.takeIf {
+                            target.type == BrowseType.ALBUM && it.isNotEmpty()
+                        }?.let { songs ->
+                            {
+                                playlistTargets = songs
+                                collectionMenu = null
+                            }
+                        },
+                        onOpen = target.browseId?.let { id ->
+                            {
+                                openDetail(target.type, id)
+                                collectionMenu = null
+                            }
+                        },
+                        isPinned = target.playlist?.playlistId?.let(pinnedPlaylists::contains) == true,
+                        onTogglePin = target.playlist?.let { playlist ->
+                            {
+                                val wasPinned = playlist.playlistId in pinnedPlaylists
+                                val nowPinned = AppUi.host.togglePinnedPlaylist(playlist.playlistId)
+                                if (!nowPinned && !wasPinned) {
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        context.getString(R.string.bitchord_android_pinned_playlist_limit, MaxPinnedPlaylists),
+                                        android.widget.Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                                collectionMenu = null
+                            }
+                        },
+                        onRename = target.playlist?.let { playlist ->
+                            { name ->
+                                destinations.library.playlists.onUpdate(playlist.playlistId, name, null, false)
+                                collectionMenu = null
+                            }
+                        },
+                        onReorder = target.playlist?.takeIf { target.songs.size > 1 }?.let { playlist ->
+                            {
+                                reorderPlaylistRequest = playlist.playlistId
+                                openDetail(BrowseType.PLAYLIST, playlist.playlistId)
+                                collectionMenu = null
+                            }
+                        },
+                        onDelete = target.playlist?.let { playlist ->
+                            {
+                                if (detailRequest?.id == playlist.playlistId) detailRequest = null
+                                destinations.library.playlists.onDelete(playlist.playlistId)
+                                collectionMenu = null
+                            }
+                        },
+                    )
+                }
                 appUpdate?.let { update ->
                     UpdateAvailableDialog(
                         version = update.version,
@@ -787,6 +932,7 @@ private fun BitChordHome(
     playTracks: (List<LibraryTrack>, String) -> Unit,
     openDetail: (BrowseType, String) -> Unit,
     onSongMenu: (Song) -> Unit,
+    onCollectionMenu: (BrowseType, String) -> Unit,
     replayYearBadge: ReplayYearBadge?,
     onExplore: () -> Unit,
     padding: PaddingValues,
@@ -820,6 +966,7 @@ private fun BitChordHome(
         topPicks = topPicks,
         replayYear = replayYearBadge,
         onTopPickClick = { pick, _ -> pick.browseId?.let { openDetail(BrowseType.ALBUM, it) } },
+        onTopPickLongPress = { pick -> pick.browseId?.let { onCollectionMenu(BrowseType.ALBUM, it) } },
         onMoodClick = { _, _ -> onExplore() },
         onMoodsShowAll = onExplore,
         currentSong = null,
@@ -827,6 +974,10 @@ private fun BitChordHome(
         onItemLongPress = { item ->
             item.videoId?.let { id ->
                 current.firstOrNull { it.id == id }?.let { onSongMenu(songAdapter.song(it)) }
+            } ?: item.browseId?.let { id ->
+                shelves.firstOrNull { local -> item in local.shelf.items }?.let { local ->
+                    onCollectionMenu(local.type, id)
+                }
             }
         },
     )
@@ -863,6 +1014,7 @@ private fun BitChordRadio(
     destinations: AppDestinationModels,
     adapter: MusicSongAdapter,
     openDetail: (BrowseType, String) -> Unit,
+    playback: PlaybackModel,
     padding: PaddingValues,
 ) {
     val home = destinations.home.state
@@ -899,10 +1051,34 @@ private fun BitChordRadio(
         signedIn = true,
         listState = androidx.compose.foundation.lazy.rememberLazyListState(),
         onItemClick = { item ->
-            item.videoId?.let { id -> destinations.home.onTrackClick(home.favoriteTracks + home.forgottenTracks, id) }
-                ?: item.browseId?.let { id ->
-                    openDetail(if (home.topArtists.any { it.id == id }) BrowseType.ARTIST else BrowseType.ALBUM, id)
+            when (item.title) {
+                "My Supermix" -> {
+                    val artistId = item.browseId
+                    val candidates = artistId?.let { id ->
+                        me.misa198.airmedy.ui.screens.artistDetailsUiStateFor(
+                            destinations.library.details.artists,
+                            id,
+                        ).tracks
+                    }.orEmpty()
+                    val radioSeed = localMoodRadioSeed(candidates.map { it.id }, playback.moodRadioEligibleTrackIds)
+                    when {
+                        radioSeed != null -> playback.onStartMoodRadio(radioSeed)
+                        candidates.isNotEmpty() -> destinations.home.onTrackClick(candidates, candidates.first().id)
+                        artistId != null -> openDetail(BrowseType.ARTIST, artistId)
+                    }
                 }
+                "Discover Mix" -> item.videoId?.let { id ->
+                    if (id in playback.moodRadioEligibleTrackIds) {
+                        playback.onStartMoodRadio(id)
+                    } else {
+                        destinations.home.onTrackClick(home.forgottenTracks, id)
+                    }
+                }
+                "Liked Music" -> item.videoId?.let { id ->
+                    destinations.home.onTrackClick(home.favoriteTracks, id)
+                }
+                else -> item.browseId?.let { id -> openDetail(BrowseType.ALBUM, id) }
+            }
         },
         onRetry = destinations.settings.onReconcileLocalLibrary,
         onSignIn = {},
@@ -921,6 +1097,7 @@ private fun BitChordLibrary(
     onShowAll: (HomeShelf) -> Unit,
     onPlayTracks: (List<LibraryTrack>, String) -> Unit,
     onSongMenu: (Song) -> Unit,
+    onCollectionMenu: (BrowseType, String) -> Unit,
     onReplay: () -> Unit,
     onCreatePlaylist: () -> Unit,
     contentPadding: PaddingValues,
@@ -964,6 +1141,13 @@ private fun BitChordLibrary(
         onShelfItemLongPress = { item ->
             item.videoId?.let { id ->
                 tracks.firstOrNull { it.id == id }?.let { onSongMenu(adapter.song(it)) }
+            } ?: item.browseId?.let { id ->
+                val type = when (id) {
+                    in albums.map { it.id } -> BrowseType.ALBUM
+                    in artists.map { it.id } -> BrowseType.ARTIST
+                    else -> BrowseType.PLAYLIST
+                }
+                onCollectionMenu(type, id)
             }
         },
         onNewPlaylist = onCreatePlaylist,
@@ -1001,6 +1185,7 @@ private fun BitChordSearch(
     playback: PlaybackModel,
     onPlaylist: (List<Song>) -> Unit,
     onSongMenu: (Song) -> Unit,
+    onCollectionMenu: (BrowseType, String) -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val historyStore = remember(context) { MusicSearchHistory(context) }
@@ -1048,6 +1233,7 @@ private fun BitChordSearch(
         onTopResultPlay = { song -> playTracks(tracks, song.videoId) },
         onTopResultPlaylist = { song -> onPlaylist(listOf(song)) },
         onBrowseClick = { item -> openDetail(item.type, item.browseId) },
+        onBrowseLongPress = { item -> onCollectionMenu(item.type, item.browseId) },
         history = history,
         suggestions = history.map { it.title }.filter { it.startsWith(state.query, ignoreCase = true) }.distinct().take(8),
         typeaheadResults = tracks.take(5).map { SearchResult.Track(adapter.song(it)) },
@@ -1084,6 +1270,8 @@ private fun BitChordDetailPage(
     onSongMenu: (Song) -> Unit,
     onOpenDetail: (BrowseType, String) -> Unit,
     onBack: () -> Unit,
+    reorderRequested: Boolean,
+    onReorderRequestHandled: () -> Unit,
     contentPadding: PaddingValues,
     localTracks: List<LibraryTrack>,
     editablePlaylistId: String?,
@@ -1096,7 +1284,9 @@ private fun BitChordDetailPage(
     hazeState: dev.chrisbanes.haze.HazeState,
 ) {
     val tracks = (page.songs as? UiState.Success)?.data.orEmpty()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val tracksById = remember(localTracks) { localTracks.associateBy { it.id } }
+    val pinnedPlaylists by AppUi.host.pinnedPlaylists.collectAsStateWithLifecycle()
     val detailSongSorts by AppUi.host.detailSongSorts.collectAsStateWithLifecycle()
     val songSort = detailSongSorts[page.browseId] ?: SongSort.DEFAULT
     var songSortMenuOpen by remember(page.browseId) { mutableStateOf(false) }
@@ -1105,6 +1295,15 @@ private fun BitChordDetailPage(
     var reordering by remember(page.browseId) { mutableStateOf(false) }
     val playlist = editablePlaylistId?.let { id ->
         UserPlaylist(id, page.title, page.subtitle, page.thumbnailUrl)
+    }
+    LaunchedEffect(reorderRequested, page.browseId) {
+        if (reorderRequested) {
+            if (playlist != null) {
+                searching = false
+                reordering = true
+            }
+            onReorderRequestHandled()
+        }
     }
     val browseTarget = BrowseTarget(
         browseId = page.browseId,
@@ -1225,13 +1424,28 @@ private fun BitChordDetailPage(
             } else {
                 null
             },
+            isPinned = playlist?.playlistId?.let(pinnedPlaylists::contains) == true,
+            onTogglePin = playlist?.let { editable ->
+                {
+                    val wasPinned = editable.playlistId in pinnedPlaylists
+                    val nowPinned = AppUi.host.togglePinnedPlaylist(editable.playlistId)
+                    if (!nowPinned && !wasPinned) {
+                        android.widget.Toast.makeText(
+                            context,
+                            context.getString(R.string.bitchord_android_pinned_playlist_limit, MaxPinnedPlaylists),
+                            android.widget.Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                    browseMenuOpen = false
+                }
+            },
             onRename = playlist?.let { editable ->
                 { name ->
                     onPlaylistUpdate(editable.playlistId, name, null, false)
                     browseMenuOpen = false
                 }
             },
-            onReorder = playlist?.let {
+            onReorder = playlist?.takeIf { tracks.size > 1 }?.let {
                 {
                     searching = false
                     browseMenuOpen = false

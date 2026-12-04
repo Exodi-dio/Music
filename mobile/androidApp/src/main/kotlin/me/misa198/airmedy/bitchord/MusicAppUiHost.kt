@@ -33,6 +33,21 @@ internal fun decodeDetailSongSorts(raw: String?): Map<String, SongSort> = runCat
 internal fun encodeDetailSongSorts(sorts: Map<String, SongSort>): String =
     Json.encodeToString(sorts.toSortedMap().mapValues { it.value.name })
 
+internal const val MaxPinnedPlaylists = 5
+
+internal data class PlaylistPinToggle(val playlistIds: List<String>, val isPinned: Boolean)
+
+internal fun playlistPinsAfterToggle(
+    pinned: List<String>,
+    browseId: String,
+    maximum: Int = MaxPinnedPlaylists,
+): PlaylistPinToggle {
+    if (browseId.isBlank()) return PlaylistPinToggle(pinned, false)
+    if (browseId in pinned) return PlaylistPinToggle(pinned.filterNot { it == browseId }, false)
+    if (pinned.size >= maximum) return PlaylistPinToggle(pinned, false)
+    return PlaylistPinToggle(pinned + browseId, true)
+}
+
 /** Local/offline answers for the shared BitChord screens and track rows. */
 internal class MusicAppUiHost(
     private val context: Context,
@@ -45,6 +60,12 @@ internal class MusicAppUiHost(
 
     override fun setLibrarySort(sort: LibrarySort) {
         librarySort.value = sort
+    }
+
+    override fun togglePinnedPlaylist(browseId: String): Boolean {
+        val result = playlistPinsAfterToggle(pinnedPlaylists.value, browseId)
+        pinnedPlaylists.value = result.playlistIds
+        return result.isPinned
     }
 
     override fun setDetailSongSort(browseId: String, sort: SongSort) {

@@ -50,8 +50,8 @@ data class BrowseTarget(
 @Composable
 fun BrowseActionsMenu(
     target: BrowseTarget,
-    onPlayNext: () -> Unit,
-    onAddToQueue: () -> Unit,
+    onPlayNext: (() -> Unit)?,
+    onAddToQueue: (() -> Unit)?,
     modifier: Modifier = Modifier,
     onPlay: (() -> Unit)? = null,
     onShuffle: (() -> Unit)? = null,
@@ -109,16 +109,20 @@ fun BrowseActionsMenu(
                     )
                 }
             }
-            ActionRow(
-                SfIcons.PlayNext,
-                stringResource(R.string.bitchord_android_play_next),
-                onClick = onPlayNext,
-            )
-            ActionRow(
-                SfIcons.PlayLast,
-                stringResource(R.string.bitchord_android_add_to_queue),
-                onClick = onAddToQueue,
-            )
+            onPlayNext?.let {
+                ActionRow(
+                    SfIcons.PlayNext,
+                    stringResource(R.string.bitchord_android_play_next),
+                    onClick = it,
+                )
+            }
+            onAddToQueue?.let {
+                ActionRow(
+                    SfIcons.PlayLast,
+                    stringResource(R.string.bitchord_android_add_to_queue),
+                    onClick = it,
+                )
+            }
             onDownloadAll?.let { download ->
                 val active by Downloads.active.collectAsStateWithLifecycle()
                 val requested by Downloads.requested.collectAsStateWithLifecycle()

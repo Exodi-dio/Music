@@ -115,6 +115,11 @@ intent using native Android Compose.
   the real membership/move callbacks, while Favorites cannot be manually
   reordered. Detail playback queues only the visible page's local tracks.
   Per-page and Library sorting persist through `AppUi.host`.
+- Home, Library, Show all and Search share the original collection menu over
+  local detail adapters. Normal playlists support five-entry pins and direct
+  reorder. Now Playing dismisses before opening destinations; Radio uses real
+  local queues or eligible Mood Radio seeds. Session-repeat exclusion and Stop
+  on close are native playback behavior, not cosmetic preferences.
 - Use BitChord's own `GlassNavBar`/`FloatingBottomBar`, SF icons, labels,
   semantics, blur, motion, and selection behavior rather than Airmedy capsules
   or Material Symbol substitutes.

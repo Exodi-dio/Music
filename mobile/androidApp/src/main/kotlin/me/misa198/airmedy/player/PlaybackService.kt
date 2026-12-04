@@ -82,6 +82,7 @@ class PlaybackService : Service() {
     private var moodRadioJob: Job? = null
     private var moodRadioSeedId: String? = null
     private var moodRadioLastRefillAttempt: Pair<String?, Int>? = null
+    private val sessionPlayedTrackIds = mutableSetOf<String>()
     private var resumeOnFocusGain = false
     private var isDucked = false
     private lateinit var audioManager: AudioManager
@@ -297,6 +298,18 @@ class PlaybackService : Service() {
         return START_NOT_STICKY
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        if (shouldStopPlaybackOnTaskRemoved(AppSettings.stopOnTaskRemoved.value)) {
+            scope.launch {
+                commandMutex.withLock {
+                    stopPlayback()
+                    stopSelf()
+                }
+            }
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
@@ -395,7 +408,12 @@ class PlaybackService : Service() {
             return
         }
         val tracks = store.moodRadioTracks()
-        val selected = selectMoodRadio(seedId, tracks, emptySet(), MoodRadioBatchSize)
+        val excluded = moodRadioExclusions(
+            sessionPlayedTrackIds,
+            emptySet(),
+            AppSettings.dontRepeatSuggestions.value,
+        )
+        val selected = selectMoodRadio(seedId, tracks, excluded, MoodRadioBatchSize)
         if (selected.isEmpty()) {
             Log.d(PlaybackLogTag, "Mood Radio has no candidates seed=$seedId analyzed=${tracks.count { it.energy != null && it.danceability != null && it.brightness != null && it.tempo != null }}")
             return
@@ -424,7 +442,12 @@ class PlaybackService : Service() {
         moodRadioLastRefillAttempt = attempt
         val store = AndroidSyncRuntime.syncStore()
         if (!store.libraryAnalysisEnabled.first()) return false
-        val selected = selectMoodRadio(seedId, store.moodRadioTracks(), snapshot.activeTrackIds.toSet(), MoodRadioBatchSize)
+        val excluded = moodRadioExclusions(
+            sessionPlayedTrackIds,
+            snapshot.activeTrackIds.toSet(),
+            AppSettings.dontRepeatSuggestions.value,
+        )
+        val selected = selectMoodRadio(seedId, store.moodRadioTracks(), excluded, MoodRadioBatchSize)
         if (selected.isEmpty()) return false
         queue.append(selected.map { it.id }, PlaybackQueueTier.AUTOPLAY)
         Log.d(PlaybackLogTag, "Mood Radio refilled seed=$seedId added=${selected.size} queueSize=${queue.snapshot().activeTrackIds.size}")
@@ -491,6 +514,7 @@ class PlaybackService : Service() {
                     publishNowPlaying(item, AndroidMediaPlaybackState.STATE_PLAYING, preparedDecoder.positionMs(), preparedDecoder.durationMs())
                 }
                 decoder = preparedDecoder
+                sessionPlayedTrackIds += trackId
                 lastFm.startPlayback(item.trackId, preparedDecoder.positionMs())
                 if (!startPaused && startTracking) enqueueListening(listeningTracker.start(item.trackId, preparedDecoder.positionMs(), System.currentTimeMillis(), SystemClock.elapsedRealtime()))
                 if (!startPaused && !startTracking) listeningTracker.resumeAfterInterruption(SystemClock.elapsedRealtime())

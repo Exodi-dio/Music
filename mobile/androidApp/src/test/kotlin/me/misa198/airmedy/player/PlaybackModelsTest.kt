@@ -95,6 +95,20 @@ class PlaybackModelsTest {
     }
 
     @Test
+    fun `mood radio exclusions optionally include session history`() {
+        val played = setOf("played")
+        val queued = setOf("queued")
+        assertEquals(queued, moodRadioExclusions(played, queued, dontRepeatSuggestions = false))
+        assertEquals(setOf("played", "queued"), moodRadioExclusions(played, queued, dontRepeatSuggestions = true))
+    }
+
+    @Test
+    fun `task removal honors the stop on close preference`() {
+        assertTrue(shouldStopPlaybackOnTaskRemoved(true))
+        assertFalse(shouldStopPlaybackOnTaskRemoved(false))
+    }
+
+    @Test
     fun `media queue selection follows the active queue`() {
         assertEquals(1L, activeQueueItemId(PlaybackQueueSnapshot(activeTrackIds = listOf("one", "two"), currentIndex = 1)))
         assertEquals(-1L, activeQueueItemId(PlaybackQueueSnapshot(activeTrackIds = listOf("one"), currentIndex = -1)))

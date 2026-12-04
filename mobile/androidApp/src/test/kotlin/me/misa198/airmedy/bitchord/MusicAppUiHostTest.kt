@@ -17,6 +17,20 @@ class MusicAppUiHostTest {
     }
 
     @Test
+    fun `playlist pins preserve order remove entries and enforce the five pin limit`() {
+        val first = playlistPinsAfterToggle(listOf("one"), "two")
+        assertEquals(listOf("one", "two"), first.playlistIds)
+        assertTrue(first.isPinned)
+
+        val removed = playlistPinsAfterToggle(first.playlistIds, "one")
+        assertEquals(listOf("two"), removed.playlistIds)
+        assertTrue(!removed.isPinned)
+
+        val full = listOf("one", "two", "three", "four", "five")
+        assertEquals(full, playlistPinsAfterToggle(full, "six").playlistIds)
+    }
+
+    @Test
     fun `unknown or corrupt persisted sorts fall back safely`() {
         assertTrue(decodeDetailSongSorts(null).isEmpty())
         assertTrue(decodeDetailSongSorts("not json").isEmpty())

@@ -29,6 +29,9 @@ interface AppUiHost {
 
     fun setLibrarySort(sort: LibrarySort)
 
+    /** Returns whether the playlist is pinned after the toggle. */
+    fun togglePinnedPlaylist(browseId: String): Boolean
+
     fun setDetailSongSort(browseId: String, sort: SongSort)
 
     /** Video ids of the tracks already downloaded, for the mark on their rows. */
