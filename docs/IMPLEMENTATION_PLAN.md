@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Music 2.0.5 published; full BitChord experience migration active (no partial release authorized)
+**Status:** Music 3.0.0 published for owner acceptance; full BitChord migration cloud-verified
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-12-04
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -61,7 +61,7 @@
 - **Cloud-verified final-route slice:** `8b0ac9d` passed full Mobile CI run `47317771797`, including shared tests, Android host tests, debug assembly and artifact upload. Now Playing opens real album/artist/playback-source destinations; Radio plays local queues or eligible Mood Radio; Home, Library, Show all and Search mount real collection actions. Playlist cards support five-entry pins, rename/delete and direct reorder. Stop on close reaches `PlaybackService.onTaskRemoved`, and Don't repeat suggestions excludes session-played plus active-queue IDs. Video-only Smart version alignment is hidden. Source/seed/pin/task/exclusion tests passed; owner device acceptance remains separate.
 - **Cloud-verified reachability audit repair:** `aad04b7` passed full Mobile CI run `47322055241`, including shared tests, Android host tests, debug assembly and artifact upload. Library exposes its original History route, opening a detail clears covering special routes, and artist shelf Show all/back uses real nested state with tested shelf/reorder/page priority. No known active-route gap remains; owner device acceptance is still required and is not implied by host verification.
 - **Cloud-verified Appearance/effects closure:** `8a3664c` passed full Mobile CI run `47345515053`, including shared tests, Android host tests, debug assembly and artifact upload. Earlier `47343332357` failed on an ambiguous Haze constructor and was repaired with an explicit no-tint list. Real `TopFadeBlur`, `BottomFadeScrim` and `FloatingBarsTapGuard` are mounted with root `hazeSource`, Home/artist scroll alpha, detail-palette chrome and measured bar height. Progressive Blur uses Music's Haze mask API and has a complete preference-gate test. Owner visual/device acceptance remains separate.
-- **Signed verification correction:** run `47347491658` built production APKs but stopped before upload/publication because the new stable-certificate gate compared colon-separated expected text with `apksigner`'s unseparated hex output. The actual certificate was the correct stable key. The workflow now compares the exact printed digest `460ec913…ca985`; manifest/version/ARM64/alignment checks have not yet run for this candidate. No 3.0.0 release exists.
+- **Music 3.0.0 published for owner acceptance:** signed run `47353320514` succeeded at `92ea5d5` after the digest-format correction in `92ea5d5` itself. Release https://github.com/Exodi-dio/Music/releases/tag/music-3.0.0 . `Music-3.0.0.apk` is 32,844,450 bytes with SHA-256 `92b63bc18e57afc0ec14e89322501a42f41daf0a53e0b2d9e02f9745eb71a65d`; `Music-3.0.0-unminified.apk` is 184,503,845 bytes with SHA-256 `9ff7a30aabc653a559975d9bfdc99c15201563bb68784ce3fff38bcf74fdbac8`. The workflow verified `versionCode 20` / `3.0.0`, no `testOnly`, stable certificate `460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985`, v1+v2 signatures, ARM64-only FFmpeg and 16 KB alignment before publication. Both assets were downloaded afterward and `sha256sum -c SHA256SUMS` passed. Earlier `47347491658` stopped before publication only because the expected digest used colons; it released nothing. Owner device/visual acceptance is now the remaining gate.
 
 ## 2. Status vocabulary
 
@@ -301,7 +301,7 @@ New delegates must receive the relevant requirements, current plan section, exac
 
 ## 10. Immediate next actions
 
-1. Rerun signed production with the corrected digest comparison. `8a3664c` / `47345515053` is the latest green app-code checkpoint; the pending commit changes only workflow/docs.
-2. Verify the published manifest, stable certificate, ARM64/16 KB contents and SHA-256 checksums. Do not retry canceled runs `47206449697` or `47347491658`; dispatch a new run.
-3. Verify the published manifest, stable certificate, ARM64/16 KB contents and SHA-256 checksums, then obtain owner device acceptance. Music 2.0.5 remains the installable fallback until a new release is actually published.
+1. Owner installs Music 3.0.0 from https://github.com/Exodi-dio/Music/releases/tag/music-3.0.0 and performs the device checklist: every tab/detail, local playback, playlist edits/reorder, Queue jumps/Clear, Lyrics, artist offline cache, appearance/glass, SAF reindex and in-app update behavior.
+2. Convert any device issue into a focused implementation slice with host coverage and full Mobile CI before shipping an updater. Do not claim owner acceptance from compilation or screenshots alone.
+3. Record the owner's acceptance or failures here and in `BITCHORD_FULL_MIGRATION.md`. Until then, 3.0.0 is a published acceptance candidate, not a device-verified completion claim.
 4. Preserve direct-descriptor FFmpeg playback and broad format coverage. Do not reintroduce tag editing, ListenBrainz, Discord, Retro profile/banner UI, local compilation or emulator/device testing.
