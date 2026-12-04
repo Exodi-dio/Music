@@ -61,6 +61,7 @@ fun TopFadeBlur(
                 state = hazeState,
                 style = HazeBlurStyle(
                     backgroundColor = pageColor,
+                    colorEffects = emptyList(),
                     blurRadius = BLUR_MAX,
                     noiseFactor = 0f,
                 ),
