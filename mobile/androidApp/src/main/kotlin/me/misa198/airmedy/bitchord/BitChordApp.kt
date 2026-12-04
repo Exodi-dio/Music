@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -25,12 +28,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,16 +49,20 @@ import me.misa198.airmedy.AppUiState
 import me.misa198.airmedy.PlaybackModel
 import me.misa198.airmedy.bitchord.adapter.MusicDetailAdapter
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
+import dev.chrisbanes.haze.hazeSource
 import me.misa198.airmedy.bitchord.components.AppLanguageDialog
+import me.misa198.airmedy.bitchord.components.BottomFadeScrim
 import me.misa198.airmedy.bitchord.components.BottomTab
 import me.misa198.airmedy.bitchord.components.BrowseActionsMenu
 import me.misa198.airmedy.bitchord.components.BrowseTarget
 import me.misa198.airmedy.bitchord.components.ConfirmationAlert
+import me.misa198.airmedy.bitchord.components.FloatingBarsTapGuard
 import me.misa198.airmedy.bitchord.components.FloatingBottomBar
 import me.misa198.airmedy.bitchord.components.FrostedSortMenu
 import me.misa198.airmedy.bitchord.components.IosMenuPopover
 import me.misa198.airmedy.bitchord.components.LyricsSourcesDialog
 import me.misa198.airmedy.bitchord.components.TranslationLanguageDialog
+import me.misa198.airmedy.bitchord.components.TopFadeBlur
 import me.misa198.airmedy.bitchord.components.FrostedTopBar
 import me.misa198.airmedy.bitchord.components.GlassNavBar
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
@@ -113,6 +124,7 @@ import me.misa198.airmedy.bitchord.screens.SettingsChoiceKind
 import me.misa198.airmedy.bitchord.screens.SettingsScreen
 import me.misa198.airmedy.bitchord.screens.SignatureApiEditor
 import me.misa198.airmedy.bitchord.screens.SpotifyCanvasAuthScreen
+import me.misa198.airmedy.bitchord.theme.ArtworkPalette
 import me.misa198.airmedy.bitchord.theme.BitChordTheme
 import me.misa198.airmedy.bitchord.theme.LocalBitChordReduceAnimation
 import me.misa198.airmedy.player.PlaybackState as MusicPlaybackState
@@ -138,6 +150,12 @@ internal fun playbackAlbumSourceId(track: LibraryTrack?): String? =
 
 internal fun localMoodRadioSeed(candidateTrackIds: List<String>, eligibleTrackIds: Set<String>): String? =
     candidateTrackIds.firstOrNull { it in eligibleTrackIds }
+
+internal fun shouldUseProgressiveTopBlur(
+    reduceDynamicBlur: Boolean,
+    liquidGlass: Boolean,
+    progressiveBlur: Boolean,
+): Boolean = !reduceDynamicBlur && liquidGlass && progressiveBlur
 
 internal enum class DetailBackAction { CLOSE_SHELF, CLOSE_REORDER, CLOSE_PAGE }
 
@@ -175,7 +193,9 @@ internal fun BitChordApp(
         val songAdapter = remember(context) { MusicSongAdapter(context.filesDir) }
         val detailAdapter = remember(songAdapter) { MusicDetailAdapter(songAdapter) }
         val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+        val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
         val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+        val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
         val appBackdrop = rememberLayerBackdrop()
         CompositionLocalProvider(
             LocalBitChordReduceAnimation provides reduceMotion,
@@ -192,6 +212,9 @@ internal fun BitChordApp(
                 if (selectedTab !in navigationTabIds) selectedTab = navigationTabIds.first()
             }
             var detailRequest by remember { mutableStateOf<DetailRequest?>(null) }
+            val detailListState = remember(detailRequest?.id) { LazyListState() }
+            var detailPalette by remember(detailRequest?.id) { mutableStateOf<ArtworkPalette?>(null) }
+            val chromePageColor = detailPalette?.background ?: MaterialTheme.colorScheme.background
             var showAllShelf by remember { mutableStateOf<HomeShelf?>(null) }
             var settingsSection by remember { mutableStateOf<SettingsCategory?>(null) }
             var settingsChoice by remember { mutableStateOf<SettingsChoiceKind?>(null) }
@@ -291,7 +314,27 @@ internal fun BitChordApp(
             }
             val listPadding = PaddingValues(bottom = 104.dp)
             val hazeState = dev.chrisbanes.haze.rememberHazeState()
-            Box(Modifier.fillMaxSize()) {
+            val homeListState = rememberLazyListState()
+            val artistHeader = detailRequest?.type == BrowseType.ARTIST
+            val headerListState = when {
+                artistHeader -> detailListState
+                detailRequest == null && specialRoute == null && showAllShelf == null &&
+                    !settingsOpen && activeTab == TabHome -> homeListState
+                else -> null
+            }
+            val topFadeAlpha by remember(headerListState, artistHeader) {
+                derivedStateOf {
+                    val list = headerListState ?: return@derivedStateOf 1f
+                    if (list.firstVisibleItemIndex > 0) return@derivedStateOf 1f
+                    val header = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 0 }
+                        ?.size?.toFloat() ?: return@derivedStateOf 0f
+                    val fadeStart = if (artistHeader) 0.55f else 0f
+                    val fadeRamp = if (artistHeader) 0.3f else 1f
+                    ((list.firstVisibleItemScrollOffset - header * fadeStart) /
+                        (header * fadeRamp)).coerceIn(0f, 1f)
+                }
+            }
+            Box(Modifier.fillMaxSize().hazeSource(hazeState)) {
                 when {
                     showSpotifyCanvasAuth -> SpotifyCanvasAuthScreen(
                         onNavigateUp = { showSpotifyCanvasAuth = false },
@@ -463,6 +506,8 @@ internal fun BitChordApp(
                                 },
                                 reorderRequested = reorderPlaylistRequest == request.id,
                                 onReorderRequestHandled = { reorderPlaylistRequest = null },
+                                listState = detailListState,
+                                onPaletteChanged = { detailPalette = it },
                                 contentPadding = listPadding,
                                 localTracks = destinations.library.tracks.state.tracks,
                                 editablePlaylistId = editablePlaylistId,
@@ -511,7 +556,7 @@ internal fun BitChordApp(
                     )
                     settingsOpen -> Unit
                     else -> when (activeTab) {
-                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { songMenu = SongMenuRequest(it) }, openCollectionMenu, replayYearBadge, { selectedTab = TabExplore }, listPadding)
+                        TabHome -> BitChordHome(destinations, songAdapter, openItem, playTracks, openDetail, { songMenu = SongMenuRequest(it) }, openCollectionMenu, replayYearBadge, { selectedTab = TabExplore }, homeListState, listPadding)
                         TabExplore -> BitChordExplore(destinations, openDetail, listPadding)
                         TabRadio -> BitChordRadio(destinations, songAdapter, openDetail, playback, listPadding)
                         TabLibrary -> BitChordLibrary(
@@ -527,6 +572,23 @@ internal fun BitChordApp(
                             contentPadding = listPadding,
                         )
                         else -> BitChordSearch(destinations, songAdapter, playTracks, openDetail, listPadding, playback, { playlistTargets = it }, { songMenu = SongMenuRequest(it) }, openCollectionMenu)
+                    }
+                }
+                if (!replayOpen && !showNowPlaying && !showSpotifyCanvasAuth) {
+                    val fadeModifier = Modifier
+                        .align(androidx.compose.ui.Alignment.TopCenter)
+                        .graphicsLayer { alpha = topFadeAlpha }
+                    if (shouldUseProgressiveTopBlur(reduceDynamicBlur, liquidGlass, progressiveBlur)) {
+                        TopFadeBlur(
+                            hazeState = hazeState,
+                            pageColor = chromePageColor,
+                            modifier = fadeModifier,
+                        )
+                    } else {
+                        BottomFadeScrim(
+                            pageColor = chromePageColor,
+                            modifier = fadeModifier.rotate(180f),
+                        )
                     }
                 }
                 if (specialRoute != null) {
@@ -597,8 +659,24 @@ internal fun BitChordApp(
                         contentPadding = listPadding,
                     )
                 }
+                val floatingBarsHeight = remember { mutableIntStateOf(0) }
+                if (!replayOpen && !showNowPlaying && !showSpotifyCanvasAuth) {
+                    BottomFadeScrim(
+                        withMiniPlayer = currentSong != null,
+                        pageColor = chromePageColor,
+                        modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter),
+                    )
+                }
+                FloatingBarsTapGuard(
+                    barsHeight = { if (showNowPlaying) 0 else floatingBarsHeight.intValue },
+                    modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter),
+                )
                 if (!showNowPlaying) {
-                    Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter)) {
+                    Column(
+                        Modifier
+                            .align(androidx.compose.ui.Alignment.BottomCenter)
+                            .onSizeChanged { floatingBarsHeight.intValue = it.height },
+                    ) {
                         if (liquidGlass) {
                             GlassNavBar(
                                 tabs = bitChordTabs(navigationTabIds),
@@ -954,6 +1032,7 @@ private fun BitChordHome(
     onCollectionMenu: (BrowseType, String) -> Unit,
     replayYearBadge: ReplayYearBadge?,
     onExplore: () -> Unit,
+    listState: LazyListState,
     padding: PaddingValues,
 ) {
     val state = destinations.home.state
@@ -971,7 +1050,7 @@ private fun BitChordHome(
     }
     HomeScreen(
         state = if (state.isLoaded) UiState.Success(shelves.map { it.shelf }) else UiState.Loading,
-        listState = androidx.compose.foundation.lazy.rememberLazyListState(),
+        listState = listState,
         onItemClick = { item, title ->
             val shelf = shelves.firstOrNull { it.shelf.title == title } ?: return@HomeScreen
             onItem(shelf, item)
@@ -1291,6 +1370,8 @@ private fun BitChordDetailPage(
     onBack: () -> Unit,
     reorderRequested: Boolean,
     onReorderRequestHandled: () -> Unit,
+    listState: LazyListState,
+    onPaletteChanged: (ArtworkPalette) -> Unit,
     contentPadding: PaddingValues,
     localTracks: List<LibraryTrack>,
     editablePlaylistId: String?,
@@ -1354,6 +1435,8 @@ private fun BitChordDetailPage(
         onArtistClick = { id, _ -> onOpenDetail(BrowseType.ARTIST, id) },
         onAddSuggested = { song -> playback.onTrackAddToQueue(song.videoId) },
         contentPadding = contentPadding,
+        listState = listState,
+        onPaletteChanged = onPaletteChanged,
         onToggleLibrary = null,
         onToggleSubscription = null,
         folder = null,

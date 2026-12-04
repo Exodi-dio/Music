@@ -9,6 +9,11 @@
 - BitChord's user-queue Clear dispatches `onClearUserQueue`, removing only upcoming user entries while preserving played history, the current track, context and autoplay. The destructive `onClearQueue` action remains separate. Entering context consumes played user entries so repeat-all does not resurrect them. Native queue changes do not alter the FFmpeg/AAudio decoder boundary.
 - Shared tests cover insertion, all jump types, history replay, upcoming-only Clear, consumed users, tiered shuffle and snapshot restoration. Android tests cover tier projection, serialization and removal-from-library filtering.
 
+### Active appearance effects
+
+- `TopFadeBlur` and `BottomFadeScrim` are mounted over a root `hazeSource`. Progressive Blur uses the installed Haze mask API and runs only when Liquid Glass is enabled and reduced dynamic blur is off; the fallback uses the rotated page-color scrim. Home/artist headers supply their real list state and scroll alpha, while detail pages publish their `ArtworkPalette` for chrome color.
+- The bottom scrim grows when a mini player is present. `FloatingBarsTapGuard` measures the active GlassNavBar or MiniPlayer/FloatingBottomBar stack and consumes near-miss touches below it; its height is zero while Now Playing is open. `shouldUseProgressiveTopBlur` has an eight-case host preference matrix. Actual GPU output and motion still require owner device acceptance.
+
 ### Active Library and release-detail contracts
 
 - Local Library and Radio pass the original screens' content-available state, not a streaming-account sign-in state; no local collection is hidden behind a dead sign-in action. Library Show all resolves album, artist and playlist IDs to their real detail type, and its original top-bar sort menu writes `AppUi.host.librarySort` for immediate persisted reordering.

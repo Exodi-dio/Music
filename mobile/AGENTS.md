@@ -128,6 +128,11 @@ intent using native Android Compose.
   or Material Symbol substitutes.
 - Use Haze backdrop blur only with a corresponding `hazeSource`. Keep expensive
   blur scoped to the intended BitChord chrome rather than every row or card.
+- `TopFadeBlur` uses the installed Haze mask API and respects Liquid Glass,
+  Progressive Blur and reduced-blur settings. Home/artist lists supply scroll
+  alpha and details publish `ArtworkPalette` for chrome. `BottomFadeScrim`
+  follows mini-player state, and `FloatingBarsTapGuard` uses measured bar height
+  (zero under Now Playing) so near-miss touches cannot reach underlying tracks.
 
 ### Interaction and accessibility
 

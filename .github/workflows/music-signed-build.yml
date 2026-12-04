@@ -150,10 +150,17 @@ jobs:
             echo "$SIGNATURES"
             grep -q 'Verified using v1 scheme (JAR signing): true' <<< "$SIGNATURES"
             grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$SIGNATURES"
+            EXPECTED_CERT_SHA256='46:0E:C9:13:AE:7C:98:35:5C:3F:AF:FC:39:9D:9B:6A:B5:0D:26:9B:DC:12:B6:95:6E:86:BA:AB:58:7C:A9:85'
+            grep -qi "$EXPECTED_CERT_SHA256" <<< "$SIGNATURES"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             ! grep -qi "^testOnly=" <<< "$BADGING"
+            EXPECTED_VERSION_CODE=$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+).*/\1/p' mobile/androidApp/build.gradle.kts | head -1)
+            test -n "$EXPECTED_VERSION_CODE"
+            grep -q "versionCode='$EXPECTED_VERSION_CODE'" <<< "$BADGING"
+            grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             unzip -l "$APK" | grep -q 'lib/arm64-v8a/libavcodec.so'
             ! unzip -l "$APK" | grep -q 'lib/x86_64/'
+            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 -v 4 "$APK" > /dev/null
             if [[ "$variant" == release ]]; then
               cp "$APK" "dist/Music-${{ inputs.version }}.apk"
             else
@@ -187,6 +194,7 @@ jobs:
             - Replay Year stories with isolated native FFmpeg clip playback and local best-part timing.
             - Online Artist/Album/Playlist details anchored to local tags, with complete structured artist pages and artwork cached permanently for offline use.
             - Dynamic installed lyric providers, real playlist membership/picker, confirmed track deletion, Last.fm options, and persistent navigation customization.
+            - Library/detail sorting, playlist pin/edit/reorder, collection actions, persistent three-tier Queue behavior, History/navigation, local Radio, and working Stop on close/repeat preferences.
             - Local SAF folders and native FFmpeg/AAudio playback remain; no streaming playback dependency. Check for updates from About with in-app download and installation.
             - Cloud host tests, debug assembly, and release APK signature/ARM64 verification.
 
