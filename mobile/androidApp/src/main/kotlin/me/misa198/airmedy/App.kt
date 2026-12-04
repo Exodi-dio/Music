@@ -81,7 +81,7 @@ import me.misa198.airmedy.ui.theme.AirmedyTheme
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.update.AppUpdate
-import me.misa198.airmedy.update.AppUpdateDialog
+import me.misa198.airmedy.bitchord.components.UpdateAvailableDialog
 
 private enum class EqualizerProfileSheet { Menu, Create, DeleteConfirmation }
 
@@ -154,13 +154,16 @@ internal fun App(
     val playbackQueue = playback.queue
     AirmedyTheme(themeMode = uiState.themeMode) {
         appUpdate?.let { update ->
-            AppUpdateDialog(
-                update = update,
+            UpdateAvailableDialog(
+                version = update.version,
+                notes = update.notes,
+                hazeState = rememberHazeState(),
                 downloadState = appUpdateDownloadState,
                 onDismiss = onDismissAppUpdate,
                 onDownload = onAppUpdateDownload,
+                onCancelDownload = onDismissAppUpdate,
                 onInstall = onAppUpdateInstall,
-                onOpenUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
+                onOpenReleasePage = { onIntent(AppIntent.OpenExternalUrl(update.releaseUrl)) },
             )
         }
         CompositionLocalProvider(
