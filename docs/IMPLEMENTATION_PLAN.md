@@ -1,6 +1,6 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Music 2.0.6 player-only BitChord migration active on a dedicated branch; 2.0.5 remains the stable fallback
+**Status:** Music 2.0.6 player-only BitChord build published; owner device acceptance pending
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-12-05
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -9,7 +9,7 @@
 
 ## 1. Current handoff summary
 
-- **2026-12-05 player-only rollback migration:** the owner rejected 3.0.0 and restarted from exact 2.0.5 commit `d3c1762f5f5a0587a8ad787c40437f377a60d7d2`. Only BitChord's Now Playing, Lyrics, Queue and player-related settings are being ported with their actual sources/resources. Retro profile card/editor/accent is removed. Home, Library, detail pages and the rest of 2.0.5 stay unchanged. Candidate version is 2.0.6 (`versionCode 20`) on a dedicated branch; full cloud CI and owner device acceptance are pending. The 2.0.5 release remains the stable fallback.
+- **2026-12-05 player-only rollback migration:** the owner rejected 3.0.0 and restarted from exact 2.0.5 commit `d3c1762f5f5a0587a8ad787c40437f377a60d7d2`. Only BitChord's Now Playing, Lyrics, Queue and player-related settings are being ported with their actual sources/resources. Retro profile card/editor/accent is removed. Home, Library, detail pages and the rest of 2.0.5 stay unchanged. Candidate version is 2.0.6 (`versionCode 20`) on a dedicated branch; full cloud CI and owner device acceptance are pending. The 2.0.5 release remains the stable fallback. **Update:** Music 2.0.6 is now published at `abaaffc`; full CI and signed artifact verification passed. Owner device acceptance is the only remaining gate.
 - The owner wants an extensive standalone local-first Android transformation of Airmedy, named **Music**, with PC sync removed and retained online lyrics/integrations.
 - The exact original brief and a detailed expansion are preserved in `PRODUCT_REQUIREMENTS.md`.
 - All builds/tests/releases must use GitHub-hosted cloud infrastructure. No emulator or physical-device testing is allowed; the owner tests releases.
@@ -281,8 +281,8 @@ New delegates must receive the relevant requirements, current plan section, exac
 
 ## 10. Immediate next actions
 
-1. Push the player-only branch and require full Mobile CI: shared tests, Android host tests, debug assembly and artifact upload. Fix only 2.0.5/player boundary failures; do not add BitChord Home, Library, Replay or detail screens.
-2. Review the Now Playing/Lyrics/Queue mount and player settings for real local callbacks and startup safety, then dispatch signed Music 2.0.6 only after the branch is green and merged to `main`.
-3. Verify manifest `versionCode 20` / `2.0.6`, stable v1+v2 certificate, ARM64/16 KB contents and SHA-256 checksums before giving the owner the update link.
-4. Owner verifies Now Playing, Lyrics, Queue and player settings on-device. Do not claim parity from compilation alone; use the actual BitChord source and any reported failure as the next focused fix.
+1. **Cloud verification complete:** `633a340` passed Mobile CI run `47440731967`, including shared tests, Android host tests, debug assembly and artifact upload. The verified player tree merged to `main` as `abaaffc`.
+2. **Music 2.0.6 published:** signed run `47444515772` succeeded and published https://github.com/Exodi-dio/Music/releases/tag/music-2.0.6 with `versionCode 20` / `2.0.6`, no `testOnly`, stable v1+v2 certificate `460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985`, and ARM64 FFmpeg contents.
+3. **Downloaded asset verification complete:** `Music-2.0.6.apk` is 32,656,034 bytes with SHA-256 `834c8ca89184436b422cf57e62e34eae47628329e2dd60a600af68c8150abe51`; the unminified APK is 182,292,005 bytes with SHA-256 `da84491b29863eb59c146192257d2cd7c4591180564d33b95cdf3ed079409f1d`. Both passed `sha256sum -c SHA256SUMS`. Direct local-header checks confirmed all 11 native libraries are 16 KB aligned and `resources.arsc` is stored/4-byte aligned.
+4. Owner verifies Now Playing, Lyrics, Queue and player settings on-device. Do not claim visual parity from compilation alone; use the actual BitChord source and any reported failure as the next focused fix.
 5. Keep `docs/IMPLEMENTATION_PLAN.md`, `docs/PRODUCT_REQUIREMENTS.md`, and the research register updated after every slice; commits/pushes are owner-authorized, while all builds/tests remain cloud-only.
