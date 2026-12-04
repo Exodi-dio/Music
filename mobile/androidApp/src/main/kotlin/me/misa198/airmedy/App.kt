@@ -629,21 +629,22 @@ internal fun App(
                     isFullScreenPlayerOpeningFromSwipe = false
                 },
                 onOpenAlbum = { albumId ->
-                    closeFullScreenPlayerThen { onIntent(AppIntent.OpenAlbumDetails(albumId)) }
+                    setFullScreenPlayerVisible(false)
+                    onIntent(AppIntent.OpenAlbumDetails(albumId))
                 },
                 onOpenArtist = { id, name ->
                     val artistId = id ?: library.artists.state.artists.firstOrNull {
                         it.name.equals(name, ignoreCase = true)
                     }?.id
                     artistId?.let { selected ->
-                        closeFullScreenPlayerThen { onIntent(AppIntent.OpenArtistDetails(selected)) }
+                        setFullScreenPlayerVisible(false)
+                        onIntent(AppIntent.OpenArtistDetails(selected))
                     }
                 },
                 onOpenPlaybackSource = {
-                    closeFullScreenPlayerThen {
-                        currentPlaybackTrack?.albumId?.takeIf(String::isNotBlank)?.let {
-                            onIntent(AppIntent.OpenAlbumDetails(it))
-                        }
+                    setFullScreenPlayerVisible(false)
+                    currentPlaybackTrack?.albumId?.takeIf(String::isNotBlank)?.let {
+                        onIntent(AppIntent.OpenAlbumDetails(it))
                     }
                 },
                 onListenTogether = {},

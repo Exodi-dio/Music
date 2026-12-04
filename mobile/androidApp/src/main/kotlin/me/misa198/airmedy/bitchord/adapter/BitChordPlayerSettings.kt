@@ -87,6 +87,7 @@ internal fun BitChordPlayerSettings(
                 onConfirmBitPerfect = { confirmBitPerfect = it },
                 onConfirmFixedVolume = { confirmFixedVolume = true },
                 section = section,
+                onOpenChoice = { choice = it },
                 contentPadding = contentPadding,
                 modifier = Modifier.fillMaxSize(),
             )
