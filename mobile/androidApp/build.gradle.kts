@@ -145,6 +145,8 @@ dependencies {
     implementation(libs.markwon.strikethrough)
     implementation(libs.markwon.tables)
     implementation(libs.markwon.tasklist)
+    implementation(libs.richtext.ui.material3)
+    implementation(libs.richtext.commonmark)
     implementation(libs.androidsvg)
     implementation(libs.jsoup)
     // BitChord canvas/video only. Music audio remains native FFmpeg/AAudio.
