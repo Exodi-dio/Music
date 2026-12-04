@@ -10,6 +10,7 @@ import me.misa198.airmedy.sync.PlaylistMutation
 import me.misa198.airmedy.sync.PlaylistMutationOperation
 import me.misa198.airmedy.sync.PlaylistMutationPayload
 import me.misa198.airmedy.sync.StagedPlaylistArtwork
+import me.misa198.airmedy.bitchord.musicPlaylistReorderMoves
 import me.misa198.airmedy.pairing.MobileIdentity
 import me.misa198.airmedy.pairing.PairingIdentityProvider
 import kotlinx.coroutines.test.runTest
@@ -68,6 +69,38 @@ class PlaylistReconciliationHostTest {
         assertEquals("Mobile", (merged["playlist"] as JsonObject)["name"]?.let { (it as JsonPrimitive).content })
         assertEquals(listOf("a", "d", "c"), (merged["track_ids"] as JsonArray).map { (it as JsonPrimitive).content })
         assertEquals(snapshot, mergePlaylistSnapshot(snapshot, scope("artists", listOf("artist")), pending))
+    }
+
+    @Test fun savedReorderProjectsAndMergesTheSameOrderedMoves() {
+        val original = listOf("a", "b", "c", "d")
+        val target = original.reversed()
+        val pending = musicPlaylistReorderMoves(original, target).mapIndexed { index, move ->
+            PlaylistMutation(
+                mutationId = "move-$index",
+                playlistId = "p",
+                operation = PlaylistMutationOperation.MOVE_TRACK,
+                // The ViewModel's monotonic clock keeps same-millisecond saves in order.
+                updatedAt = 100L + index,
+                payload = PlaylistMutationPayload(
+                    trackId = move.trackId,
+                    previousTrackId = move.previousTrackId,
+                    nextTrackId = move.nextTrackId,
+                ),
+            )
+        }
+
+        val projected = applyPendingPlaylistMutations(
+            listOf(LibraryPlaylist("p", "Mix", original, "{}")),
+            pending,
+        ).single()
+        assertEquals(target, projected.trackIds)
+
+        val merged = mergePlaylistSnapshot(
+            listOf(playlist("p", "Mix", original)),
+            scope("all"),
+            pending,
+        ).single()
+        assertEquals(target, (merged["track_ids"] as JsonArray).map { (it as JsonPrimitive).content })
     }
 
     @Test fun stagedArtworkRejectsMissingAndCorruptFiles() {

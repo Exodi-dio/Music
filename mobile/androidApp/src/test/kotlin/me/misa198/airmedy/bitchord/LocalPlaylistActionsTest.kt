@@ -83,4 +83,51 @@ class LocalPlaylistActionsTest {
         )
         assertTrue(writes == 0)
     }
+
+    @Test
+    fun `saved local order becomes anchored moves using track ids`() {
+        val original = listOf(
+            Song("a", "A", "Artist", null),
+            Song("b", "B", "Artist", null),
+            Song("c", "C", "Artist", null),
+        )
+        val calls = mutableListOf<Triple<String, String?, String?>>()
+
+        reorderMusicPlaylist(original, listOf(original[1], original[2], original[0])) { id, previous, next ->
+            calls += Triple(id, previous, next)
+        }
+
+        assertEquals(
+            listOf(
+                Triple("b", null, "a"),
+                Triple("c", "b", "a"),
+            ),
+            calls,
+        )
+    }
+
+    @Test
+    fun `reversed move sequence reproduces the exact requested order`() {
+        val original = listOf("a", "b", "c", "d")
+        val target = original.reversed()
+        val moves = musicPlaylistReorderMoves(original, target)
+        val projected = original.toMutableList()
+
+        moves.forEach { move ->
+            projected.remove(move.trackId)
+            val nextIndex = move.nextTrackId?.let(projected::indexOf)?.takeIf { it >= 0 }
+            val previousIndex = move.previousTrackId?.let(projected::indexOf)?.takeIf { it >= 0 }?.plus(1)
+            projected.add((nextIndex ?: previousIndex ?: projected.size).coerceIn(0, projected.size), move.trackId)
+        }
+
+        assertEquals(target, projected)
+    }
+
+    @Test
+    fun `invalid or unchanged permutations perform no mutation`() {
+        assertTrue(musicPlaylistReorderMoves(listOf("a", "b"), listOf("a", "b")).isEmpty())
+        assertTrue(musicPlaylistReorderMoves(listOf("a", "b"), listOf("a", "missing")).isEmpty())
+        assertTrue(musicPlaylistReorderMoves(listOf("a", "a", "b"), listOf("a", "b", "a")).isEmpty())
+        assertTrue(musicPlaylistReorderMoves(listOf("a", "b"), listOf("a")).isEmpty())
+    }
 }

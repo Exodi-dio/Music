@@ -35,6 +35,9 @@ internal class PlaylistDetailsViewModel(
     private val syncStore: AndroidLibrarySyncStore,
     private val playbackController: PlaybackController,
 ) : ViewModel() {
+    @Volatile
+    private var lastPlaylistMutationAt = 0L
+
     class Factory(
         private val store: AndroidLibrarySyncStore,
         private val playback: PlaybackController,
@@ -71,13 +74,14 @@ internal class PlaylistDetailsViewModel(
 
     fun removeTrack(playlistId: String, trackId: String) {
         if (playlistId == FavoritesPlaylistId || trackId.isBlank()) return
+        val updatedAt = nextMutationTimestamp()
         viewModelScope.launch {
             syncStore.queuePlaylistMutation(
                 PlaylistMutation(
                     mutationId = UUID.randomUUID().toString(),
                     playlistId = playlistId,
                     operation = PlaylistMutationOperation.REMOVE_TRACK,
-                    updatedAt = System.currentTimeMillis(),
+                    updatedAt = updatedAt,
                     payload = PlaylistMutationPayload(trackId = trackId),
                 ),
             )
@@ -86,19 +90,29 @@ internal class PlaylistDetailsViewModel(
 
     fun moveTrack(playlistId: String, trackId: String, previousTrackId: String?, nextTrackId: String?) {
         if (playlistId == FavoritesPlaylistId || trackId.isBlank()) return
+        val updatedAt = nextMutationTimestamp()
         viewModelScope.launch {
             syncStore.queuePlaylistMutation(
                 PlaylistMutation(
                     mutationId = UUID.randomUUID().toString(),
                     playlistId = playlistId,
                     operation = PlaylistMutationOperation.MOVE_TRACK,
-                    updatedAt = System.currentTimeMillis(),
+                    updatedAt = updatedAt,
                     payload = PlaylistMutationPayload(trackId = trackId, previousTrackId = previousTrackId, nextTrackId = nextTrackId),
                 ),
             )
         }
     }
+
+    /** A saved reorder can contain several moves in the same wall-clock millisecond. */
+    @Synchronized
+    private fun nextMutationTimestamp(): Long {
+        lastPlaylistMutationAt = nextPlaylistMutationTimestamp(lastPlaylistMutationAt, System.currentTimeMillis())
+        return lastPlaylistMutationAt
+    }
 }
+
+internal fun nextPlaylistMutationTimestamp(previous: Long, now: Long): Long = maxOf(now, previous + 1)
 
 internal fun playlistMoveAnchors(trackIds: List<String>, trackId: String): Pair<String?, String?> {
     val index = trackIds.indexOf(trackId)

@@ -2,6 +2,13 @@
 
 > **Active migration note (2026-12-04):** The active UI is the full BitChord five-tab shell (`bitchord/BitChordApp.kt`) with its original player, detail, settings, menus, and Replay. Airmedy's `App.kt`, `AppDestinationContent`, Retro Home/profile/banner editor, and duplicate Markwon updater were removed. Navigation visibility/order persists through `AppSettings.navigationTabIds`. The owner excluded tag editing, ListenBrainz, and Discord; Last.fm is the sole scrobbling integration. Older Airmedy screen contracts below are retained only for temporary model/test compatibility and are not the active presentation.
 
+### Active Library and release-detail contracts
+
+- Local Library and Radio pass the original screens' content-available state, not a streaming-account sign-in state; no local collection is hidden behind a dead sign-in action. Library Show all resolves album, artist and playlist IDs to their real detail type, and its original top-bar sort menu writes `AppUi.host.librarySort` for immediate persisted reordering.
+- Album/playlist details mount the original search, `FrostedSortMenu`, `BrowseActionsMenu` and `ReorderPlaylistPage`. Each page's `SongSort` is restored independently through `AppUi.host.detailSongSorts`. Starting playback maps the currently displayed, filtered/sorted songs back to local tracks and never silently substitutes the whole library as the queue.
+- `SongMenuRequest` carries an editable playlist ID only when a row was opened from that playlist. This scopes Remove from playlist to `onTrackRemove`; rows opened from Home, Search, History or Queue cannot accidentally mutate an underlying detail page.
+- Normal local playlists support the original rename/delete menu and save-as-one-edit drag reorder. Favorites do not expose manual reorder. `musicPlaylistReorderMoves` converts the saved permutation into anchored `onTrackMove` calls; strictly increasing mutation timestamps preserve same-millisecond ordering. Host tests cover null remote IDs, move/projection round trips, invalid permutations, sorting, persisted detail-sort serialization and visible-page playback queues.
+
 This catalog records the Android UI boundaries and contracts in `androidApp`.
 Mobile does not share Vue, Tailwind, or UI code with desktop; iOS remains frozen
 scaffolding.

@@ -108,6 +108,12 @@ intent using native Android Compose.
   `AppSettings.navigationTabIds`; invalid or empty selections are repaired, and
   Settings remains reachable from the top bar. Do not restore Airmedy's old
   four-tab navigation or Retro profile/banner UI.
+- Library Show all uses BitChord's persisted sort menu and resolves the correct
+  local detail type. Album/playlist details use the original search, frosted
+  sort, collection menu and drag-reorder page; normal local playlist edits call
+  the real membership/move callbacks, while Favorites cannot be manually
+  reordered. Detail playback queues only the visible page's local tracks.
+  Per-page and Library sorting persist through `AppUi.host`.
 - Use BitChord's own `GlassNavBar`/`FloatingBottomBar`, SF icons, labels,
   semantics, blur, motion, and selection behavior rather than Airmedy capsules
   or Material Symbol substitutes.

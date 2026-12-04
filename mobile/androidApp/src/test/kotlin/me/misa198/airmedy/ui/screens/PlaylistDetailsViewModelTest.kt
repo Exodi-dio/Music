@@ -42,6 +42,17 @@ class PlaylistDetailsViewModelTest {
     }
 
     @Test
+    fun mutationTimestampsStayStrictlyOrderedWithinOneMillisecond() {
+        val first = nextPlaylistMutationTimestamp(previous = 0, now = 100)
+        val second = nextPlaylistMutationTimestamp(previous = first, now = 100)
+        val third = nextPlaylistMutationTimestamp(previous = second, now = 99)
+
+        assertEquals(100L, first)
+        assertEquals(101L, second)
+        assertEquals(102L, third)
+    }
+
+    @Test
     fun formatsDurationLikeDesktop() {
         val day = { value: Long -> "$value d" }
         val hour = { value: Long -> "$value hr" }

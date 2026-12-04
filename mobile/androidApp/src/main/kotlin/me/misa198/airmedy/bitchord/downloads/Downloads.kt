@@ -28,6 +28,7 @@ data class DownloadedCollection(
 object Downloads {
     fun pageIdFor(id: String): String = "local:download:$id"
     val active = MutableStateFlow<Map<String, DownloadState>>(emptyMap())
+    val requested = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
     val saved = MutableStateFlow<Map<String, String>>(emptyMap())
 
     suspend fun savedUri(context: Context, trackId: String): Uri? =

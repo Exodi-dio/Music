@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import me.misa198.airmedy.bitchord.canvas.CanvasArtwork
 import me.misa198.airmedy.bitchord.settings.LibrarySort
+import me.misa198.airmedy.bitchord.settings.SongSort
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -22,6 +23,13 @@ interface AppUiHost {
 
     /** How a Library "Show all" grid is ordered. */
     val librarySort: StateFlow<LibrarySort>
+
+    /** The independently remembered running order of each album or playlist page. */
+    val detailSongSorts: StateFlow<Map<String, SongSort>>
+
+    fun setLibrarySort(sort: LibrarySort)
+
+    fun setDetailSongSort(browseId: String, sort: SongSort)
 
     /** Video ids of the tracks already downloaded, for the mark on their rows. */
     @Composable
