@@ -150,7 +150,7 @@ jobs:
             echo "$SIGNATURES"
             grep -q 'Verified using v1 scheme (JAR signing): true' <<< "$SIGNATURES"
             grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$SIGNATURES"
-            EXPECTED_CERT_SHA256='46:0E:C9:13:AE:7C:98:35:5C:3F:AF:FC:39:9D:9B:6A:B5:0D:26:9B:DC:12:B6:95:6E:86:BA:AB:58:7C:A9:85'
+            EXPECTED_CERT_SHA256='460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985'
             grep -qi "$EXPECTED_CERT_SHA256" <<< "$SIGNATURES"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             ! grep -qi "^testOnly=" <<< "$BADGING"
