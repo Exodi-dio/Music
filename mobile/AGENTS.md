@@ -120,6 +120,9 @@ intent using native Android Compose.
   reorder. Now Playing dismisses before opening destinations; Radio uses real
   local queues or eligible Mood Radio seeds. Session-repeat exclusion and Stop
   on close are native playback behavior, not cosmetic preferences.
+- Library's top bar opens History. Opening details clears covering special
+  routes. Artist Show all uses `activeShelf`; back closes shelf, then reorder,
+  then page. Do not leave ported screens without a reachable route.
 - Use BitChord's own `GlassNavBar`/`FloatingBottomBar`, SF icons, labels,
   semantics, blur, motion, and selection behavior rather than Airmedy capsules
   or Material Symbol substitutes.

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material3.DropdownMenu
@@ -138,6 +139,14 @@ internal fun playbackAlbumSourceId(track: LibraryTrack?): String? =
 internal fun localMoodRadioSeed(candidateTrackIds: List<String>, eligibleTrackIds: Set<String>): String? =
     candidateTrackIds.firstOrNull { it in eligibleTrackIds }
 
+internal enum class DetailBackAction { CLOSE_SHELF, CLOSE_REORDER, CLOSE_PAGE }
+
+internal fun detailBackAction(activeShelf: HomeShelf?, reordering: Boolean): DetailBackAction = when {
+    activeShelf != null -> DetailBackAction.CLOSE_SHELF
+    reordering -> DetailBackAction.CLOSE_REORDER
+    else -> DetailBackAction.CLOSE_PAGE
+}
+
 internal fun detailPlaybackQueue(songs: List<Song>, tracksById: Map<String, LibraryTrack>): List<LibraryTrack> =
     songs.mapNotNull { tracksById[it.videoId] }
 
@@ -237,6 +246,7 @@ internal fun BitChordApp(
             val currentTrack = playback.currentLibraryTrack()
             val openDetail: (BrowseType, String) -> Unit = { type, id ->
                 settingsOpen = false
+                specialRoute = null
                 showAllShelf = null
                 detailRequest = DetailRequest(type, id)
             }
@@ -543,6 +553,15 @@ internal fun BitChordApp(
                         transparentBackdrop = true,
                         artworkPageChrome = true,
                         actions = {
+                            if (activeTab == TabLibrary) {
+                                IconButton(onClick = { specialRoute = AppRoute.History }) {
+                                    Icon(
+                                        Icons.Rounded.History,
+                                        contentDescription = stringResource(R.string.bitchord_android_listening_history),
+                                        tint = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
                             androidx.compose.material3.IconButton(onClick = {
                                 settingsSection = null
                                 settingsChoice = null
@@ -1293,6 +1312,7 @@ private fun BitChordDetailPage(
     var searching by remember(page.browseId) { mutableStateOf(false) }
     var browseMenuOpen by remember(page.browseId) { mutableStateOf(false) }
     var reordering by remember(page.browseId) { mutableStateOf(false) }
+    var activeShelf by remember(page.browseId) { mutableStateOf<HomeShelf?>(null) }
     val playlist = editablePlaylistId?.let { id ->
         UserPlaylist(id, page.title, page.subtitle, page.thumbnailUrl)
     }
@@ -1337,6 +1357,8 @@ private fun BitChordDetailPage(
         onToggleLibrary = null,
         onToggleSubscription = null,
         folder = null,
+        activeShelf = activeShelf,
+        onActiveShelfChange = { activeShelf = it },
         searching = searching,
         onSearchingChange = { searching = it },
         songSort = songSort,
@@ -1366,7 +1388,13 @@ private fun BitChordDetailPage(
         scrolled = { false },
         transparentBackdrop = true,
         artworkPageChrome = true,
-        onBack = { if (reordering) reordering = false else onBack() },
+        onBack = {
+            when (detailBackAction(activeShelf, reordering)) {
+                DetailBackAction.CLOSE_SHELF -> activeShelf = null
+                DetailBackAction.CLOSE_REORDER -> reordering = false
+                DetailBackAction.CLOSE_PAGE -> onBack()
+            }
+        },
         actions = {
             val release = page.type == BrowseType.ALBUM || page.type == BrowseType.PLAYLIST
             if (release && !reordering) {
