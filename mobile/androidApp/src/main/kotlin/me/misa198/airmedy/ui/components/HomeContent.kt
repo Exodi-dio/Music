@@ -65,7 +65,6 @@ enum class HomeQuickAction(@StringRes val labelRes: Int, val symbol: String) {
 @Composable
 internal fun HomeContent(
     isLoaded: Boolean,
-    profile: HomeProfile,
     keepListeningTracks: List<LibraryTrack>,
     mostPlayedTracks: List<LibraryTrack>,
     forgottenTracks: List<LibraryTrack>,
@@ -75,7 +74,6 @@ internal fun HomeContent(
     recentAlbums: List<LibraryAlbum>,
     favoriteTracks: List<LibraryTrack>,
     onQuickAction: (HomeQuickAction) -> Unit,
-    onEditProfile: () -> Unit,
     onArtistClick: (LibraryArtist) -> Unit,
     onAlbumClick: (LibraryAlbum) -> Unit,
     onTrackClick: (List<LibraryTrack>, String) -> Unit,
@@ -109,13 +107,6 @@ internal fun HomeContent(
         ),
         verticalArrangement = Arrangement.spacedBy(36.dp),
     ) {
-        item(key = "profile") {
-            HomeProfileCard(
-                profile = profile,
-                onEdit = onEditProfile,
-                modifier = Modifier.padding(horizontal = titleHorizontalPadding),
-            )
-        }
         item(key = "quick-actions") {
             HomeQuickActions(
                 onAction = onQuickAction,

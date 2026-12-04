@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bitchord_analysis_complete">анализ завершён</string>
+    <string name="bitchord_analysis_in_progress">анализируется…</string>
+    <string name="bitchord_analysis_refining">анализ завершён, уточняется…</string>
+    <string name="bitchord_audio_output">Audio output</string>
+    <string name="bitchord_audio_output_playing">Playing here</string>
+    <string name="bitchord_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_automix_analysis_status">Автомикс · эта песня: %1$s · следующая: %2$s</string>
+    <string name="bitchord_automix_not_supported_video">Automix не поддерживается для видео-треков</string>
+    <string name="bitchord_automix_stopped_in_party">Automix: остановлен в режиме «Слушать вместе»</string>
+    <string name="bitchord_autoplay">Автовоспроизведение</string>
+    <string name="bitchord_autoplay_empty_description">Похожая музыка будет продолжать играть</string>
+    <string name="bitchord_autoplay_off">Автовоспроизведение выключено</string>
+    <string name="bitchord_autoplay_on">Автовоспроизведение включено</string>
+    <string name="bitchord_autoplay_queue_description">Похожая музыка, выбранная для воспроизведения следующей</string>
+    <string name="bitchord_bit_depth">%1$d-бит</string>
+    <string name="bitchord_cancel">Отмена</string>
+    <string name="bitchord_cast">Cast</string>
+    <string name="bitchord_cast_casting">Casting</string>
+    <string name="bitchord_cast_connecting">Connecting…</string>
+    <string name="bitchord_cast_row_subtitle">Chromecast and Google Cast speakers</string>
+    <string name="bitchord_channel_count">%1$d кан.</string>
+    <string name="bitchord_choose_lyrics_provider">Выбрать источник текстов</string>
+    <string name="bitchord_clear">Очистить</string>
+    <string name="bitchord_close_lyrics">Закрыть текст песни</string>
+    <string name="bitchord_data_saver">Data-Saver</string>
+    <string name="bitchord_decrease_lyrics_offset">Decrease lyrics offset</string>
+    <string name="bitchord_downgraded_from">↓ с %1$s</string>
+    <string name="bitchord_drag_to_reorder">Перетащите, чтобы изменить порядок</string>
+    <string name="bitchord_failed">Ошибка</string>
+    <string name="bitchord_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="bitchord_high_quality">Высокое качество</string>
+    <string name="bitchord_high_quality_upgrading">Высокое качество, улучшение</string>
+    <string name="bitchord_increase_lyrics_offset">Increase lyrics offset</string>
+    <string name="bitchord_instrumental">Инструментал</string>
+    <string name="bitchord_like">Нравится</string>
+    <string name="bitchord_listen_together">Слушать вместе</string>
+    <string name="bitchord_listen_together_away">Отошёл — место сохранено</string>
+    <string name="bitchord_listen_together_host">Хост</string>
+    <string name="bitchord_listen_together_in_party">В вечеринке · %1$s</string>
+    <string name="bitchord_listen_together_jam">Джем %1$s</string>
+    <string name="bitchord_listen_together_jam_unnamed">Слушаем вместе</string>
+    <string name="bitchord_listen_together_manage">Управление</string>
+    <string name="bitchord_listen_together_open">Слушать вместе</string>
+    <string name="bitchord_listen_together_open_count">Слушаем вместе · %1$d</string>
+    <string name="bitchord_listen_together_you">Вы</string>
+    <string name="bitchord_mixing">Сведение</string>
+    <string name="bitchord_lossless">Без потерь</string>
+    <string name="bitchord_lyrics_already_in_language">Текст уже на языке %1$s</string>
+    <string name="bitchord_lyrics_already_romanized">Этот текст уже написан латиницей</string>
+    <string name="bitchord_lyrics_by">Текст песни: %1$s</string>
+    <string-array name="bitchord_lyrics_intro_lines">
+        <item>Бит набирает обороты</item>
+        <item>Песня начинается</item>
+        <item>Разогрев</item>
+        <item>Создаём настроение</item>
+        <item>Сначала бас, слова потом</item>
+        <item>Ещё чуть-чуть</item>
+        <item>Чувствуете нарастание?</item>
+        <item>Пока только грув</item>
+        <item>Припев уже близко</item>
+        <item>Дайте треку задышать</item>
+        <item>Включаем вокал</item>
+        <item>Первые ноты уже звучат</item>
+    </string-array>
+    <string-array name="bitchord_lyrics_loading_lines">
+        <item>Загружаем текст</item>
+        <item>Ищем слова</item>
+        <item>Достаём куплеты</item>
+        <item>Текст загружается</item>
+        <item>Сверяемся с текстовкой</item>
+        <item>Листаем песенник</item>
+        <item>Выстраиваем строки</item>
+        <item>Слова уже в пути</item>
+        <item>Заглядываем в архив</item>
+        <item>Подбираем нужные слова</item>
+        <item>Текст почти готов</item>
+        <item>Слова почти найдены</item>
+    </string-array>
+    <string name="bitchord_lyrics_not_available">Текст недоступен</string>
+    <string name="bitchord_lyrics_offset">Lyrics offset</string>
+    <string name="bitchord_lyrics_offset_description">Positive values show lyrics later</string>
+    <string name="bitchord_lyrics_offset_reset">Reset</string>
+    <string name="bitchord_lyrics_provider_current">Текущий источник</string>
+    <string name="bitchord_lyrics_provider_fetching">Загрузка текста…</string>
+    <string name="bitchord_lyrics_provider_found">Текст найден · Нажмите, чтобы использовать</string>
+    <string name="bitchord_lyrics_provider_not_fetched">Нажмите, чтобы загрузить</string>
+    <string name="bitchord_lyrics_provider_not_found">Текст не найден</string>
+    <string name="bitchord_lyrics_romanization_unavailable">Транслитерация недоступна для этого текста</string>
+    <string name="bitchord_lyrics_romanized">Произношение латиницей</string>
+    <string name="bitchord_lyrics_saved_with_download">Текст сохранён вместе с этой загрузкой</string>
+    <string name="bitchord_lyrics_share_pick_limit">Карточка заполнена</string>
+    <string name="bitchord_lyrics_translated_to">Переведено на %1$s</string>
+    <string name="bitchord_lyrics_translation_unavailable">Перевод сейчас недоступен</string>
+    <string name="bitchord_medium_quality">Medium Quality</string>
+    <string name="bitchord_mono">Моно</string>
+    <string name="bitchord_more">Ещё</string>
+    <string name="bitchord_next_from">Далее из: %1$s</string>
+    <string name="bitchord_next_in_queue">Следующая в очереди</string>
+    <string name="bitchord_no_lyrics_for_track">Для этого трека нет текста</string>
+    <string name="bitchord_no_lyrics_found">Текст не найден</string>
+    <string name="bitchord_now_playing">Сейчас играет</string>
+    <string name="bitchord_open_lyrics">Lyrics</string>
+    <string name="bitchord_pause">Пауза</string>
+    <string name="bitchord_play">Играть</string>
+    <string name="bitchord_played_by">Played by %1$s</string>
+    <string name="bitchord_playing_from">Playing from %1$s</string>
+    <string name="bitchord_playing_radio">Воспроизведение радио %1$s</string>
+    <string name="bitchord_queue">Очередь</string>
+    <string name="bitchord_remove_from_liked">Удалить из понравившейся музыки</string>
+    <string name="bitchord_remove_from_queue">Удалить из очереди</string>
+    <string name="bitchord_repeat_all">Повтор всех</string>
+    <string name="bitchord_repeat_off">Повтор выключен</string>
+    <string name="bitchord_repeat_one">Повтор одной песни</string>
+    <string name="bitchord_romanize_lyrics">Транслитерировать текст</string>
+    <string name="bitchord_romanizing_lyrics">Транслитерация текста…</string>
+    <string name="bitchord_show_original_lyrics">Показать оригинал</string>
+    <string name="bitchord_shuffle_off">Перемешивание выключено</string>
+    <string name="bitchord_shuffle_on">Перемешивание включено</string>
+    <string name="bitchord_stereo">Стерео</string>
+    <string name="bitchord_translate_lyrics">Перевести текст</string>
+    <string name="bitchord_translating_lyrics_to">Перевод на %1$s…</string>
+    <string name="bitchord_up_next">Далее</string>
+    <string name="bitchord_upgrading_quality">Улучшение качества</string>
+    <string name="bitchord_waiting">ожидание</string>
+    <string name="bitchord_widget_next">Далее</string>
+    <string name="bitchord_widget_previous">Назад</string>
+    <string name="bitchord_wired_headphones">Wired headphones</string>
+    <string name="bitchord_usb_audio">USB audio</string>
+    <string name="bitchord_hdmi_output">HDMI</string>
+    <string name="bitchord_personal_phone">%1$s’s Phone</string>
+    <string name="bitchord_this_phone">This phone</string>
+    <string name="bitchord_albums">Альбомы</string>
+    <string name="bitchord_artists">Исполнители</string>
+    <string name="bitchord_card_plays_format">%1$s прослушиваний</string>
+    <string name="bitchord_card_songs_format">%1$s треков</string>
+    <string name="bitchord_card_views_format">%1$s просмотров</string>
+    <string name="bitchord_clear_search">Очистить поиск</string>
+    <string name="bitchord_downloaded">Загружено</string>
+    <string name="bitchord_explore">Обзор</string>
+    <string name="bitchord_library">Библиотека</string>
+    <string name="bitchord_library_sign_in_description">Войдите в свой аккаунт Google, чтобы видеть понравившиеся песни, плейлисты и историю YouTube Music.</string>
+    <string name="bitchord_new_playlist">Новый плейлист</string>
+    <string name="bitchord_on_device">На устройстве</string>
+    <string name="bitchord_personalized_recommendations">Получайте персональные рекомендации</string>
+    <string name="bitchord_pinned">Закреплено</string>
+    <string name="bitchord_play_next">Следующим</string>
+    <string name="bitchord_playlist">плейлист</string>
+    <string name="bitchord_playlist_action">Плейлист</string>
+    <string name="bitchord_playlists">Плейлисты</string>
+    <string name="bitchord_recent_search_edit">Изменить «%1$s»</string>
+    <string name="bitchord_recent_search_remove">Удалить «%1$s» из недавних запросов</string>
+    <string name="bitchord_recent_searches">Недавние запросы</string>
+    <string name="bitchord_replay_subtitle">Ваши любимые песни, исполнители, альбомы и жанры</string>
+    <string name="bitchord_retry">Повторить</string>
+    <string name="bitchord_saved_to_youtube_music">Сохранено в YouTube Music</string>
+    <string name="bitchord_search">Поиск</string>
+    <string name="bitchord_search_empty">Ищите миллионы песен на YouTube Music.</string>
+    <string name="bitchord_search_hint">Исполнители, песни, тексты и многое другое</string>
+    <string name="bitchord_selected">Выбрано</string>
+    <string name="bitchord_share">Поделиться</string>
+    <string name="bitchord_shelf_artists_on_the_rise">Набирающие популярность</string>
+    <string name="bitchord_shelf_chart">Чарты</string>
+    <string name="bitchord_shelf_charts">Чарты</string>
+    <string name="bitchord_shelf_concerts">Концерты</string>
+    <string name="bitchord_shelf_featured_playlists_for_you">Рекомендуемые плейлисты</string>
+    <string name="bitchord_shelf_for_you">Для вас</string>
+    <string name="bitchord_shelf_forgotten_favorites">Забытые любимые треки</string>
+    <string name="bitchord_shelf_from_the_community">От сообщества</string>
+    <string name="bitchord_shelf_from_your_library">Из вашей медиатеки</string>
+    <string name="bitchord_shelf_hits_today">Хиты сегодняшнего дня</string>
+    <string name="bitchord_shelf_listen_again">Послушайте снова</string>
+    <string name="bitchord_shelf_mixed_for_you">Миксы для вас</string>
+    <string name="bitchord_shelf_new_releases">Новинки</string>
+    <string name="bitchord_shelf_quick_picks">Быстрый выбор</string>
+    <string name="bitchord_shelf_recents">Недавние</string>
+    <string name="bitchord_shelf_recommended_music_videos">Рекомендуемые клипы</string>
+    <string name="bitchord_shelf_shorts">Shorts</string>
+    <string name="bitchord_shelf_similar_to">Похоже на %1$s</string>
+    <string name="bitchord_shelf_single">Сингл</string>
+    <string name="bitchord_shelf_song_item">Трек</string>
+    <string name="bitchord_shelf_top_music_videos">Лучшие клипы</string>
+    <string name="bitchord_shelf_top_tunes_right_now">Главные треки прямо сейчас</string>
+    <string name="bitchord_shelf_trending">В тренде</string>
+    <string name="bitchord_shelf_trending_community_playlists">Популярные плейлисты сообщества</string>
+    <string name="bitchord_shelf_youtube_charts">Чарты YouTube</string>
+    <string name="bitchord_show_all">Показать все</string>
+    <string name="bitchord_sign_in">Войти</string>
+    <string name="bitchord_sign_in_youtube_music">Войти в YouTube Music</string>
+    <string name="bitchord_subscriptions">Подписки</string>
+    <string name="bitchord_your_replay">Ваш Replay</string>
+    <string name="bitchord_your_listening_experience">Ваш опыт прослушивания</string>
+    <string name="bitchord_default_replay_holder">Слушатель BitChord</string>
+    <string name="bitchord_member_since">Участник с</string>
+    <string name="bitchord_import_spotify">Импорт из Spotify</string>
+    <string name="bitchord_import_spotify_subtitle">Из ссылки на плейлист</string>
+    <string name="bitchord_search_library_empty">Поиск треков в папке локальной музыки.</string>
+    <string name="bitchord_search_library_hint">Треки, исполнители и альбомы</string>
+    <string name="bitchord_search_library_no_results">В локальной музыке нет ничего, совпадающего с «%1$s».</string>
+    <string name="bitchord_add_to_queue">Добавить в очередь</string>
+    <string name="bitchord_queue_selected_count">Выбрано: %1$d</string>
+    <string name="bitchord_queue_select_all">Выбрать все</string>
+    <string name="bitchord_queue_select">Выбрать</string>
+    <string name="bitchord_queue_close_selection">Выйти из режима выбора</string>
+    <string name="bitchord_queue_add_to_playlist">Плейлист</string>
+    <string name="bitchord_queue_download">Загрузить</string>
+    <string name="bitchord_queue_selection_remove">Удалить</string>
+    <string name="bitchord_queue_add_all_to_playlist">Добавить все в плейлист</string>
+    <string name="bitchord_mixes_yours">Ваши миксы</string>
+    <string name="bitchord_mixes_none">Миксов пока нет. Продолжайте слушать, и YouTube Music создаст их для вас.</string>
+</resources>

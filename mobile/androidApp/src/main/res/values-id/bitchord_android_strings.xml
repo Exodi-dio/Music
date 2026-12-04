@@ -1,0 +1,1593 @@
+<resources>
+    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_playback_channel_name">Sedang diputar</string>
+    <string name="bitchord_android_download_channel_name">Unduhan</string>
+    <string name="bitchord_android_download_channel_description">Lagu yang sedang disimpan ke folder Musik Anda</string>
+    <string name="bitchord_android_download_notification_title">Mengunduh</string>
+    <string name="bitchord_android_download_notification_starting">Memulai</string>
+    <string name="bitchord_android_download_notification_queued">%1$s · %2$d lagi dalam antrean</string>
+    <string name="bitchord_android_upload_channel_name">Unggahan</string>
+    <string name="bitchord_android_upload_channel_description">Lagu yang sedang dikirim ke server WebDAV kamu</string>
+    <string name="bitchord_android_upload_notification_title">Mengunggah</string>
+    <string name="bitchord_android_upload_notification_queued">%1$s · %2$d lagi dalam antrean</string>
+    <plurals name="bitchord_android_uploading_song_count">
+        <item quantity="other">Mengunggah %1$d lagu</item>
+    </plurals>
+    <string name="bitchord_android_cancel">Batal</string>
+    <string name="bitchord_android_save">Simpan</string>
+    <string name="bitchord_android_close">Tutup</string>
+    <string name="bitchord_android_back">Kembali</string>
+    <string name="bitchord_android_settings">Pengaturan</string>
+    <string name="bitchord_android_search">Cari</string>
+    <string name="bitchord_android_clear_search">Hapus pencarian</string>
+    <string name="bitchord_android_library">Perpustakaan</string>
+    <string name="bitchord_android_radio">Radio</string>
+    <string name="bitchord_android_home">Beranda</string>
+    <string name="bitchord_android_play">Putar</string>
+    <string name="bitchord_android_explore">Jelajahi</string>
+    <string name="bitchord_android_listen_now">Dengarkan Sekarang</string>
+    <string name="bitchord_android_downloads">Unduhan</string>
+    <string name="bitchord_android_downloaded_songs">Lagu yang diunduh</string>
+    <string name="bitchord_android_local_music">Musik Lokal</string>
+    <string name="bitchord_android_audio_files_on_device">File audio di perangkat</string>
+    <string name="bitchord_android_on_device">Di Perangkat</string>
+    <string name="bitchord_android_playlists">Playlist</string>
+    <string name="bitchord_android_new_playlist">Playlist baru</string>
+    <string name="bitchord_android_saved_to_youtube_music">Disimpan ke YouTube Music</string>
+    <string name="bitchord_android_sign_in">Masuk</string>
+    <string name="bitchord_android_sign_out">Keluar</string>
+    <string name="bitchord_android_signed_in">Sudah masuk</string>
+    <string name="bitchord_android_not_signed_in">Belum masuk</string>
+    <string name="bitchord_android_retry">Coba lagi</string>
+    <string name="bitchord_android_shuffle">Acak</string>
+    <string name="bitchord_android_more">Lainnya</string>
+    <string name="bitchord_android_add_to_playlist">Tambahkan ke playlist</string>
+    <string name="bitchord_android_add_to_library">Tambahkan ke perpustakaan</string>
+    <string name="bitchord_android_remove_from_library">Hapus dari perpustakaan</string>
+    <string name="bitchord_android_download_all">Unduh semua</string>
+    <string name="bitchord_android_top_songs">Lagu teratas</string>
+    <string name="bitchord_android_suggested">Disarankan</string>
+    <string name="bitchord_android_song_count">%1$d lagu</string>
+    <plurals name="bitchord_android_song_count_plural">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+    <plurals name="bitchord_android_artist_count">
+        <item quantity="other">%1$d artis</item>
+    </plurals>
+    <plurals name="bitchord_android_album_count">
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <string name="bitchord_android_songs">Lagu</string>
+    <string name="bitchord_android_artists">Artis</string>
+    <string name="bitchord_android_albums">Album</string>
+    <string name="bitchord_android_no_album_metadata">Tidak ada trek ini yang menunjukkan asal albumnya.</string>
+    <string name="bitchord_android_search_empty">Cari jutaan lagu di YouTube Music.</string>
+    <string name="bitchord_android_recent_searches">Pencarian terbaru</string>
+    <string name="bitchord_android_clear">Hapus</string>
+    <string name="bitchord_android_search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
+    <string name="bitchord_android_recent_search_edit">Edit “%1$s”</string>
+    <string name="bitchord_android_recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
+    <string name="bitchord_android_storage_required_save">Akses penyimpanan diperlukan untuk menyimpan lagu</string>
+    <string name="bitchord_android_storage_required_read">Izin penyimpanan diperlukan untuk membaca file audio lokal</string>
+    <string name="bitchord_android_sharing_coming_soon">Fitur berbagi akan segera hadir</string>
+    <string name="bitchord_android_already_downloaded">Sudah diunduh</string>
+    <plurals name="bitchord_android_downloading_song_count">
+        <item quantity="other">Mengunduh %1$d lagu</item>
+    </plurals>
+    <string name="bitchord_android_source">Sumber</string>
+    <string name="bitchord_android_lossless_audio">Audio lossless</string>
+    <string name="bitchord_android_prefer_lossless">Utamakan lossless</string>
+    <string name="bitchord_android_lossless_source_subtitle">FLAC dan ALAC langsung dari sumber</string>
+    <string name="bitchord_android_overridden">Ditimpa</string>
+    <string name="bitchord_android_add_module_source">Tambahkan sumber modul</string>
+    <string name="bitchord_android_remove_source">Hapus sumber ini</string>
+    <string name="bitchord_android_test">Uji</string>
+    <string name="bitchord_android_testing">Menguji…</string>
+    <string name="bitchord_android_connected">Terhubung</string>
+    <string name="bitchord_android_account_integrations">Akun &amp; integrasi</string>
+    <string name="bitchord_android_youtube_premium_audio">Audio YouTube Premium</string>
+    <string name="bitchord_android_youtube_premium_audio_subtitle">Saya punya Premium: putar Opus berkualitas lebih tinggi ~256 kbps, bukan 160 kbps standar</string>
+    <string name="bitchord_android_account_scrobbling">Akun &amp; scrobbling</string>
+    <string name="bitchord_android_rich_presence">Rich presence</string>
+    <string name="bitchord_android_scrobbling">Scrobbling</string>
+    <string name="bitchord_android_now_playing">Sedang diputar</string>
+    <string name="bitchord_android_selected">Dipilih</string>
+    <string name="bitchord_android_password">Kata sandi</string>
+    <string name="bitchord_android_username">Nama pengguna</string>
+    <string name="bitchord_android_login_failed">Login gagal</string>
+    <string name="bitchord_android_song_cache_cleared">Cache lagu dibersihkan</string>
+    <string name="bitchord_android_image_cache_cleared">Cache gambar dibersihkan</string>
+    <string name="bitchord_android_no_equalizer">Tidak ada equalizer sistem di perangkat ini</string>
+    <string name="bitchord_android_no_dolby_atmos">Tidak ada panel Dolby Atmos di perangkat ini</string>
+    <string name="bitchord_android_dolby_atmos_open_failed">Tidak dapat membuka pengaturan Dolby Atmos</string>
+    <string name="bitchord_android_update_available">Pembaruan tersedia: v%1$s</string>
+    <string name="bitchord_android_software_update">Pembaruan Perangkat Lunak</string>
+    <string name="bitchord_android_update_available_body">Music %1$s tersedia untuk diunduh.</string>
+    <string name="bitchord_android_update_downloading_body">Mengunduh Music %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s siap dipasang.</string>
+    <string name="bitchord_android_update_failed_body">Gagal mengunduh Music %1$s.</string>
+    <string name="bitchord_android_download_now">Unduh Sekarang</string>
+    <string name="bitchord_android_install_now">Pasang Sekarang</string>
+    <string name="bitchord_android_later">Nanti</string>
+    <string name="bitchord_android_remind_me_later">Ingatkan Nanti</string>
+    <string name="bitchord_android_try_again">Coba Lagi</string>
+    <string name="bitchord_android_open_releases_page">Buka Halaman Rilis</string>
+    <string name="bitchord_android_whats_new">Yang baru</string>
+    <string name="bitchord_android_log_copied">Log disalin · %1$d baris</string>
+    <string name="bitchord_android_sign_in_youtube_music">Masuk ke YouTube Music</string>
+    <string name="bitchord_android_sign_in_discord">Masuk ke Discord</string>
+    <string name="bitchord_android_personalized_recommendations">Dapatkan rekomendasi yang dipersonalisasi</string>
+    <string name="bitchord_android_play_next">Putar berikutnya</string>
+    <string name="bitchord_android_queue">Antrean</string>
+    <string name="bitchord_android_source_setup_required">Ketuk untuk menyelesaikan pengaturan</string>
+    <string name="bitchord_android_source_unreachable">Tidak dapat dijangkau sekarang · %1$s</string>
+    <string name="bitchord_android_checking">Memeriksa…</string>
+    <string name="bitchord_android_failed">Gagal</string>
+    <string name="bitchord_android_widget_square_label">Sedang diputar 2×2</string>
+    <string name="bitchord_android_widget_wide_label">Sedang diputar 4×2</string>
+    <string name="bitchord_android_widget_square_description">Sampul album dengan kontrol pemutaran, berbentuk persegi.</string>
+    <string name="bitchord_android_widget_wide_description">Sampul album dengan judul lagu dan kontrol pemutaran, selebar layar.</string>
+    <string name="bitchord_android_widget_play">Putar</string>
+    <string name="bitchord_android_widget_pause">Jeda</string>
+    <string name="bitchord_android_widget_next">Berikutnya</string>
+    <string name="bitchord_android_widget_previous">Sebelumnya</string>
+    <string name="bitchord_android_widget_artwork">Sampul album</string>
+    <string name="bitchord_android_widget_nothing_played">Belum ada yang diputar</string>
+    <string name="bitchord_android_widget_open_bitchord">Buka Music</string>
+    <string name="bitchord_android_widget_preview_title">Judul lagu</string>
+    <string name="bitchord_android_widget_preview_artist">Artis</string>
+    <string name="bitchord_android_widget_pill_label">Sedang diputar 4×1</string>
+    <string name="bitchord_android_widget_pill_description">Lagu dengan Suka, Acak, dan kontrol pemutaran dalam satu baris.</string>
+    <string name="bitchord_android_widget_preview_pill">Judul lagu - Artis</string>
+    <string name="bitchord_android_download_quality">Kualitas unduhan</string>
+    <string name="bitchord_android_download_wifi_only">Unduh hanya lewat Wi-Fi</string>
+    <string name="bitchord_android_spatial_audio">Audio spasial</string>
+    <string name="bitchord_android_spatial_audio_subtitle">Melebarkan trek stereo untuk pengalaman yang lebih imersif</string>
+    <string name="bitchord_android_spatial_audio_atmos_subtitle">Dijeda untuk lagu ini — Dolby Atmos sudah spasial</string>
+    <string name="bitchord_android_animated_cover_cellular">Putar sampul animasi lewat data seluler</string>
+    <string name="bitchord_android_replay">Replay</string>
+    <string name="bitchord_android_replay_subtitle">Lagu, artis, album, dan genre teratas Anda</string>
+    <string name="bitchord_android_work_out_genres">Hitung genre</string>
+    <string name="bitchord_android_export_data">Ekspor data</string>
+    <string name="bitchord_android_export_data_subtitle">Pengaturan dan riwayat mendengarkan, sebagai satu file JSON</string>
+    <string name="bitchord_android_import_data">Impor data</string>
+    <string name="bitchord_android_import_data_subtitle">Mengganti pengaturan dan riwayat di perangkat ini</string>
+    <string name="bitchord_android_import_backup_title">Impor cadangan?</string>
+    <string name="bitchord_android_choose_file">Pilih file</string>
+    <string name="bitchord_android_top_artists">Artis teratas</string>
+    <string name="bitchord_android_top_albums">Album teratas</string>
+    <string name="bitchord_android_top_genres">Genre teratas</string>
+    <string name="bitchord_android_cancel_all">Batalkan semua</string>
+    <string name="bitchord_android_language">Bahasa</string>
+    <string name="bitchord_android_app_language">Bahasa aplikasi</string>
+    <string name="bitchord_android_app_language_description">Pilih bahasa yang digunakan Music.</string>
+    <string name="bitchord_android_english">Inggris</string>
+    <string name="bitchord_android_spanish">Spanyol</string>
+    <string name="bitchord_android_french">Prancis</string>
+    <string name="bitchord_android_german">Jerman</string>
+    <string name="bitchord_android_polish">Polandia</string>
+    <string name="bitchord_android_portuguese">Portugis</string>
+    <string name="bitchord_android_indonesian">Indonesia</string>
+    <string name="bitchord_android_hindi">Hindi</string>
+    <string name="bitchord_android_japanese">Jepang</string>
+    <string name="bitchord_android_russian">Rusia</string>
+    <string name="bitchord_android_chinese">China (Sederhana)</string>
+    <string name="bitchord_android_chinese_simplified">China (Sederhana)</string>
+    <string name="bitchord_android_chinese_traditional">China (Tradisional)</string>
+    <string name="bitchord_android_hebrew">Ibrani</string>
+    <string name="bitchord_android_italian">Italia</string>
+    <string name="bitchord_android_turkish">Turki</string>
+    <string name="bitchord_android_thai">Thai</string>
+    <string name="bitchord_android_korean">Korea</string>
+    <string name="bitchord_android_show_all">Lihat semua</string>
+    <string name="bitchord_android_grid_view">Grid</string>
+    <string name="bitchord_android_list_view">Daftar</string>
+    <string name="bitchord_android_switch_to_grid_view">Beralih ke tampilan grid</string>
+    <string name="bitchord_android_switch_to_list_view">Beralih ke tampilan daftar</string>
+    <string name="bitchord_android_audio_quality">Kualitas audio</string>
+    <string name="bitchord_android_playback">Pemutaran</string>
+    <string name="bitchord_android_appearance">Tampilan</string>
+    <string name="bitchord_android_storage">Penyimpanan</string>
+    <string name="bitchord_android_your_data">Cadangkan dan Pulihkan</string>
+    <string name="bitchord_android_miscellaneous">Lainnya</string>
+    <string name="bitchord_android_lossless_hq_audio">Audio Lossless / HQ</string>
+    <string name="bitchord_android_on_wifi">Saat Wi-Fi</string>
+    <string name="bitchord_android_on_mobile_data">Saat data seluler</string>
+    <string name="bitchord_android_in_use">Digunakan</string>
+    <string name="bitchord_android_blocking">Memblokir</string>
+    <string name="bitchord_android_crossfade">Crossfade</string>
+    <string name="bitchord_android_crossfade_subtitle">Memadukan satu trek ke trek berikutnya</string>
+    <string name="bitchord_android_automix">Automix [BETA]</string>
+    <string name="bitchord_android_automix_overview">Ringkasan Automix</string>
+    <string name="bitchord_android_skip_silence">Lewati keheningan</string>
+    <string name="bitchord_android_skip_silence_subtitle">Memotong jeda lebih dari satu detik</string>
+    <string name="bitchord_android_skip_silence_float_subtitle">Tidak tersedia pada output float 32-bit</string>
+    <string name="bitchord_android_equalizer">Equalizer</string>
+    <string name="bitchord_android_equalizer_subtitle">Panel sistem perangkat Anda</string>
+    <string name="bitchord_android_show_nerd_stats">Tampilkan statistik teknis</string>
+    <string name="bitchord_android_show_nerd_stats_subtitle">Codec, bitrate, dan sample rate pada pemutar</string>
+    <string name="bitchord_android_theme">Tema</string>
+    <string name="bitchord_android_reduce_animation">Kurangi animasi</string>
+    <string name="bitchord_android_reduce_animation_subtitle">Membekukan gradien pemutar utama alih-alih bergerak</string>
+    <string name="bitchord_android_reduce_dynamic_blur">Kurangi blur dinamis</string>
+    <string name="bitchord_android_reduce_dynamic_blur_subtitle">Mengganti kaca buram dengan warna solid di seluruh aplikasi</string>
+    <string name="bitchord_android_disable_blend_effects">Nonaktifkan efek campuran</string>
+    <string name="bitchord_android_disable_blend_effects_subtitle">Menampilkan ikon, teks, dan menu gelap pemutar dalam warna putih polos, tanpa diwarnai sampul</string>
+    <string name="bitchord_android_full_screen_cover_art">Sampul layar penuh</string>
+    <string name="bitchord_android_animated_cover_art">Sampul animasi</string>
+    <string name="bitchord_android_synced_lyrics">Lirik tersinkron</string>
+    <string name="bitchord_android_synced_lyrics_subtitle">Menyorot kata-kata di pemutar saat dinyanyikan</string>
+    <string name="bitchord_android_lyrics_sources">Sumber lirik</string>
+    <string name="bitchord_android_song_cache_limit">Batas cache lagu</string>
+    <string name="bitchord_android_clear_song_cache">Bersihkan cache lagu</string>
+    <string name="bitchord_android_clear_song_cache_subtitle">Membebaskan ruang yang digunakan oleh audio yang diunduh</string>
+    <string name="bitchord_android_clear_image_cache">Bersihkan cache gambar</string>
+    <string name="bitchord_android_clear_image_cache_subtitle">Membebaskan ruang yang digunakan oleh sampul album</string>
+    <string name="bitchord_android_play_next_on_swipe">Putar berikutnya saat digeser</string>
+    <string name="bitchord_android_dont_repeat_songs">Jangan ulangi lagu dalam sesi ini</string>
+    <string name="bitchord_android_stop_music_on_close">Hentikan musik saat ditutup dari aplikasi terbaru</string>
+    <string name="bitchord_android_stop_music_on_close_subtitle">Menghentikan pemutaran saat aplikasi digeser keluar dari aplikasi terbaru</string>
+    <string name="bitchord_android_hide_volume_bar">Sembunyikan bilah volume</string>
+    <string name="bitchord_android_hide_volume_bar_subtitle">Menghapus penggeser volume dari pemutar utama</string>
+    <string name="bitchord_android_hide_status_bar_in_player">Sembunyikan bilah status di pemutar</string>
+    <string name="bitchord_android_hide_status_bar_in_player_subtitle">Menyembunyikan jam, baterai, dan ikon notifikasi saat pemutar utama terbuka</string>
+    <string name="bitchord_android_hide_song_status">Sembunyikan status lagu</string>
+    <string name="bitchord_android_hide_song_status_subtitle">Menyembunyikan teks “Diputar dari” atau “Diputar oleh” di pemutar utama</string>
+    <string name="bitchord_android_off">Nonaktif</string>
+    <string name="bitchord_android_low">Rendah</string>
+    <string name="bitchord_android_medium">Sedang</string>
+    <string name="bitchord_android_high">Tinggi</string>
+    <string name="bitchord_android_standard">Standar</string>
+    <string name="bitchord_android_lossless">Lossless</string>
+    <string name="bitchord_android_system">Sistem</string>
+    <string name="bitchord_android_light">Terang</string>
+    <string name="bitchord_android_dark">Gelap</string>
+    <string name="bitchord_android_full_screen_cover_art_subtitle">Membuat sampul memenuhi tepi pemutar alih-alih berbentuk persegi</string>
+    <string name="bitchord_android_full_screen_detail_cover">Sampul album/playlist layar penuh</string>
+    <string name="bitchord_android_full_screen_detail_cover_subtitle">Membuat sampul album dan playlist memenuhi tepi halaman alih-alih berbingkai</string>
+    <string name="bitchord_android_animated_cover_art_subtitle">Memutar video berulang yang disertakan beberapa rilisan alih-alih sampul diam</string>
+    <string name="bitchord_android_dont_repeat_songs_subtitle">Putar Otomatis tidak akan menyarankan lagu yang sudah diputar atau disarankan dalam sesi ini</string>
+    <string name="bitchord_android_download_quality_subtitle">%1$s per trek, apa pun koneksinya</string>
+    <string name="bitchord_android_filter_non_music_audio">Filter audio non-musik</string>
+    <string name="bitchord_android_filter_non_music_audio_subtitle">Menyembunyikan klip di bawah 30 detik, file WAV, catatan suara, rekaman, dan suara sistem</string>
+    <string name="bitchord_android_performance">Performa</string>
+    <string name="bitchord_android_high_performance_mode">Mode performa tinggi</string>
+    <string name="bitchord_android_high_performance_subtitle">Menggunakan animasi dan blur penuh, serta meminta refresh rate layar yang lebih tinggi</string>
+    <string name="bitchord_android_high_performance_active">%1$d Hz diminta. Android dapat menurunkannya saat diperlukan.</string>
+    <string name="bitchord_android_beta">Beta</string>
+    <string name="bitchord_android_refresh_rate">Refresh rate</string>
+    <string name="bitchord_android_high_performance_before_enabling">Sebelum mengaktifkan</string>
+    <string name="bitchord_android_high_performance_battery_warning">Atur dulu penggunaan baterai Music ke Tidak Dibatasi. Refresh rate yang lebih tinggi menggunakan lebih banyak baterai, CPU, dan GPU, serta dapat membuat perangkat Anda menjadi hangat.</string>
+    <string name="bitchord_android_open_battery_settings">Buka pengaturan baterai</string>
+    <string name="bitchord_android_enable_high_performance_title">Aktifkan mode performa tinggi?</string>
+    <string name="bitchord_android_enable_high_performance_confirmation">Aktifkan hanya jika penggunaan baterai Music diatur ke Tidak Dibatasi. Android tetap dapat membatasi refresh rate saat perangkat panas atau baterai lemah.</string>
+    <string name="bitchord_android_enable">Aktifkan</string>
+    <string name="bitchord_android_not_yet">Belum</string>
+    <string name="bitchord_android_activity">Aktivitas</string>
+    <string name="bitchord_android_activity_competing">Berkompetisi</string>
+    <string name="bitchord_android_activity_dialog_message">Kata kerja yang ditampilkan di atas kartu.</string>
+    <string name="bitchord_android_activity_listening">Mendengarkan</string>
+    <string name="bitchord_android_activity_name_message">Apa yang mengikuti kata kerja di profil. Kosongkan untuk menggunakan %1$s.</string>
+    <string name="bitchord_android_activity_playing">Bermain</string>
+    <string name="bitchord_android_activity_watching">Menonton</string>
+    <string name="bitchord_android_add_to_queue">Tambahkan ke antrean</string>
+    <string name="bitchord_android_after_this_song">Setelah lagu ini</string>
+    <string name="bitchord_android_always_on">Selalu aktif</string>
+    <string name="bitchord_android_api_token">Token API</string>
+    <string name="bitchord_android_audio_quality_connection">Saat %1$s</string>
+    <string name="bitchord_android_back_in_future_version">Akan kembali di versi mendatang</string>
+    <string name="bitchord_android_buttons">Tombol</string>
+    <string name="bitchord_android_clear_name">Hapus nama</string>
+    <string name="bitchord_android_connect_account_first">Hubungkan akun terlebih dahulu</string>
+    <string name="bitchord_android_connected_presence_off">Terhubung, presence nonaktif</string>
+    <string name="bitchord_android_copy_log">Salin log</string>
+    <string name="bitchord_android_couldnt_find">Tidak dapat menemukan %1$s</string>
+    <string name="bitchord_android_couldnt_open_link">Tidak dapat membuka tautan itu</string>
+    <string name="bitchord_android_create_playlist">Buat playlist</string>
+    <string name="bitchord_android_customize_card">Sesuaikan kartu</string>
+    <string name="bitchord_android_customize_card_subtitle">Status, teks, dan kedua tombol</string>
+    <string name="bitchord_android_delete">Hapus</string>
+    <string name="bitchord_android_disconnect">Putuskan</string>
+    <string name="bitchord_android_discord">Discord</string>
+    <string name="bitchord_android_discord_account">Akun Discord</string>
+    <string name="bitchord_android_discord_button_variables">{song_name}, {artist_name}, dan {album_name} akan digantikan dengan trek yang sedang diputar.</string>
+    <string name="bitchord_android_discord_buttons_footer">{song_name}, {artist_name}, dan {album_name} akan digantikan dengan trek tersebut. Tombol pertama membuka lagu di YouTube Music dan tombol kedua membuka proyek ini.</string>
+    <string name="bitchord_android_discord_presence_footer">Kartu diperbarui saat trek, posisi, atau status pemutaran berubah. Kartu akan hilang saat pemutaran berhenti.</string>
+    <string name="bitchord_android_discord_show_audio_quality">Tampilkan kualitas audio</string>
+    <string name="bitchord_android_discord_show_audio_quality_subtitle">Spesifikasi Hi-Res, lossless, dan Dolby di kartu status</string>
+    <string name="bitchord_android_discord_sign_in_footer">Masuk akan membuka halaman login Discord. Tidak ada yang diketik ke Music.</string>
+    <string name="bitchord_android_discord_token">Token Discord</string>
+    <string name="bitchord_android_discord_token_description">Tempel token akun Discord Anda. Token ini tetap terenkripsi di perangkat ini dan hanya dikirim ke Discord.</string>
+    <string name="bitchord_android_discord_token_rejected">Discord menolak token tersebut.</string>
+    <string name="bitchord_android_discord_token_warning">Discord tidak menyediakan API yang memungkinkan aplikasi mengatur presence Anda, sehingga fitur ini masuk sebagai akun Anda dan menggunakan protokol Discord. Token Anda tetap terenkripsi di perangkat ini dan hanya dikirim ke Discord. Token ini memberikan akses ke seluruh akun Anda, dan otomatisasi akun melanggar ketentuan layanan Discord. Gunakan hanya jika Anda menerima risiko ini.</string>
+    <string name="bitchord_android_dislike">Tidak suka</string>
+    <string name="bitchord_android_done">Selesai</string>
+    <string name="bitchord_android_download">Unduh</string>
+    <string name="bitchord_android_download_quality_dialog_subtitle">Untuk file yang disimpan di perangkat ini</string>
+    <string name="bitchord_android_downloaded">Diunduh</string>
+    <string name="bitchord_android_drag_to_reorder">Seret untuk mengatur ulang urutan</string>
+    <string name="bitchord_android_enabled">Aktif</string>
+    <string name="bitchord_android_enter_token_instead">Masukkan token sebagai gantinya</string>
+    <string name="bitchord_android_enter_token_instead_subtitle">Gunakan ini jika halaman login tidak dimuat</string>
+    <string name="bitchord_android_enter_token_to_enable">Masukkan token untuk mengaktifkan</string>
+    <string name="bitchord_android_first_button">Tombol pertama</string>
+    <string name="bitchord_android_got_it">Mengerti</string>
+    <string name="bitchord_android_pause">Jeda</string>
+    <string name="bitchord_android_shuffle_on">Acak aktif</string>
+    <string name="bitchord_android_shuffle_off">Acak nonaktif</string>
+    <string name="bitchord_android_mono">Mono</string>
+    <string name="bitchord_android_stereo">Stereo</string>
+    <string name="bitchord_android_history">Riwayat</string>
+    <string name="bitchord_android_sources">Sumber</string>
+    <string name="bitchord_android_wifi">Wi-Fi</string>
+    <string name="bitchord_android_mobile_data">Data seluler</string>
+    <string name="bitchord_android_couldnt_load_tracks">Tidak dapat memuat trek ini</string>
+    <string name="bitchord_android_wifi_only_download_refusal">Unduhan dibatasi hanya lewat Wi-Fi. Nonaktifkan itu di Pengaturan untuk menggunakan data seluler.</string>
+    <string name="bitchord_android_pinned_playlist_limit">Hanya %1$d playlist yang dapat disematkan</string>
+    <string name="bitchord_android_downloaded_playlist">Playlist yang diunduh</string>
+    <string name="bitchord_android_library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat YouTube Music Anda.</string>
+    <string name="bitchord_android_downloads_progress">Unduhan · %1$d%%</string>
+    <string name="bitchord_android_downloads_finished">Unduhan · selesai</string>
+    <string name="bitchord_android_downloading_progress">Mengunduh · %1$d%%</string>
+    <string name="bitchord_android_starting">Memulai</string>
+    <string name="bitchord_android_saved_to_bitchord_folder">Disimpan ke Music/Music</string>
+    <string name="bitchord_android_nothing_downloading">Tidak ada yang sedang diunduh</string>
+    <string name="bitchord_android_nothing_to_explore">Belum ada yang bisa dijelajahi saat ini</string>
+    <string name="bitchord_android_no_youtube_music_results">Tidak ada hasil dari YouTube Music</string>
+    <string name="bitchord_android_library_empty">Belum ada apa pun di perpustakaan Anda</string>
+    <string name="bitchord_android_history_sign_in_required">Masuk untuk melihat apa yang telah Anda dengarkan</string>
+    <string name="bitchord_android_history_empty">Belum ada yang diputar</string>
+    <string name="bitchord_android_no_results">Tidak ada hasil</string>
+    <string name="bitchord_android_downloaded_playlist_empty">Tidak ada lagi dari playlist ini yang tersimpan di perangkat ini</string>
+    <string name="bitchord_android_no_local_audio_found">Tidak ada file audio yang ditemukan di perangkat ini</string>
+    <string name="bitchord_android_no_internet_connection">Tidak ada koneksi internet</string>
+    <string name="bitchord_android_youtube_request_rejected">YouTube Music menolak permintaan ini. Coba masuk lagi.</string>
+    <string name="bitchord_android_something_went_wrong">Terjadi kesalahan</string>
+    <string name="bitchord_android_unknown_artist">Artis tidak dikenal</string>
+    <plurals name="bitchord_android_downloads_failed_count">
+        <item quantity="other">Unduhan · %1$d gagal</item>
+    </plurals>
+    <plurals name="bitchord_android_download_waiting_count">
+        <item quantity="other">%1$d menunggu</item>
+    </plurals>
+    <plurals name="bitchord_android_download_done_count">
+        <item quantity="other">%1$d selesai</item>
+    </plurals>
+    <plurals name="bitchord_android_download_failed_count">
+        <item quantity="other">%1$d gagal</item>
+    </plurals>
+    <plurals name="bitchord_android_all_songs_downloaded">
+        <item quantity="other">Semua %1$d lagu diunduh</item>
+    </plurals>
+    <string name="bitchord_android_your_playlists">Playlist Anda</string>
+    <string name="bitchord_android_who_can_see_it">Siapa yang dapat melihatnya</string>
+    <string name="bitchord_android_about_artist">Tentang artis</string>
+    <string name="bitchord_android_about_album">Tentang album</string>
+    <string name="bitchord_android_nothing_matches">Tidak ada yang cocok dengan “%1$s”</string>
+    <string name="bitchord_android_close_search">Tutup pencarian</string>
+    <string name="bitchord_android_less">Lebih sedikit</string>
+    <string name="bitchord_android_song_count_with_minutes">%1$s, %2$d menit</string>
+    <string name="bitchord_android_song_count_with_duration">%1$s, %2$s</string>
+    <string name="bitchord_android_song_count_with_hours_minutes">%1$s, %2$s %3$d menit</string>
+    <plurals name="bitchord_android_hour_count">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <plurals name="bitchord_android_songs_will_play_next">
+        <item quantity="other">%1$d lagu akan diputar berikutnya</item>
+    </plurals>
+    <plurals name="bitchord_android_songs_added_to_queue">
+        <item quantity="other">%1$d lagu ditambahkan ke antrean</item>
+    </plurals>
+    <plurals name="bitchord_android_log_copied_line_count">
+        <item quantity="other">Log disalin · %1$d baris</item>
+    </plurals>
+    <string name="bitchord_android_integrate_spotify_canvas">Siapkan Spotify Canvas</string>
+    <string name="bitchord_android_lastfm_login">Login Last.fm</string>
+    <string name="bitchord_android_lastfm_login_description">Masuk dengan akun Last.fm Anda untuk mengaktifkan scrobbling.</string>
+    <string name="bitchord_android_lastfm_now_playing_subtitle">Perbarui Last.fm dengan apa yang sedang Anda dengarkan</string>
+    <string name="bitchord_android_lead_with_song">Utamakan lagu</string>
+    <string name="bitchord_android_lead_with_song_subtitle">Menempatkan judul pada baris tebal, bukan artis</string>
+    <string name="bitchord_android_like">Suka</string>
+    <string name="bitchord_android_listenbrainz_token">Token ListenBrainz</string>
+    <string name="bitchord_android_listenbrainz_token_description">Tempel token pengguna ListenBrainz Anda untuk mengaktifkan scrobbling.</string>
+    <string name="bitchord_android_listening_history">Riwayat mendengarkan</string>
+    <string name="bitchord_android_lyrics_sources_order">Sumber dicoba dalam urutan ini. Seret untuk mengatur ulang urutannya. Sumber pertama yang memiliki lirik akan digunakan, kecuali lirik per suku kata diprioritaskan.</string>
+    <string name="bitchord_android_max_delay">Penundaan maksimum</string>
+    <string name="bitchord_android_max_delay_subtitle">Penundaan scrobble maksimum dalam detik</string>
+    <string name="bitchord_android_min_song_duration">Durasi lagu minimum</string>
+    <string name="bitchord_android_min_song_duration_subtitle">Lagu yang lebih pendek tidak akan di-scrobble</string>
+    <string name="bitchord_android_monthly_listeners">%1$s pendengar bulanan</string>
+    <string name="bitchord_android_name">Nama</string>
+    <string name="bitchord_android_no_playlists_yet">Belum ada playlist. Gunakan baris di atas untuk membuat satu.</string>
+    <string name="bitchord_android_no_tracks_here">Tidak ada trek di sini</string>
+    <string name="bitchord_android_not_connected">Tidak terhubung</string>
+    <string name="bitchord_android_one_hour">1 jam</string>
+    <string name="bitchord_android_open_album">Buka album</string>
+    <string name="bitchord_android_open_artist">Buka artis</string>
+    <string name="bitchord_android_pause_after_a_while">Jeda pemutaran setelah beberapa saat</string>
+    <string name="bitchord_android_pause_after_song">Menjeda saat lagu ini berakhir</string>
+    <string name="bitchord_android_pause_countdown">%1$s hingga pemutaran dijeda</string>
+    <string name="bitchord_android_play_to_preview">Putar sesuatu untuk mengisi pratinjau.</string>
+    <string name="bitchord_android_playlist_name">Nama playlist</string>
+    <string name="bitchord_android_presence">Presence</string>
+    <string name="bitchord_android_preview">Pratinjau</string>
+    <string name="bitchord_android_prioritize_syllable_lyrics">Prioritaskan lirik per suku kata</string>
+    <string name="bitchord_android_prioritize_syllable_lyrics_subtitle">Terus mencari melebihi kecocokan tersinkron per baris untuk mendapatkan lirik kata demi kata</string>
+    <string name="bitchord_android_quality_hourly">%1$s · %2$s</string>
+    <string name="bitchord_android_quality_per_track">%1$s · %2$s per trek</string>
+    <string name="bitchord_android_queued">Dalam antrean</string>
+    <string name="bitchord_android_remove">Hapus</string>
+    <string name="bitchord_android_remove_from_liked">Hapus dari Musik yang Disukai</string>
+    <string name="bitchord_android_remove_from_playlist">Hapus dari playlist ini</string>
+    <string name="bitchord_android_rename_playlist">Ganti nama playlist</string>
+    <string name="bitchord_android_reorder_songs">Atur ulang urutan lagu</string>
+    <string name="bitchord_android_reorder_failed">Tidak dapat menyimpan urutan baru</string>
+    <string name="bitchord_android_playlist_reordered">Urutan playlist disimpan</string>
+    <string name="bitchord_android_save_order">Simpan</string>
+    <string name="bitchord_android_reset_to_default">Setel ulang ke default</string>
+    <string name="bitchord_android_rich_presence_footer">Tampilkan apa yang sedang Anda putar di profil Discord Anda.</string>
+    <string name="bitchord_android_save_name">Simpan nama</string>
+    <string name="bitchord_android_saved_to_downloads">Disimpan ke Unduhan</string>
+    <string name="bitchord_android_saved_to_youtube_music_account">Disimpan ke akun YouTube Music Anda</string>
+    <string name="bitchord_android_scrobble_delay">Penundaan scrobble</string>
+    <string name="bitchord_android_scrobble_delay_subtitle">Seberapa jauh ke dalam lagu untuk melakukan scrobble</string>
+    <string name="bitchord_android_scrobble_timing">Waktu scrobble</string>
+    <string name="bitchord_android_scrobble_tracks">Scrobble trek</string>
+    <string name="bitchord_android_scrobble_tracks_subtitle">Catat putaran ke linimasa Last.fm Anda</string>
+    <string name="bitchord_android_scrobbling_footer">Scrobble apa yang Anda dengarkan ke Last.fm dan ListenBrainz.</string>
+    <string name="bitchord_android_scrobbling_paused_footer">Last.fm dan ListenBrainz dijeda untuk rilisan ini dan akan kembali nanti. Koneksi yang ada tetap tersimpan.</string>
+    <string name="bitchord_android_search_this_folder">Cari di folder ini</string>
+    <string name="bitchord_android_search_this_list">Cari di daftar ini</string>
+    <string name="bitchord_android_second_button">Tombol kedua</string>
+    <string name="bitchord_android_share">Bagikan</string>
+    <string name="bitchord_android_sharing_as">Berbagi sebagai @%1$s</string>
+    <string name="bitchord_android_sharing_listens">Membagikan yang Anda dengarkan</string>
+    <string name="bitchord_android_show_what_playing">Tampilkan apa yang sedang saya putar</string>
+    <string name="bitchord_android_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="bitchord_android_signing_in">Sedang masuk…</string>
+    <string name="bitchord_android_sleep_timer">Timer tidur</string>
+    <string name="bitchord_android_sleep_timer_custom">Kustom</string>
+    <string name="bitchord_android_start_sleep_timer">Mulai timer</string>
+    <string name="bitchord_android_sources_no_lossless">Tidak ada sumber aktif yang dapat menyediakan audio lossless. Tambahkan modul kustom untuk memutar file lossless yang tersedia tanpa transcoding.</string>
+    <string name="bitchord_android_sources_order_footer">Jika suatu sumber tidak memiliki trek atau tidak dapat dijangkau, Music mencoba sumber berikutnya. Sumber di atas YouTube dapat menggantikan rekamannya saat menghasilkan versi yang lebih baik.</string>
+    <string name="bitchord_android_sources_order_header">Sumber, dicoba dalam urutan ini</string>
+    <string name="bitchord_android_sources_quality_capped">Koneksi ini diatur di bawah Kualitas tinggi, sehingga stream ditranskode agar sesuai dengan batas tersebut. Unduhan tidak terpengaruh.</string>
+    <string name="bitchord_android_jiosaavn_mismatch_warning">Bisa mencocokkan versi lagu yang salah. Aktifkan dengan risiko sendiri.</string>
+    <string name="bitchord_android_enable_jiosaavn">Aktifkan JioSaavn?</string>
+    <string name="bitchord_android_enable_anyway">Tetap aktifkan</string>
+    <string name="bitchord_android_sources_subtitle">Dari mana audio berasal dan urutan yang digunakan</string>
+    <string name="bitchord_android_source_matching">Pencocokan sumber</string>
+    <string name="bitchord_android_upgrade_length_slack">Toleransi durasi lagu</string>
+    <string name="bitchord_android_upgrade_length_slack_subtitle">Selisih durasi maksimum yang diizinkan untuk stream pengganti</string>
+    <string name="bitchord_android_upgrade_length_slack_footer">Toleransi lebih besar menerima lebih banyak kecocokan sumber; toleransi lebih kecil lebih ketat. Bawaannya 5 detik.</string>
+    <string name="bitchord_android_seconds_short">%1$d dtk</string>
+    <string name="bitchord_android_spdc_token">Token sp_dc</string>
+    <string name="bitchord_android_spotify_canvas_setup">Siapkan Spotify</string>
+    <string name="bitchord_android_spotify_canvas_setup_description">Untuk menggunakan Spotify Canvas, berikan cookie sp_dc Spotify Anda.</string>
+    <string name="bitchord_android_spotify_canvas_setup_steps">1. Masuk di open.spotify.com melalui browser.\n2. Buka Developer Tools, lalu Application dan Cookies.\n3. Salin nilai cookie sp_dc.\n4. Tempel di bawah ini.</string>
+    <string name="bitchord_android_spotify_canvas_auto_hide">Sembunyikan kontrol otomatis</string>
+    <string name="bitchord_android_spotify_canvas_auto_hide_subtitle">Menciutkan setengah pemutar setelah 5 detik saat Spotify Canvas diputar</string>
+    <string name="bitchord_android_prioritize_spotify_canvas">Prioritaskan Spotify Canvas</string>
+    <string name="bitchord_android_prioritize_spotify_canvas_subtitle">Coba Spotify sebelum Apple Music dan penyedia sampul animasi lainnya</string>
+    <string name="bitchord_android_status">Status</string>
+    <string name="bitchord_android_status_dialog_message">Apa yang ditampilkan akun Anda saat presence aktif.</string>
+    <string name="bitchord_android_status_dnd">Jangan ganggu</string>
+    <string name="bitchord_android_status_dnd_detail">Garis merah. Juga menonaktifkan notifikasi.</string>
+    <string name="bitchord_android_status_idle">Tidak aktif</string>
+    <string name="bitchord_android_status_idle_detail">Bulan sabit oranye, ditampilkan sebagai tidak ada di tempat</string>
+    <string name="bitchord_android_status_online">Online</string>
+    <string name="bitchord_android_status_online_detail">Titik hijau</string>
+    <string name="bitchord_android_subscribers">%1$s pelanggan</string>
+    <string name="bitchord_android_tap_to_connect">Ketuk untuk menghubungkan</string>
+    <string name="bitchord_android_tap_to_sign_in">Ketuk untuk masuk</string>
+    <string name="bitchord_android_tap_to_sign_in_discord">Ketuk untuk masuk dengan Discord</string>
+    <string name="bitchord_android_token">Token</string>
+    <string name="bitchord_android_turn_off_timer">Matikan timer</string>
+    <string name="bitchord_android_undo_dislike">Batalkan tidak suka</string>
+    <string name="bitchord_android_verb_competing">Berkompetisi di</string>
+    <string name="bitchord_android_verb_listening">Mendengarkan</string>
+    <string name="bitchord_android_verb_playing">Bermain</string>
+    <string name="bitchord_android_verb_watching">Menonton</string>
+    <plurals name="bitchord_android_minute_count">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <string name="bitchord_android_biggest_day_note">Hari terbesar Anda adalah %1$s dengan %2$s waktu mendengarkan.</string>
+    <string name="bitchord_android_close_replay">Tutup Replay</string>
+    <string name="bitchord_android_couldnt_draw_picture">Tidak dapat membuat gambar</string>
+    <string name="bitchord_android_default_replay_holder">Pendengar Music</string>
+    <string name="bitchord_android_different_albums">Album yang berbeda</string>
+    <string name="bitchord_android_genres_pending">Genre akan muncul seiring bertambahnya riwayat mendengarkan Anda</string>
+    <string name="bitchord_android_hour_am">%1$d AM</string>
+    <string name="bitchord_android_hour_pm">%1$d PM</string>
+    <string name="bitchord_android_hours_minutes_short">%1$dj %2$dm</string>
+    <string name="bitchord_android_listen_most_around">Anda paling banyak mendengarkan sekitar %1$s.</string>
+    <string name="bitchord_android_lyrics_share_title">Bagikan lirik</string>
+    <string name="bitchord_android_lyrics_share_description">Baris yang kamu pilih, ditata pada kartu bersama sampul.</string>
+    <string name="bitchord_android_lyrics_share_story">Ubah jadi story</string>
+    <string name="bitchord_android_lyrics_share_story_revert">Ubah jadi kartu</string>
+    <string name="bitchord_android_lyrics_share_canvas">Canvas</string>
+    <string name="bitchord_android_lyrics_share_video">Video</string>
+    <string name="bitchord_android_lyrics_share_image">Gambar</string>
+    <string name="bitchord_android_lyrics_share_saving">Menyimpan…</string>
+    <string name="bitchord_android_lyrics_share_gradient">Gradien</string>
+    <string name="bitchord_android_lyrics_share_show_logo">Tampilkan logo Music</string>
+    <string name="bitchord_android_listening_shape">Pola mendengarkan Anda</string>
+    <string name="bitchord_android_member_since">Anggota sejak</string>
+    <string name="bitchord_android_member_since_value">Anggota sejak %1$s</string>
+    <string name="bitchord_android_midday">tengah hari</string>
+    <string name="bitchord_android_midnight">tengah malam</string>
+    <string name="bitchord_android_minutes">Menit</string>
+    <string name="bitchord_android_minutes_grouped_short">%1$s mnt</string>
+    <string name="bitchord_android_minutes_listened">Menit yang didengarkan</string>
+    <string name="bitchord_android_minutes_short">%1$d mnt</string>
+    <string name="bitchord_android_not_enough_listening">Belum cukup riwayat mendengarkan</string>
+    <string name="bitchord_android_not_enough_this_month">Putar beberapa lagu lagi bulan ini untuk membuka Replay Anda.</string>
+    <string name="bitchord_android_pinned">Disematkan</string>
+    <string name="bitchord_android_replay_across"> di seluruh </string>
+    <string name="bitchord_android_replay_album_end"> menyita perhatian Anda.</string>
+    <string name="bitchord_android_replay_album_focus">Satu album</string>
+    <string name="bitchord_android_replay_album_start">Kali ini, </string>
+    <string name="bitchord_android_replay_artist_end"> terus Anda dengarkan.</string>
+    <string name="bitchord_android_replay_artist_focus">Satu artis</string>
+    <string name="bitchord_android_replay_artist_start">Sepanjang bulan ini, </string>
+    <string name="bitchord_android_replay_empty_description">Dengarkan sedikit lebih banyak dan Music akan mengubah riwayat Anda menjadi Replay.</string>
+    <string name="bitchord_android_replay_genre_end"> membentuk selera musik Anda.</string>
+    <string name="bitchord_android_replay_genre_focus">Genre Anda</string>
+    <string name="bitchord_android_replay_genre_start">Bersama-sama, </string>
+    <string name="bitchord_android_replay_habits_middle"> dari </string>
+    <string name="bitchord_android_replay_habits_start">Anda menjelajahi </string>
+    <string name="bitchord_android_replay_hours_across">%1$s jam</string>
+    <string name="bitchord_android_replay_intro_end"> Anda sudah siap.</string>
+    <string name="bitchord_android_replay_intro_start">Replay </string>
+    <string name="bitchord_android_replay_minutes_end"> bersama musik.</string>
+    <string name="bitchord_android_replay_minutes_start">Anda menghabiskan </string>
+    <string name="bitchord_android_replay_minutes_value">%1$s</string>
+    <plurals name="bitchord_android_replay_minutes_unit">
+        <item quantity="other">%1$s menit</item>
+    </plurals>
+    <string name="bitchord_android_replay_mostly_around">, biasanya sekitar %1$s.</string>
+    <string name="bitchord_android_replay_private_counting">Dibuat secara pribadi dari riwayat mendengarkan Anda di perangkat ini</string>
+    <string name="bitchord_android_replay_share_card_description">Kartu yang rapi dengan sorotan utama riwayat mendengarkan Anda.</string>
+    <string name="bitchord_android_replay_share_summary_description">Gambaran lengkap dengan lagu, artis, album, genre, dan kebiasaan mendengarkan.</string>
+    <string name="bitchord_android_replay_songs_end"> mengisi bulan Anda.</string>
+    <string name="bitchord_android_replay_songs_start">Secara keseluruhan, </string>
+    <string name="bitchord_android_replay_summary_start">Riwayat mendengarkan Anda memiliki </string>
+    <string name="bitchord_android_saved">Disimpan</string>
+    <string name="bitchord_android_saved_bang">Tersimpan!</string>
+    <string name="bitchord_android_share_my_replay">Bagikan Replay saya</string>
+    <string name="bitchord_android_share_your_lyrics">Kirim kartu lirikmu</string>
+    <string name="bitchord_android_share_your_replay">Bagikan Replay Anda</string>
+    <string name="bitchord_android_tap_share_for_picture">Ketuk Bagikan untuk membuat gambar</string>
+    <string name="bitchord_android_top_album">Album teratas</string>
+    <string name="bitchord_android_top_artist">Artis teratas</string>
+    <string name="bitchord_android_top_genre">Genre teratas</string>
+    <string name="bitchord_android_top_song">Lagu teratas</string>
+    <string name="bitchord_android_when_you_listen_the_most">Saat Anda paling banyak mendengarkan</string>
+    <string name="bitchord_android_your_biggest_day">Hari terbesar Anda: %1$s</string>
+    <string name="bitchord_android_your_listening_experience">Pengalaman mendengarkan Anda</string>
+    <string name="bitchord_android_your_lyrics_card">Kartu lirikmu</string>
+    <string name="bitchord_android_your_replay">Replay Anda</string>
+    <plurals name="bitchord_android_replay_artist_count">
+        <item quantity="other">%1$s artis</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_play_count">
+        <item quantity="other">%1$s putaran</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_song_count">
+        <item quantity="other">%1$s lagu</item>
+    </plurals>
+    <string name="bitchord_android_all_audio_folders">Semua folder audio</string>
+    <string name="bitchord_android_local_music_folder">Folder musik lokal</string>
+    <string name="bitchord_android_sort_music">Urutkan musik</string>
+    <string name="bitchord_android_sort_title_ascending">Alfabet (A ke Z)</string>
+    <string name="bitchord_android_sort_title_descending">Alfabet (Z ke A)</string>
+    <string name="bitchord_android_sort_date_added">Tanggal ditambahkan (terbaru dahulu)</string>
+    <string name="bitchord_android_sort_date_modified">Tanggal diubah (terbaru dahulu)</string>
+    <string name="bitchord_android_use_all_audio_folders">Gunakan semua folder audio</string>
+    <string name="bitchord_android_use_all_audio_folders_subtitle">Menghapus batas folder dan memindai musik di seluruh perangkat</string>
+    <string name="bitchord_android_album">album</string>
+    <string name="bitchord_android_artist">artis</string>
+    <string name="bitchord_android_webdav">WebDAV</string>
+    <string name="bitchord_android_webdav_subtitle">Musik di server kamu</string>
+    <string name="bitchord_android_webdav_not_configured">Hubungkan server di Sumber</string>
+    <string name="bitchord_android_webdav_empty">Tidak ada file audio di server WebDAV. Periksa URL di Setelan.</string>
+    <string name="bitchord_android_webdav_description">Arahkan Music ke folder musik WebDAV — direktori Musik Nextcloud kamu atau server apa pun yang mendukung WebDAV.</string>
+    <string name="bitchord_android_webdav_server_url">URL server</string>
+    <string name="bitchord_android_webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
+    <string name="bitchord_android_webdav_disconnect">Putuskan</string>
+    <string name="bitchord_android_webdav_test_failed">Tidak bisa dijangkau: %1$s</string>
+    <string name="bitchord_android_upload_to_webdav">Unggah ke WebDAV</string>
+    <string name="bitchord_android_webdav_conflict_title">“%1$s” sudah ada di server</string>
+    <string name="bitchord_android_webdav_conflict_message">Timpa, atau simpan kedua salinan?</string>
+    <string name="bitchord_android_webdav_overwrite">Timpa</string>
+    <string name="bitchord_android_webdav_keep_both">Simpan keduanya</string>
+    <string name="bitchord_android_webdav_skip">Lewati</string>
+    <string name="bitchord_android_webdav_apply_to_all">Terapkan ke semua</string>
+    <string name="bitchord_android_webdav_upload_summary">%1$d terunggah · %2$d dilewati · %3$d gagal</string>
+    <string name="bitchord_android_smb">SMB</string>
+    <string name="bitchord_android_smb_subtitle">Musik di folder berbagi</string>
+    <string name="bitchord_android_smb_not_configured">Hubungkan folder berbagi di Sumber</string>
+    <string name="bitchord_android_smb_empty">Tidak ada file audio di folder berbagi SMB. Periksa server di Sumber.</string>
+    <string name="bitchord_android_smb_description">Arahkan Music ke folder musik bersama — NAS atau folder berbagi Windows lewat SMB.</string>
+    <string name="bitchord_android_smb_server_hint">nas.local or 192.168.1.10:4445</string>
+    <string name="bitchord_android_smb_share_hint">Nama share, mis. Music</string>
+    <string name="bitchord_android_smb_folder_hint">Folder (opsional)</string>
+    <string name="bitchord_android_smb_disconnect">Putuskan</string>
+    <string name="bitchord_android_smb_test_failed">Tidak bisa dijangkau: %1$s</string>
+    <string name="bitchord_android_playlist">playlist</string>
+    <string name="bitchord_android_open">Buka</string>
+    <string name="bitchord_android_open_playlist">Buka playlist</string>
+    <string name="bitchord_android_pin">Sematkan</string>
+    <string name="bitchord_android_unpin">Lepas sematan</string>
+    <string name="bitchord_android_rename">Ganti nama</string>
+    <string name="bitchord_android_downloading">Mengunduh</string>
+    <string name="bitchord_android_delete_playlist">Hapus playlist</string>
+    <string name="bitchord_android_delete_download">Hapus unduhan</string>
+    <string name="bitchord_android_delete_playlist_confirmation">Hapus “%1$s”? Ketuk lagi untuk konfirmasi.</string>
+    <string name="bitchord_android_delete_download_confirmation">Hapus “%1$s” dari perangkat ini? Ketuk lagi untuk konfirmasi.</string>
+    <string name="bitchord_android_running">Berjalan</string>
+    <string name="bitchord_android_version_alignment_status">%1$s · %2$s</string>
+    <string name="bitchord_android_version_cut_not_fetched">belum diambil</string>
+    <string name="bitchord_android_version_cut_fetching">mengambil</string>
+    <string name="bitchord_android_version_cut_measuring">menganalisis</string>
+    <string name="bitchord_android_version_cut_aligned">selaras</string>
+    <string name="bitchord_android_automix_enabled_subtitle">Mengatur waktu dan memadukan setiap transisi dari trek itu sendiri. Nonaktifkan jika ponsel menjadi panas atau pemutaran tersendat.</string>
+    <string name="bitchord_android_automix_disabled_subtitle">Mengatur waktu dan memadukan transisi secara otomatis, tanpa penggeser. Performa dapat bervariasi pada perangkat yang lebih lambat.</string>
+    <string name="bitchord_android_automix_models_downloading">Mengunduh Automix (%1$d MB)… %2$d%%. Lagu memakai crossfade biasa sampai selesai.</string>
+    <string name="bitchord_android_automix_model">Model Automix</string>
+    <string name="bitchord_android_automix_model_missing">Belum diunduh. Automix mengunduhnya saat diaktifkan, atau unduh sekarang.</string>
+    <string name="bitchord_android_automix_model_download">Unduh (%1$d MB)</string>
+    <string name="bitchord_android_automix_model_ready">Sudah diunduh, memakai %1$d MB di perangkat ini.</string>
+    <string name="bitchord_android_automix_models_failed">Tidak dapat mengunduh model. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="bitchord_android_automix_model_delete_title">Hapus model Automix?</string>
+    <string name="bitchord_android_automix_model_delete_warning">Ini mengosongkan %1$d MB dan menonaktifkan Automix. Mengaktifkan Automix lagi akan mengunduh model kembali.</string>
+    <string name="bitchord_android_advanced_automix">Automix Lanjutan</string>
+    <string name="bitchord_android_advanced_automix_subtitle">Mencampur seperti DJ: menjaga ketukan tetap selaras, melakukan setiap perpindahan tepat di ketukan, dan memotong antar lagu yang tidak cocok. Tanpa pemrosesan tambahan.</string>
+    <string name="bitchord_android_no_lyrics_sources_enabled">Tidak ada. Lirik tidak akan diambil.</string>
+    <string name="bitchord_android_song_cache_large_subtitle">Menyimpan hingga %1$s audio yang diunduh di disk. Ini dapat memakan porsi ruang kosong yang cukup besar.</string>
+    <string name="bitchord_android_song_cache_limit_subtitle">Menyimpan audio yang diunduh di disk untuk pencarian posisi dan pemutaran ulang instan</string>
+    <string name="bitchord_android_replay_genres_enabled_subtitle">Meminta genre artis dari Last.fm. Hanya nama artis yang dikirim.</string>
+    <string name="bitchord_android_replay_genres_disabled_subtitle">Grafik genre Replay tetap tersembunyi selama ini nonaktif</string>
+    <string name="bitchord_android_swipe_plays_next">Menggeser lagu memutarnya berikutnya</string>
+    <string name="bitchord_android_swipe_adds_to_queue">Saat dinonaktifkan, menggeser menambahkan lagu ke akhir antrean</string>
+    <string name="bitchord_android_import_backup_warning">Ini akan mengganti pengaturan dan riwayat mendengarkan perangkat ini dengan isi file tersebut. Ekspor data saat ini terlebih dahulu jika ingin menyimpannya.</string>
+    <string name="bitchord_android_youtube_music_account">Akun YouTube Music</string>
+    <string name="bitchord_android_tap_to_sign_in_google">Ketuk untuk masuk dengan Google</string>
+    <string name="bitchord_android_export_succeeded">Berhasil mengekspor pengaturan dan %1$s</string>
+    <string name="bitchord_android_export_failed">Ekspor gagal: %1$s</string>
+    <string name="bitchord_android_import_succeeded">Berhasil mengimpor %1$s dari v%2$s</string>
+    <string name="bitchord_android_import_failed">Impor gagal: %1$s</string>
+    <string name="bitchord_android_unknown_error">kesalahan tidak diketahui</string>
+    <string name="bitchord_android_no_listening_history">tidak ada riwayat mendengarkan</string>
+    <plurals name="bitchord_android_listening_month_count">
+        <item quantity="other">%1$d bulan mendengarkan</item>
+    </plurals>
+    <string name="bitchord_android_no_local_albums">Belum ada yang termasuk album atau playlist di sini. Unduh album atau playlist lengkap dan akan muncul di sini.</string>
+    <string name="bitchord_android_play_your_replay">Putar Replay Anda</string>
+    <string name="bitchord_android_counted_on_device_with_bitchord">Dihitung di perangkat ini dengan Music</string>
+    <string name="bitchord_android_this_month">Bulan ini</string>
+    <string name="bitchord_android_this_year">Tahun ini</string>
+    <string name="bitchord_android_all_time">Sepanjang waktu</string>
+
+    <!-- Listen together -->
+    <string name="bitchord_android_listen_together">Dengar bersama</string>
+    <string name="bitchord_android_listen_together_subtitle">Bagikan kode dan putar musik yang sama, serempak</string>
+    <string name="bitchord_android_listen_together_in_party">Dalam pesta · %1$s</string>
+    <string name="bitchord_android_listen_together_sign_in_footer">Mendengar bersama butuh akun, supaya semua orang di pesta bisa lihat siapa saja yang ikut.</string>
+    <string name="bitchord_android_listen_together_server">Server pesta</string>
+    <string name="bitchord_android_listen_together_server_online">Online · %1$d ms</string>
+    <string name="bitchord_android_listen_together_server_online_fallback">Online (cadangan bawaan) · %1$d ms</string>
+    <string name="bitchord_android_listen_together_server_offline">Sedang tidak bisa dihubungi</string>
+    <string name="bitchord_android_listen_together_server_checking">Memeriksa…</string>
+    <string name="bitchord_android_listen_together_server_unknown">Ketuk untuk memeriksa</string>
+    <string name="bitchord_android_listen_together_custom_server">Pakai server sendiri</string>
+    <string name="bitchord_android_listen_together_custom_server_footer">Biarkan kosong untuk memakai server bawaan. Kalau kamu menjalankan salinan sendiri, semua orang di pesta harus diarahkan ke server yang sama.</string>
+    <string name="bitchord_android_listen_together_using_default">Memakai server bawaan</string>
+    <string name="bitchord_android_listen_together_remove_server">Hapus server</string>
+    <string name="bitchord_android_listen_together_switched_to_default">Beralih ke server bawaan</string>
+    <string name="bitchord_android_listen_together_custom_server_saved">Server kustom disimpan</string>
+    <string name="bitchord_android_listen_together_create">Buat pesta</string>
+    <string name="bitchord_android_listen_together_create_subtitle">Dapatkan kode untuk dibagikan ke teman</string>
+    <string name="bitchord_android_listen_together_create_footer">Kamu dapat kode enam karakter. Siapa pun yang punya kodenya bisa ikut, sampai %1$d perangkat termasuk milikmu.</string>
+    <string name="bitchord_android_listen_together_profile">Profil pestamu</string>
+    <string name="bitchord_android_listen_together_nickname_hint">Nama panggilan untuk pesta ini</string>
+    <string name="bitchord_android_listen_together_party_size">Ukuran pesta</string>
+    <string name="bitchord_android_listen_together_party_size_subtitle">Pilih 2–10 pendengar</string>
+    <string name="bitchord_android_listen_together_host_controls">Hanya kamu yang bisa mengubah kapasitas atau mengeluarkan pendengar</string>
+    <string name="bitchord_android_listen_together_remove">Keluarkan</string>
+    <string name="bitchord_android_listen_together_activity">Aktivitas terbaru</string>
+    <string name="bitchord_android_listen_together_activity_footer">Hanya sesi ini · terbaru dulu · hingga 100 aksi</string>
+    <string name="bitchord_android_listen_together_activity_played">Memulai pemutaran</string>
+    <string name="bitchord_android_listen_together_activity_paused">Menjeda pemutaran</string>
+    <string name="bitchord_android_listen_together_activity_seeked">Menggeser posisi lagu</string>
+    <string name="bitchord_android_listen_together_activity_skipped">Melompat ke depan</string>
+    <string name="bitchord_android_listen_together_activity_went_back">Kembali ke sebelumnya</string>
+    <string name="bitchord_android_listen_together_activity_added">Menambahkan ke antrean</string>
+    <string name="bitchord_android_listen_together_activity_removed_track">Menghapus lagu dari antrean</string>
+    <string name="bitchord_android_listen_together_activity_cleared">Mengosongkan lagu berikutnya</string>
+    <string name="bitchord_android_listen_together_activity_reordered">Mengatur ulang antrean</string>
+    <string name="bitchord_android_listen_together_activity_removed_member">Mengeluarkan pendengar</string>
+    <string name="bitchord_android_listen_together_activity_changed_size">Mengubah ukuran pesta</string>
+    <string name="bitchord_android_listen_together_activity_updated">Memperbarui pesta</string>
+    <string name="bitchord_android_listen_together_join">Ikut pesta</string>
+    <string name="bitchord_android_listen_together_join_action">Ikut</string>
+    <string name="bitchord_android_listen_together_code_hint">Enam huruf atau angka</string>
+    <string name="bitchord_android_listen_together_code">Kode pesta</string>
+    <string name="bitchord_android_listen_together_code_footer">Bacakan atau kirimkan. Huruf O dan I tidak dipakai, jadi “o” selalu berarti nol.</string>
+    <string name="bitchord_android_copy_code">Salin kode</string>
+    <string name="bitchord_android_listen_together_share_text">Dengarkan bareng aku di Music — kode pesta %1$s</string>
+    <string name="bitchord_android_listen_together_now_playing">Sedang diputar</string>
+    <string name="bitchord_android_listen_together_nothing_playing">Belum ada yang diputar</string>
+    <string name="bitchord_android_listen_together_listening">Mendengarkan · %1$d dari %2$d</string>
+    <string name="bitchord_android_listen_together_members_footer">Satu pesta menampung %1$d perangkat. Siapa pun di dalamnya bisa mengatur musik.</string>
+    <string name="bitchord_android_listen_together_you">Kamu</string>
+    <string name="bitchord_android_listen_together_host">Tuan rumah</string>
+    <string name="bitchord_android_listen_together_away">Sedang menjauh — tempatnya ditahan</string>
+    <string name="bitchord_android_listen_together_landing_title">Mulai pesta</string>
+    <string name="bitchord_android_listen_together_landing_subtitle">Karena musik lebih seru didengar bersama. Ajak teman mendengarkan dan menambahkan lagu secara langsung, di mana pun mereka berada.</string>
+    <string name="bitchord_android_listen_together_create_action">Buat pesta</string>
+    <string name="bitchord_android_listen_together_join_existing">Ikut yang sudah ada</string>
+    <string name="bitchord_android_listen_together_create_sheet_subtitle">Pilih bagaimana kamu tampil, dan berapa orang yang bisa ikut.</string>
+    <string name="bitchord_android_listen_together_creating">Membuat…</string>
+    <string name="bitchord_android_listen_together_joining">Bergabung…</string>
+    <string name="bitchord_android_listen_together_full">Pesta ini sudah penuh</string>
+    <string name="bitchord_android_listen_together_join_question">Ikut pesta %1$s?</string>
+    <string name="bitchord_android_listen_together_join_question_unnamed">Ikut pesta ini?</string>
+    <string name="bitchord_android_listen_together_not_now">Nanti saja</string>
+    <string name="bitchord_android_listen_together_preview_footer">Orang di pesta akan melihat nama dan foto profilmu.</string>
+    <string name="bitchord_android_listen_together_invite_title">Ajak teman ke pestamu</string>
+    <string name="bitchord_android_listen_together_share_link">Bagikan link</string>
+    <string name="bitchord_android_listen_together_scan_qr">Pindai kode QR</string>
+    <string name="bitchord_android_listen_together_scan_qr_subtitle">Biarkan teman memindai ini untuk ikut.</string>
+    <string name="bitchord_android_listen_together_invite">Undang</string>
+    <string name="bitchord_android_listen_together_host_only">Hanya aku yang mengatur musik</string>
+    <string name="bitchord_android_listen_together_host_only_subtitle">Yang lain ikut mendengarkan dan bisa menjeda di perangkat masing-masing</string>
+    <string name="bitchord_android_listen_together_host_only_notice">Hanya host yang bisa mengatur musik</string>
+    <string name="bitchord_android_listen_together_leave">Keluar dari pesta</string>
+    <string name="bitchord_android_listen_together_leave_subtitle">Yang lain tetap mendengarkan</string>
+    <string name="bitchord_android_listen_together_reconnecting">Menyambung ulang…</string>
+    <string name="bitchord_android_listen_together_syncing_clock">Mengukur jam…</string>
+    <string name="bitchord_android_listen_together_in_sync">Sinkron · %1$d ms bolak-balik</string>
+    <string name="bitchord_android_listen_together_custom_server_dialog_title">Ikut pesta di server kustom?</string>
+    <string name="bitchord_android_listen_together_custom_server_dialog_message">Pesta ini di-host di server eksternal:\n\n%1$s\n\nMau mengganti server pesta dan ikut pesta %2$s?</string>
+    <string name="bitchord_android_listen_together_custom_server_switch_and_join">Ganti &amp; Ikut</string>
+    <string name="bitchord_android_listen_together_official_server_dialog_title">Beralih ke server resmi?</string>
+    <string name="bitchord_android_listen_together_official_server_dialog_message">Pesta ini di-host di server resmi Music.\n\nMau kembali ke server resmi dan ikut pesta %1$s?</string>
+    <string name="bitchord_android_listen_together_switch_failed_stayed_in_party">Gagal ikut pesta: %1$s. Tetap di pesta %2$s.</string>
+    <string name="bitchord_android_listen_together_switch_failed">Gagal ikut pesta: %1$s.</string>
+    <string name="bitchord_android_listen_together_ping">%1$d ms</string>
+    <string name="bitchord_android_listen_together_server_offline_dash">—</string>
+    <string name="bitchord_android_listen_together_invalid_server_url">URL server tidak valid. Masukkan alamat yang valid (mis. https://your-server.com)</string>
+    <string name="bitchord_android_listen_together_err_whitespace">URL server tidak boleh berisi spasi</string>
+    <string name="bitchord_android_listen_together_err_invalid_path">URL server berisi path yang tidak valid</string>
+    <string name="bitchord_android_listen_together_err_no_path">URL server tidak boleh menyertakan path</string>
+    <string name="bitchord_android_listen_together_err_no_query">URL server tidak boleh menyertakan parameter query</string>
+    <string name="bitchord_android_listen_together_err_no_fragment">URL server tidak boleh menyertakan fragmen</string>
+    <string name="bitchord_android_listen_together_err_invalid_port">Port server harus antara 1 dan 65535</string>
+    <string name="bitchord_android_listen_together_custom_server_connected">Terhubung ke server kustom</string>
+    <string name="bitchord_android_listen_together_custom_server_unreachable_fallback">Server kustom tidak terjangkau. Memakai server cadangan bawaan.</string>
+    <string name="bitchord_android_listen_together_status_custom_online">Terhubung ke server kustom · %1$d ms</string>
+    <string name="bitchord_android_listen_together_status_custom_fallback">Server kustom tidak terjangkau · Memakai cadangan bawaan (%1$d ms)</string>
+    <string name="bitchord_android_listen_together_status_all_offline">Server kustom dan server bawaan sama-sama offline</string>
+    <string name="bitchord_android_listen_together_top_bar_fallback">Cadangan · %1$s</string>
+
+    <string name="bitchord_android_vietnamese">Vietnam</string>
+
+    <string name="bitchord_android_miscellaneous_footer">Jika diaktifkan, menutup aplikasi dari layar aplikasi terbaru juga akan menghentikan pemutaran musik.</string>
+
+
+    <plurals name="bitchord_android_track_count_plural">
+        <item quantity="other">%1$d lagu</item>
+    </plurals>
+
+    <string name="bitchord_android_account_profiles_help">Akun Google dapat memiliki profil Pribadi dan Merek. Masing-masing memiliki perpustakaan dan histori sendiri.</string>
+
+    <string name="bitchord_android_accounts">Akun</string>
+
+    <string name="bitchord_android_add_account">Tambah akun</string>
+
+    <string name="bitchord_android_add_addon">Tambah addon</string>
+
+    <string name="bitchord_android_add_addon_detail">Arahkan Music ke server addon yang Anda miliki atau bagikan tautan</string>
+
+    <string name="bitchord_android_addon_url_description">Tempel URL addon — direktori utama atau manifest.json.</string>
+
+
+    <string name="bitchord_android_automix_mode_balanced">Seimbang</string>
+
+    <string name="bitchord_android_automix_mode_balanced_subtitle">2 thread · keseimbangan kecepatan dan baterai yang disarankan</string>
+
+    <string name="bitchord_android_automix_mode_efficient">Efisien</string>
+
+    <string name="bitchord_android_automix_mode_efficient_subtitle">1 thread · panas dan penggunaan baterai terendah</string>
+
+    <string name="bitchord_android_automix_mode_performance">Performa</string>
+
+    <string name="bitchord_android_automix_mode_performance_subtitle">4 thread · analisis tercepat · penggunaan baterai lebih tinggi</string>
+
+
+    <string name="bitchord_android_automix_performance">Performa Automix</string>
+
+    <string name="bitchord_android_automix_performance_subtitle">Mengatur seberapa banyak CPU yang dapat digunakan analisis latar belakang</string>
+
+    <string name="bitchord_android_automix_performance_warning">Performa lebih tinggi menganalisis lebih cepat tetapi menggunakan lebih banyak baterai.</string>
+
+    <string name="bitchord_android_blur_unfocused_lyrics">Buramkan lirik yang tidak aktif</string>
+
+    <string name="bitchord_android_blur_unfocused_lyrics_subtitle">Menjaga fokus pada baris saat ini</string>
+
+    <string name="bitchord_android_brand_account">Akun merek</string>
+
+    <string name="bitchord_android_card_plays_format">%1$s diputar</string>
+
+    <string name="bitchord_android_card_songs_format">%1$s lagu</string>
+
+    <string name="bitchord_android_card_views_format">%1$s tayangan</string>
+
+    <string name="bitchord_android_channel_session_unavailable">Belum ada sesi di sini — buka YouTube Music terlebih dahulu</string>
+
+    <string name="bitchord_android_channel_switch_instructions">Beralih dengan avatar, lalu ketuk Gunakan channel ini</string>
+
+    <string name="bitchord_android_choose_a_channel">Pilih channel</string>
+
+    <string name="bitchord_android_choose_profile">Pilih profil</string>
+
+    <string name="bitchord_android_convert_to_audio">Konversi ke audio</string>
+    <string name="bitchord_android_convert_to_video">Ubah ke video</string>
+
+    <string name="bitchord_android_converting_to_audio">Mengonversi ke audio…</string>
+
+    <string name="bitchord_android_current_account">Akun saat ini</string>
+
+    <string name="bitchord_android_current_profile">Profil saat ini</string>
+
+    <string name="bitchord_android_default_youtube_profile">Profil default YouTube Music</string>
+
+    <string name="bitchord_android_dolby_atmos">Dolby Atmos</string>
+
+    <string name="bitchord_android_dolby_atmos_subtitle">Putar versi suara surround yang lebih imersif jika tersedia.</string>
+
+    <string name="bitchord_android_dolby_atmos_unavailable">Perangkat ini tidak mendukung Atmos, lagu diputar dalam versi standar</string>
+
+    <string name="bitchord_android_export_compatible_downloads">Ekspor unduhan yang kompatibel</string>
+    <string name="bitchord_android_sync_downloaded_playlists">Selalu perbarui playlist</string>
+    <string name="bitchord_android_sync_downloaded_playlists_subtitle">Memeriksa dua kali sehari dan mengunduh lagu baru di playlist yang telah diunduh</string>
+    <string name="bitchord_android_download_liked_songs">Unduh lagu yang disukai</string>
+    <string name="bitchord_android_download_liked_songs_subtitle">Mengunduh Musik yang Disukai dan setiap lagu yang kamu sukai mulai sekarang</string>
+    <string name="bitchord_android_playlist_sync_ask_title">Lagu baru di %1$s: %2$d</string>
+    <string name="bitchord_android_playlist_sync_ask_text">Ketuk untuk mengunduh</string>
+    <string name="bitchord_android_playlist_sync_done_title">Ditambahkan ke %1$s: %2$d</string>
+    <string name="bitchord_android_playlist_updates_channel">Pembaruan playlist</string>
+
+    <string name="bitchord_android_player_theme">Tema pemutar</string>
+    <string name="bitchord_android_player_theme_default">Default</string>
+    <string name="bitchord_android_player_theme_legacy">Lama</string>
+    <string name="bitchord_android_player_theme_simple">Sederhana</string>
+    <string name="bitchord_android_player_theme_default_subtitle">Warna sampul berlanjut di bawahnya</string>
+    <string name="bitchord_android_player_theme_simple_subtitle">Sampul buram di belakang seluruh pemutar</string>
+
+    <string name="bitchord_android_player_theme_legacy_subtitle">Kembalikan efek warna mengalir di belakang pemutar dari v1.5</string>
+
+    <string name="bitchord_android_liquid_glass">Kaca Cair</string>
+
+    <string name="bitchord_android_liquid_glass_subtitle">Efek kaca pada bilah navigasi. Khusus Android 12+.</string>
+
+    <string name="bitchord_android_liquid_glass_unavailable">Memerlukan Android 12 atau yang lebih baru</string>
+
+    <string name="bitchord_android_listen_as">Dengarkan sebagai</string>
+
+    <string name="bitchord_android_lyrics_debug_logs">Log debug lirik</string>
+
+    <string name="bitchord_android_lyrics_debug_logs_subtitle">Tampilkan kueri API langsung di panel lirik</string>
+
+    <string name="bitchord_android_manage_accounts">Kelola akun</string>
+
+    <string name="bitchord_android_output_precision">Presisi output</string>
+
+    <string name="bitchord_android_personal">Pribadi</string>
+
+
+    <string name="bitchord_android_playlist_action">Playlist</string>
+
+    <string name="bitchord_android_prefer_usb_dac">Pilih DAC USB</string>
+    <string name="bitchord_android_loudness_normalization">Normalisasi kenyaringan</string>
+    <string name="bitchord_android_loudness_normalization_subtitle">Menyamakan kenyaringan setiap lagu</string>
+    <string name="bitchord_android_loudness_off_on_speaker">Nonaktifkan di speaker ponsel</string>
+    <string name="bitchord_android_loudness_target">Target kenyaringan</string>
+    <string name="bitchord_android_loudness_target_subtitle">Lebih pelan cocok untuk headphone; lebih keras cocok untuk mobil atau speaker ponsel</string>
+    <string name="bitchord_android_loudness_target_value">%1$s LUFS</string>
+    <string name="bitchord_android_pipeline_loudness">Kenyaringan</string>
+    <string name="bitchord_android_pipeline_loudness_gain">Gain</string>
+    <string name="bitchord_android_pipeline_loudness_measured">Terukur</string>
+    <string name="bitchord_android_pipeline_bit_exact">Bit-exact</string>
+    <string name="bitchord_android_loudness_measuring">Mengukur…</string>
+    <string name="bitchord_android_loudness_gain_db">%1$s dB</string>
+    <string name="bitchord_android_loudness_lufs">%1$s LUFS</string>
+
+    <string name="bitchord_android_profile_unavailable">Belum ada profil masuk yang tersedia di halaman ini.</string>
+
+    <string name="bitchord_android_profiles">Profil</string>
+
+    <string name="bitchord_android_radio_started">Radio %1$s dimulai</string>
+
+    <string name="bitchord_android_revert_to_original">Kembalikan ke asli</string>
+
+    <string name="bitchord_android_scrobble_primary_artist_only">Hanya scrobble artis utama</string>
+
+    <string name="bitchord_android_scrobble_primary_artist_only_subtitle">Gunakan artis pertama jika ada beberapa artis yang dikreditkan</string>
+
+    <string name="bitchord_android_select_all">Pilih semua</string>
+
+    <string name="bitchord_android_selected_account">Akun terpilih</string>
+
+    <string name="bitchord_android_shelf_100_on_repeat">Diputar berulang kali</string>
+
+    <string name="bitchord_android_shelf_artists_on_the_rise">Artis pendatang baru</string>
+
+    <string name="bitchord_android_shelf_chart">Tangga lagu</string>
+
+    <string name="bitchord_android_shelf_charts">Tangga lagu</string>
+
+    <string name="bitchord_android_shelf_commute">Perjalanan</string>
+
+    <string name="bitchord_android_shelf_concerts">Konser</string>
+
+    <string name="bitchord_android_shelf_energy_boosters">Penambah energi</string>
+
+    <string name="bitchord_android_shelf_featured_playlists_for_you">Playlist pilihan untuk Anda</string>
+
+    <string name="bitchord_android_shelf_feel_good">Penuh semangat</string>
+
+    <string name="bitchord_android_shelf_focus">Fokus</string>
+
+    <string name="bitchord_android_shelf_for_you">Untuk Anda</string>
+
+    <string name="bitchord_android_shelf_forgotten_favorites">Favorit terlupakan</string>
+
+    <string name="bitchord_android_shelf_from_the_community">Dari komunitas</string>
+
+    <string name="bitchord_android_shelf_from_your_library">Dari perpustakaan Anda</string>
+
+    <string name="bitchord_android_shelf_hits_today">Hits hari ini</string>
+
+    <string name="bitchord_android_shelf_listen_again">Dengarkan lagi</string>
+
+    <string name="bitchord_android_shelf_mixed_for_you">Campuran untuk Anda</string>
+
+    <string name="bitchord_android_shelf_new_albums_singles">Album &amp; single baru</string>
+
+    <string name="bitchord_android_shelf_new_releases">Rilisan baru</string>
+
+    <string name="bitchord_android_shelf_party">Pesta</string>
+
+    <string name="bitchord_android_shelf_quick_picks">Pilihan cepat</string>
+
+    <string name="bitchord_android_shelf_recents">Terbaru</string>
+
+    <string name="bitchord_android_shelf_recommended_music_videos">Video musik yang direkomendasikan</string>
+
+    <string name="bitchord_android_shelf_relax">Santai</string>
+
+    <string name="bitchord_android_shelf_romance">Romantis</string>
+
+    <string name="bitchord_android_shelf_sad">Galau</string>
+
+    <string name="bitchord_android_shelf_shorts">Shorts</string>
+
+    <string name="bitchord_android_shelf_similar_to">Mirip dengan %1$s</string>
+
+    <string name="bitchord_android_shelf_single">Single</string>
+
+    <string name="bitchord_android_shelf_sleep">Tidur</string>
+
+    <string name="bitchord_android_shelf_song_item">Lagu</string>
+
+    <string name="bitchord_android_shelf_top_music_videos">Video musik teratas</string>
+
+    <string name="bitchord_android_shelf_top_tunes_right_now">Lagu populer saat ini</string>
+
+    <string name="bitchord_android_shelf_trending">Sedang tren</string>
+
+    <string name="bitchord_android_shelf_trending_community_playlists">Playlist komunitas populer</string>
+
+    <string name="bitchord_android_shelf_workout">Olahraga</string>
+
+    <string name="bitchord_android_shelf_youtube_charts">Tangga Lagu YouTube</string>
+
+    <string name="bitchord_android_sort_date_added_oldest">Tanggal ditambahkan (terlama lebih dulu)</string>
+
+    <string name="bitchord_android_sort_date_added_toggle">Tanggal ditambahkan</string>
+
+    <string name="bitchord_android_sort_default">Urutan default</string>
+    <string name="bitchord_android_sort_track_number">Nomor trek</string>
+
+    <string name="bitchord_android_sort_library">Urutkan</string>
+
+    <string name="bitchord_android_sort_songs">Urutkan lagu</string>
+
+    <string name="bitchord_android_source_already_added">Sudah ditambahkan sebagai %1$s</string>
+
+    <string name="bitchord_android_source_skipped_by_quality">Tidak digunakan pada %1$s · kualitas diatur ke %2$s</string>
+
+    <string name="bitchord_android_source_unrecognised">Music tidak mengenali tautan tersebut</string>
+
+    <string name="bitchord_android_start_radio">Mulai radio</string>
+
+    <string name="bitchord_android_subscribe">Langganan</string>
+
+    <string name="bitchord_android_subscriptions">Langganan</string>
+
+    <string name="bitchord_android_switch_account">Ganti akun</string>
+
+    <string name="bitchord_android_switch_profile_hint">Beralih menggunakan avatar, lalu gunakan profil ini.</string>
+
+    <string name="bitchord_android_unsubscribe">Berhenti berlangganan</string>
+
+    <string name="bitchord_android_upgrade_quality">Tingkatkan kualitas</string>
+
+    <string name="bitchord_android_use_this_channel">Gunakan channel ini</string>
+
+    <string name="bitchord_android_use_this_profile">Gunakan profil ini</string>
+
+
+    <string name="bitchord_android_lyrics_offset">Lyrics offset</string>
+
+
+
+
+
+    <string name="bitchord_android_auto_quick_picks">Quick picks</string>
+
+    <string name="bitchord_android_auto_recents">Recent</string>
+
+    <string name="bitchord_android_auto_liked">Liked songs</string>
+
+    <string name="bitchord_android_auto_login_title">Sign in to YouTube on your phone</string>
+
+    <string name="bitchord_android_auto_login_subtitle">Open Music on your phone to sign in</string>
+
+    <string name="bitchord_android_auto_empty_recents_title">No recent songs</string>
+
+    <string name="bitchord_android_auto_empty_recents_subtitle">Songs you play will appear here</string>
+
+    <string name="bitchord_android_auto_empty_quick_picks_title">No suggestions</string>
+
+    <string name="bitchord_android_auto_empty_quick_picks_subtitle">Check your connection and try again</string>
+
+    <string name="bitchord_android_auto_empty_playlists_title">No playlists available</string>
+
+    <string name="bitchord_android_auto_empty_playlists_subtitle">Check your connection and try again</string>
+
+    <string name="bitchord_android_auto_empty_liked_title">No liked songs</string>
+
+    <string name="bitchord_android_auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
+
+    <string name="bitchord_android_auto_empty_offline_title">No offline songs</string>
+
+    <string name="bitchord_android_auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
+
+    <string name="bitchord_android_auto_unavailable_title">Content unavailable</string>
+
+    <string name="bitchord_android_auto_unavailable_subtitle">Reopen the folder and try again</string>
+
+    <string name="bitchord_android_settings_search_hint">Search settings</string>
+
+    <string name="bitchord_android_settings_search_empty">No settings match “%1$s”</string>
+
+
+    <string name="bitchord_android_content_preferences">Content Preferences</string>
+    <string name="bitchord_android_hide_recents">Hide Recents</string>
+    <string name="bitchord_android_hide_home_videos">Hide videos from Home</string>
+    <string name="bitchord_android_hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="bitchord_android_hide_top_picks">Hide Top Picks for You</string>
+    <string name="bitchord_android_hide_home_moods">Hide Find Your Mood</string>
+    <string name="bitchord_android_square_video_thumbnails">Square video thumbnails</string>
+    <string name="bitchord_android_square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="bitchord_android_prefer_music_only">Prefer music-only version</string>
+    <string name="bitchord_android_prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
+    <string name="bitchord_android_smart_version_alignment">Penyelarasan audio cerdas</string>
+    <string name="bitchord_android_smart_version_alignment_subtitle">Menganalisis gelombang audio untuk mencocokkan momen pemutaran yang tepat</string>
+
+    <string name="bitchord_android_equalizer_footer">Shapes the sound inside Music, before it reaches the system.</string>
+
+    <string name="bitchord_android_equalizer_dynamic">Dynamic</string>
+
+    <string name="bitchord_android_equalizer_manual">Manual</string>
+
+    <string name="bitchord_android_equalizer_tone">Tone</string>
+
+    <string name="bitchord_android_equalizer_tilt">Tilt</string>
+
+    <string name="bitchord_android_equalizer_contour">Contour</string>
+
+    <string name="bitchord_android_equalizer_broad">Broad</string>
+
+    <string name="bitchord_android_equalizer_focused">Focused</string>
+
+    <string name="bitchord_android_equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+
+    <string name="bitchord_android_equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
+
+    <string name="bitchord_android_equalizer_preset">Preset</string>
+
+    <string name="bitchord_android_equalizer_bands">Bands</string>
+
+    <string name="bitchord_android_equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
+
+    <string name="bitchord_android_equalizer_reset">Reset all bands</string>
+
+    <string name="bitchord_android_equalizer_balance">Balance</string>
+
+    <string name="bitchord_android_equalizer_balance_left">L</string>
+
+    <string name="bitchord_android_equalizer_balance_right">R</string>
+
+    <string name="bitchord_android_equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
+    <string name="bitchord_android_equalizer_bitstream_title">Tidak berjalan saat ini</string>
+    <string name="bitchord_android_equalizer_bitstream_subtitle">Lagu ini dikirim ke output tanpa didekode</string>
+    <string name="bitchord_android_equalizer_bitstream_footer">Equalizer bekerja pada audio yang sudah didekode. Lagu ini diteruskan sebagai bitstream untuk didekode oleh perangkatmu, jadi tidak ada sampel yang bisa difilter di sini.</string>
+
+    <string name="bitchord_android_system_equalizer">System equalizer</string>
+
+    <string name="bitchord_android_system_equalizer_subtitle">Your device\'s own panel</string>
+
+    <string name="bitchord_android_system_equalizer_footer">Runs after Music\'s, on the whole audio session. Using both applies both.</string>
+
+    <string name="bitchord_android_eq_preset_flat">Flat</string>
+
+    <string name="bitchord_android_eq_preset_acoustic">Acoustic</string>
+
+    <string name="bitchord_android_eq_preset_bass_boost">Bass boost</string>
+
+    <string name="bitchord_android_eq_preset_bass_cut">Bass cut</string>
+
+    <string name="bitchord_android_eq_preset_vocal">Vocal</string>
+
+    <string name="bitchord_android_eq_preset_treble_boost">Treble boost</string>
+
+    <string name="bitchord_android_eq_preset_treble_cut">Treble cut</string>
+
+    <string name="bitchord_android_eq_preset_loudness">Loudness</string>
+
+    <string name="bitchord_android_eq_preset_spoken_word">Spoken word</string>
+
+    <string name="bitchord_android_eq_preset_electronic">Electronic</string>
+
+    <string name="bitchord_android_eq_preset_rock">Rock</string>
+
+    <string name="bitchord_android_eq_preset_hip_hop">Hip-hop</string>
+
+    <string name="bitchord_android_eq_preset_jazz">Jazz</string>
+
+    <string name="bitchord_android_eq_preset_classical">Classical</string>
+
+    <string name="bitchord_android_eq_preset_small_speakers">Small speakers</string>
+
+    <string name="bitchord_android_eq_preset_late_night">Late night</string>
+
+    <string name="bitchord_android_eq_preset_custom">Custom</string>
+
+    <string name="bitchord_android_translation_language">Translation language</string>
+
+    <string name="bitchord_android_translation_language_description">The language the translate button turns lyrics into.</string>
+
+    <string name="bitchord_android_translation_language_app_default">App language</string>
+
+    <string name="bitchord_android_translation_language_subtitle">Follows the app language</string>
+
+    <string name="bitchord_android_search_languages">Search languages</string>
+
+    <string name="bitchord_android_no_languages_match">No languages match</string>
+
+
+
+    <string name="bitchord_android_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_android_cast_dialog_title">Cast</string>
+    <string name="bitchord_android_cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="bitchord_android_cast_searching">Looking for devices…</string>
+    <string name="bitchord_android_cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="bitchord_android_cast_device_connecting">Connecting…</string>
+    <string name="bitchord_android_cast_device_connected">Casting</string>
+    <string name="bitchord_android_cast_stop">Stop casting</string>
+    <string name="bitchord_android_cast_track_unsupported">This track can\'t be cast</string>
+    <string name="bitchord_android_cast_connect_failed">Couldn\'t connect to the receiver</string>
+    <string name="bitchord_android_audio_pipeline_subtitle">Jalur sinyal langsung, dari dekoder ke output</string>
+
+    <string name="bitchord_android_pipeline_track_info">Track Info</string>
+
+    <string name="bitchord_android_pipeline_decoder">Decoder</string>
+
+    <string name="bitchord_android_pipeline_resampler">Resampler</string>
+
+    <string name="bitchord_android_pipeline_dsp">DSP</string>
+
+    <string name="bitchord_android_pipeline_output_device">Output Device</string>
+
+    <string name="bitchord_android_pipeline_source">Source</string>
+
+    <string name="bitchord_android_pipeline_format">Format</string>
+
+    <string name="bitchord_android_pipeline_bit_depth">Bit Depth</string>
+
+    <string name="bitchord_android_pipeline_sample_rate">Sample Rate</string>
+
+    <string name="bitchord_android_pipeline_bitrate">Bitrate</string>
+
+    <string name="bitchord_android_pipeline_channels">Channels</string>
+
+    <string name="bitchord_android_pipeline_decoder_name">Decoder Name</string>
+
+    <string name="bitchord_android_pipeline_io_rate">I/O Rate</string>
+
+    <string name="bitchord_android_pipeline_type">Type</string>
+
+    <string name="bitchord_android_pipeline_cutoff">Cutoff</string>
+
+    <string name="bitchord_android_pipeline_quality">Quality</string>
+
+    <string name="bitchord_android_pipeline_pcm_format">PCM Format</string>
+
+    <string name="bitchord_android_pipeline_eq_preset">EQ Preset</string>
+
+    <string name="bitchord_android_pipeline_stereo_expand">Stereo Expand</string>
+
+    <string name="bitchord_android_pipeline_buffers">Buffers</string>
+
+    <string name="bitchord_android_pipeline_output_api">Output API</string>
+
+    <string name="bitchord_android_pipeline_device_name">Device Name</string>
+
+
+
+    <string name="bitchord_android_shared_link">Shared link</string>
+
+    <string name="bitchord_android_song_will_play_next">Song will play next</string>
+
+    <string name="bitchord_android_song_added_to_queue">Song added to queue</string>
+    <string name="bitchord_android_song_added_to_playlist">Ditambahkan ke playlist</string>
+    <string name="bitchord_android_song_already_in_playlist">Sudah ada di playlist</string>
+    <plurals name="bitchord_android_add_to_playlists_count">
+        <item quantity="other">Tambahkan ke %1$d playlist</item>
+    </plurals>
+    <plurals name="bitchord_android_added_to_playlists_notice">
+        <item quantity="other">Ditambahkan ke %1$d playlist</item>
+    </plurals>
+    <string name="bitchord_android_party_queue_full">Antrean penuh (maksimal %d lagu di pesta)</string>
+
+
+
+
+
+
+
+
+
+
+
+    <string name="bitchord_android_source_needs_lossless_output">Perlu output lossless · gunakan perangkat yang mendukung lossless</string>
+    <string name="bitchord_android_source_needs_lossless_bt_codec">Perlu output lossless · Bluetooth memakai %1$s; gunakan perangkat yang mendukung lossless</string>
+    <string name="bitchord_android_source_needs_lossless_bt_unknown">Perlu output lossless · codec Bluetooth yang dipakai tidak bisa diketahui</string>
+    <string name="bitchord_android_source_downloads_on">Unduhan diizinkan</string>
+    <string name="bitchord_android_source_downloads_off">Hanya streaming</string>
+    <string name="bitchord_android_lossless_output_permission">Periksa codec Bluetooth</string>
+    <string name="bitchord_android_lossless_output_permission_detail">Izinkan Perangkat di sekitar agar headphone LDAC atau LHDC bisa membuka addon lossless</string>
+    <string name="bitchord_android_cached_songs">Lagu dalam cache</string>
+    <string name="bitchord_android_cached_songs_subtitle">Lagu dari YouTube dan JioSaavn di cache lagu</string>
+    <string name="bitchord_android_cached_songs_empty">Belum ada lagu dalam cache. Lagu yang kamu putar dari YouTube atau JioSaavn akan muncul di sini.</string>
+    <string name="bitchord_android_cached_song_partial">Sebagian</string>
+    <string name="bitchord_android_remove_from_cache">Hapus dari cache</string>
+    <string name="bitchord_android_cached_song_remove">Hapus</string>
+    <string name="bitchord_android_removed_from_cache">Dihapus dari cache lagu</string>
+    <string name="bitchord_android_show_cache_folder">Tampilkan folder lagu dalam cache</string>
+    <string name="bitchord_android_show_cache_folder_subtitle">Menambahkan folder di Pustaka berisi lagu YouTube dan JioSaavn yang disimpan di cache lagu</string>
+    <string name="bitchord_android_song_cache_unlimited">Tanpa batas</string>
+    <string name="bitchord_android_song_cache_unlimited_subtitle">Tanpa batas. Audio dalam cache bisa terus bertambah hingga penyimpanan penuh.</string>
+    <string name="bitchord_android_clear_song_cache_title">Hapus cache lagu?</string>
+    <string name="bitchord_android_clear_song_cache_warning">Semua lagu dalam cache akan dihapus dan folder lagu dalam cache akan dikosongkan. Lagu akan di-streaming lagi saat diputar berikutnya.</string>
+    <string name="bitchord_android_import_spotify">Impor dari Spotify</string>
+    <string name="bitchord_android_import_spotify_subtitle">Dari tautan playlist</string>
+    <string name="bitchord_android_local_playlist_subtitle">%1$d lagu · Di perangkat ini</string>
+    <string name="bitchord_android_lossless_output_permission_denied">Izin perangkat terdekat nonaktif</string>
+    <string name="bitchord_android_lossless_output_permission_denied_detail">Ketuk untuk membuka Pengaturan dan mengizinkan perangkat terdekat — tanpa itu codec Bluetooth Anda tidak bisa dibaca</string>
+    <string name="bitchord_android_recent_album">Album Terbaru</string>
+    <string name="bitchord_android_recent_ep">EP Terbaru</string>
+    <string name="bitchord_android_recent_single">Single Terbaru</string>
+    <string name="bitchord_android_spotify">Spotify</string>
+    <string name="bitchord_android_spotify_connect_subtitle">Masuk untuk memuat playlist Anda. Pemutaran memakai YouTube Music.</string>
+    <string name="bitchord_android_spotify_disconnect">Putuskan</string>
+    <string name="bitchord_android_spotify_empty_playlists">Tidak ada playlist di akun ini</string>
+    <string name="bitchord_android_spotify_empty_tracks">Playlist ini tidak punya lagu</string>
+    <string name="bitchord_android_spotify_import_button">Impor</string>
+    <string name="bitchord_android_spotify_import_description">Tempelkan tautan playlist publik. Lagu dicocokkan di YouTube Music.</string>
+    <string name="bitchord_android_spotify_import_description_local">Tempelkan tautan playlist publik. Lagu dicocokkan di YouTube Music dan disimpan di perangkat ini.</string>
+    <string name="bitchord_android_spotify_import_done">‘%1$s’ diimpor</string>
+    <string name="bitchord_android_spotify_import_empty_playlist">Tidak ada lagu di playlist ini</string>
+    <string name="bitchord_android_spotify_import_failed">Gagal mengimpor playlist: %1$s</string>
+    <string name="bitchord_android_spotify_import_fetching">Membaca playlist Spotify…</string>
+    <string name="bitchord_android_spotify_import_hint">open.spotify.com/playlist/…</string>
+    <string name="bitchord_android_spotify_import_invalid">Itu bukan tautan playlist Spotify.</string>
+    <string name="bitchord_android_spotify_import_local_fallback">Tidak bisa dibuat di YouTube Music, jadi ‘%1$s’ disimpan di perangkat ini.</string>
+    <string name="bitchord_android_spotify_import_matching">Mencocokkan lagu %1$d dari %2$d</string>
+    <string name="bitchord_android_spotify_import_none">Tidak ada lagu itu yang ditemukan di YouTube Music.</string>
+    <string name="bitchord_android_spotify_import_title">Impor playlist Spotify</string>
+    <string name="bitchord_android_spotify_import_unmatched">%1$d lagu tidak ditemukan di YouTube Music</string>
+    <string name="bitchord_android_spotify_library_subtitle">Playlist Spotify Anda</string>
+    <string name="bitchord_android_spotify_sign_in">Masuk dengan Spotify</string>
+    <string name="bitchord_android_spotify_use_spdc_token">Gunakan token sp_dc</string>
+    <string name="bitchord_android_spotify_track_unavailable">Lagu itu tidak ditemukan di YouTube Music</string>
+    <string name="bitchord_android_artist_signatures">Tanda tangan artis</string>
+    <string name="bitchord_android_artist_signatures_subtitle">Menampilkan tanda tangan tulisan tangan saat Apple Music tidak memiliki logo judul</string>
+    <string name="bitchord_android_artist_signatures_url">URL API tanda tangan</string>
+    <string name="bitchord_android_artist_signatures_url_hint">https://signatures.example.com</string>
+    <string name="bitchord_android_artist_signatures_unconfigured">Belum dikonfigurasi — ketuk untuk mengatur URL API</string>
+    <string name="bitchord_android_artist_signatures_test_failed">Tidak dapat menjangkau API di URL tersebut</string>
+    <string name="bitchord_android_search_source_addons">Addon</string>
+    <string name="bitchord_android_search_addons_none">Tidak ada addon yang aktif. Tambahkan satu di Pengaturan → Sumber.</string>
+    <string name="bitchord_android_app_icon">Ikon aplikasi</string>
+    <string name="bitchord_android_app_icon_default">Default</string>
+    <string name="bitchord_android_show_queue_history">Tampilkan riwayat antrean</string>
+    <string name="bitchord_android_show_queue_history_subtitle">Menampilkan hingga 25 lagu yang sudah diputar di atas “Sedang diputar” di antrean</string>
+    <string name="bitchord_android_not_enough_this_week">Putar beberapa lagu lagi minggu ini untuk membuka Replay Anda.</string>
+    <string name="bitchord_android_replay_artist_start_week">Sepanjang minggu ini, </string>
+    <string name="bitchord_android_replay_songs_end_week"> mengisi minggu Anda.</string>
+    <string name="bitchord_android_replay_summary_end_week">minggu</string>
+    <string name="bitchord_android_replay_this_week">Minggu ini</string>
+    <string name="bitchord_android_replay_period_weekly">Mingguan</string>
+    <string name="bitchord_android_replay_period_monthly">Bulanan</string>
+    <string name="bitchord_android_replay_period_yearly">Tahunan</string>
+    <string name="bitchord_android_replay_period_lifetime">Sepanjang masa</string>
+    <string name="bitchord_android_onboarding_title">Jutaan lagu, streaming di Music</string>
+    <string name="bitchord_android_onboarding_name_prompt">Anda ingin dipanggil apa?</string>
+    <string name="bitchord_android_onboarding_name_hint">Nama Anda</string>
+    <string name="bitchord_android_onboarding_name_footer">Teman akan melihatnya saat Anda memakai Dengarkan Bersama. Anda bisa mengubahnya nanti di Pengaturan.</string>
+    <string name="bitchord_android_onboarding_next">Berikutnya</string>
+    <string name="bitchord_android_onboarding_connect_title">Hubungkan akun YouTube Anda</string>
+    <string name="bitchord_android_onboarding_connect_body">Bawa pustaka, playlist, dan mix Anda, lalu mulai sesi Dengarkan Bersama dengan teman.</string>
+    <string name="bitchord_android_onboarding_sign_in_google">Masuk dengan Google</string>
+    <string name="bitchord_android_onboarding_skip_sign_in">Lewati masuk</string>
+    <string name="bitchord_android_onboarding_back">Kembali</string>
+    <string name="bitchord_android_wear_os_section">Music untuk Wear OS</string>
+    <string name="bitchord_android_wear_os_page_title">Wear OS</string>
+    <string name="bitchord_android_wear_os_your_watches">Jam tangan Anda</string>
+    <string name="bitchord_android_wear_os_value_none">Tidak ada jam tangan</string>
+    <string name="bitchord_android_wear_os_value_not_installed">Belum terpasang</string>
+    <string name="bitchord_android_wear_os_value_up_to_date">Terbaru</string>
+    <string name="bitchord_android_wear_os_looking">Mencari jam tangan…</string>
+    <string name="bitchord_android_wear_os_no_watch">Tidak ada jam tangan yang terhubung</string>
+    <string name="bitchord_android_wear_os_no_watch_subtitle">Pasangkan dulu jam tangan Wear OS dengan ponsel ini lewat aplikasi pendampingnya.</string>
+    <string name="bitchord_android_wear_os_checking">Memeriksa…</string>
+    <string name="bitchord_android_wear_os_not_installed">Music tidak ada di jam tangan ini</string>
+    <string name="bitchord_android_wear_os_up_to_date">Terbaru · %1$s</string>
+    <string name="bitchord_android_wear_os_update_available">Pembaruan tersedia</string>
+    <string name="bitchord_android_wear_os_unknown">Terpasang · versi tidak dapat diperiksa</string>
+    <string name="bitchord_android_wear_os_sending">Mengirim ke jam tangan Anda…</string>
+    <string name="bitchord_android_wear_os_sent">Terkirim — selesaikan di jam tangan jika diminta</string>
+    <string name="bitchord_android_wear_os_send_failed">Tidak dapat mengirim pembaruan (%1$s)</string>
+    <string name="bitchord_android_wear_os_install">Pasang</string>
+    <string name="bitchord_android_wear_os_update">Perbarui</string>
+    <string name="bitchord_android_wear_os_install_title">Pasang di jam tangan Anda</string>
+    <string name="bitchord_android_wear_os_step_wifi">Hubungkan jam tangan ke Wi-Fi yang sama dengan ponsel ini.</string>
+    <string name="bitchord_android_wear_os_step_developer">Aktifkan Opsi pengembang di jam tangan. Galaxy Watch: Pengaturan → Tentang jam tangan → Informasi perangkat lunak → ketuk Versi perangkat lunak lima kali. Pixel Watch: Pengaturan → Sistem → Tentang → ketuk Nomor build tujuh kali.</string>
+    <string name="bitchord_android_wear_os_step_debugging">Di Opsi pengembang, aktifkan Debugging ADB dan Debugging nirkabel.</string>
+    <string name="bitchord_android_wear_os_step_pair">Ketuk Pasangkan perangkat baru, lalu masukkan kode enam digit yang ditampilkan jam tangan.</string>
+    <string name="bitchord_android_wear_os_searching">Mencari jam tangan Anda di Wi-Fi…</string>
+    <string name="bitchord_android_wear_os_found">Jam tangan ditemukan</string>
+    <string name="bitchord_android_wear_os_pairing">Memasangkan…</string>
+    <string name="bitchord_android_wear_os_installing">Memasang Music di jam tangan Anda…</string>
+    <string name="bitchord_android_wear_os_installed">Terpasang. Anda dapat mematikan Debugging nirkabel lagi.</string>
+    <string name="bitchord_android_wear_os_failed">Gagal (%1$s). Periksa kodenya dan coba lagi.</string>
+    <string name="bitchord_android_wear_os_unsupported">Memasang di jam tangan memerlukan Android 11 atau lebih baru di ponsel ini.</string>
+    <string name="bitchord_android_wear_os_code_hint">Kode pemasangan</string>
+    <string name="bitchord_android_wear_os_done">Selesai</string>
+    <string name="bitchord_android_signed_by">Ditandatangani oleh %1$s</string>
+    <string name="bitchord_android_song_info">Info lagu</string>
+    <string name="bitchord_android_song_info_album">Album</string>
+    <string name="bitchord_android_song_info_release_date">Tanggal rilis</string>
+    <string name="bitchord_android_song_info_views">Pemutaran / penayangan</string>
+    <string name="bitchord_android_song_info_likes">Suka</string>
+    <string name="bitchord_android_song_info_comments">Komentar</string>
+    <string name="bitchord_android_song_info_unavailable">Tidak tersedia</string>
+    <string name="bitchord_android_song_info_error">Sebagian informasi tidak dapat dimuat.</string>
+    <string name="bitchord_android_song_info_retry">Coba lagi</string>
+    <string name="bitchord_android_no_audio_version">No audio version found for this video</string>
+    <string name="bitchord_android_no_video_version">No video version found for this song</string>
+    <string name="bitchord_android_version_switch_in_party">Everyone in Listen Together hears the same version</string>
+    <string name="bitchord_android_opened_file">File yang dibuka</string>
+    <string name="bitchord_android_folders">Folder</string>
+    <string name="bitchord_android_folder">Folder</string>
+    <string name="bitchord_android_no_local_folders">Tidak ada folder berisi musik</string>
+    <string name="bitchord_android_offline_playlist_empty">Playlist ini masih kosong. Tambahkan lagu dari menunya.</string>
+    <string name="bitchord_android_offline_liked_empty">Lagu yang kamu sukai di perangkat ini muncul di sini</string>
+    <string name="bitchord_android_saved_on_this_device">Disimpan di perangkat ini</string>
+    <string name="bitchord_android_direct_source_stream_in_party">Nonaktif selama kamu dalam pesta Listen Together</string>
+    <string name="bitchord_android_direct_source_stream">Streaming langsung dari sumber</string>
+    <string name="bitchord_android_find_your_mood">Temukan Mood Anda</string>
+    <string name="bitchord_android_progressive_blur">Blur progresif</string>
+    <string name="bitchord_android_glass_performance">Performa kaca lebih baik</string>
+    <string name="bitchord_android_remove_from_history">Hapus dari riwayat</string>
+    <string name="bitchord_android_remove_from_history_failed">Tidak dapat menghapus dari riwayat</string>
+    <string name="bitchord_android_addon_blocked_title">Tidak dapat memutar lagu ini</string>
+    <string name="bitchord_android_addon_blocked_quality">Kualitas audio di %1$s diatur ke %2$s. Lagu dari %3$s hanya diputar dalam Lossless — ubah di Pengaturan → Kualitas audio untuk memutar lagu ini.</string>
+    <string name="bitchord_android_addon_blocked_watch">Musik diputar melalui jam tangan Anda, yang membatasi audio di bawah Lossless. Lagu dari %1$s akan diputar lagi setelah ponsel Anda mengambil alih musik.</string>
+    <string name="bitchord_android_download_addon_left_out_title">Mengunduh tanpa %1$s</string>
+    <string name="bitchord_android_download_addon_not_allowed">%1$s tidak mengizinkan unduhan, jadi lagu Anda disimpan dari sumber Anda yang lain.</string>
+    <string name="bitchord_android_download_addon_needs_lossless_output">%1$s hanya menyajikan musik saat headphone kabel, USB, atau kelas LDAC terhubung. Unduhan melewatinya sampai ada yang terhubung, jadi lagu Anda disimpan dari sumber Anda yang lain.</string>
+    <string name="bitchord_android_show_listen_together_button">Tampilkan tombol Dengar bersama</string>
+    <string name="bitchord_android_show_listen_together_button_subtitle">Jika nonaktif, pemutar hanya menampilkan tombol output audio di antara lirik dan antrean</string>
+    <string name="bitchord_android_font">Font</string>
+    <string name="bitchord_android_font_default">Default</string>
+    <string name="bitchord_android_font_legacy">Lama</string>
+    <string name="bitchord_android_font_default_subtitle">SF Pro Display · Ketebalan Apple Music</string>
+    <string name="bitchord_android_font_legacy_subtitle">SF Pro Display · Ketebalan tebal asli</string>
+    <string name="bitchord_android_font_footer">Lama mengembalikan huruf yang lebih tebal dan rapat yang dipakai aplikasi sebelum disamakan dengan Apple Music.</string>
+    <string name="bitchord_android_bit_perfect_output">Output bit-perfect</string>
+    <string name="bitchord_android_bit_perfect_bypassed_footer">Output bit-perfect sudah siap, jadi pengaturan yang redup dilewati dan versi Dolby Atmos tidak diminta. Semuanya berfungsi lagi saat DAC dilepas atau mode dimatikan.</string>
+    <string name="bitchord_android_bit_perfect_sheet_warning">Mengirim trek ke DAC tanpa perubahan. Equalizer, normalisasi kenyaringan, crossfade, Automix, kecepatan putar, dan volume Music dilewati.</string>
+    <string name="bitchord_android_bit_perfect_mode_off_subtitle">Audio melewati mixer Android dan efek Music.</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_android">DAC USB</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_android_subtitle">Android 14 membuka DAC pada rate dan kedalaman bit masing-masing trek, tanpa mixing atau resampling.</string>
+    <string name="bitchord_android_bit_perfect_requires_android_14">Memerlukan Android 14 atau lebih baru</string>
+    <string name="bitchord_android_bit_perfect_mode_dap_exclusive">DAC bawaan (AAudio eksklusif)</string>
+    <string name="bitchord_android_bit_perfect_mode_dap_exclusive_subtitle">Untuk pemutar musik dengan DAC sendiri. Membuka output headphone atau line secara eksklusif pada rate masing-masing trek. Tidak semua perangkat memberikan mode eksklusif.</string>
+    <string name="bitchord_android_bit_perfect_requires_android_8_1">Memerlukan Android 8.1 atau lebih baru</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_direct">DAC USB (driver langsung)</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_direct_subtitle">Music mengendalikan DAC sendiri, di versi Android apa pun, dan mengatur volumenya di DAC. Meminta izin USB. Bisa jauh lebih keras daripada output normal.</string>
+    <string name="bitchord_android_dac_volume">Volume DAC</string>
+    <string name="bitchord_android_dac_volume_subtitle">Diatur di DAC itu sendiri; musik tidak diskalakan</string>
+    <string name="bitchord_android_usb_allow_fixed_volume">Izinkan DAC tanpa kontrol volume</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_subtitle">Jika tidak, DAC seperti itu memutar lewat output normal</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_confirm_title">Putar pada skala penuh?</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_confirm_message">Music tidak bisa mengatur volume DAC jenis ini, jadi DAC memutar pada skala penuh dan hanya kenopnya sendiri, jika ada, yang mengatur kenyaringan. Ini bisa sangat keras dan berbahaya dengan headphone sensitif.</string>
+    <string name="bitchord_android_convert_for_limited_dac">Konversi untuk DAC spesifikasi rendah</string>
+    <string name="bitchord_android_convert_for_limited_dac_subtitle">Mengonversi trek di atas batas DAC Anda ke format tertingginya. Trek mungkin lebih lama dimulai dan tidak akan bit-perfect terhadap aslinya.</string>
+    <string name="bitchord_android_bit_perfect_confirm_title">Aktifkan output bit-perfect?</string>
+    <string name="bitchord_android_bit_perfect_confirm_message">DAC menerima musik pada skala penuh, dan tombol volume ponsel mungkin berhenti berfungsi. Kecilkan DAC atau amplifier sebelum memutar.</string>
+    <string name="bitchord_android_bit_perfect_status_active">%1$s · %2$s kHz · %3$d-bit</string>
+    <string name="bitchord_android_bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · maksimum DAC, dikonversi dari format trek ini</string>
+    <string name="bitchord_android_bit_perfect_status_inexact">%1$s · tidak persis: sumber ini bukan PCM lossless</string>
+    <string name="bitchord_android_bit_perfect_status_waiting">Menunggu trek lossless pada output yang didukung</string>
+    <string name="bitchord_android_bit_perfect_status_unavailable">Tidak tersedia untuk trek ini (%1$s)</string>
+    <string name="bitchord_android_find_a_playlist">Cari playlist</string>
+    <string name="bitchord_android_no_playlists_match">Tidak ada playlist yang cocok dengan “%1$s”</string>
+    <string name="bitchord_android_hide_lyrics_preview">Sembunyikan lirik</string>
+    <string name="bitchord_android_hide_lyrics_preview_subtitle">Menyembunyikan baris lirik di pemutar</string>
+    <string name="bitchord_android_show_total_duration">Tampilkan durasi total</string>
+    <string name="bitchord_android_show_total_duration_subtitle">Menampilkan durasi penuh lagu, bukan sisa waktu</string>
+    <string name="bitchord_android_sleep_timer_fade_out">Pelankan sebelum jeda</string>
+    <string name="bitchord_android_sleep_timer_fade_out_subtitle">Menurunkan volume perlahan selama 30 detik terakhir</string>
+    <string name="bitchord_android_disable_spotify_canvas">Nonaktifkan Spotify Canvas</string>
+    <string name="bitchord_android_disable_spotify_canvas_subtitle">Jangan pernah gunakan Spotify Canvas. Sampul animasi berasal dari sumber lain</string>
+    <plurals name="bitchord_android_queue_removed_count">
+        <item quantity="other">%1$d lagu dihapus</item>
+    </plurals>
+    <string name="bitchord_android_queue_removed_song">%1$s dihapus</string>
+    <string name="bitchord_android_queue_undo_action">Urungkan</string>
+    <string name="bitchord_android_queue_cleared">Antrean dikosongkan</string>
+    <string name="bitchord_android_queue_selected_count">%1$d dipilih</string>
+    <string name="bitchord_android_queue_playlist_added">%1$d dari %2$d lagu ditambahkan</string>
+    <string name="bitchord_android_queue_playlist_partial">%1$s (%2$d tidak kompatibel, %3$d sudah ada, %4$d gagal)</string>
+    <!-- Google Drive backup (DriveBackupScreen) -->
+    <string name="bitchord_android_drive_backup_title">Cadangan Google Drive</string>
+    <string name="bitchord_android_drive_backup_unavailable">Cadangan Google Drive memerlukan layanan Google Play, yang tidak ada di perangkat ini.</string>
+    <string name="bitchord_android_drive_backup_never">Belum pernah</string>
+    <string name="bitchord_android_drive_restore_failed">Pemulihan gagal: %1$s</string>
+    <string name="bitchord_android_drive_account_header">Akun Google</string>
+    <string name="bitchord_android_drive_connect_failed">Tidak dapat terhubung: %1$s</string>
+    <string name="bitchord_android_drive_connect">Hubungkan Google Drive</string>
+    <string name="bitchord_android_drive_connect_subtitle">Pilih akun di ponsel ini untuk pencadangan</string>
+    <string name="bitchord_android_drive_sign_in_again_subtitle">Akses Google Drive telah dihapus. Masuk lagi untuk terus mencadangkan.</string>
+    <string name="bitchord_android_drive_sign_in_again">Masuk</string>
+    <string name="bitchord_android_drive_restore_header">Pulihkan</string>
+    <string name="bitchord_android_drive_backup_footer">Cadangan disimpan di folder aplikasi tersembunyi di Google Drive Anda dan dihitung dalam penyimpanan Drive. Kata sandi dan info masuk tidak pernah disertakan. Untuk menghapusnya, buka Drive → Setelan → Kelola aplikasi.</string>
+    <string name="bitchord_android_drive_restore_connect_first">Hubungkan akun Google terlebih dahulu</string>
+    <string name="bitchord_android_drive_restore_action">Pulihkan</string>
+    <string name="bitchord_android_drive_disconnect_confirm_title">Putuskan Google Drive?</string>
+    <string name="bitchord_android_drive_backup_restoring">Memulihkan…</string>
+    <string name="bitchord_android_drive_frequency_daily">Harian</string>
+    <string name="bitchord_android_drive_frequency_weekly">Mingguan</string>
+    <string name="bitchord_android_drive_frequency_monthly">Bulanan</string>
+    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
+    <string name="bitchord_android_drive_auto_sync_header">Sinkronisasi otomatis</string>
+    <string name="bitchord_android_drive_auto_sync_footer">Ponsel ini mengunggah riwayat dengarnya dan mengunduh riwayat perangkat Anda yang lain di latar belakang saat baterai tidak lemah. Sinkronisasi manual ikut dihitung dalam jadwal.</string>
+    <string name="bitchord_android_drive_choose_device">Pilih perangkat untuk ponsel ini</string>
+    <string name="bitchord_android_drive_choose_device_subtitle">Cadangkan sebagai perangkat baru, atau pulihkan sebagai perangkat yang sudah ada di Drive</string>
+    <string name="bitchord_android_drive_device_not_set">Pilih perangkat</string>
+    <string name="bitchord_android_drive_device_synced">Disinkronkan %1$s</string>
+    <string name="bitchord_android_drive_devices_checking">Mencari perangkat…</string>
+    <string name="bitchord_android_drive_devices_failed">Tidak dapat memuat perangkat: %1$s</string>
+    <string name="bitchord_android_drive_devices_footer">Riwayat dengar dari setiap perangkat dijumlahkan di Replay. Ketuk perangkat untuk menghapus cadangannya.</string>
+    <string name="bitchord_android_drive_devices_header">Perangkat</string>
+    <string name="bitchord_android_drive_devices_none">Belum ada perangkat di akun ini</string>
+    <string name="bitchord_android_drive_devices_none_other">Belum ada perangkat lain di akun ini</string>
+    <string name="bitchord_android_drive_devices_title">Cadangkan atau pulihkan sebagai</string>
+    <string name="bitchord_android_drive_forked_notice">Ponsel lain dipulihkan sebagai perangkat ini, jadi ponsel ini sekarang disinkronkan sebagai %1$s.</string>
+    <string name="bitchord_android_drive_new_device">Cadangkan sebagai perangkat baru</string>
+    <string name="bitchord_android_drive_new_device_footer">Riwayat dengar ponsel ini tetap menjadi perangkatnya sendiri. Riwayat perangkat Anda yang lain ditambahkan di Replay.</string>
+    <string name="bitchord_android_drive_remove_confirm_title">Hapus cadangan %1$s?</string>
+    <string name="bitchord_android_drive_remove_confirm_body">Cadangannya dihapus dari Google Drive dan riwayat dengarnya hilang dari Replay di semua perangkat Anda. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="bitchord_android_drive_delete_mine_body">Cadangan ponsel ini dihapus dari Google Drive dan sinkronisasi otomatis dimatikan. Replay di ponsel ini tetap menyimpan semuanya, dan Sinkronkan sekarang memulai cadangan baru.</string>
+    <string name="bitchord_android_drive_rename">Ganti nama</string>
+    <string name="bitchord_android_drive_rename_title">Ganti nama ponsel ini</string>
+    <string name="bitchord_android_drive_rename_message">Perangkat Anda yang lain akan menampilkan ponsel ini dengan nama ini.</string>
+    <string name="bitchord_android_drive_restore_as_done">Kini disinkronkan sebagai %1$s · %2$s</string>
+    <string name="bitchord_android_drive_restore_as_footer">Ponsel ini menjadi perangkat yang Anda pilih: riwayat dengar dan pengaturannya menggantikan milik ponsel ini.</string>
+    <string name="bitchord_android_drive_restore_as_header">Pulihkan sebagai</string>
+    <string name="bitchord_android_drive_restore_as_subtitle">Pilih perangkat di Drive Anda untuk dilanjutkan</string>
+    <string name="bitchord_android_drive_restore_as_title">Pulihkan sebagai perangkat lain</string>
+    <string name="bitchord_android_drive_sync_done">Baru saja disinkronkan</string>
+    <string name="bitchord_android_drive_sync_downloading">Mengunduh dari %1$s · %2$d dari %3$d</string>
+    <string name="bitchord_android_drive_sync_failed">Sinkronisasi gagal: %1$s</string>
+    <string name="bitchord_android_drive_sync_last">Sinkronisasi terakhir</string>
+    <string name="bitchord_android_drive_sync_now">Sinkronkan sekarang</string>
+    <string name="bitchord_android_drive_sync_preparing">Menyiapkan sinkronisasi…</string>
+    <string name="bitchord_android_drive_sync_uploading">Mengunggah bulan %1$d dari %2$d</string>
+    <string name="bitchord_android_drive_this_phone">Ponsel ini</string>
+    <string name="bitchord_android_drive_this_phone_header">Ponsel ini</string>
+    <string name="bitchord_android_drive_this_phone_subtitle">Perangkat yang digunakan ponsel ini untuk mencadangkan</string>
+    <string name="bitchord_android_drive_restore_confirm_title">Pulihkan sebagai %1$s?</string>
+    <string name="bitchord_android_drive_restore_confirm_body">Ponsel ini menjadi %1$s. Riwayat dengar dan pengaturannya menggantikan milik ponsel ini, dan mulai sekarang ponsel ini disinkronkan sebagai %1$s. Info masuk tidak disertakan.</string>
+    <string name="bitchord_android_drive_disconnect_confirm_body">Sinkronisasi berhenti. Semua yang sudah ada di Drive tetap disimpan, dan riwayat perangkat Anda yang lain dihapus dari Replay di ponsel ini sampai Anda terhubung lagi.</string>
+    <string name="bitchord_android_drive_backup_row_subtitle">Cadangkan dan sinkronkan Replay di semua perangkat Anda</string>
+    <string name="bitchord_android_drive_over_cellular">Sinkronkan lewat data seluler</string>
+    <string name="bitchord_android_drive_over_cellular_subtitle">Jika nonaktif, sinkronisasi otomatis menunggu Wi-Fi</string>
+    <string name="bitchord_android_automix_art_transition">Transisi sampul</string>
+    <string name="bitchord_android_automix_art_transition_subtitle">Memadukan sampul antarlagu dengan mulus selama AutoMix.</string>
+    <string name="bitchord_android_automix_mini_art_transition">Transisi sampul di pemutar mini</string>
+    <string name="bitchord_android_automix_mini_art_transition_subtitle">Menampilkan transisi sampul di pemutar mini selama AutoMix.</string>
+    <string name="bitchord_android_show_best_part">Tombol Bagian Terbaik</string>
+    <string name="bitchord_android_show_best_part_subtitle">Tombol pada sampul yang melompat ke bagian lagu yang paling sering diputar ulang</string>
+    <string name="bitchord_android_replay_year_open">Buka Replay %1$s kamu</string>
+    <string name="bitchord_android_replay_year_building">Menyusun tahunmu…</string>
+    <string name="bitchord_android_replay_year_opener_start">Tahun</string>
+    <string name="bitchord_android_replay_year_opener_end">kamu di Music</string>
+    <string name="bitchord_android_replay_year_opener_detail">Mari lihat kembali apa yang kamu putar.</string>
+    <string name="bitchord_android_replay_year_minutes_start">Tahun ini kamu mendengarkan selama</string>
+    <plurals name="bitchord_android_replay_year_minutes_word">
+        <item quantity="other">menit</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_minutes_days_start">Itu sama dengan</string>
+    <string name="bitchord_android_replay_year_minutes_days_value">%1$s hari</string>
+    <string name="bitchord_android_replay_year_minutes_hours_value">%1$s jam</string>
+    <string name="bitchord_android_replay_year_minutes_days_end">musik.</string>
+    <string name="bitchord_android_replay_year_busiest_start">Hari tersibukmu adalah</string>
+    <string name="bitchord_android_replay_year_busiest_minutes">%1$s menit musik dalam sehari</string>
+    <string name="bitchord_android_replay_year_busiest_song">Kebanyakan %1$s</string>
+    <string name="bitchord_android_replay_year_clock_start">Kamu paling bersemangat sekitar</string>
+    <string name="bitchord_android_replay_year_night_owl">Burung Hantu</string>
+    <string name="bitchord_android_replay_year_night_owl_detail">Sebagian besar pendengaranmu terjadi setelah pukul 22.00.</string>
+    <string name="bitchord_android_replay_year_early_bird">Si Bangun Pagi</string>
+    <string name="bitchord_android_replay_year_early_bird_detail">Harimu dimulai dengan musik sebelum pukul 10.00.</string>
+    <string name="bitchord_android_replay_year_golden_hour">Jam Emas</string>
+    <string name="bitchord_android_replay_year_golden_hour_detail">Musik keluar saat malam tiba.</string>
+    <string name="bitchord_android_replay_year_daytime">Pengembara Siang</string>
+    <string name="bitchord_android_replay_year_daytime_detail">Kamu membiarkan musik terus menyala sepanjang hari.</string>
+    <string name="bitchord_android_replay_year_all_day">Sepanjang Waktu</string>
+    <string name="bitchord_android_replay_year_all_day_detail">Pagi, siang, atau malam, selalu ada yang diputar.</string>
+    <string name="bitchord_android_replay_year_genres_start">Suaramu tahun ini</string>
+    <string name="bitchord_android_replay_year_artist_start">Artis teratasmu tahun ini adalah…</string>
+    <string name="bitchord_android_replay_year_minutes_together">%1$s menit bersama</string>
+    <string name="bitchord_android_replay_year_top_artists">Artis teratasmu</string>
+    <string name="bitchord_android_replay_year_song_start">Dan lagu tahun inimu…</string>
+    <plurals name="bitchord_android_replay_year_played_times">
+        <item quantity="other">Diputar %1$s kali</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_top_songs">Lagu teratasmu lainnya</string>
+    <string name="bitchord_android_replay_year_albums">Album yang kamu tinggali</string>
+    <string name="bitchord_android_replay_year_months">Tahunmu, bulan demi bulan</string>
+    <string name="bitchord_android_replay_year_discovery_start">Tahun ini kamu menjelajahi</string>
+    <plurals name="bitchord_android_replay_year_songs_word">
+        <item quantity="other">lagu</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_year_artists_word">
+        <item quantity="other">artis</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_year_albums_word">
+        <item quantity="other">album</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_summary_title">%1$s kamu</string>
+    <string name="bitchord_android_replay_year_summary_artists">Artis teratas</string>
+    <string name="bitchord_android_replay_year_summary_songs">Lagu teratas</string>
+    <string name="bitchord_android_replay_year_summary_minutes">Menit didengarkan</string>
+    <string name="bitchord_android_replay_year_mute">Bisukan cerita</string>
+    <string name="bitchord_android_replay_year_unmute">Bunyikan cerita</string>
+</resources>

@@ -52,6 +52,8 @@ import me.misa198.airmedy.pairing.PairingPreferences
 import me.misa198.airmedy.mood.MoodRadioBatchSize
 import me.misa198.airmedy.mood.MoodRadioRefillThreshold
 import me.misa198.airmedy.mood.selectMoodRadio
+import me.misa198.airmedy.bitchord.playback.SleepTimer
+import me.misa198.airmedy.bitchord.settings.AppSettings
 
 /** Owns Android transport; queue semantics are delegated to sharedLogic. */
 class PlaybackService : Service() {
@@ -80,6 +82,7 @@ class PlaybackService : Service() {
     private var moodRadioJob: Job? = null
     private var moodRadioSeedId: String? = null
     private var moodRadioLastRefillAttempt: Pair<String?, Int>? = null
+    private val sessionPlayedTrackIds = mutableSetOf<String>()
     private var resumeOnFocusGain = false
     private var isDucked = false
     private lateinit var audioManager: AudioManager
@@ -139,6 +142,32 @@ class PlaybackService : Service() {
                     normalizationSettings = settings
                     refreshNormalizationGains()
                 }
+            }
+        }
+        scope.launch {
+            SleepTimer.deadline.collectLatest { deadline ->
+                if (deadline == null) return@collectLatest
+                delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+                if (SleepTimer.deadline.value == deadline && SystemClock.elapsedRealtime() >= deadline) {
+                    commandMutex.withLock { pauseCurrent() }
+                    SleepTimer.cancel()
+                }
+            }
+        }
+        scope.launch {
+            var previousTrackId: String? = null
+            state.collect { current ->
+                val currentId = when (current) {
+                    is PlaybackState.Preparing -> current.item.trackId
+                    is PlaybackState.Playing -> current.item.trackId
+                    is PlaybackState.Paused -> current.item.trackId
+                    else -> null
+                }
+                if (SleepTimer.afterTrack.value && previousTrackId != null && currentId != previousTrackId) {
+                    commandMutex.withLock { pauseCurrent() }
+                    SleepTimer.cancel()
+                }
+                previousTrackId = currentId
             }
         }
         audioManager = getSystemService(AudioManager::class.java)
@@ -204,6 +233,7 @@ class PlaybackService : Service() {
                 delay(200)
                 commandMutex.withLock {
                     refreshPlaybackPosition()
+                    applySleepTimerGain()
                     val playing = state.value as? PlaybackState.Playing
                     if (playing != null) enqueueListening(listeningTracker.tick(
                         playing.positionMs, playing.durationMs, System.currentTimeMillis(), SystemClock.elapsedRealtime(),
@@ -259,12 +289,25 @@ class PlaybackService : Service() {
                 trackIds = intent.getStringArrayExtra(TrackIdsExtra).orEmpty().toList(),
             )
             ActionStartMoodRadio -> dispatch(ActionStartMoodRadio, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
+            ActionSetMoodRadio -> dispatch(ActionSetMoodRadio, enabled = intent.getBooleanExtra(EnabledExtra, false))
             ActionSelect -> dispatch(ActionSelect, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
             ActionRemove -> dispatch(ActionRemove, trackIds = listOfNotNull(intent.getStringExtra(TrackIdExtra)))
             null -> Unit
             else -> dispatch(intent.action!!)
         }
         return START_NOT_STICKY
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        if (shouldStopPlaybackOnTaskRemoved(AppSettings.stopOnTaskRemoved.value)) {
+            scope.launch {
+                commandMutex.withLock {
+                    stopPlayback()
+                    stopSelf()
+                }
+            }
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -322,6 +365,7 @@ class PlaybackService : Service() {
                 }
                 ActionStop -> stopPlayback()
                 ActionClearQueue -> handleTransition(queue.clear())
+                ActionClearUserQueue -> queue.clearUserQueue()
                 ActionNext -> handleTransition(queue.next(), PlaybackEndReason.SKIPPED, preservePlaybackState = true)
                 ActionPrevious -> {
                     if ((decoder?.positionMs() ?: 0L) > PreviousRestartThresholdMs) seekCurrent(0L)
@@ -333,6 +377,13 @@ class PlaybackService : Service() {
                 ActionPlayNext -> queue.playNext(trackIds)
                 ActionAppend -> queue.append(trackIds)
                 ActionStartMoodRadio -> trackIds.firstOrNull()?.let { startMoodRadio(it) }
+                ActionSetMoodRadio -> {
+                    if (enabled) {
+                        queue.snapshot().currentTrackId?.let { seedId -> startMoodRadio(seedId) }
+                    } else {
+                        stopMoodRadio()
+                    }
+                }
                 ActionSelect -> trackIds.firstOrNull()?.let { handleTransition(queue.select(it), PlaybackEndReason.SKIPPED) }
                 ActionRemove -> trackIds.firstOrNull()?.let { handleTransition(queue.removeFromQueue(it), PlaybackEndReason.SKIPPED) }
                 ActionReorder -> queue.reorderQueue(trackIds)
@@ -357,7 +408,12 @@ class PlaybackService : Service() {
             return
         }
         val tracks = store.moodRadioTracks()
-        val selected = selectMoodRadio(seedId, tracks, emptySet(), MoodRadioBatchSize)
+        val excluded = moodRadioExclusions(
+            sessionPlayedTrackIds,
+            emptySet(),
+            AppSettings.dontRepeatSuggestions.value,
+        )
+        val selected = selectMoodRadio(seedId, tracks, excluded, MoodRadioBatchSize)
         if (selected.isEmpty()) {
             Log.d(PlaybackLogTag, "Mood Radio has no candidates seed=$seedId analyzed=${tracks.count { it.energy != null && it.danceability != null && it.brightness != null && it.tempo != null }}")
             return
@@ -365,8 +421,15 @@ class PlaybackService : Service() {
         moodRadioSeedId = seedId
         moodRadioLastRefillAttempt = null
         moodRadioActive.value = true
-        if (queue.snapshot().currentTrackId == seedId) queue.replaceKeepingCurrent(listOf(seedId) + selected.map { it.id })
-        else handleTransition(queue.play(PlaybackRequest(listOf(seedId) + selected.map { it.id })), PlaybackEndReason.SKIPPED)
+        val autoplayIds = selected.mapTo(mutableSetOf()) { it.id }
+        if (queue.snapshot().currentTrackId == seedId) {
+            queue.replaceKeepingCurrent(listOf(seedId) + selected.map { it.id }, autoplayIds)
+        } else {
+            handleTransition(
+                queue.play(PlaybackRequest(listOf(seedId) + selected.map { it.id }), autoplayIds),
+                PlaybackEndReason.SKIPPED,
+            )
+        }
         Log.d(PlaybackLogTag, "Mood Radio started seed=$seedId added=${selected.size} queueSize=${queue.snapshot().activeTrackIds.size}")
     }
 
@@ -379,9 +442,14 @@ class PlaybackService : Service() {
         moodRadioLastRefillAttempt = attempt
         val store = AndroidSyncRuntime.syncStore()
         if (!store.libraryAnalysisEnabled.first()) return false
-        val selected = selectMoodRadio(seedId, store.moodRadioTracks(), snapshot.activeTrackIds.toSet(), MoodRadioBatchSize)
+        val excluded = moodRadioExclusions(
+            sessionPlayedTrackIds,
+            snapshot.activeTrackIds.toSet(),
+            AppSettings.dontRepeatSuggestions.value,
+        )
+        val selected = selectMoodRadio(seedId, store.moodRadioTracks(), excluded, MoodRadioBatchSize)
         if (selected.isEmpty()) return false
-        queue.append(selected.map { it.id })
+        queue.append(selected.map { it.id }, PlaybackQueueTier.AUTOPLAY)
         Log.d(PlaybackLogTag, "Mood Radio refilled seed=$seedId added=${selected.size} queueSize=${queue.snapshot().activeTrackIds.size}")
         return true
     }
@@ -395,6 +463,7 @@ class PlaybackService : Service() {
     ) {
         when (transition) {
             is QueueTransition.Play -> {
+                queue.consumePlayedUserQueue()
                 finishListeningCrossfade()
                 enqueueListening(listeningTracker.finish(previousReason, System.currentTimeMillis(), SystemClock.elapsedRealtime()))
                 playCurrent(startPaused = preservePlaybackState && state.value is PlaybackState.Paused)
@@ -445,6 +514,7 @@ class PlaybackService : Service() {
                     publishNowPlaying(item, AndroidMediaPlaybackState.STATE_PLAYING, preparedDecoder.positionMs(), preparedDecoder.durationMs())
                 }
                 decoder = preparedDecoder
+                sessionPlayedTrackIds += trackId
                 lastFm.startPlayback(item.trackId, preparedDecoder.positionMs())
                 if (!startPaused && startTracking) enqueueListening(listeningTracker.start(item.trackId, preparedDecoder.positionMs(), System.currentTimeMillis(), SystemClock.elapsedRealtime()))
                 if (!startPaused && !startTracking) listeningTracker.resumeAfterInterruption(SystemClock.elapsedRealtime())
@@ -516,6 +586,14 @@ class PlaybackService : Service() {
     private fun restoreFocusGain() {
         isDucked = false
         decoder?.setFocusGain(1f)
+    }
+
+    private fun applySleepTimerGain() {
+        val remaining = SleepTimer.remainingMs()
+        val fade = remaining?.let {
+            SleepTimer.calculateFadeVolume(it, fadeOutEnabled = AppSettings.sleepTimerFadeOut.value)
+        } ?: 1f
+        decoder?.setFocusGain((if (isDucked) DuckedFocusGain else 1f) * fade)
     }
 
     private suspend fun restoreAfterFocusGain() {
@@ -978,6 +1056,7 @@ class PlaybackService : Service() {
         internal const val ActionResume = "me.misa198.airmedy.player.RESUME"
         internal const val ActionStop = "me.misa198.airmedy.player.STOP"
         internal const val ActionClearQueue = "me.misa198.airmedy.player.CLEAR_QUEUE"
+        internal const val ActionClearUserQueue = "me.misa198.airmedy.player.CLEAR_USER_QUEUE"
         internal const val ActionNext = "me.misa198.airmedy.player.NEXT"
         internal const val ActionPrevious = "me.misa198.airmedy.player.PREVIOUS"
         internal const val ActionSeek = "me.misa198.airmedy.player.SEEK"
@@ -989,6 +1068,7 @@ class PlaybackService : Service() {
         internal const val ActionRemove = "me.misa198.airmedy.player.REMOVE"
         internal const val ActionReorder = "me.misa198.airmedy.player.REORDER"
         internal const val ActionStartMoodRadio = "me.misa198.airmedy.player.START_MOOD_RADIO"
+        internal const val ActionSetMoodRadio = "me.misa198.airmedy.player.SET_MOOD_RADIO"
         internal const val TrackIdsExtra = "track_ids"
         internal const val TrackIdExtra = "track_id"
         internal const val StartIndexExtra = "start_index"
@@ -1002,7 +1082,7 @@ class PlaybackService : Service() {
         private const val NowPlayingArtworkSizePx = 512
         private const val ListeningRetentionMs = 180L * 24 * 60 * 60 * 1_000
         private val PreloadResyncActions = setOf(
-            ActionSetShuffle, ActionSetRepeat, ActionPlayNext, ActionRemove, ActionReorder, ActionStartMoodRadio,
+            ActionSetShuffle, ActionSetRepeat, ActionPlayNext, ActionRemove, ActionReorder, ActionStartMoodRadio, ActionClearUserQueue,
         )
         private val MoodRadioStoppingActions = setOf(
             ActionPlay, ActionShuffle, ActionStop, ActionClearQueue, ActionPlayNext, ActionAppend, ActionRemove, ActionReorder,

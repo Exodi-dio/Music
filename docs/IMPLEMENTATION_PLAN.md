@@ -1,14 +1,15 @@
 # Music — Living Implementation Plan and Session Handoff
 
-**Status:** Music 2.0.4 signed installable APK published; 2.0.5 playback/profile/updater slice in cloud verification
+**Status:** Music 2.0.6 player-only BitChord migration active on a dedicated branch; 2.0.5 remains the stable fallback
 **Owner:** GitHub user `Exodi-dio`
-**Updated:** 2026-12-02
+**Updated:** 2026-12-05
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
 
 > **Resume rule:** Read the product requirements, this entire plan, root `AGENTS.md`, upstream `AGENTS.md` files, and the latest repository state before editing. Update this file whenever a meaningful decision, completed task, blocker, source revision, CI result, or new owner instruction occurs. This document is the memory bridge for context compaction. Do not describe a feature as complete unless its code and relevant cloud verification are complete.
 
 ## 1. Current handoff summary
 
+- **2026-12-05 player-only rollback migration:** the owner rejected 3.0.0 and restarted from exact 2.0.5 commit `d3c1762f5f5a0587a8ad787c40437f377a60d7d2`. Only BitChord's Now Playing, Lyrics, Queue and player-related settings are being ported with their actual sources/resources. Retro profile card/editor/accent is removed. Home, Library, detail pages and the rest of 2.0.5 stay unchanged. Candidate version is 2.0.6 (`versionCode 20`) on a dedicated branch; full cloud CI and owner device acceptance are pending. The 2.0.5 release remains the stable fallback.
 - The owner wants an extensive standalone local-first Android transformation of Airmedy, named **Music**, with PC sync removed and retained online lyrics/integrations.
 - The exact original brief and a detailed expansion are preserved in `PRODUCT_REQUIREMENTS.md`.
 - All builds/tests/releases must use GitHub-hosted cloud infrastructure. No emulator or physical-device testing is allowed; the owner tests releases.
@@ -280,9 +281,8 @@ New delegates must receive the relevant requirements, current plan section, exac
 
 ## 10. Immediate next actions
 
-1. Push `2.0.5`, inspect Mobile CI, fix any compile/native/test failures, then dispatch `Music Signed APK` with `version=2.0.5 tag=music-2.0.5`; verify the published checksum/signature/manifest and have the owner update from 2.0.4 inside the app.
-2. If playback still fails on the owner's device, obtain the exact new FFmpeg detail/logcat for the affected file and codec; do not claim owner verification before playback succeeds.
-3. Redesign the Library landing screen and its collection navigation, preserving local/offline behavior and existing detail pages.
-4. Begin the BitChord vertical port: fonts/icons/primitives, local model adapters, Now Playing, Queue, Lyrics, then Artist/Album/Playlist.
-5. Replace the compatibility bridge and add tag editing, navigation configuration, and remaining offline-player settings.
-6. Keep `docs/IMPLEMENTATION_PLAN.md`, `docs/PRODUCT_REQUIREMENTS.md`, and the research register updated after every slice; commits/pushes are owner-authorized, while all builds/tests remain cloud-only.
+1. Push the player-only branch and require full Mobile CI: shared tests, Android host tests, debug assembly and artifact upload. Fix only 2.0.5/player boundary failures; do not add BitChord Home, Library, Replay or detail screens.
+2. Review the Now Playing/Lyrics/Queue mount and player settings for real local callbacks and startup safety, then dispatch signed Music 2.0.6 only after the branch is green and merged to `main`.
+3. Verify manifest `versionCode 20` / `2.0.6`, stable v1+v2 certificate, ARM64/16 KB contents and SHA-256 checksums before giving the owner the update link.
+4. Owner verifies Now Playing, Lyrics, Queue and player settings on-device. Do not claim parity from compilation alone; use the actual BitChord source and any reported failure as the next focused fix.
+5. Keep `docs/IMPLEMENTATION_PLAN.md`, `docs/PRODUCT_REQUIREMENTS.md`, and the research register updated after every slice; commits/pushes are owner-authorized, while all builds/tests remain cloud-only.

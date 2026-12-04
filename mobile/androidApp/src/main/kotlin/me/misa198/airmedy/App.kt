@@ -57,7 +57,9 @@ import me.misa198.airmedy.ui.navigation.FloatingNavigationBottomMargin
 import me.misa198.airmedy.ui.navigation.FloatingNavigationContentGap
 import me.misa198.airmedy.ui.navigation.FloatingNavigationHeight
 import me.misa198.airmedy.ui.navigation.PlayerFoldingFeature
-import me.misa198.airmedy.ui.navigation.FullScreenPlayer
+import me.misa198.airmedy.bitchord.player.MusicNowPlaying
+import me.misa198.airmedy.bitchord.lyrics.defaultLyricsProviderOptions
+import me.misa198.airmedy.bitchord.lyrics.installedLyricsProviderOptions
 import me.misa198.airmedy.ui.navigation.MiniPlayerHeight
 import me.misa198.airmedy.ui.navigation.MiniPlayerNavigationGap
 import me.misa198.airmedy.ui.navigation.NavigationChrome
@@ -73,13 +75,11 @@ import me.misa198.airmedy.ui.screens.isFavorite
 import me.misa198.airmedy.ui.screens.CreatePlaylistBottomSheet
 import me.misa198.airmedy.ui.screens.CreateEqualizerProfileBottomSheet
 import me.misa198.airmedy.ui.screens.EqualizerProfileMenuBottomSheet
-import me.misa198.airmedy.ui.screens.ProfileEditorSheet
 import me.misa198.airmedy.ui.components.TrackContextBottomSheet
 import me.misa198.airmedy.ui.components.TrackContextBottomSheetRequest
 import me.misa198.airmedy.ui.theme.AirmedyTheme
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import me.misa198.airmedy.player.PlaybackState
-import me.misa198.airmedy.profile.rememberProfileAccent
 import me.misa198.airmedy.update.AppUpdate
 import me.misa198.airmedy.update.AppUpdateDialog
 
@@ -152,10 +152,7 @@ internal fun App(
     val playlistsUiState = library.playlists.state
     val playbackState = playback.state
     val playbackQueue = playback.queue
-    AirmedyTheme(
-        themeMode = uiState.themeMode,
-        profileAccent = rememberProfileAccent(destinations.home.profile),
-    ) {
+    AirmedyTheme(themeMode = uiState.themeMode) {
         appUpdate?.let { update ->
             AppUpdateDialog(
                 update = update,
@@ -227,7 +224,6 @@ internal fun App(
         var isFullScreenPlayerDragging by remember { mutableStateOf(false) }
         var pendingFullScreenPlayerAction by remember { mutableStateOf<(() -> Unit)?>(null) }
         var trackContextSheet by remember { mutableStateOf<TrackContextBottomSheetRequest?>(null) }
-        var showHomeProfileEditor by remember { mutableStateOf(false) }
         var equalizerProfileSheet by remember { mutableStateOf<EqualizerProfileSheet?>(null) }
         var isNavigationCompact by remember { mutableStateOf(false) }
         var albumHeroColor by remember { mutableStateOf<Color?>(null) }
@@ -370,7 +366,6 @@ internal fun App(
                 onTrackAddToQueue = playback.onTrackAddToQueue,
                 onTrackFavoriteToggle = playback.onFavoriteToggle,
                 onTrackContextBottomSheet = { request -> trackContextSheet = request },
-                onEditHomeProfile = { showHomeProfileEditor = true },
                 onAlbumHeroColorChanged = { color ->
                     albumHeroColor = color
                     library.details.onHeroColorChanged(color)
@@ -489,16 +484,6 @@ internal fun App(
                         onToggleSortOrder = library.composers.onToggleSortOrder,
                     )
                 }
-            }
-            if (showHomeProfileEditor) {
-                ProfileEditorSheet(
-                    profile = destinations.home.profile,
-                    onDismiss = { showHomeProfileEditor = false },
-                    onSave = { name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner ->
-                        destinations.home.onUpdateProfile(name, avatarUri, bannerUri, removeAvatar, removeBanner, showBanner)
-                        showHomeProfileEditor = false
-                    },
-                )
             }
             if (showCreatePlaylistSheet) {
                 CreatePlaylistBottomSheet(
@@ -629,58 +614,43 @@ internal fun App(
                     .navigationBarsPadding()
                     .padding(start = 20.dp, end = 20.dp, bottom = FloatingNavigationBottomMargin),
             )
-            FullScreenPlayer(
-                foldingFeatures = playerFoldingFeatures,
+            val lyricPluginSettings = destinations.settings.lyricsPluginSettings
+            val lyricsProviders = remember(lyricPluginSettings.preferences, lyricPluginSettings.providerNames) {
+                lyricPluginSettings.preferences?.let {
+                    installedLyricsProviderOptions(it.providers, lyricPluginSettings.providerNames)
+                } ?: defaultLyricsProviderOptions()
+            }
+            MusicNowPlaying(
                 visible = isFullScreenPlayerVisible,
-                dragProgress = fullScreenPlayerDragProgress,
-                isDragging = isFullScreenPlayerDragging,
-                openingFromMiniPlayerSwipe = isFullScreenPlayerOpeningFromSwipe,
-                playbackState = playbackState,
-                queue = playbackQueue,
-                queueTracks = playback.queueTracks,
-                lyrics = playback.lyrics,
-                lyricsLoading = playback.lyricsLoading,
-                lyricsGlowEnabled = playback.lyricsGlowEnabled,
-                artworkCrossfade = playback.artworkCrossfade,
-                blendArtworkDuringCrossfade = playback.blendArtworkDuringCrossfade,
-                livingArtworkBackground = playback.livingArtworkBackground,
-                livingArtworkStyle = playback.livingArtworkStyle,
-                showQualityBadge = playback.showFullscreenQualityBadge,
-                keepScreenOnForLyrics = playback.keepScreenOnForLyrics,
-                volume = playback.systemVolume,
-                onSeek = playback.onSeek,
-                onVolumeChange = playback.onSystemVolumeChange,
-                onPrevious = playback.onPrevious,
-                onPlayPause = playback.onPlayPause,
-                onNext = playback.onNext,
-                onQueueTrackSelected = playback.onQueueTrackSelected,
-                onQueueReordered = playback.onQueueReordered,
-                onQueueTrackRemoved = playback.onQueueTrackRemoved,
-                onShuffleChange = playback.onShuffleChange,
-                onRepeatModeChange = playback.onRepeatModeChange,
-                moodRadioEligibleTrackIds = playback.moodRadioEligibleTrackIds,
-                onStartMoodRadio = playback.onStartMoodRadio,
-                moodRadioActive = playback.moodRadioActive,
-                isFavorite = currentPlaybackTrack?.isFavorite() == true,
-                onFavoriteToggle = playback.onFavoriteToggle,
-                onTrackPlayNext = playback.onTrackPlayNext,
-                onTrackAddToQueue = playback.onTrackAddToQueue,
-                onTrackGoToAlbum = { albumId -> onIntent(AppIntent.OpenAlbumDetails(albumId)) },
-                onTrackGoToArtist = { artistId -> onIntent(AppIntent.OpenArtistDetails(artistId)) },
-                onTrackContextBottomSheet = { request -> trackContextSheet = request },
-                onCloseFullscreenThen = ::closeFullScreenPlayerThen,
-                onOpenMediaOutputSwitcher = playback.onOpenMediaOutputSwitcher,
+                playback = playback,
+                lyricsProviders = lyricsProviders,
                 onDismiss = {
                     setFullScreenPlayerVisible(false)
                     isFullScreenPlayerOpeningFromSwipe = false
                 },
-                onDismissAnimationFinished = {
-                    pendingFullScreenPlayerAction?.let { action ->
-                        pendingFullScreenPlayerAction = null
-                        action()
+                onOpenAlbum = { albumId ->
+                    closeFullScreenPlayerThen { onIntent(AppIntent.OpenAlbumDetails(albumId)) }
+                },
+                onOpenArtist = { id, name ->
+                    val artistId = id ?: library.artists.state.artists.firstOrNull {
+                        it.name.equals(name, ignoreCase = true)
+                    }?.id
+                    artistId?.let { selected ->
+                        closeFullScreenPlayerThen { onIntent(AppIntent.OpenArtistDetails(selected)) }
                     }
                 },
-                hazeState = hazeState,
+                onOpenPlaybackSource = {
+                    closeFullScreenPlayerThen {
+                        currentPlaybackTrack?.albumId?.takeIf(String::isNotBlank)?.let {
+                            onIntent(AppIntent.OpenAlbumDetails(it))
+                        }
+                    }
+                },
+                onListenTogether = {},
+                onQueueAddAllToPlaylist = { songs ->
+                    trackContextSheet = TrackContextBottomSheetRequest.Playlist(songs.map { it.videoId })
+                },
+                onDeleteTrack = null,
             )
             trackContextSheet?.let { request ->
                 TrackContextBottomSheet(

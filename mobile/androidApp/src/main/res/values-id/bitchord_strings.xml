@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bitchord_analysis_complete">dianalisis</string>
+    <string name="bitchord_analysis_in_progress">menganalisis…</string>
+    <string name="bitchord_analysis_refining">dianalisis, menyempurnakan…</string>
+    <string name="bitchord_audio_output">Audio output</string>
+    <string name="bitchord_audio_output_playing">Playing here</string>
+    <string name="bitchord_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_automix_analysis_status">Automix · lagu ini: %1$s · berikutnya: %2$s</string>
+    <string name="bitchord_automix_not_supported_video">Automix tidak didukung pada lagu video</string>
+    <string name="bitchord_automix_stopped_in_party">Automix: dihentikan saat Dengar bersama</string>
+    <string name="bitchord_autoplay">AutoPlay</string>
+    <string name="bitchord_autoplay_empty_description">Musik serupa akan terus diputar</string>
+    <string name="bitchord_autoplay_off">AutoPlay nonaktif</string>
+    <string name="bitchord_autoplay_on">AutoPlay aktif</string>
+    <string name="bitchord_autoplay_queue_description">Musik serupa, dipilih untuk diputar berikutnya</string>
+    <string name="bitchord_bit_depth">%1$d-bit</string>
+    <string name="bitchord_cancel">Batal</string>
+    <string name="bitchord_cast">Cast</string>
+    <string name="bitchord_cast_casting">Casting</string>
+    <string name="bitchord_cast_connecting">Connecting…</string>
+    <string name="bitchord_cast_row_subtitle">Chromecast and Google Cast speakers</string>
+    <string name="bitchord_channel_count">%1$d kanal</string>
+    <string name="bitchord_choose_lyrics_provider">Pilih penyedia lirik</string>
+    <string name="bitchord_clear">Hapus</string>
+    <string name="bitchord_close_lyrics">Tutup lirik</string>
+    <string name="bitchord_data_saver">Data-Saver</string>
+    <string name="bitchord_decrease_lyrics_offset">Decrease lyrics offset</string>
+    <string name="bitchord_downgraded_from">↓ dari %1$s</string>
+    <string name="bitchord_drag_to_reorder">Seret untuk mengatur ulang urutan</string>
+    <string name="bitchord_failed">Gagal</string>
+    <string name="bitchord_hi_res_lossless">Hi-Res Lossless</string>
+    <string name="bitchord_high_quality">Kualitas tinggi</string>
+    <string name="bitchord_high_quality_upgrading">Kualitas tinggi, meningkatkan</string>
+    <string name="bitchord_increase_lyrics_offset">Increase lyrics offset</string>
+    <string name="bitchord_instrumental">Instrumental</string>
+    <string name="bitchord_like">Suka</string>
+    <string name="bitchord_listen_together">Dengar bersama</string>
+    <string name="bitchord_listen_together_away">Sedang menjauh — tempatnya ditahan</string>
+    <string name="bitchord_listen_together_host">Tuan rumah</string>
+    <string name="bitchord_listen_together_in_party">Dalam pesta · %1$s</string>
+    <string name="bitchord_listen_together_jam">Sesi %1$s</string>
+    <string name="bitchord_listen_together_jam_unnamed">Mendengar bersama</string>
+    <string name="bitchord_listen_together_manage">Kelola</string>
+    <string name="bitchord_listen_together_open">Dengar bersama</string>
+    <string name="bitchord_listen_together_open_count">Mendengar bersama · %1$d</string>
+    <string name="bitchord_listen_together_you">Kamu</string>
+    <string name="bitchord_mixing">Mixing</string>
+    <string name="bitchord_lossless">Lossless</string>
+    <string name="bitchord_lyrics_already_in_language">Lirik ini sudah dalam %1$s</string>
+    <string name="bitchord_lyrics_already_romanized">Lirik ini sudah memakai huruf Latin</string>
+    <string name="bitchord_lyrics_by">Lirik oleh %1$s</string>
+    <string-array name="bitchord_lyrics_intro_lines">
+        <item>Ketukan mulai terasa</item>
+        <item>Lagu segera dimulai</item>
+        <item>Pemanasan dulu</item>
+        <item>Membangun suasana</item>
+        <item>Bass dulu, kata-kata menyusul</item>
+        <item>Tunggu saja</item>
+        <item>Rasakan build-nya</item>
+        <item>Groove-nya dulu ya</item>
+        <item>Reff-nya segera tiba</item>
+        <item>Biarkan mengalir</item>
+        <item>Vokal segera masuk</item>
+        <item>Nada pertama masuk</item>
+    </string-array>
+    <string-array name="bitchord_lyrics_loading_lines">
+        <item>Mengambil lirik</item>
+        <item>Mencari kata-katanya</item>
+        <item>Mengambil baitnya</item>
+        <item>Lirik sedang dimuat</item>
+        <item>Memeriksa lembar lirik</item>
+        <item>Menelusuri buku lagu</item>
+        <item>Menyusun liriknya</item>
+        <item>Kata-katanya segera tiba</item>
+        <item>Memeriksa arsip</item>
+        <item>Mencari kata yang pas</item>
+        <item>Lirik mulai tersusun</item>
+        <item>Hampir menemukan kata-katanya</item>
+    </string-array>
+    <string name="bitchord_lyrics_not_available">Lirik tidak tersedia</string>
+    <string name="bitchord_lyrics_offset">Lyrics offset</string>
+    <string name="bitchord_lyrics_offset_description">Positive values show lyrics later</string>
+    <string name="bitchord_lyrics_offset_reset">Reset</string>
+    <string name="bitchord_lyrics_provider_current">Penyedia saat ini</string>
+    <string name="bitchord_lyrics_provider_fetching">Mengambil lirik…</string>
+    <string name="bitchord_lyrics_provider_found">Lirik ditemukan · Ketuk untuk memakai</string>
+    <string name="bitchord_lyrics_provider_not_fetched">Ketuk untuk mengambil</string>
+    <string name="bitchord_lyrics_provider_not_found">Lirik tidak ditemukan</string>
+    <string name="bitchord_lyrics_romanization_unavailable">Romanisasi tidak tersedia untuk lirik ini</string>
+    <string name="bitchord_lyrics_romanized">Pelafalan romanisasi</string>
+    <string name="bitchord_lyrics_saved_with_download">Lirik disimpan bersama unduhan ini</string>
+    <string name="bitchord_lyrics_share_pick_limit">Kartu sudah penuh</string>
+    <string name="bitchord_lyrics_translated_to">Diterjemahkan ke %1$s</string>
+    <string name="bitchord_lyrics_translation_unavailable">Terjemahan tidak tersedia saat ini</string>
+    <string name="bitchord_medium_quality">Medium Quality</string>
+    <string name="bitchord_mono">Mono</string>
+    <string name="bitchord_more">Lainnya</string>
+    <string name="bitchord_next_from">Berikutnya dari: %1$s</string>
+    <string name="bitchord_next_in_queue">Berikutnya di antrean</string>
+    <string name="bitchord_no_lyrics_for_track">Tidak ada lirik untuk trek ini</string>
+    <string name="bitchord_no_lyrics_found">Lirik tidak ditemukan</string>
+    <string name="bitchord_now_playing">Sedang diputar</string>
+    <string name="bitchord_open_lyrics">Lyrics</string>
+    <string name="bitchord_pause">Jeda</string>
+    <string name="bitchord_play">Putar</string>
+    <string name="bitchord_played_by">Played by %1$s</string>
+    <string name="bitchord_playing_from">Playing from %1$s</string>
+    <string name="bitchord_playing_radio">Memutar Radio %1$s</string>
+    <string name="bitchord_queue">Antrean</string>
+    <string name="bitchord_remove_from_liked">Hapus dari Musik yang Disukai</string>
+    <string name="bitchord_remove_from_queue">Hapus dari antrean</string>
+    <string name="bitchord_repeat_all">Ulangi semua</string>
+    <string name="bitchord_repeat_off">Ulangi nonaktif</string>
+    <string name="bitchord_repeat_one">Ulangi satu</string>
+    <string name="bitchord_romanize_lyrics">Romanisasi lirik</string>
+    <string name="bitchord_romanizing_lyrics">Meromanisasi lirik…</string>
+    <string name="bitchord_show_original_lyrics">Tampilkan lirik asli</string>
+    <string name="bitchord_shuffle_off">Acak nonaktif</string>
+    <string name="bitchord_shuffle_on">Acak aktif</string>
+    <string name="bitchord_stereo">Stereo</string>
+    <string name="bitchord_translate_lyrics">Terjemahkan lirik</string>
+    <string name="bitchord_translating_lyrics_to">Menerjemahkan ke %1$s…</string>
+    <string name="bitchord_up_next">Berikutnya</string>
+    <string name="bitchord_upgrading_quality">Meningkatkan kualitas</string>
+    <string name="bitchord_waiting">menunggu</string>
+    <string name="bitchord_widget_next">Berikutnya</string>
+    <string name="bitchord_widget_previous">Sebelumnya</string>
+    <string name="bitchord_wired_headphones">Wired headphones</string>
+    <string name="bitchord_usb_audio">USB audio</string>
+    <string name="bitchord_hdmi_output">HDMI</string>
+    <string name="bitchord_personal_phone">%1$s’s Phone</string>
+    <string name="bitchord_this_phone">This phone</string>
+    <string name="bitchord_albums">Album</string>
+    <string name="bitchord_artists">Artis</string>
+    <string name="bitchord_card_plays_format">%1$s diputar</string>
+    <string name="bitchord_card_songs_format">%1$s lagu</string>
+    <string name="bitchord_card_views_format">%1$s tayangan</string>
+    <string name="bitchord_clear_search">Hapus pencarian</string>
+    <string name="bitchord_downloaded">Diunduh</string>
+    <string name="bitchord_explore">Jelajahi</string>
+    <string name="bitchord_library">Perpustakaan</string>
+    <string name="bitchord_library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat YouTube Music Anda.</string>
+    <string name="bitchord_new_playlist">Playlist baru</string>
+    <string name="bitchord_on_device">Di Perangkat</string>
+    <string name="bitchord_personalized_recommendations">Dapatkan rekomendasi yang dipersonalisasi</string>
+    <string name="bitchord_pinned">Disematkan</string>
+    <string name="bitchord_play_next">Putar berikutnya</string>
+    <string name="bitchord_playlist">playlist</string>
+    <string name="bitchord_playlist_action">Playlist</string>
+    <string name="bitchord_playlists">Playlist</string>
+    <string name="bitchord_recent_search_edit">Edit “%1$s”</string>
+    <string name="bitchord_recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
+    <string name="bitchord_recent_searches">Pencarian terbaru</string>
+    <string name="bitchord_replay_subtitle">Lagu, artis, album, dan genre teratas Anda</string>
+    <string name="bitchord_retry">Coba lagi</string>
+    <string name="bitchord_saved_to_youtube_music">Disimpan ke YouTube Music</string>
+    <string name="bitchord_search">Cari</string>
+    <string name="bitchord_search_empty">Cari jutaan lagu di YouTube Music.</string>
+    <string name="bitchord_search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
+    <string name="bitchord_selected">Dipilih</string>
+    <string name="bitchord_share">Bagikan</string>
+    <string name="bitchord_shelf_artists_on_the_rise">Artis pendatang baru</string>
+    <string name="bitchord_shelf_chart">Tangga lagu</string>
+    <string name="bitchord_shelf_charts">Tangga lagu</string>
+    <string name="bitchord_shelf_concerts">Konser</string>
+    <string name="bitchord_shelf_featured_playlists_for_you">Playlist pilihan untuk Anda</string>
+    <string name="bitchord_shelf_for_you">Untuk Anda</string>
+    <string name="bitchord_shelf_forgotten_favorites">Favorit terlupakan</string>
+    <string name="bitchord_shelf_from_the_community">Dari komunitas</string>
+    <string name="bitchord_shelf_from_your_library">Dari perpustakaan Anda</string>
+    <string name="bitchord_shelf_hits_today">Hits hari ini</string>
+    <string name="bitchord_shelf_listen_again">Dengarkan lagi</string>
+    <string name="bitchord_shelf_mixed_for_you">Campuran untuk Anda</string>
+    <string name="bitchord_shelf_new_releases">Rilisan baru</string>
+    <string name="bitchord_shelf_quick_picks">Pilihan cepat</string>
+    <string name="bitchord_shelf_recents">Terbaru</string>
+    <string name="bitchord_shelf_recommended_music_videos">Video musik yang direkomendasikan</string>
+    <string name="bitchord_shelf_shorts">Shorts</string>
+    <string name="bitchord_shelf_similar_to">Mirip dengan %1$s</string>
+    <string name="bitchord_shelf_single">Single</string>
+    <string name="bitchord_shelf_song_item">Lagu</string>
+    <string name="bitchord_shelf_top_music_videos">Video musik teratas</string>
+    <string name="bitchord_shelf_top_tunes_right_now">Lagu populer saat ini</string>
+    <string name="bitchord_shelf_trending">Sedang tren</string>
+    <string name="bitchord_shelf_trending_community_playlists">Playlist komunitas populer</string>
+    <string name="bitchord_shelf_youtube_charts">Tangga Lagu YouTube</string>
+    <string name="bitchord_show_all">Lihat semua</string>
+    <string name="bitchord_sign_in">Masuk</string>
+    <string name="bitchord_sign_in_youtube_music">Masuk ke YouTube Music</string>
+    <string name="bitchord_subscriptions">Langganan</string>
+    <string name="bitchord_your_replay">Replay Anda</string>
+    <string name="bitchord_your_listening_experience">Pengalaman mendengarkan Anda</string>
+    <string name="bitchord_default_replay_holder">Pendengar BitChord</string>
+    <string name="bitchord_member_since">Anggota sejak</string>
+    <string name="bitchord_import_spotify">Impor dari Spotify</string>
+    <string name="bitchord_import_spotify_subtitle">Dari tautan playlist</string>
+    <string name="bitchord_search_library_empty">Cari lagu di folder Musik Lokal Anda.</string>
+    <string name="bitchord_search_library_hint">Lagu, Artis, dan Album</string>
+    <string name="bitchord_search_library_no_results">Tidak ada di Musik Lokal yang cocok dengan “%1$s”.</string>
+    <string name="bitchord_add_to_queue">Tambahkan ke antrean</string>
+    <string name="bitchord_queue_selected_count">%1$d dipilih</string>
+    <string name="bitchord_queue_select_all">Pilih semua</string>
+    <string name="bitchord_queue_select">Pilih</string>
+    <string name="bitchord_queue_close_selection">Tutup mode pilih</string>
+    <string name="bitchord_queue_add_to_playlist">Playlist</string>
+    <string name="bitchord_queue_download">Unduh</string>
+    <string name="bitchord_queue_selection_remove">Hapus</string>
+    <string name="bitchord_queue_add_all_to_playlist">Tambahkan semua ke playlist</string>
+    <string name="bitchord_mixes_yours">Mix Anda</string>
+    <string name="bitchord_mixes_none">Belum ada mix. Terus dengarkan dan YouTube Music akan membuatkannya untuk Anda.</string>
+</resources>

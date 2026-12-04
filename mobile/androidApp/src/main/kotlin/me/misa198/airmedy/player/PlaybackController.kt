@@ -36,6 +36,7 @@ internal class PlaybackController(
     fun resume() = command(PlaybackService.ActionResume)
     fun stop() = command(PlaybackService.ActionStop)
     fun clearQueue() = command(PlaybackService.ActionClearQueue)
+    fun clearUserQueue() = command(PlaybackService.ActionClearUserQueue)
     fun next() = command(PlaybackService.ActionNext)
     fun previous() = command(PlaybackService.ActionPrevious)
     fun shuffle(request: PlaybackRequest) = context.startForegroundService(
@@ -54,6 +55,9 @@ internal class PlaybackController(
     fun append(trackIds: List<String>) = tracksCommand(PlaybackService.ActionAppend, trackIds)
     fun startMoodRadio(seedTrackId: String) = context.startForegroundService(
         PlaybackService.intent(context, PlaybackService.ActionStartMoodRadio).putExtra(PlaybackService.TrackIdExtra, seedTrackId),
+    )
+    fun setMoodRadioActive(enabled: Boolean) = context.startForegroundService(
+        PlaybackService.intent(context, PlaybackService.ActionSetMoodRadio).putExtra(PlaybackService.EnabledExtra, enabled),
     )
     fun selectQueueTrack(trackId: String) = context.startForegroundService(
         PlaybackService.intent(context, PlaybackService.ActionSelect).putExtra(PlaybackService.TrackIdExtra, trackId),

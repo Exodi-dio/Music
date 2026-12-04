@@ -4,6 +4,8 @@
 
 This is now the Android app for **Music**, an unofficial standalone derivative of Airmedy. Read root `AGENTS.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/IMPLEMENTATION_PLAN.md`, and the durable audits before editing.
 
+- **Player-only 2026-12-05 scope:** the active branch starts from 2.0.5 `d3c1762` and ports only BitChord Now Playing, Lyrics, Queue and player-related settings/resources. Retro profile card/editor/accent is removed and must not return. Do not add BitChord Home, Library, Replay or detail screens to this slice. The old Airmedy mini player and remaining non-player screens stay intact.
+
 - `local/` owns persisted SAF folder selection, recursive audio scanning, metadata/artwork extraction, canonical local projection, and lifecycle-aware indexing.
 - `AndroidSyncRuntime` / `AndroidLibrarySyncStore` and the Room active-snapshot tables are a **temporary compatibility bridge** for existing ViewModels, listening, lyrics, and playback. Do not add new desktop transport behavior. Replace desktop-pending mutations and legacy protocol concepts with local implementations before final completion.
 - `MainActivity` no longer constructs the pairing/MQTT/discovery flow. The manifest no longer exposes the transfer service, pairing deep link, LAN/camera/multicast permissions, or cleartext traffic. Legacy transport files remain only where the bridge still references their models.

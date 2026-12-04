@@ -199,3 +199,17 @@ The product is not considered complete merely because an APK assembles. Completi
 ## 8. Change control for this brief
 
 The owner may refine requirements in later messages. Append material changes with dates and update the implementation plan in the same change. Do not silently remove a requirement. Mark any technically impossible, platform-limited, licensing-blocked, or deferred item with evidence and an explicit status.
+
+## 9. Player-only migration after rollback — 2026-12-05
+
+After abandoning the full 3.0.0 migration, the owner requested a new, narrowly scoped implementation starting from Music 2.0.5:
+
+> Now for the pfp and banner, remove them from v2.0.5, and for the now Playing screen, lyrics and queue. Take these specific screens ONLY directly from bitchord, not cloning, not writing stuff yourself, migrating line for line, code for code, together with settings only related to the now Playing screen, take it's fonts, blurr effects background effects, basically everything that defines these screens AS IS. and port to v2.0.5.
+
+Accordingly:
+
+- Start from exact 2.0.5 source commit `d3c1762f5f5a0587a8ad787c40437f377a60d7d2`.
+- Remove the Retro profile card, profile editor and profile-accent presentation. Stored local libraries/playlists are not deleted as part of that UI removal.
+- Port only BitChord's Now Playing, Lyrics, Queue and player-related settings with the actual implementations, fonts, icons, artwork, blur/background effects, transitions, sheets and behavior. No BitChord Home, Library, Replay or detail screens are authorized in this slice.
+- Preserve Music's native FFmpeg/AAudio playback, SAF library, local queue persistence, metadata, lyrics providers, favorites, integrations and updater. Streaming-only actions remain hidden and do not replace local playback.
+- The candidate is Music 2.0.6 (`versionCode 20`). Cloud verification and owner device acceptance remain separate.

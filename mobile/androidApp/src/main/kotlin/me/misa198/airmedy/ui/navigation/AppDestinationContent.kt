@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -58,7 +61,10 @@ import me.misa198.airmedy.ui.screens.SettingsContent
 import me.misa198.airmedy.ui.screens.IntegrationContent
 import me.misa198.airmedy.ui.screens.LastFmContent
 import me.misa198.airmedy.ui.screens.LyricsContent
-import me.misa198.airmedy.ui.screens.PlaybackSettingsContent
+import me.misa198.airmedy.bitchord.adapter.BitChordPlayerSettings
+import me.misa198.airmedy.bitchord.screens.SettingsCategory
+import me.misa198.airmedy.bitchord.screens.EqualizerScreen
+import me.misa198.airmedy.bitchord.screens.EqualizerPresetPage
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
 import me.misa198.airmedy.ui.screens.EqualizerContent
@@ -151,7 +157,6 @@ internal fun AppDestinationContent(
     onTrackAddToQueue: (String) -> Unit,
     onTrackFavoriteToggle: (String, Boolean) -> Unit,
     onTrackContextBottomSheet: (me.misa198.airmedy.ui.components.TrackContextBottomSheetRequest) -> Unit = {},
-    onEditHomeProfile: () -> Unit = {},
     onAlbumHeroColorChanged: (Color) -> Unit = {},
     onSettingsContentScrolled: (Boolean) -> Unit = {},
     onContentScroll: (ContentScrollDelta) -> Unit = {},
@@ -331,7 +336,6 @@ internal fun AppDestinationContent(
                                 listState = homeListState,
                                 contentPadding = contentPadding,
                                 isLoaded = homeUiState.isLoaded,
-                                profile = destinations.home.profile,
                                 keepListeningTracks = homeUiState.keepListeningTracks,
                                 mostPlayedTracks = homeUiState.mostPlayedTracks,
                                 forgottenTracks = homeUiState.forgottenTracks,
@@ -341,7 +345,6 @@ internal fun AppDestinationContent(
                                 recentAlbums = homeUiState.recentAlbums,
                                 favoriteTracks = homeUiState.favoriteTracks,
                                 onQuickAction = destinations.home.onQuickAction,
-                                onEditProfile = onEditHomeProfile,
                                 onArtistClick = destinations.home.onArtistClick,
                                 onAlbumClick = destinations.home.onAlbumClick,
                                 onTrackClick = onHomeTrackClick,
@@ -407,27 +410,12 @@ internal fun AppDestinationContent(
                                 onReconcile = settings.onReconcileLocalLibrary,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsPlayback -> PlaybackSettingsContent(
-                                livingArtworkBackground = settings.livingArtworkBackground,
-                                onLivingArtworkBackgroundChanged = settings.onLivingArtworkBackgroundChanged,
-                                livingArtworkStyle = settings.livingArtworkStyle,
-                                onLivingArtworkStyleChanged = settings.onLivingArtworkStyleChanged,
-                                showFullscreenQualityBadge = showFullscreenQualityBadge,
-                                onShowFullscreenQualityBadgeChanged = onShowFullscreenQualityBadgeChanged,
-                                keepScreenOnForLyrics = keepScreenOnForLyrics,
-                                onKeepScreenOnForLyricsChanged = onKeepScreenOnForLyricsChanged,
-                                lyricsGlowEnabled = lyricsSettings.glowEnabled,
-                                onLyricsGlowChanged = onLyricsGlowChanged,
-                                onSongTransitionSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsSongTransition))
-                                },
-                                onVolumeNormalizationSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsVolumeNormalization))
-                                },
-                                onEqualizerSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer))
-                                },
-                                modifier = settingsPageModifier,
+                            AppStackPage.SettingsPlayback -> BitChordPlayerSettings(
+                                section = SettingsCategory.PLAYBACK,
+                                contentPadding = contentPadding,
+                                settings = settings,
+                                onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
+                                onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                             )
                             AppStackPage.SettingsSongTransition -> SongTransitionContent(
                                 crossfadeSeconds = crossfadeSeconds,
@@ -443,13 +431,20 @@ internal fun AppDestinationContent(
                                 onNormalizationChanged = onNormalizationChanged,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsEqualizer -> EqualizerContent(
-                                settings = equalizer,
-                                onEnabledChanged = onEqualizerEnabledChanged,
-                                onPresetSelected = onEqualizerPresetSelected,
-                                onBandChanged = onEqualizerBandChanged,
-                                modifier = settingsPageModifier,
-                            )
+                            AppStackPage.SettingsEqualizer -> {
+                                var showPresets by remember { mutableStateOf(false) }
+                                if (showPresets) {
+                                    EqualizerPresetPage(
+                                        onChosen = { showPresets = false },
+                                        contentPadding = contentPadding,
+                                    )
+                                } else {
+                                    EqualizerScreen(
+                                        contentPadding = contentPadding,
+                                        onOpenPresets = { showPresets = true },
+                                    )
+                                }
+                            }
                             AppStackPage.SettingsSyncScanner -> LocalLibraryContent(
                                 state = settings.localLibrary,
                                 onAddFolder = settings.onAddAudioFolder,
@@ -468,13 +463,12 @@ internal fun AppDestinationContent(
                                 onDisconnect = onLastFmDisconnect,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsLyrics -> LyricsContent(
-                                preferredSource = lyricsSettings.preferredSource,
-                                onSourceChanged = onLyricsSourceChanged,
-                                modifier = settingsPageModifier,
-                                plugins = settings.lyricsPluginSettings,
-                                onPluginAction = settings.onLyricsPluginAction,
-                                onInstallPlugin = settings.onInstallLyricsPlugin,
+                            AppStackPage.SettingsLyrics -> BitChordPlayerSettings(
+                                section = SettingsCategory.APPEARANCE,
+                                contentPadding = contentPadding,
+                                settings = settings,
+                                onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
+                                onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                             )
                             AppStackPage.SettingsAbout -> AboutContent(
                                 modifier = settingsPageModifier,

@@ -1,0 +1,185 @@
+package me.misa198.airmedy.bitchord.player
+
+import me.misa198.airmedy.bitchord.resources.Res
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
+import me.misa198.airmedy.bitchord.LyricsProviderState
+import me.misa198.airmedy.bitchord.haptics.Haptic
+import me.misa198.airmedy.bitchord.haptics.rememberHaptics
+import dev.chrisbanes.haze.HazeState
+
+/**
+ * Manual provider chooser for the lyrics half-player.
+ *
+ * It deliberately uses [PlayerDrawer], [ROW_SHAPE], and the same row geometry
+ * as [AudioOutputSheet], so it behaves like another player destination rather
+ * than a settings dialog. A row that the automatic lookup already completed is
+ * entirely local: hits switch immediately and misses cannot be requested twice.
+ */
+@Composable
+internal fun LyricsProviderSheet(
+    hazeState: HazeState,
+    providers: List<LyricsProviderOption>,
+    currentProviderId: String?,
+    states: Map<String, LyricsProviderState>,
+    onSelect: (LyricsProviderOption) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var requestedProvider by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(currentProviderId, requestedProvider) {
+        if (requestedProvider != null && currentProviderId == requestedProvider) onDismiss()
+    }
+
+    PlayerDrawer(
+        hazeState = hazeState,
+        title = stringResource(Res.string.choose_lyrics_provider),
+        onDismiss = onDismiss,
+        modifier = modifier,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            providers.forEach { provider ->
+                LyricsProviderRow(
+                    provider = provider,
+                    state = states[provider.key] ?: LyricsProviderState.NOT_FETCHED,
+                    current = provider.pluginId == currentProviderId,
+                    onClick = {
+                        val wasFound = states[provider.key] == LyricsProviderState.FOUND
+                        requestedProvider = provider.pluginId
+                        onSelect(provider)
+                        if (wasFound) onDismiss()
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LyricsProviderRow(
+    provider: LyricsProviderOption,
+    state: LyricsProviderState,
+    current: Boolean,
+    onClick: () -> Unit,
+) {
+    val haptics = rememberHaptics()
+    // A running automatic request can still be selected: it is marked as the
+    // requested source and applied when that same in-flight call completes.
+    val enabled = !current && state != LyricsProviderState.NOT_FOUND
+    val status = when {
+        current -> stringResource(Res.string.lyrics_provider_current)
+        state == LyricsProviderState.FOUND -> stringResource(Res.string.lyrics_provider_found)
+        state == LyricsProviderState.NOT_FOUND -> stringResource(Res.string.lyrics_provider_not_found)
+        state == LyricsProviderState.FETCHING -> stringResource(Res.string.lyrics_provider_fetching)
+        else -> stringResource(Res.string.lyrics_provider_not_fetched)
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(ROW_SHAPE)
+            .background(Color.White.copy(alpha = if (current) 0.10f else 0.05f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                enabled = enabled,
+            ) {
+                haptics.play(Haptic.Select)
+                onClick()
+            }
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = if (current) 0.16f else 0.08f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            when {
+                state == LyricsProviderState.FETCHING -> CircularProgressIndicator(
+                    color = Color.White.copy(alpha = 0.8f),
+                    strokeWidth = 2.dp,
+                    modifier = Modifier.size(20.dp),
+                )
+                current || state == LyricsProviderState.FOUND -> Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = if (current) 1f else 0.75f),
+                    modifier = Modifier.size(21.dp),
+                )
+                state == LyricsProviderState.NOT_FOUND -> Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.4f),
+                    modifier = Modifier.size(20.dp),
+                )
+                else -> Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.7f),
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+        Spacer(Modifier.width(13.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = provider.label,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
+                ),
+                color = Color.White.copy(alpha = if (current) 1f else 0.85f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = status,
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.White.copy(alpha = if (current) 0.7f else 0.5f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}

@@ -2,6 +2,8 @@
 
 > **Music migration note (2026-11-30):** The visible Settings Sync page is replaced by `LocalLibraryContent`, backed by `LocalLibraryUiState` and folder add/remove/reconcile callbacks. The header Add action opens SAF `OpenDocumentTree`, not the old scanner. `SettingsDestinationModel.localLibrary` is the active state; legacy sync fields remain temporarily for source/test compatibility but have no active pairing flow. The legacy `SettingsSync` page enum still maps to Local music until navigation cleanup. The app label is Music and inherited rose-primary rules are superseded by the owner's pending monochrome conversion. Desktop-sync statements elsewhere in this catalog describe the upstream bridge, not desired end-state behavior.
 
+> **Player-only migration note (2026-12-05):** starting from 2.0.5 `d3c1762`, `App.kt` mounts BitChord `MusicNowPlaying` for the fullscreen player while retaining the Airmedy mini player and non-player screens. `AppDestinationContent` mounts BitChord `SettingsScreen` only for `SettingsPlayback` and `SettingsLyrics`, plus the original `EqualizerScreen`/`EqualizerPresetPage`. The Retro Home profile card/editor/accent is removed. BitChord's player model, artwork, lyrics, queue and native queue semantics remain local; no BitChord Home, Library, Replay or detail routes are part of this slice.
+
 This catalog records the Android UI boundaries and contracts in `androidApp`.
 Mobile does not share Vue, Tailwind, or UI code with desktop; iOS remains frozen
 scaffolding.

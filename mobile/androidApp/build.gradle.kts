@@ -83,6 +83,10 @@ val lyricsPluginAssets = tasks.register<Sync>("lyricsPluginAssets") {
 tasks.named("preBuild") { dependsOn(subsetMaterialSymbolsFont, lyricsPluginAssets) }
 
 tasks.withType<Test>().configureEach {
+    testLogging {
+        showStandardStreams = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     systemProperty("airmedy.lyrics.bundle", rootProject.file("../Airmedy/Resources/LyricsPlugins.bundle").absolutePath)
     providers.gradleProperty("lyricsHostLibrary").orNull?.let {
         systemProperty("airmedy.lyrics.hostLibrary", rootProject.file(it).absolutePath)
@@ -94,6 +98,7 @@ kotlin {
         jvmTarget = JvmTarget.JVM_21
     }
 }
+
 dependencies {
     implementation(project(":sharedLogic"))
 
@@ -104,10 +109,23 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodelKtx)
 
     implementation(libs.compose.material3)
+    implementation(libs.compose.materialIconsExtended)
     implementation(libs.compose.lucideIcons)
+    implementation(libs.androidx.appcompat)
     implementation(libs.compose.uiToolingPreview)
+    // BitChord artwork palettes and Android SF Symbols vectors. Coil/Palette use
+    // BitChord's pinned versions; only the pixel-reading artifacts are needed.
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    implementation(libs.androidx.palette)
+    // The SF Symbols artifact requests Compose 1.12.1. Its plain ImageVectors
+    // need only Music's existing Compose, so do not upgrade that stack transitively.
+    implementation(libs.jetpack.sfSymbols) {
+        isTransitive = false
+    }
     implementation(libs.haze.core)
     implementation(libs.haze.blur)
+    implementation(libs.haze.blur.materials)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
@@ -121,13 +139,16 @@ dependencies {
     implementation(libs.room.ktx)
     implementation(libs.reorderable)
     implementation(libs.vico.compose)
-    implementation(libs.markwon.core)
-    implementation(libs.markwon.image)
-    implementation(libs.markwon.html)
-    implementation(libs.markwon.strikethrough)
-    implementation(libs.markwon.tables)
-    implementation(libs.markwon.tasklist)
+    implementation(libs.richtext.ui.material3)
+    implementation(libs.richtext.commonmark)
     implementation(libs.androidsvg)
+    implementation(libs.jsoup)
+    // BitChord canvas/video only. Music audio remains native FFmpeg/AAudio.
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.common)
+    implementation(libs.media3.datasource.okhttp)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.protobuf.javalite)
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit)
@@ -150,8 +171,8 @@ android {
     defaultConfig {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 19
-        versionName = "2.0.5"
+        versionCode = 20
+        versionName = "2.0.6"
 
         val lastFmApiKey = localProperties.getProperty("LASTFM_API_KEY")
             ?: providers.environmentVariable("LASTFM_API_KEY").getOrElse("")

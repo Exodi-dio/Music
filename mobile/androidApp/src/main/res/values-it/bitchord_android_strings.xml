@@ -1,0 +1,1566 @@
+<resources>
+    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_playback_channel_name">In riproduzione</string>
+    <string name="bitchord_android_download_channel_name">Download</string>
+    <string name="bitchord_android_download_channel_description">Brani salvati nella tua cartella Musica</string>
+    <string name="bitchord_android_download_notification_title">Download in corso</string>
+    <string name="bitchord_android_download_notification_starting">Avvio</string>
+    <string name="bitchord_android_download_notification_queued">%1$s · altri %2$d in coda</string>
+    <string name="bitchord_android_upload_channel_name">Caricamenti</string>
+    <string name="bitchord_android_upload_channel_description">Brani inviati al tuo server WebDAV</string>
+    <string name="bitchord_android_upload_notification_title">Caricamento</string>
+    <string name="bitchord_android_upload_notification_queued">%1$s · altri %2$d in coda</string>
+    <plurals name="bitchord_android_uploading_song_count">
+        <item quantity="one">Caricamento di %1$d brano</item>
+        <item quantity="many">Caricamento di %1$d brani</item>
+        <item quantity="other">Caricamento di %1$d brani</item>
+    </plurals>
+    <string name="bitchord_android_cancel">Annulla</string>
+    <string name="bitchord_android_save">Salva</string>
+    <string name="bitchord_android_close">Chiudi</string>
+    <string name="bitchord_android_back">Indietro</string>
+    <string name="bitchord_android_settings">Impostazioni</string>
+    <string name="bitchord_android_search">Cerca</string>
+    <string name="bitchord_android_clear_search">Cancella ricerca</string>
+    <string name="bitchord_android_library">Libreria</string>
+    <string name="bitchord_android_radio">Radio</string>
+    <string name="bitchord_android_home">Home</string>
+    <string name="bitchord_android_play">Riproduci</string>
+    <string name="bitchord_android_explore">Esplora</string>
+    <string name="bitchord_android_listen_now">Ascolta ora</string>
+    <string name="bitchord_android_downloads">Download</string>
+    <string name="bitchord_android_downloaded_songs">Brani scaricati</string>
+    <string name="bitchord_android_local_music">Musica locale</string>
+    <string name="bitchord_android_audio_files_on_device">File audio sul dispositivo</string>
+    <string name="bitchord_android_on_device">Sul dispositivo</string>
+    <string name="bitchord_android_playlists">Playlist</string>
+    <string name="bitchord_android_new_playlist">Nuova playlist</string>
+    <string name="bitchord_android_saved_to_youtube_music">Salvato su YouTube Music</string>
+    <string name="bitchord_android_sign_in">Accedi</string>
+    <string name="bitchord_android_sign_out">Esci</string>
+    <string name="bitchord_android_signed_in">Accesso effettuato</string>
+    <string name="bitchord_android_not_signed_in">Non hai effettuato l\'accesso</string>
+    <string name="bitchord_android_retry">Riprova</string>
+    <string name="bitchord_android_shuffle">Casuale</string>
+    <string name="bitchord_android_more">Altro</string>
+    <string name="bitchord_android_auto_quick_picks">Scelte rapide</string>
+    <string name="bitchord_android_auto_recents">Recenti</string>
+    <string name="bitchord_android_auto_liked">Brani che ti piacciono</string>
+    <string name="bitchord_android_auto_login_title">Accedi a YouTube sullo smartphone</string>
+    <string name="bitchord_android_auto_login_subtitle">Apri Music sul telefono per accedere</string>
+    <string name="bitchord_android_auto_empty_recents_title">Nessun brano recente</string>
+    <string name="bitchord_android_auto_empty_recents_subtitle">I brani ascoltati appariranno qui</string>
+    <string name="bitchord_android_auto_empty_quick_picks_title">Nessun suggerimento</string>
+    <string name="bitchord_android_auto_empty_quick_picks_subtitle">Controlla la connessione e riprova</string>
+    <string name="bitchord_android_auto_empty_playlists_title">Nessuna playlist disponibile</string>
+    <string name="bitchord_android_auto_empty_playlists_subtitle">Controlla la connessione e riprova</string>
+    <string name="bitchord_android_auto_empty_liked_title">Nessun brano piaciuto</string>
+    <string name="bitchord_android_auto_empty_liked_subtitle">Tocca il cuore su un brano per salvarlo qui</string>
+    <string name="bitchord_android_auto_empty_offline_title">Nessun brano offline</string>
+    <string name="bitchord_android_auto_empty_offline_subtitle">Scarica brani sul telefono per ascoltarli qui</string>
+    <string name="bitchord_android_auto_unavailable_title">Contenuto non disponibile</string>
+    <string name="bitchord_android_auto_unavailable_subtitle">Riapri la cartella e riprova</string>
+    <string name="bitchord_android_add_to_playlist">Aggiungi alla playlist</string>
+    <string name="bitchord_android_add_to_library">Aggiungi alla libreria</string>
+    <string name="bitchord_android_remove_from_library">Rimuovi dalla libreria</string>
+    <string name="bitchord_android_download_all">Scarica tutto</string>
+    <string name="bitchord_android_top_songs">Brani più ascoltati</string>
+    <string name="bitchord_android_suggested">Consigliati</string>
+    <string name="bitchord_android_song_count">%1$d brano</string>
+    <plurals name="bitchord_android_song_count_plural">
+        <item quantity="one">%1$d brano</item>
+        <item quantity="other">%1$d brani</item>
+    </plurals>
+    <plurals name="bitchord_android_track_count_plural">
+        <item quantity="one">%1$d traccia</item>
+        <item quantity="other">%1$d tracce</item>
+    </plurals>
+    <plurals name="bitchord_android_artist_count">
+        <item quantity="one">%1$d artista</item>
+        <item quantity="other">%1$d artisti</item>
+    </plurals>
+    <plurals name="bitchord_android_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d album</item>
+    </plurals>
+    <string name="bitchord_android_songs">Brani</string>
+    <string name="bitchord_android_artists">Artisti</string>
+    <string name="bitchord_android_albums">Album</string>
+    <string name="bitchord_android_no_album_metadata">Nessuno di questi brani indica da quale album proviene.</string>
+    <string name="bitchord_android_search_empty">Cerca milioni di brani su YouTube Music.</string>
+    <string name="bitchord_android_recent_searches">Ricerche recenti</string>
+    <string name="bitchord_android_clear">Cancella</string>
+    <string name="bitchord_android_search_hint">Artisti, brani, testi e altro</string>
+    <string name="bitchord_android_recent_search_edit">Modifica “%1$s”</string>
+    <string name="bitchord_android_recent_search_remove">Rimuovi “%1$s” dalle ricerche recenti</string>
+    <string name="bitchord_android_storage_required_save">È necessario l\'accesso allo spazio di archiviazione per salvare i brani</string>
+    <string name="bitchord_android_storage_required_read">È necessaria l\'autorizzazione di archiviazione per leggere i file audio locali</string>
+    <string name="bitchord_android_sharing_coming_soon">La condivisione arriverà presto</string>
+    <string name="bitchord_android_already_downloaded">Già scaricato</string>
+    <plurals name="bitchord_android_downloading_song_count">
+        <item quantity="one">Download di %1$d brano</item>
+        <item quantity="other">Download di %1$d brani</item>
+    </plurals>
+    <string name="bitchord_android_source">Sorgenti</string>
+    <string name="bitchord_android_lossless_audio">Audio lossless</string>
+    <string name="bitchord_android_prefer_lossless">Preferisci lossless</string>
+    <string name="bitchord_android_lossless_source_subtitle">FLAC e ALAC direttamente dalla sorgente</string>
+    <string name="bitchord_android_overridden">Sovrascritto</string>
+    <string name="bitchord_android_add_module_source">Aggiungi una sorgente modulo</string>
+    <string name="bitchord_android_remove_source">Rimuovi questa sorgente</string>
+    <string name="bitchord_android_test">Testa</string>
+    <string name="bitchord_android_testing">Test in corso…</string>
+    <string name="bitchord_android_connected">Connesso</string>
+    <string name="bitchord_android_account_integrations">Account e integrazioni</string>
+    <string name="bitchord_android_youtube_premium_audio">Audio YouTube Premium</string>
+    <string name="bitchord_android_youtube_premium_audio_subtitle">Ho Premium: riproduci l\'Opus di qualità superiore a ~256 kbps invece dei 160 kbps standard</string>
+    <string name="bitchord_android_account_scrobbling">Account e scrobbling</string>
+    <string name="bitchord_android_rich_presence">Presenza avanzata</string>
+    <string name="bitchord_android_scrobbling">Scrobbling</string>
+    <string name="bitchord_android_now_playing">In riproduzione</string>
+    <string name="bitchord_android_selected">Selezionato</string>
+    <string name="bitchord_android_select_all">Seleziona tutto</string>
+    <string name="bitchord_android_password">Password</string>
+    <string name="bitchord_android_username">Nome utente</string>
+    <string name="bitchord_android_login_failed">Accesso non riuscito</string>
+    <string name="bitchord_android_song_cache_cleared">Cache dei brani svuotata</string>
+    <string name="bitchord_android_image_cache_cleared">Cache delle immagini svuotata</string>
+    <string name="bitchord_android_no_equalizer">Nessun equalizzatore di sistema su questo dispositivo</string>
+    <string name="bitchord_android_no_dolby_atmos">Nessun pannello Dolby Atmos su questo dispositivo</string>
+    <string name="bitchord_android_dolby_atmos_open_failed">Impossibile aprire le impostazioni Dolby Atmos</string>
+    <string name="bitchord_android_update_available">Aggiornamento disponibile: v%1$s</string>
+    <string name="bitchord_android_software_update">Aggiornamento software</string>
+    <string name="bitchord_android_update_available_body">Music %1$s è disponibile per il download.</string>
+    <string name="bitchord_android_update_downloading_body">Download di Music %1$s in corso…</string>
+    <string name="bitchord_android_update_ready_body">Music %1$s è pronto da installare.</string>
+    <string name="bitchord_android_update_failed_body">Impossibile scaricare Music %1$s.</string>
+    <string name="bitchord_android_download_now">Scarica ora</string>
+    <string name="bitchord_android_install_now">Installa ora</string>
+    <string name="bitchord_android_later">Più tardi</string>
+    <string name="bitchord_android_remind_me_later">Ricordamelo più tardi</string>
+    <string name="bitchord_android_try_again">Riprova</string>
+    <string name="bitchord_android_open_releases_page">Apri la pagina delle release</string>
+    <string name="bitchord_android_whats_new">Novità</string>
+    <string name="bitchord_android_log_copied">Log copiato · %1$d righe</string>
+    <string name="bitchord_android_sign_in_youtube_music">Accedi a YouTube Music</string>
+    <string name="bitchord_android_choose_a_channel">Scegli un canale</string>
+    <string name="bitchord_android_channel_session_unavailable">Nessuna sessione ancora su questa pagina — apri prima YouTube Music</string>
+    <string name="bitchord_android_channel_switch_instructions">Passa da un account all\'altro con l\'avatar, poi tocca Usa questo canale</string>
+    <string name="bitchord_android_use_this_channel">Usa questo canale</string>
+    <string name="bitchord_android_sign_in_discord">Accedi a Discord</string>
+    <string name="bitchord_android_personalized_recommendations">Ricevi consigli personalizzati per te</string>
+    <string name="bitchord_android_play_next">Riproduci dopo</string>
+    <string name="bitchord_android_queue">Coda</string>
+    <string name="bitchord_android_source_setup_required">Tocca per completare la configurazione</string>
+    <string name="bitchord_android_source_unreachable">Non raggiungibile al momento · %1$s</string>
+    <string name="bitchord_android_checking">Verifica in corso…</string>
+    <string name="bitchord_android_failed">Non riuscito</string>
+    <string name="bitchord_android_widget_square_label">In riproduzione 2×2</string>
+    <string name="bitchord_android_widget_wide_label">In riproduzione 4×2</string>
+    <string name="bitchord_android_widget_square_description">Copertina con controlli di riproduzione, in formato quadrato.</string>
+    <string name="bitchord_android_widget_wide_description">Copertina con brano e controlli di riproduzione, a larghezza intera.</string>
+    <string name="bitchord_android_widget_play">Riproduci</string>
+    <string name="bitchord_android_widget_pause">Pausa</string>
+    <string name="bitchord_android_widget_next">Successivo</string>
+    <string name="bitchord_android_widget_previous">Precedente</string>
+    <string name="bitchord_android_widget_artwork">Copertina album</string>
+    <string name="bitchord_android_widget_nothing_played">Nulla ancora riprodotto</string>
+    <string name="bitchord_android_widget_open_bitchord">Apri Music</string>
+    <string name="bitchord_android_widget_preview_title">Titolo brano</string>
+    <string name="bitchord_android_widget_preview_artist">Artista</string>
+    <string name="bitchord_android_widget_pill_label">In riproduzione 4×1</string>
+    <string name="bitchord_android_widget_pill_description">Il brano con Mi piace, Casuale e controlli di riproduzione, su una sola riga.</string>
+    <string name="bitchord_android_widget_preview_pill">Titolo brano - Artista</string>
+    <string name="bitchord_android_download_quality">Qualità download</string>
+    <string name="bitchord_android_download_wifi_only">Scarica solo via Wi-Fi</string>
+    <string name="bitchord_android_convert_to_audio">Converti in audio</string>
+    <string name="bitchord_android_convert_to_video">Converti in video</string>
+    <string name="bitchord_android_converting_to_audio">Conversione in audio…</string>
+    <string name="bitchord_android_revert_to_original">Ripristina originale</string>
+    <string name="bitchord_android_spatial_audio">Audio spaziale</string>
+    <string name="bitchord_android_spatial_audio_subtitle">Amplia le tracce stereo per un ascolto più immersivo</string>
+    <string name="bitchord_android_spatial_audio_atmos_subtitle">In pausa per questo brano: il Dolby Atmos è già spaziale</string>
+    <string name="bitchord_android_animated_cover_cellular">Riproduci copertina animata con dati mobili</string>
+    <string name="bitchord_android_replay">Replay</string>
+    <string name="bitchord_android_replay_subtitle">I tuoi brani, artisti, album e generi più ascoltati</string>
+    <string name="bitchord_android_work_out_genres">Rileva i generi</string>
+    <string name="bitchord_android_export_data">Esporta dati</string>
+    <string name="bitchord_android_export_data_subtitle">Impostazioni e cronologia di ascolto, in un unico file JSON</string>
+    <string name="bitchord_android_import_data">Importa dati</string>
+    <string name="bitchord_android_import_data_subtitle">Sostituisce impostazioni e cronologia su questo dispositivo</string>
+    <string name="bitchord_android_import_backup_title">Importare un backup?</string>
+    <string name="bitchord_android_choose_file">Scegli file</string>
+    <string name="bitchord_android_top_artists">Artisti più ascoltati</string>
+    <string name="bitchord_android_top_albums">Album più ascoltati</string>
+    <string name="bitchord_android_top_genres">Generi più ascoltati</string>
+    <string name="bitchord_android_cancel_all">Annulla tutto</string>
+    <string name="bitchord_android_language">Lingua</string>
+    <string name="bitchord_android_app_language">Lingua dell\'app</string>
+    <string name="bitchord_android_app_language_description">Scegli la lingua usata da Music.</string>
+    <string name="bitchord_android_english">Inglese</string>
+    <string name="bitchord_android_spanish">Spagnolo</string>
+    <string name="bitchord_android_french">Francese</string>
+    <string name="bitchord_android_german">Tedesco</string>
+    <string name="bitchord_android_polish">Polacco</string>
+    <string name="bitchord_android_portuguese">Portoghese</string>
+    <string name="bitchord_android_indonesian">Indonesiano</string>
+    <string name="bitchord_android_hindi">Hindi</string>
+    <string name="bitchord_android_japanese">Giapponese</string>
+    <string name="bitchord_android_russian">Russo</string>
+    <string name="bitchord_android_chinese">Cinese (semplificato)</string>
+    <string name="bitchord_android_chinese_simplified">Cinese (semplificato)</string>
+    <string name="bitchord_android_chinese_traditional">Cinese (tradizionale)</string>
+    <string name="bitchord_android_hebrew">Ebraico</string>
+    <string name="bitchord_android_italian">Italiano</string>
+    <string name="bitchord_android_turkish">Turco</string>
+    <string name="bitchord_android_thai">Tailandese</string>
+    <string name="bitchord_android_korean">Coreano</string>
+    <string name="bitchord_android_show_all">Mostra tutto</string>
+    <string name="bitchord_android_grid_view">Griglia</string>
+    <string name="bitchord_android_list_view">Elenco</string>
+    <string name="bitchord_android_switch_to_grid_view">Passa alla vista a griglia</string>
+    <string name="bitchord_android_switch_to_list_view">Passa alla vista a elenco</string>
+    <string name="bitchord_android_audio_quality">Qualità audio</string>
+    <string name="bitchord_android_playback">Riproduzione</string>
+    <string name="bitchord_android_appearance">Aspetto</string>
+    <string name="bitchord_android_storage">Archiviazione</string>
+    <string name="bitchord_android_your_data">Backup e ripristino</string>
+    <string name="bitchord_android_miscellaneous">Varie</string>
+    <string name="bitchord_android_lossless_hq_audio">Audio lossless / HQ</string>
+    <string name="bitchord_android_on_wifi">Via Wi-Fi</string>
+    <string name="bitchord_android_on_mobile_data">Con dati mobili</string>
+    <string name="bitchord_android_in_use">In uso</string>
+    <string name="bitchord_android_blocking">Bloccante</string>
+    <string name="bitchord_android_crossfade">Dissolvenza incrociata</string>
+    <string name="bitchord_android_crossfade_subtitle">Sfuma un brano nel successivo</string>
+    <string name="bitchord_android_automix">Automix [BETA]</string>
+    <string name="bitchord_android_automix_overview">Panoramica di Automix</string>
+    <string name="bitchord_android_automix_performance">Prestazioni Automix</string>
+    <string name="bitchord_android_automix_performance_subtitle">Imposta quanta CPU può usare l\'analisi in background</string>
+    <string name="bitchord_android_automix_performance_warning">Prestazioni più elevate analizzano i brani più velocemente, ma possono usare più batteria e scaldare il telefono.</string>
+    <string name="bitchord_android_automix_mode_efficient">Efficiente</string>
+    <string name="bitchord_android_automix_mode_efficient_subtitle">1 thread · minimo calore e consumo batteria · l\'analisi può richiedere più tempo</string>
+    <string name="bitchord_android_automix_mode_balanced">Bilanciato</string>
+    <string name="bitchord_android_automix_mode_balanced_subtitle">2 thread · equilibrio consigliato tra velocità, calore e batteria</string>
+    <string name="bitchord_android_automix_mode_performance">Prestazioni</string>
+    <string name="bitchord_android_automix_mode_performance_subtitle">4 thread · analisi più veloce · maggiore calore e consumo batteria</string>
+    <string name="bitchord_android_skip_silence">Salta i silenzi</string>
+    <string name="bitchord_android_skip_silence_subtitle">Taglia le pause più lunghe di un secondo</string>
+    <string name="bitchord_android_skip_silence_float_subtitle">Non disponibile con uscita float a 32 bit</string>
+    <string name="bitchord_android_equalizer">Equalizzatore</string>
+    <string name="bitchord_android_equalizer_subtitle">Il pannello di sistema del tuo dispositivo</string>
+    <string name="bitchord_android_show_nerd_stats">Mostra statistiche per nerd</string>
+    <string name="bitchord_android_show_nerd_stats_subtitle">Codec, bitrate e frequenza di campionamento sul player</string>
+    <string name="bitchord_android_theme">Tema</string>
+    <string name="bitchord_android_reduce_animation">Riduci animazioni</string>
+    <string name="bitchord_android_reduce_animation_subtitle">Blocca la sfumatura del player principale invece di farla muovere</string>
+    <string name="bitchord_android_reduce_dynamic_blur">Riduci sfocatura dinamica</string>
+    <string name="bitchord_android_reduce_dynamic_blur_subtitle">Sostituisce il vetro smerigliato con riempimenti pieni in tutta l\'app</string>
+    <string name="bitchord_android_disable_blend_effects">Disattiva effetti di fusione</string>
+    <string name="bitchord_android_disable_blend_effects_subtitle">Mostra icone, testo e menu scuri del player in bianco pieno invece di colorarli con la copertina</string>
+    <string name="bitchord_android_liquid_glass">Liquid Glass</string>
+    <string name="bitchord_android_liquid_glass_subtitle">Vetro rifrangente reale sulla barra di navigazione flottante. Solo Android 12+; usa più GPU.</string>
+    <string name="bitchord_android_liquid_glass_unavailable">Richiede Android 12 o versioni successive</string>
+    <string name="bitchord_android_full_screen_cover_art">Copertina a tutto schermo</string>
+    <string name="bitchord_android_animated_cover_art">Copertina animata</string>
+    <string name="bitchord_android_synced_lyrics">Testi sincronizzati</string>
+    <string name="bitchord_android_synced_lyrics_subtitle">Evidenzia le parole sul player mentre vengono cantate</string>
+    <string name="bitchord_android_lyrics_sources">Sorgenti testi</string>
+    <string name="bitchord_android_song_cache_limit">Limite cache brani</string>
+    <string name="bitchord_android_clear_song_cache">Svuota cache brani</string>
+    <string name="bitchord_android_clear_song_cache_subtitle">Libera lo spazio usato dall\'audio scaricato</string>
+    <string name="bitchord_android_clear_image_cache">Svuota cache immagini</string>
+    <string name="bitchord_android_clear_image_cache_subtitle">Libera lo spazio usato dalle copertine</string>
+    <string name="bitchord_android_play_next_on_swipe">Riproduci dopo con swipe</string>
+    <string name="bitchord_android_dont_repeat_songs">Non ripetere i brani nella sessione corrente</string>
+    <string name="bitchord_android_stop_music_on_close">Interrompi la musica chiudendo dai recenti</string>
+    <string name="bitchord_android_stop_music_on_close_subtitle">Interrompe la riproduzione quando l\'app viene rimossa dalle app recenti</string>
+    <string name="bitchord_android_hide_volume_bar">Nascondi barra volume</string>
+    <string name="bitchord_android_hide_volume_bar_subtitle">Rimuove il cursore del volume dal player principale</string>
+    <string name="bitchord_android_hide_status_bar_in_player">Nascondi barra di stato nel player</string>
+    <string name="bitchord_android_hide_status_bar_in_player_subtitle">Nasconde orologio, batteria e icone delle notifiche mentre il player principale è aperto</string>
+    <string name="bitchord_android_hide_song_status">Nascondi stato del brano</string>
+    <string name="bitchord_android_hide_song_status_subtitle">Nasconde il testo «In riproduzione da» o «Riprodotto da» nel player principale</string>
+    <string name="bitchord_android_off">Disattivato</string>
+    <string name="bitchord_android_low">Bassa</string>
+    <string name="bitchord_android_medium">Media</string>
+    <string name="bitchord_android_high">Alta</string>
+    <string name="bitchord_android_standard">Standard</string>
+    <string name="bitchord_android_lossless">Lossless</string>
+    <string name="bitchord_android_system">Sistema</string>
+    <string name="bitchord_android_light">Chiaro</string>
+    <string name="bitchord_android_dark">Scuro</string>
+    <string name="bitchord_android_full_screen_cover_art_subtitle">Estende la copertina fino ai bordi del player invece di un quadrato</string>
+    <string name="bitchord_android_full_screen_detail_cover">Copertina album/playlist a tutto schermo</string>
+    <string name="bitchord_android_full_screen_detail_cover_subtitle">Estende le copertine di album e playlist fino ai bordi della pagina invece di incorniciarle</string>
+    <string name="bitchord_android_animated_cover_art_subtitle">Riproduce il video in loop fornito da alcune release invece di una copertina statica</string>
+    <string name="bitchord_android_dont_repeat_songs_subtitle">AutoPlay non suggerirà un brano già riprodotto o suggerito in questa sessione</string>
+    <string name="bitchord_android_download_quality_subtitle">%1$s per brano, indipendentemente dalla connessione</string>
+    <string name="bitchord_android_filter_non_music_audio">Filtra audio non musicale</string>
+    <string name="bitchord_android_filter_non_music_audio_subtitle">Nasconde clip sotto i 30 secondi, file WAV, note vocali, registrazioni e suoni di sistema</string>
+    <string name="bitchord_android_performance">Prestazioni</string>
+    <string name="bitchord_android_high_performance_mode">Modalità alte prestazioni</string>
+    <string name="bitchord_android_high_performance_subtitle">Usa animazioni e sfocatura complete e richiede una frequenza di aggiornamento più alta</string>
+    <string name="bitchord_android_high_performance_active">%1$d Hz richiesti. Android potrebbe ridurli quando necessario.</string>
+    <string name="bitchord_android_beta">Beta</string>
+    <string name="bitchord_android_refresh_rate">Frequenza di aggiornamento</string>
+    <string name="bitchord_android_high_performance_before_enabling">Prima di attivare</string>
+    <string name="bitchord_android_high_performance_battery_warning">Imposta prima l\'uso della batteria di Music su Illimitato. Frequenze di aggiornamento più alte usano più batteria, CPU e GPU e possono scaldare il dispositivo.</string>
+    <string name="bitchord_android_open_battery_settings">Apri impostazioni batteria</string>
+    <string name="bitchord_android_enable_high_performance_title">Attivare la modalità alte prestazioni?</string>
+    <string name="bitchord_android_enable_high_performance_confirmation">Attivala solo se l\'uso della batteria di Music è impostato su Illimitato. Android può comunque limitare la frequenza di aggiornamento quando il dispositivo è caldo o ha poca batteria.</string>
+    <string name="bitchord_android_enable">Attiva</string>
+    <string name="bitchord_android_not_yet">Non ancora</string>
+    <string name="bitchord_android_activity">Attività</string>
+    <string name="bitchord_android_activity_competing">In gara</string>
+    <string name="bitchord_android_activity_dialog_message">Il verbo mostrato sopra la scheda.</string>
+    <string name="bitchord_android_activity_listening">In ascolto</string>
+    <string name="bitchord_android_activity_name_message">Cosa segue il verbo nel profilo. Lascia vuoto per usare %1$s.</string>
+    <string name="bitchord_android_activity_playing">In riproduzione</string>
+    <string name="bitchord_android_activity_watching">In visione</string>
+    <string name="bitchord_android_add_to_queue">Aggiungi alla coda</string>
+    <string name="bitchord_android_after_this_song">Dopo questo brano</string>
+    <string name="bitchord_android_always_on">Sempre attivo</string>
+    <string name="bitchord_android_api_token">Token API</string>
+    <string name="bitchord_android_audio_quality_connection">Con %1$s</string>
+    <string name="bitchord_android_back_in_future_version">Tornerà in una versione futura</string>
+    <string name="bitchord_android_buttons">Pulsanti</string>
+    <string name="bitchord_android_clear_name">Cancella nome</string>
+    <string name="bitchord_android_connect_account_first">Collega prima un account</string>
+    <string name="bitchord_android_connected_presence_off">Connesso, presenza disattivata</string>
+    <string name="bitchord_android_copy_log">Copia log</string>
+    <string name="bitchord_android_couldnt_find">Impossibile trovare %1$s</string>
+    <string name="bitchord_android_couldnt_open_link">Impossibile aprire quel link</string>
+    <string name="bitchord_android_create_playlist">Crea playlist</string>
+    <string name="bitchord_android_customize_card">Personalizza la scheda</string>
+    <string name="bitchord_android_customize_card_subtitle">Stato, testo ed entrambi i pulsanti</string>
+    <string name="bitchord_android_delete">Elimina</string>
+    <string name="bitchord_android_disconnect">Disconnetti</string>
+    <string name="bitchord_android_discord">Discord</string>
+    <string name="bitchord_android_discord_account">Account Discord</string>
+    <string name="bitchord_android_discord_button_variables">{song_name}, {artist_name} e {album_name} vengono sostituiti con il brano attuale.</string>
+    <string name="bitchord_android_discord_buttons_footer">{song_name}, {artist_name} e {album_name} vengono sostituiti con il brano. Il primo pulsante apre il brano su YouTube Music e il secondo apre questo progetto.</string>
+    <string name="bitchord_android_discord_presence_footer">La scheda si aggiorna quando cambiano il brano, la posizione o lo stato di riproduzione. Si azzera quando la riproduzione si interrompe.</string>
+    <string name="bitchord_android_discord_show_audio_quality">Mostra qualità audio</string>
+    <string name="bitchord_android_discord_show_audio_quality_subtitle">Specifiche Hi-Res, lossless e Dolby sulla scheda di stato</string>
+    <string name="bitchord_android_discord_sign_in_footer">L\'accesso apre la pagina di login di Discord. Nulla viene digitato in Music.</string>
+    <string name="bitchord_android_discord_token">Token Discord</string>
+    <string name="bitchord_android_discord_token_description">Incolla il token del tuo account Discord. Resta cifrato su questo dispositivo e viene inviato solo a Discord.</string>
+    <string name="bitchord_android_discord_token_rejected">Discord ha rifiutato quel token.</string>
+    <string name="bitchord_android_discord_token_warning">Discord non offre un\'API che permetta alle app di impostare la tua presenza, quindi questa funzione accede come il tuo account e usa il protocollo di Discord. Il tuo token resta cifrato su questo dispositivo e viene inviato solo a Discord. Concede accesso all\'intero account e l\'automazione dell\'account viola i termini di Discord. Usala solo se accetti questo rischio.</string>
+    <string name="bitchord_android_dislike">Non mi piace</string>
+    <string name="bitchord_android_done">Fatto</string>
+    <string name="bitchord_android_download">Download</string>
+    <string name="bitchord_android_download_quality_dialog_subtitle">Per i file conservati su questo dispositivo</string>
+    <string name="bitchord_android_downloaded">Scaricato</string>
+    <string name="bitchord_android_drag_to_reorder">Trascina per riordinare</string>
+    <string name="bitchord_android_enabled">Attivato</string>
+    <string name="bitchord_android_enter_token_instead">Inserisci un token invece</string>
+    <string name="bitchord_android_enter_token_instead_subtitle">Usalo se la pagina di accesso non si carica</string>
+    <string name="bitchord_android_enter_token_to_enable">Inserisci un token per attivare</string>
+    <string name="bitchord_android_first_button">Primo pulsante</string>
+    <string name="bitchord_android_got_it">Capito</string>
+    <string name="bitchord_android_pause">Pausa</string>
+    <string name="bitchord_android_shuffle_on">Casuale attivo</string>
+    <string name="bitchord_android_shuffle_off">Casuale disattivo</string>
+    <string name="bitchord_android_mono">Mono</string>
+    <string name="bitchord_android_stereo">Stereo</string>
+    <string name="bitchord_android_history">Cronologia</string>
+    <string name="bitchord_android_sources">Sorgenti</string>
+    <string name="bitchord_android_wifi">Wi-Fi</string>
+    <string name="bitchord_android_mobile_data">Dati mobili</string>
+    <string name="bitchord_android_couldnt_load_tracks">Impossibile caricare questi brani</string>
+    <string name="bitchord_android_wifi_only_download_refusal">I download sono limitati al Wi-Fi. Disattivalo nelle Impostazioni per usare i dati mobili.</string>
+    <string name="bitchord_android_pinned_playlist_limit">È possibile fissare solo %1$d playlist</string>
+    <string name="bitchord_android_downloaded_playlist">Playlist scaricata</string>
+    <string name="bitchord_android_library_sign_in_description">Accedi al tuo account Google per vedere i brani che ti piacciono, le playlist e la cronologia di YouTube Music.</string>
+    <string name="bitchord_android_downloads_progress">Download · %1$d%%</string>
+    <string name="bitchord_android_downloads_finished">Download · completati</string>
+    <string name="bitchord_android_downloading_progress">Download in corso · %1$d%%</string>
+    <string name="bitchord_android_starting">Avvio</string>
+    <string name="bitchord_android_start_radio">Avvia radio</string>
+    <string name="bitchord_android_radio_started">Radio %1$s avviata</string>
+    <string name="bitchord_android_saved_to_bitchord_folder">Salvato in Musica/Music</string>
+    <string name="bitchord_android_nothing_downloading">Nessun download in corso</string>
+    <string name="bitchord_android_nothing_to_explore">Niente da esplorare al momento</string>
+    <string name="bitchord_android_no_youtube_music_results">Nessun risultato da YouTube Music</string>
+    <string name="bitchord_android_library_empty">Ancora niente nella tua libreria</string>
+    <string name="bitchord_android_history_sign_in_required">Accedi per vedere cosa hai ascoltato</string>
+    <string name="bitchord_android_history_empty">Ancora niente riprodotto</string>
+    <string name="bitchord_android_no_results">Nessun risultato</string>
+    <string name="bitchord_android_downloaded_playlist_empty">Nulla di questa playlist rimane su questo dispositivo</string>
+    <string name="bitchord_android_no_local_audio_found">Nessun file audio trovato su questo dispositivo</string>
+    <string name="bitchord_android_no_internet_connection">Nessuna connessione a internet</string>
+    <string name="bitchord_android_youtube_request_rejected">YouTube Music ha rifiutato la richiesta. Prova ad accedere di nuovo.</string>
+    <string name="bitchord_android_something_went_wrong">Qualcosa è andato storto</string>
+    <string name="bitchord_android_unknown_artist">Artista sconosciuto</string>
+    <plurals name="bitchord_android_downloads_failed_count">
+        <item quantity="one">Download · %1$d non riuscito</item>
+        <item quantity="other">Download · %1$d non riusciti</item>
+    </plurals>
+    <plurals name="bitchord_android_download_waiting_count">
+        <item quantity="one">%1$d in attesa</item>
+        <item quantity="other">%1$d in attesa</item>
+    </plurals>
+    <plurals name="bitchord_android_download_done_count">
+        <item quantity="one">%1$d completato</item>
+        <item quantity="other">%1$d completati</item>
+    </plurals>
+    <plurals name="bitchord_android_download_failed_count">
+        <item quantity="one">%1$d non riuscito</item>
+        <item quantity="other">%1$d non riusciti</item>
+    </plurals>
+    <plurals name="bitchord_android_all_songs_downloaded">
+        <item quantity="one">%1$d brano scaricato</item>
+        <item quantity="other">Tutti i %1$d brani scaricati</item>
+    </plurals>
+    <string name="bitchord_android_your_playlists">Le tue playlist</string>
+    <string name="bitchord_android_who_can_see_it">Chi può vederlo</string>
+    <string name="bitchord_android_about_artist">Informazioni sull\'artista</string>
+    <string name="bitchord_android_about_album">Informazioni sull\'album</string>
+    <string name="bitchord_android_nothing_matches">Niente corrisponde a “%1$s”</string>
+    <string name="bitchord_android_close_search">Chiudi ricerca</string>
+    <string name="bitchord_android_less">Meno</string>
+    <string name="bitchord_android_song_count_with_minutes">%1$s, %2$d minuti</string>
+    <string name="bitchord_android_song_count_with_duration">%1$s, %2$s</string>
+    <string name="bitchord_android_song_count_with_hours_minutes">%1$s, %2$s %3$d minuti</string>
+    <plurals name="bitchord_android_hour_count">
+        <item quantity="one">%1$d ora</item>
+        <item quantity="other">%1$d ore</item>
+    </plurals>
+    <plurals name="bitchord_android_songs_will_play_next">
+        <item quantity="one">%1$d brano sarà riprodotto dopo</item>
+        <item quantity="other">%1$d brani saranno riprodotti dopo</item>
+    </plurals>
+    <plurals name="bitchord_android_songs_added_to_queue">
+        <item quantity="one">Aggiunto %1$d brano alla coda</item>
+        <item quantity="other">Aggiunti %1$d brani alla coda</item>
+    </plurals>
+    <plurals name="bitchord_android_log_copied_line_count">
+        <item quantity="one">Log copiato · %1$d riga</item>
+        <item quantity="other">Log copiato · %1$d righe</item>
+    </plurals>
+    <string name="bitchord_android_integrate_spotify_canvas">Configura Spotify Canvas</string>
+    <string name="bitchord_android_lastfm_login">Accesso Last.fm</string>
+    <string name="bitchord_android_lastfm_login_description">Accedi con il tuo account Last.fm per attivare lo scrobbling.</string>
+    <string name="bitchord_android_lastfm_now_playing_subtitle">Aggiorna Last.fm con quello che stai ascoltando</string>
+    <string name="bitchord_android_scrobble_primary_artist_only">Registra solo l\'artista principale</string>
+    <string name="bitchord_android_scrobble_primary_artist_only_subtitle">Usa il primo artista quando un brano accredita più artisti</string>
+    <string name="bitchord_android_lead_with_song">Inizia con il brano</string>
+    <string name="bitchord_android_lead_with_song_subtitle">Mette il titolo sulla riga in grassetto invece dell\'artista</string>
+    <string name="bitchord_android_like">Mi piace</string>
+    <string name="bitchord_android_listenbrainz_token">Token ListenBrainz</string>
+    <string name="bitchord_android_listenbrainz_token_description">Incolla il tuo token utente ListenBrainz per attivare lo scrobbling.</string>
+    <string name="bitchord_android_listening_history">Cronologia di ascolto</string>
+    <string name="bitchord_android_lyrics_sources_order">Le sorgenti vengono provate in quest\'ordine. Trascina per riordinarle. Vince la prima sorgente con testi disponibili, a meno che i testi sillabici non siano prioritari.</string>
+    <string name="bitchord_android_max_delay">Ritardo massimo</string>
+    <string name="bitchord_android_max_delay_subtitle">Ritardo massimo dello scrobble in secondi</string>
+    <string name="bitchord_android_min_song_duration">Durata minima del brano</string>
+    <string name="bitchord_android_min_song_duration_subtitle">I brani più brevi non verranno registrati</string>
+    <string name="bitchord_android_monthly_listeners">%1$s ascoltatori mensili</string>
+    <string name="bitchord_android_name">Nome</string>
+    <string name="bitchord_android_no_playlists_yet">Ancora nessuna playlist. Usa la riga sopra per crearne una.</string>
+    <string name="bitchord_android_no_tracks_here">Nessun brano qui</string>
+    <string name="bitchord_android_not_connected">Non connesso</string>
+    <string name="bitchord_android_one_hour">1 ora</string>
+    <string name="bitchord_android_open_album">Apri album</string>
+    <string name="bitchord_android_open_artist">Apri artista</string>
+    <string name="bitchord_android_pause_after_a_while">Metti in pausa la riproduzione dopo un po\'</string>
+    <string name="bitchord_android_pause_after_song">In pausa alla fine di questo brano</string>
+    <string name="bitchord_android_pause_countdown">%1$s alla pausa della riproduzione</string>
+    <string name="bitchord_android_play_to_preview">Riproduci qualcosa per riempire l\'anteprima.</string>
+    <string name="bitchord_android_playlist_name">Nome playlist</string>
+    <string name="bitchord_android_presence">Presenza</string>
+    <string name="bitchord_android_preview">Anteprima</string>
+    <string name="bitchord_android_prioritize_syllable_lyrics">Dai priorità ai testi sillabici</string>
+    <string name="bitchord_android_prioritize_syllable_lyrics_subtitle">Continua a cercare oltre una corrispondenza sincronizzata per riga per trovare testi parola per parola</string>
+    <string name="bitchord_android_quality_hourly">%1$s · %2$s</string>
+    <string name="bitchord_android_quality_per_track">%1$s · %2$s per brano</string>
+    <string name="bitchord_android_queued">In coda</string>
+    <string name="bitchord_android_remove">Rimuovi</string>
+    <string name="bitchord_android_remove_from_liked">Rimuovi da Musica che mi piace</string>
+    <string name="bitchord_android_remove_from_playlist">Rimuovi da questa playlist</string>
+    <string name="bitchord_android_rename_playlist">Rinomina playlist</string>
+    <string name="bitchord_android_reorder_songs">Riordina brani</string>
+    <string name="bitchord_android_reorder_failed">Impossibile salvare il nuovo ordine</string>
+    <string name="bitchord_android_playlist_reordered">Ordine della playlist salvato</string>
+    <string name="bitchord_android_save_order">Salva</string>
+    <string name="bitchord_android_reset_to_default">Ripristina predefiniti</string>
+    <string name="bitchord_android_rich_presence_footer">Mostra cosa stai ascoltando sul tuo profilo Discord.</string>
+    <string name="bitchord_android_save_name">Salva nome</string>
+    <string name="bitchord_android_saved_to_downloads">Salvato in Download</string>
+    <string name="bitchord_android_saved_to_youtube_music_account">Salvato nel tuo account YouTube Music</string>
+    <string name="bitchord_android_scrobble_delay">Ritardo scrobble</string>
+    <string name="bitchord_android_scrobble_delay_subtitle">A che punto del brano registrarlo</string>
+    <string name="bitchord_android_scrobble_timing">Tempistica scrobble</string>
+    <string name="bitchord_android_scrobble_tracks">Registra i brani (scrobble)</string>
+    <string name="bitchord_android_scrobble_tracks_subtitle">Registra gli ascolti nella tua timeline Last.fm</string>
+    <string name="bitchord_android_scrobbling_footer">Registra i tuoi ascolti su Last.fm e ListenBrainz.</string>
+    <string name="bitchord_android_scrobbling_paused_footer">Last.fm e ListenBrainz sono in pausa per questa versione e torneranno più avanti. Le connessioni esistenti restano salvate.</string>
+    <string name="bitchord_android_search_this_folder">Cerca in questa cartella</string>
+    <string name="bitchord_android_search_this_list">Cerca in questo elenco</string>
+    <string name="bitchord_android_second_button">Secondo pulsante</string>
+    <string name="bitchord_android_share">Condividi</string>
+    <string name="bitchord_android_sharing_as">Condivisione come @%1$s</string>
+    <string name="bitchord_android_sharing_listens">Condivisione dei tuoi ascolti</string>
+    <string name="bitchord_android_show_what_playing">Mostra cosa sto ascoltando</string>
+    <string name="bitchord_android_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="bitchord_android_signing_in">Accesso in corso…</string>
+    <string name="bitchord_android_sleep_timer">Timer di spegnimento</string>
+    <string name="bitchord_android_sleep_timer_custom">Personalizzato</string>
+    <string name="bitchord_android_start_sleep_timer">Avvia timer</string>
+    <string name="bitchord_android_sources_no_lossless">Nessuna sorgente attiva può fornire audio lossless. Aggiungi un modulo personalizzato per riprodurre i file lossless disponibili senza transcodifica.</string>
+    <string name="bitchord_android_sources_order_footer">Se una sorgente non ha un brano o non è raggiungibile, Music prova la successiva. Le sorgenti sopra YouTube possono sostituire la sua registrazione quando restituiscono una versione migliore.</string>
+    <string name="bitchord_android_sources_order_header">Sorgenti, provate in quest\'ordine</string>
+    <string name="bitchord_android_sources_quality_capped">Questa connessione è impostata sotto Alta qualità, quindi gli stream vengono transcodificati per rispettare questo limite. I download non ne risentono.</string>
+    <string name="bitchord_android_jiosaavn_mismatch_warning">Potrebbe trovare la versione sbagliata di un brano. Attivalo a tuo rischio.</string>
+    <string name="bitchord_android_enable_jiosaavn">Attivare JioSaavn?</string>
+    <string name="bitchord_android_enable_anyway">Attiva comunque</string>
+    <string name="bitchord_android_sources_subtitle">Da dove proviene l\'audio e l\'ordine usato</string>
+    <string name="bitchord_android_source_matching">Corrispondenza delle sorgenti</string>
+    <string name="bitchord_android_upgrade_length_slack">Tolleranza sulla durata</string>
+    <string name="bitchord_android_upgrade_length_slack_subtitle">Differenza di durata massima consentita per uno stream sostitutivo</string>
+    <string name="bitchord_android_upgrade_length_slack_footer">Una tolleranza più ampia accetta più corrispondenze; una più stretta è più severa. Il valore predefinito è 5 secondi.</string>
+    <string name="bitchord_android_seconds_short">%1$d s</string>
+    <string name="bitchord_android_spdc_token">Token sp_dc</string>
+    <string name="bitchord_android_spotify_canvas_setup">Configura Spotify</string>
+    <string name="bitchord_android_spotify_canvas_setup_description">Per usare Spotify Canvas, fornisci il tuo cookie sp_dc di Spotify.</string>
+    <string name="bitchord_android_spotify_canvas_setup_steps">1. Accedi su open.spotify.com in un browser.\n2. Apri gli Strumenti per sviluppatori, poi Applicazione e Cookie.\n3. Copia il valore del cookie sp_dc.\n4. Incollalo qui sotto.</string>
+    <string name="bitchord_android_spotify_canvas_auto_hide">Nascondi automaticamente i controlli</string>
+    <string name="bitchord_android_spotify_canvas_auto_hide_subtitle">Riduce il mezzo player dopo 5 secondi mentre è in riproduzione uno Spotify Canvas</string>
+    <string name="bitchord_android_prioritize_spotify_canvas">Dai priorità a Spotify Canvas</string>
+    <string name="bitchord_android_prioritize_spotify_canvas_subtitle">Prova Spotify prima di Apple Music e degli altri fornitori di copertine animate</string>
+    <string name="bitchord_android_status">Stato</string>
+    <string name="bitchord_android_status_dialog_message">Cosa mostra il tuo account mentre la presenza è attiva.</string>
+    <string name="bitchord_android_status_dnd">Non disturbare</string>
+    <string name="bitchord_android_status_dnd_detail">Trattino rosso. Sopprime anche le notifiche.</string>
+    <string name="bitchord_android_status_idle">Assente</string>
+    <string name="bitchord_android_status_idle_detail">Mezzaluna ambra, mostrato come assente</string>
+    <string name="bitchord_android_status_online">Online</string>
+    <string name="bitchord_android_status_online_detail">Punto verde</string>
+    <string name="bitchord_android_subscribers">%1$s iscritti</string>
+    <string name="bitchord_android_tap_to_connect">Tocca per connettere</string>
+    <string name="bitchord_android_tap_to_sign_in">Tocca per accedere</string>
+    <string name="bitchord_android_tap_to_sign_in_discord">Tocca per accedere con Discord</string>
+    <string name="bitchord_android_token">Token</string>
+    <string name="bitchord_android_turn_off_timer">Disattiva timer</string>
+    <string name="bitchord_android_undo_dislike">Annulla non mi piace</string>
+    <string name="bitchord_android_verb_competing">In gara in</string>
+    <string name="bitchord_android_verb_listening">In ascolto di</string>
+    <string name="bitchord_android_verb_playing">In riproduzione</string>
+    <string name="bitchord_android_verb_watching">In visione di</string>
+    <plurals name="bitchord_android_minute_count">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="other">%1$d minuti</item>
+    </plurals>
+    <string name="bitchord_android_biggest_day_note">Il tuo giorno più intenso è stato %1$s con %2$s di ascolto.</string>
+    <string name="bitchord_android_close_replay">Chiudi Replay</string>
+    <string name="bitchord_android_couldnt_draw_picture">Impossibile creare l\'immagine</string>
+    <string name="bitchord_android_default_replay_holder">Ascoltatore Music</string>
+    <string name="bitchord_android_different_albums">Album diversi</string>
+    <string name="bitchord_android_genres_pending">I generi appariranno man mano che cresce la tua cronologia di ascolto</string>
+    <string name="bitchord_android_hour_am">%1$d di mattina</string>
+    <string name="bitchord_android_hour_pm">%1$d di sera</string>
+    <string name="bitchord_android_hours_minutes_short">%1$dh %2$dm</string>
+    <string name="bitchord_android_listen_most_around">Ascolti soprattutto verso le %1$s.</string>
+    <string name="bitchord_android_lyrics_share_title">Condividi il testo</string>
+    <string name="bitchord_android_lyrics_share_description">I versi che hai scelto, impaginati su una scheda con la copertina.</string>
+    <string name="bitchord_android_lyrics_share_story">Converti in storia</string>
+    <string name="bitchord_android_lyrics_share_story_revert">Converti in scheda</string>
+    <string name="bitchord_android_lyrics_share_canvas">Canvas</string>
+    <string name="bitchord_android_lyrics_share_video">Video</string>
+    <string name="bitchord_android_lyrics_share_image">Immagine</string>
+    <string name="bitchord_android_lyrics_share_saving">Salvataggio…</string>
+    <string name="bitchord_android_lyrics_share_gradient">Sfumatura</string>
+    <string name="bitchord_android_lyrics_share_show_logo">Mostra logo Music</string>
+    <string name="bitchord_android_listening_shape">Il tuo andamento di ascolto</string>
+    <string name="bitchord_android_member_since">Membro da</string>
+    <string name="bitchord_android_member_since_value">Membro da %1$s</string>
+    <string name="bitchord_android_midday">mezzogiorno</string>
+    <string name="bitchord_android_midnight">mezzanotte</string>
+    <string name="bitchord_android_minutes">Minuti</string>
+    <string name="bitchord_android_minutes_grouped_short">%1$s min</string>
+    <string name="bitchord_android_minutes_listened">Minuti ascoltati</string>
+    <string name="bitchord_android_minutes_short">%1$d min</string>
+    <string name="bitchord_android_not_enough_listening">Non hai ancora ascoltato abbastanza</string>
+    <string name="bitchord_android_not_enough_this_month">Ascolta qualche altro brano questo mese per sbloccare il tuo Replay.</string>
+    <string name="bitchord_android_pinned">Fissato</string>
+    <string name="bitchord_android_replay_across"> su </string>
+    <string name="bitchord_android_replay_album_end"> ha catturato la tua attenzione.</string>
+    <string name="bitchord_android_replay_album_focus">Un album</string>
+    <string name="bitchord_android_replay_album_start">Questa volta, </string>
+    <string name="bitchord_android_replay_artist_end"> è tornato più e più volte.</string>
+    <string name="bitchord_android_replay_artist_focus">Un artista</string>
+    <string name="bitchord_android_replay_artist_start">Per tutto il mese, </string>
+    <string name="bitchord_android_replay_empty_description">Ascolta ancora un po\' e Music trasformerà la tua cronologia in un Replay.</string>
+    <string name="bitchord_android_replay_genre_end"> hanno definito il tuo stile.</string>
+    <string name="bitchord_android_replay_genre_focus">I tuoi generi</string>
+    <string name="bitchord_android_replay_genre_start">Insieme, </string>
+    <string name="bitchord_android_replay_habits_middle"> da </string>
+    <string name="bitchord_android_replay_habits_start">Hai esplorato </string>
+    <string name="bitchord_android_replay_hours_across">%1$s ore</string>
+    <string name="bitchord_android_replay_intro_end"> è pronto.</string>
+    <string name="bitchord_android_replay_intro_start">Il tuo </string>
+    <string name="bitchord_android_replay_minutes_end"> con la musica.</string>
+    <string name="bitchord_android_replay_minutes_start">Hai passato </string>
+    <string name="bitchord_android_replay_minutes_value">%1$s</string>
+    <plurals name="bitchord_android_replay_minutes_unit">
+        <item quantity="one">%1$s minuto</item>
+        <item quantity="other">%1$s minuti</item>
+    </plurals>
+    <string name="bitchord_android_replay_mostly_around">, soprattutto verso le %1$s.</string>
+    <string name="bitchord_android_replay_private_counting">Creato privatamente dalla tua cronologia di ascolto su questo dispositivo</string>
+    <string name="bitchord_android_replay_share_card_description">Una scheda curata con i tuoi principali momenti di ascolto.</string>
+    <string name="bitchord_android_replay_share_summary_description">Un quadro completo con brani, artisti, album, generi e abitudini.</string>
+    <string name="bitchord_android_replay_songs_end"> hanno riempito il tuo mese.</string>
+    <string name="bitchord_android_replay_songs_start">In totale, </string>
+    <string name="bitchord_android_replay_summary_start">Il tuo ascolto ha avuto un </string>
+    <string name="bitchord_android_saved">Salvato</string>
+    <string name="bitchord_android_saved_bang">Salvato!</string>
+    <string name="bitchord_android_share_my_replay">Condividi il mio Replay</string>
+    <string name="bitchord_android_share_your_lyrics">Invia la tua scheda di testo</string>
+    <string name="bitchord_android_share_your_replay">Condividi il tuo Replay</string>
+    <string name="bitchord_android_tap_share_for_picture">Tocca Condividi per creare un\'immagine</string>
+    <string name="bitchord_android_top_album">Album più ascoltato</string>
+    <string name="bitchord_android_top_artist">Artista più ascoltato</string>
+    <string name="bitchord_android_top_genre">Genere più ascoltato</string>
+    <string name="bitchord_android_top_song">Brano più ascoltato</string>
+    <string name="bitchord_android_when_you_listen_the_most">Quando ascolti di più</string>
+    <string name="bitchord_android_your_biggest_day">Il tuo giorno più intenso: %1$s</string>
+    <string name="bitchord_android_your_listening_experience">La tua esperienza di ascolto</string>
+    <string name="bitchord_android_your_lyrics_card">La tua scheda di testo</string>
+    <string name="bitchord_android_your_replay">Il tuo Replay</string>
+    <plurals name="bitchord_android_replay_artist_count">
+        <item quantity="one">%1$s artista</item>
+        <item quantity="other">%1$s artisti</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_play_count">
+        <item quantity="one">%1$s riproduzione</item>
+        <item quantity="other">%1$s riproduzioni</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_song_count">
+        <item quantity="one">%1$s brano</item>
+        <item quantity="other">%1$s brani</item>
+    </plurals>
+    <string name="bitchord_android_all_audio_folders">Tutte le cartelle audio</string>
+    <string name="bitchord_android_local_music_folder">Cartella musica locale</string>
+    <string name="bitchord_android_sort_music">Ordina musica</string>
+    <string name="bitchord_android_sort_title_ascending">Alfabetico (A-Z)</string>
+    <string name="bitchord_android_sort_title_descending">Alfabetico (Z-A)</string>
+    <string name="bitchord_android_sort_date_added">Data aggiunta (più recenti prima)</string>
+    <string name="bitchord_android_sort_date_modified">Data modifica (più recenti prima)</string>
+    <string name="bitchord_android_use_all_audio_folders">Usa tutte le cartelle audio</string>
+    <string name="bitchord_android_use_all_audio_folders_subtitle">Rimuove il limite delle cartelle e cerca musica in tutto il dispositivo</string>
+    <string name="bitchord_android_album">album</string>
+    <string name="bitchord_android_artist">artista</string>
+    <string name="bitchord_android_webdav">WebDAV</string>
+    <string name="bitchord_android_webdav_subtitle">Musica sul tuo server</string>
+    <string name="bitchord_android_webdav_not_configured">Collega un server in Sorgenti</string>
+    <string name="bitchord_android_webdav_empty">Nessun file audio trovato sul server WebDAV. Controlla l\'URL nelle Impostazioni.</string>
+    <string name="bitchord_android_webdav_description">Collega Music a una cartella musicale WebDAV: la tua cartella Musica di Nextcloud o qualsiasi server compatibile WebDAV.</string>
+    <string name="bitchord_android_webdav_server_url">URL del server</string>
+    <string name="bitchord_android_webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
+    <string name="bitchord_android_webdav_disconnect">Disconnetti</string>
+    <string name="bitchord_android_webdav_test_failed">Impossibile raggiungerlo: %1$s</string>
+    <string name="bitchord_android_upload_to_webdav">Carica su WebDAV</string>
+    <string name="bitchord_android_webdav_conflict_title">«%1$s» è già sul server</string>
+    <string name="bitchord_android_webdav_conflict_message">Sovrascriverlo o tenere entrambe le copie?</string>
+    <string name="bitchord_android_webdav_overwrite">Sovrascrivi</string>
+    <string name="bitchord_android_webdav_keep_both">Tieni entrambi</string>
+    <string name="bitchord_android_webdav_skip">Salta</string>
+    <string name="bitchord_android_webdav_apply_to_all">Applica a tutti</string>
+    <string name="bitchord_android_webdav_upload_summary">%1$d caricati · %2$d saltati · %3$d non riusciti</string>
+    <string name="bitchord_android_smb">SMB</string>
+    <string name="bitchord_android_smb_subtitle">Musica su una condivisione di rete</string>
+    <string name="bitchord_android_smb_not_configured">Collega una condivisione in Sorgenti</string>
+    <string name="bitchord_android_smb_empty">Nessun file audio trovato sulla condivisione SMB. Controlla il server in Sorgenti.</string>
+    <string name="bitchord_android_smb_description">Collega Music a una cartella musicale condivisa: un NAS o una condivisione Windows via SMB.</string>
+    <string name="bitchord_android_smb_server_hint">nas.local or 192.168.1.10:4445</string>
+    <string name="bitchord_android_smb_share_hint">Nome condivisione, es. Music</string>
+    <string name="bitchord_android_smb_folder_hint">Cartella (facoltativa)</string>
+    <string name="bitchord_android_smb_disconnect">Disconnetti</string>
+    <string name="bitchord_android_smb_test_failed">Impossibile raggiungerlo: %1$s</string>
+    <string name="bitchord_android_playlist">playlist</string>
+    <string name="bitchord_android_playlist_action">Playlist</string>
+    <string name="bitchord_android_open">Apri</string>
+    <string name="bitchord_android_open_playlist">Apri playlist</string>
+    <string name="bitchord_android_pin">Fissa</string>
+    <string name="bitchord_android_unpin">Rimuovi fissaggio</string>
+    <string name="bitchord_android_rename">Rinomina</string>
+    <string name="bitchord_android_downloading">Download in corso</string>
+    <string name="bitchord_android_delete_playlist">Elimina playlist</string>
+    <string name="bitchord_android_delete_download">Elimina download</string>
+    <string name="bitchord_android_delete_playlist_confirmation">Eliminare “%1$s”? Tocca di nuovo per confermare.</string>
+    <string name="bitchord_android_delete_download_confirmation">Rimuovere “%1$s” da questo dispositivo? Tocca di nuovo per confermare.</string>
+    <string name="bitchord_android_running">In esecuzione</string>
+    <string name="bitchord_android_version_alignment_status">%1$s · %2$s</string>
+    <string name="bitchord_android_version_cut_not_fetched">non recuperato</string>
+    <string name="bitchord_android_version_cut_fetching">recupero</string>
+    <string name="bitchord_android_version_cut_measuring">analisi</string>
+    <string name="bitchord_android_version_cut_aligned">allineato</string>
+    <string name="bitchord_android_automix_enabled_subtitle">Calcola i tempi e fonde ogni transizione dai brani stessi. Disattivalo se il telefono si scalda o la riproduzione si blocca.</string>
+    <string name="bitchord_android_automix_disabled_subtitle">Calcola i tempi e fonde le transizioni automaticamente, senza un cursore. Le prestazioni possono variare sui dispositivi più lenti.</string>
+    <string name="bitchord_android_automix_models_downloading">Download di Automix (%1$d MB)… %2$d%%. Fino al termine i brani usano la normale dissolvenza.</string>
+    <string name="bitchord_android_automix_model">Modello Automix</string>
+    <string name="bitchord_android_automix_model_missing">Non scaricato. Automix lo scarica quando lo attivi, oppure scaricalo ora.</string>
+    <string name="bitchord_android_automix_model_download">Scarica (%1$d MB)</string>
+    <string name="bitchord_android_automix_model_ready">Scaricato, occupa %1$d MB su questo dispositivo.</string>
+    <string name="bitchord_android_automix_models_failed">Impossibile scaricare il modello. Controlla la connessione e riprova.</string>
+    <string name="bitchord_android_automix_model_delete_title">Eliminare il modello Automix?</string>
+    <string name="bitchord_android_automix_model_delete_warning">Libera %1$d MB e disattiva Automix. Riattivando Automix il modello verrà scaricato di nuovo.</string>
+    <string name="bitchord_android_advanced_automix">Automix avanzato</string>
+    <string name="bitchord_android_advanced_automix_subtitle">Mixa come un DJ: tiene i battiti allineati, fa ogni passaggio sul tempo e taglia tra i brani che non si fondono. Nessuna elaborazione aggiuntiva.</string>
+    <string name="bitchord_android_no_lyrics_sources_enabled">Nessuna. I testi non verranno recuperati.</string>
+    <string name="bitchord_android_song_cache_large_subtitle">Mantiene fino a %1$s di audio scaricato sul disco. Questo può occupare una quota significativa dello spazio libero.</string>
+    <string name="bitchord_android_song_cache_limit_subtitle">Mantiene l\'audio scaricato sul disco per ricerca istantanea e replay</string>
+    <string name="bitchord_android_replay_genres_enabled_subtitle">Chiede a Last.fm i generi di un artista. Viene inviato solo il nome dell\'artista.</string>
+    <string name="bitchord_android_replay_genres_disabled_subtitle">Il grafico dei generi del Replay resta nascosto finché questa opzione è disattivata</string>
+    <string name="bitchord_android_swipe_plays_next">Scorrere un brano lo riproduce come successivo</string>
+    <string name="bitchord_android_swipe_adds_to_queue">Quando disattivato, scorrere aggiunge il brano alla fine della coda</string>
+    <string name="bitchord_android_import_backup_warning">Questo sostituisce le impostazioni e la cronologia di ascolto di questo dispositivo con il contenuto del file. Esporta prima i dati attuali se vuoi conservarli.</string>
+    <string name="bitchord_android_youtube_music_account">Account YouTube Music</string>
+    <string name="bitchord_android_tap_to_sign_in_google">Tocca per accedere con Google</string>
+    <string name="bitchord_android_export_succeeded">Impostazioni e %1$s esportati</string>
+    <string name="bitchord_android_export_failed">Esportazione non riuscita: %1$s</string>
+    <string name="bitchord_android_import_succeeded">%1$s importati da v%2$s</string>
+    <string name="bitchord_android_import_failed">Importazione non riuscita: %1$s</string>
+    <string name="bitchord_android_unknown_error">errore sconosciuto</string>
+    <string name="bitchord_android_no_listening_history">nessuna cronologia di ascolto</string>
+    <plurals name="bitchord_android_listening_month_count">
+        <item quantity="one">%1$d mese di ascolto</item>
+        <item quantity="other">%1$d mesi di ascolto</item>
+    </plurals>
+    <string name="bitchord_android_no_local_albums">Niente qui appartiene ancora a un album o playlist. Scarica un album o una playlist completa e apparirà qui.</string>
+    <string name="bitchord_android_play_your_replay">Riproduci il tuo Replay</string>
+    <string name="bitchord_android_counted_on_device_with_bitchord">Conteggiato su questo dispositivo con Music</string>
+    <string name="bitchord_android_this_month">Questo mese</string>
+    <string name="bitchord_android_this_year">Quest\'anno</string>
+    <string name="bitchord_android_all_time">Sempre</string>
+    <string name="bitchord_android_switch_account">Cambia account</string>
+    <string name="bitchord_android_accounts">Account</string>
+    <string name="bitchord_android_profiles">Profili</string>
+    <string name="bitchord_android_personal">Personale</string>
+    <string name="bitchord_android_brand_account">Account brand</string>
+    <string name="bitchord_android_add_account">Aggiungi account</string>
+    <string name="bitchord_android_manage_accounts">Gestisci account</string>
+    <string name="bitchord_android_current_account">Account attuale</string>
+    <string name="bitchord_android_current_profile">Profilo attuale</string>
+    <string name="bitchord_android_selected_account">Account selezionato</string>
+    <string name="bitchord_android_listen_as">Ascolta come</string>
+    <string name="bitchord_android_default_youtube_profile">Profilo predefinito di YouTube Music</string>
+    <string name="bitchord_android_account_profiles_help">Un account Google può avere profili Personale e Brand. Ciascuno ha la propria libreria, i propri Mi piace e la propria cronologia.</string>
+    <string name="bitchord_android_choose_profile">Scegli un profilo</string>
+    <string name="bitchord_android_use_this_profile">Usa questo profilo</string>
+    <string name="bitchord_android_switch_profile_hint">Cambia usando l\'avatar, poi usa questo profilo.</string>
+    <string name="bitchord_android_profile_unavailable">Nessun profilo con accesso effettuato è ancora disponibile su questa pagina.</string>
+
+    <!-- Listen together -->
+    <string name="bitchord_android_listen_together">Ascoltare insieme</string>
+    <string name="bitchord_android_listen_together_subtitle">Condividi un codice e ascoltate la stessa musica, in sincrono</string>
+    <string name="bitchord_android_listen_together_in_party">In un party · %1$s</string>
+    <string name="bitchord_android_listen_together_sign_in_footer">Per ascoltare insieme serve un account, così tutti nel party vedono chi altro c’è.</string>
+    <string name="bitchord_android_listen_together_server">Server del party</string>
+    <string name="bitchord_android_listen_together_server_online">Online · %1$d ms</string>
+    <string name="bitchord_android_listen_together_server_online_fallback">Online (riserva predefinita) · %1$d ms</string>
+    <string name="bitchord_android_listen_together_server_offline">Non raggiungibile in questo momento</string>
+    <string name="bitchord_android_listen_together_server_checking">Controllo…</string>
+    <string name="bitchord_android_listen_together_server_unknown">Tocca per controllare</string>
+    <string name="bitchord_android_listen_together_custom_server">Usa il tuo server</string>
+    <string name="bitchord_android_listen_together_custom_server_footer">Lascia vuoto per usare il server integrato. Se ne gestisci una copia tua, tutti nel party devono puntare alla stessa.</string>
+    <string name="bitchord_android_listen_together_using_default">Si usa il server integrato</string>
+    <string name="bitchord_android_listen_together_remove_server">Rimuovi server</string>
+    <string name="bitchord_android_listen_together_switched_to_default">Passato al server predefinito</string>
+    <string name="bitchord_android_listen_together_custom_server_saved">Server personalizzato salvato</string>
+    <string name="bitchord_android_listen_together_create">Crea un party</string>
+    <string name="bitchord_android_listen_together_create_subtitle">Ottieni un codice da condividere con gli amici</string>
+    <string name="bitchord_android_listen_together_create_footer">Ricevi un codice di sei caratteri. Chi lo ha può entrare, fino a %1$d dispositivi compreso il tuo.</string>
+    <string name="bitchord_android_listen_together_profile">Il tuo profilo nel party</string>
+    <string name="bitchord_android_listen_together_nickname_hint">Soprannome per questo party</string>
+    <string name="bitchord_android_listen_together_party_size">Dimensione del party</string>
+    <string name="bitchord_android_listen_together_party_size_subtitle">Scegli da 2 a 10 ascoltatori</string>
+    <string name="bitchord_android_listen_together_host_controls">Solo tu puoi cambiare la capienza o rimuovere ascoltatori</string>
+    <string name="bitchord_android_listen_together_remove">Rimuovi</string>
+    <string name="bitchord_android_listen_together_activity">Attività recenti</string>
+    <string name="bitchord_android_listen_together_activity_footer">Solo questa sessione · prima le più recenti · fino a 100 azioni</string>
+    <string name="bitchord_android_listen_together_activity_played">Ha avviato la riproduzione</string>
+    <string name="bitchord_android_listen_together_activity_paused">Ha messo in pausa</string>
+    <string name="bitchord_android_listen_together_activity_seeked">Si è spostato nel brano</string>
+    <string name="bitchord_android_listen_together_activity_skipped">È andato avanti</string>
+    <string name="bitchord_android_listen_together_activity_went_back">È tornato indietro</string>
+    <string name="bitchord_android_listen_together_activity_added">Ha aggiunto alla coda</string>
+    <string name="bitchord_android_listen_together_activity_removed_track">Ha rimosso un brano dalla coda</string>
+    <string name="bitchord_android_listen_together_activity_cleared">Ha svuotato i brani successivi</string>
+    <string name="bitchord_android_listen_together_activity_reordered">Ha riordinato la coda</string>
+    <string name="bitchord_android_listen_together_activity_removed_member">Ha rimosso un ascoltatore</string>
+    <string name="bitchord_android_listen_together_activity_changed_size">Ha cambiato la dimensione del party</string>
+    <string name="bitchord_android_listen_together_activity_updated">Ha aggiornato il party</string>
+    <string name="bitchord_android_listen_together_join">Entra in un party</string>
+    <string name="bitchord_android_listen_together_join_action">Entra</string>
+    <string name="bitchord_android_listen_together_code_hint">Sei lettere o cifre</string>
+    <string name="bitchord_android_listen_together_code">Codice del party</string>
+    <string name="bitchord_android_listen_together_code_footer">Leggilo ad alta voce o invialo. O e I non vengono usate, quindi una «o» è sempre uno zero.</string>
+    <string name="bitchord_android_copy_code">Copia codice</string>
+    <string name="bitchord_android_listen_together_share_text">Ascolta con me su Music — codice party %1$s</string>
+    <string name="bitchord_android_listen_together_now_playing">In riproduzione</string>
+    <string name="bitchord_android_listen_together_nothing_playing">Ancora nulla in riproduzione</string>
+    <string name="bitchord_android_listen_together_listening">In ascolto · %1$d di %2$d</string>
+    <string name="bitchord_android_listen_together_members_footer">Un party ospita %1$d dispositivi. Chiunque ci sia dentro può controllare la musica.</string>
+    <string name="bitchord_android_listen_together_you">Tu</string>
+    <string name="bitchord_android_listen_together_host">Host</string>
+    <string name="bitchord_android_listen_together_away">Assente — il posto è tenuto</string>
+    <string name="bitchord_android_listen_together_landing_title">Avvia un party</string>
+    <string name="bitchord_android_listen_together_landing_subtitle">Perché la musica suona meglio in compagnia. Invita gli amici ad ascoltare e aggiungere brani in tempo reale, ovunque si trovino.</string>
+    <string name="bitchord_android_listen_together_create_action">Crea un party</string>
+    <string name="bitchord_android_listen_together_join_existing">Entra in uno esistente</string>
+    <string name="bitchord_android_listen_together_create_sheet_subtitle">Scegli come apparire e quante persone possono entrare.</string>
+    <string name="bitchord_android_listen_together_creating">Creazione…</string>
+    <string name="bitchord_android_listen_together_joining">Accesso…</string>
+    <string name="bitchord_android_listen_together_full">Questo party è al completo</string>
+    <string name="bitchord_android_listen_together_join_question">Entrare nel party di %1$s?</string>
+    <string name="bitchord_android_listen_together_join_question_unnamed">Entrare in questo party?</string>
+    <string name="bitchord_android_listen_together_not_now">Non ora</string>
+    <string name="bitchord_android_listen_together_preview_footer">Le persone nel party vedranno il tuo nome e la tua foto profilo.</string>
+    <string name="bitchord_android_listen_together_invite_title">Invita amici al tuo party</string>
+    <string name="bitchord_android_listen_together_share_link">Condividi link</string>
+    <string name="bitchord_android_listen_together_scan_qr">Scansiona codice QR</string>
+    <string name="bitchord_android_listen_together_scan_qr_subtitle">Fallo scansionare agli amici per entrare.</string>
+    <string name="bitchord_android_listen_together_invite">Invita</string>
+    <string name="bitchord_android_listen_together_host_only">Solo io controllo la musica</string>
+    <string name="bitchord_android_listen_together_host_only_subtitle">Gli altri ascoltano con te e possono mettere in pausa sul proprio dispositivo</string>
+    <string name="bitchord_android_listen_together_host_only_notice">Solo l\'host può controllare la musica</string>
+    <string name="bitchord_android_listen_together_leave">Esci dal party</string>
+    <string name="bitchord_android_listen_together_leave_subtitle">Gli altri continuano ad ascoltare</string>
+    <string name="bitchord_android_listen_together_reconnecting">Riconnessione…</string>
+    <string name="bitchord_android_listen_together_syncing_clock">Misurazione dell’orologio…</string>
+    <string name="bitchord_android_listen_together_in_sync">In sincrono · %1$d ms di andata e ritorno</string>
+    <string name="bitchord_android_listen_together_custom_server_dialog_title">Entrare nel party su un server personalizzato?</string>
+    <string name="bitchord_android_listen_together_custom_server_dialog_message">Questo party è ospitato su un server esterno:\n\n%1$s\n\nVuoi cambiare server dei party ed entrare nel party %2$s?</string>
+    <string name="bitchord_android_listen_together_custom_server_switch_and_join">Cambia ed entra</string>
+    <string name="bitchord_android_listen_together_official_server_dialog_title">Passare al server ufficiale?</string>
+    <string name="bitchord_android_listen_together_official_server_dialog_message">Questo party è ospitato sul server ufficiale di Music.\n\nVuoi tornare al server ufficiale ed entrare nel party %1$s?</string>
+    <string name="bitchord_android_listen_together_switch_failed_stayed_in_party">Impossibile entrare nel party: %1$s. Resti nel party %2$s.</string>
+    <string name="bitchord_android_listen_together_switch_failed">Impossibile entrare nel party: %1$s.</string>
+    <string name="bitchord_android_listen_together_ping">%1$d ms</string>
+    <string name="bitchord_android_listen_together_server_offline_dash">—</string>
+    <string name="bitchord_android_listen_together_invalid_server_url">URL del server non valido. Inserisci un indirizzo valido (es. https://your-server.com)</string>
+    <string name="bitchord_android_listen_together_err_whitespace">Gli URL del server non possono contenere spazi</string>
+    <string name="bitchord_android_listen_together_err_invalid_path">L\'URL del server contiene un percorso non valido</string>
+    <string name="bitchord_android_listen_together_err_no_path">L\'URL del server non deve includere un percorso</string>
+    <string name="bitchord_android_listen_together_err_no_query">L\'URL del server non deve includere parametri di query</string>
+    <string name="bitchord_android_listen_together_err_no_fragment">L\'URL del server non deve includere frammenti</string>
+    <string name="bitchord_android_listen_together_err_invalid_port">La porta del server deve essere compresa tra 1 e 65535</string>
+    <string name="bitchord_android_listen_together_custom_server_connected">Connesso al server personalizzato</string>
+    <string name="bitchord_android_listen_together_custom_server_unreachable_fallback">Server personalizzato non raggiungibile. Uso del server predefinito di riserva.</string>
+    <string name="bitchord_android_listen_together_status_custom_online">Connesso al server personalizzato · %1$d ms</string>
+    <string name="bitchord_android_listen_together_status_custom_fallback">Server personalizzato non raggiungibile · Riserva predefinita in uso (%1$d ms)</string>
+    <string name="bitchord_android_listen_together_status_all_offline">Sia il server personalizzato sia quello predefinito sono offline</string>
+    <string name="bitchord_android_listen_together_top_bar_fallback">Riserva · %1$s</string>
+
+    <string name="bitchord_android_vietnamese">Vietnamita</string>
+
+    <string name="bitchord_android_miscellaneous_footer">Quando attivo, chiudere l\'app dalla schermata delle app recenti interrompe anche la riproduzione musicale.</string>
+
+
+    <string name="bitchord_android_add_addon">Aggiungi un componente aggiuntivo</string>
+
+    <string name="bitchord_android_add_addon_detail">Collega Music a un server di componenti aggiuntivi che gestisci o di cui hai un link</string>
+
+    <string name="bitchord_android_addon_url_description">Incolla l\'URL del componente aggiuntivo — radice o manifest.json. Music leggerà i contenuti disponibili.</string>
+
+
+    <string name="bitchord_android_blur_unfocused_lyrics">Sfoca testi non a fuoco</string>
+
+    <string name="bitchord_android_blur_unfocused_lyrics_subtitle">Mantiene l\'attenzione sulla riga corrente</string>
+
+    <string name="bitchord_android_card_plays_format">%1$s riproduzioni</string>
+
+    <string name="bitchord_android_card_songs_format">%1$s brani</string>
+
+    <string name="bitchord_android_card_views_format">%1$s visualizzazioni</string>
+
+    <string name="bitchord_android_dolby_atmos">Dolby Atmos</string>
+
+    <string name="bitchord_android_dolby_atmos_subtitle">Riproduce la versione audio surround più immersiva quando disponibile.</string>
+
+    <string name="bitchord_android_dolby_atmos_unavailable">Questo dispositivo non supporta Atmos, i brani saranno riprodotti nella versione standard</string>
+
+    <string name="bitchord_android_export_compatible_downloads">Esporta download compatibili</string>
+    <string name="bitchord_android_sync_downloaded_playlists">Mantieni aggiornate le playlist</string>
+    <string name="bitchord_android_sync_downloaded_playlists_subtitle">Controlla due volte al giorno e scarica i brani aggiunti alle playlist scaricate</string>
+    <string name="bitchord_android_download_liked_songs">Scarica i brani che ti piacciono</string>
+    <string name="bitchord_android_download_liked_songs_subtitle">Scarica i brani che ti piacciono e ogni brano a cui metti mi piace da ora in poi</string>
+    <string name="bitchord_android_playlist_sync_ask_title">Nuovi brani in %1$s: %2$d</string>
+    <string name="bitchord_android_playlist_sync_ask_text">Tocca per scaricare</string>
+    <string name="bitchord_android_playlist_sync_done_title">Aggiunti a %1$s: %2$d</string>
+    <string name="bitchord_android_playlist_updates_channel">Aggiornamenti playlist</string>
+
+    <string name="bitchord_android_player_theme">Tema del lettore</string>
+    <string name="bitchord_android_player_theme_default">Predefinito</string>
+    <string name="bitchord_android_player_theme_legacy">Classico</string>
+    <string name="bitchord_android_player_theme_simple">Semplice</string>
+    <string name="bitchord_android_player_theme_default_subtitle">I colori della copertina proseguono sotto di essa</string>
+    <string name="bitchord_android_player_theme_simple_subtitle">La copertina sfocata dietro tutto il lettore</string>
+
+    <string name="bitchord_android_player_theme_legacy_subtitle">Ripristina le sfumature di colore animate dietro il lettore della v1.5</string>
+
+    <string name="bitchord_android_lyrics_debug_logs">Log di debug dei testi</string>
+
+    <string name="bitchord_android_lyrics_debug_logs_subtitle">Mostra query API in tempo reale e attività dello scraper nel pannello dei testi</string>
+
+    <string name="bitchord_android_output_precision">Precisione di uscita</string>
+
+    <string name="bitchord_android_prefer_usb_dac">Preferisci DAC USB</string>
+    <string name="bitchord_android_loudness_normalization">Normalizzazione del volume</string>
+    <string name="bitchord_android_loudness_normalization_subtitle">Porta ogni brano alla stessa intensità sonora</string>
+    <string name="bitchord_android_loudness_off_on_speaker">Disattiva sull\'altoparlante del telefono</string>
+    <string name="bitchord_android_loudness_target">Intensità di destinazione</string>
+    <string name="bitchord_android_loudness_target_subtitle">Più bassa per le cuffie; più alta per l\'auto o l\'altoparlante del telefono</string>
+    <string name="bitchord_android_loudness_target_value">%1$s LUFS</string>
+    <string name="bitchord_android_pipeline_loudness">Intensità</string>
+    <string name="bitchord_android_pipeline_loudness_gain">Guadagno</string>
+    <string name="bitchord_android_pipeline_loudness_measured">Misurata</string>
+    <string name="bitchord_android_pipeline_bit_exact">Bit-exact</string>
+    <string name="bitchord_android_loudness_measuring">Misurazione…</string>
+    <string name="bitchord_android_loudness_gain_db">%1$s dB</string>
+    <string name="bitchord_android_loudness_lufs">%1$s LUFS</string>
+
+    <string name="bitchord_android_shelf_100_on_repeat">In ripetizione continua</string>
+
+    <string name="bitchord_android_shelf_artists_on_the_rise">Artisti emergenti</string>
+
+    <string name="bitchord_android_shelf_chart">Classifica</string>
+
+    <string name="bitchord_android_shelf_charts">Classifiche</string>
+
+    <string name="bitchord_android_shelf_commute">In viaggio</string>
+
+    <string name="bitchord_android_shelf_concerts">Concerti</string>
+
+    <string name="bitchord_android_shelf_energy_boosters">Carica di energia</string>
+
+    <string name="bitchord_android_shelf_featured_playlists_for_you">Playlist in primo piano per te</string>
+
+    <string name="bitchord_android_shelf_feel_good">Buonumore</string>
+
+    <string name="bitchord_android_shelf_focus">Concentrazione</string>
+
+    <string name="bitchord_android_shelf_for_you">Per te</string>
+
+    <string name="bitchord_android_shelf_forgotten_favorites">Preferiti dimenticati</string>
+
+    <string name="bitchord_android_shelf_from_the_community">Dalla community</string>
+
+    <string name="bitchord_android_shelf_from_your_library">Dalla tua raccolta</string>
+
+    <string name="bitchord_android_shelf_hits_today">Hit di oggi</string>
+
+    <string name="bitchord_android_shelf_listen_again">Ascolta di nuovo</string>
+
+    <string name="bitchord_android_shelf_mixed_for_you">Mix per te</string>
+
+    <string name="bitchord_android_shelf_new_albums_singles">Nuovi album e singoli</string>
+
+    <string name="bitchord_android_shelf_new_releases">Nuove uscite</string>
+
+    <string name="bitchord_android_shelf_party">Festa</string>
+
+    <string name="bitchord_android_shelf_quick_picks">Scelte rapide</string>
+
+    <string name="bitchord_android_shelf_recents">Recenti</string>
+
+    <string name="bitchord_android_shelf_recommended_music_videos">Video musicali consigliati</string>
+
+    <string name="bitchord_android_shelf_relax">Relax</string>
+
+    <string name="bitchord_android_shelf_romance">Romantico</string>
+
+    <string name="bitchord_android_shelf_sad">Malinconia</string>
+
+    <string name="bitchord_android_shelf_shorts">Shorts</string>
+
+    <string name="bitchord_android_shelf_similar_to">Simile a %1$s</string>
+
+    <string name="bitchord_android_shelf_single">Singolo</string>
+
+    <string name="bitchord_android_shelf_sleep">Sonno</string>
+
+    <string name="bitchord_android_shelf_song_item">Brano</string>
+
+    <string name="bitchord_android_shelf_top_music_videos">Migliori video musicali</string>
+
+    <string name="bitchord_android_shelf_top_tunes_right_now">Brani del momento</string>
+
+    <string name="bitchord_android_shelf_trending">Tendenze</string>
+
+    <string name="bitchord_android_shelf_trending_community_playlists">Playlist popolari della community</string>
+
+    <string name="bitchord_android_shelf_workout">Allenamento</string>
+
+    <string name="bitchord_android_shelf_youtube_charts">Classifiche di YouTube</string>
+
+    <string name="bitchord_android_subscriptions">Iscrizioni</string>
+
+    <string name="bitchord_android_sort_date_added_toggle">Data di aggiunta</string>
+
+    <string name="bitchord_android_sort_library">Ordina</string>
+
+    <string name="bitchord_android_source_unrecognised">Music non riconosce questo link</string>
+
+    <string name="bitchord_android_source_skipped_by_quality">Non usato su %1$s · qualità impostata su %2$s</string>
+
+    <string name="bitchord_android_subscribe">Iscriviti</string>
+
+    <string name="bitchord_android_sort_date_added_oldest">Data di aggiunta (meno recenti prima)</string>
+
+    <string name="bitchord_android_source_already_added">Già aggiunto come %1$s</string>
+
+    <string name="bitchord_android_sort_songs">Ordina brani</string>
+
+    <string name="bitchord_android_sort_default">Ordine predefinito</string>
+    <string name="bitchord_android_sort_track_number">Numero traccia</string>
+
+    <string name="bitchord_android_unsubscribe">Annulla iscrizione</string>
+
+    <string name="bitchord_android_upgrade_quality">Migliora qualità</string>
+
+
+    <string name="bitchord_android_lyrics_offset">Lyrics offset</string>
+
+
+
+
+
+    <string name="bitchord_android_settings_search_hint">Search settings</string>
+
+    <string name="bitchord_android_settings_search_empty">No settings match “%1$s”</string>
+
+
+    <string name="bitchord_android_content_preferences">Content Preferences</string>
+    <string name="bitchord_android_hide_recents">Hide Recents</string>
+    <string name="bitchord_android_hide_home_videos">Hide videos from Home</string>
+    <string name="bitchord_android_hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="bitchord_android_hide_top_picks">Hide Top Picks for You</string>
+    <string name="bitchord_android_hide_home_moods">Hide Find Your Mood</string>
+    <string name="bitchord_android_square_video_thumbnails">Square video thumbnails</string>
+    <string name="bitchord_android_square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="bitchord_android_prefer_music_only">Prefer music-only version</string>
+    <string name="bitchord_android_prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
+    <string name="bitchord_android_smart_version_alignment">Allineamento audio intelligente</string>
+    <string name="bitchord_android_smart_version_alignment_subtitle">Analizza le forme d\'onda per trovare l\'esatto punto di riproduzione corrispondente</string>
+
+    <string name="bitchord_android_equalizer_footer">Shapes the sound inside Music, before it reaches the system.</string>
+
+    <string name="bitchord_android_equalizer_dynamic">Dynamic</string>
+
+    <string name="bitchord_android_equalizer_manual">Manual</string>
+
+    <string name="bitchord_android_equalizer_tone">Tone</string>
+
+    <string name="bitchord_android_equalizer_tilt">Tilt</string>
+
+    <string name="bitchord_android_equalizer_contour">Contour</string>
+
+    <string name="bitchord_android_equalizer_broad">Broad</string>
+
+    <string name="bitchord_android_equalizer_focused">Focused</string>
+
+    <string name="bitchord_android_equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+
+    <string name="bitchord_android_equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
+
+    <string name="bitchord_android_equalizer_preset">Preset</string>
+
+    <string name="bitchord_android_equalizer_bands">Bands</string>
+
+    <string name="bitchord_android_equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
+
+    <string name="bitchord_android_equalizer_reset">Reset all bands</string>
+
+    <string name="bitchord_android_equalizer_balance">Balance</string>
+
+    <string name="bitchord_android_equalizer_balance_left">L</string>
+
+    <string name="bitchord_android_equalizer_balance_right">R</string>
+
+    <string name="bitchord_android_equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
+    <string name="bitchord_android_equalizer_bitstream_title">Non attivo al momento</string>
+    <string name="bitchord_android_equalizer_bitstream_subtitle">Questo brano viene inviato all\'uscita senza decodifica</string>
+    <string name="bitchord_android_equalizer_bitstream_footer">L\'equalizzatore lavora sull\'audio decodificato. Questo brano passa come bitstream che il tuo dispositivo decodifica da solo, quindi qui non ci sono campioni da filtrare.</string>
+
+    <string name="bitchord_android_system_equalizer">System equalizer</string>
+
+    <string name="bitchord_android_system_equalizer_subtitle">Your device\'s own panel</string>
+
+    <string name="bitchord_android_system_equalizer_footer">Runs after Music\'s, on the whole audio session. Using both applies both.</string>
+
+    <string name="bitchord_android_eq_preset_flat">Flat</string>
+
+    <string name="bitchord_android_eq_preset_acoustic">Acoustic</string>
+
+    <string name="bitchord_android_eq_preset_bass_boost">Bass boost</string>
+
+    <string name="bitchord_android_eq_preset_bass_cut">Bass cut</string>
+
+    <string name="bitchord_android_eq_preset_vocal">Vocal</string>
+
+    <string name="bitchord_android_eq_preset_treble_boost">Treble boost</string>
+
+    <string name="bitchord_android_eq_preset_treble_cut">Treble cut</string>
+
+    <string name="bitchord_android_eq_preset_loudness">Loudness</string>
+
+    <string name="bitchord_android_eq_preset_spoken_word">Spoken word</string>
+
+    <string name="bitchord_android_eq_preset_electronic">Electronic</string>
+
+    <string name="bitchord_android_eq_preset_rock">Rock</string>
+
+    <string name="bitchord_android_eq_preset_hip_hop">Hip-hop</string>
+
+    <string name="bitchord_android_eq_preset_jazz">Jazz</string>
+
+    <string name="bitchord_android_eq_preset_classical">Classical</string>
+
+    <string name="bitchord_android_eq_preset_small_speakers">Small speakers</string>
+
+    <string name="bitchord_android_eq_preset_late_night">Late night</string>
+
+    <string name="bitchord_android_eq_preset_custom">Custom</string>
+
+    <string name="bitchord_android_translation_language">Translation language</string>
+
+    <string name="bitchord_android_translation_language_description">The language the translate button turns lyrics into.</string>
+
+    <string name="bitchord_android_translation_language_app_default">App language</string>
+
+    <string name="bitchord_android_translation_language_subtitle">Follows the app language</string>
+
+    <string name="bitchord_android_search_languages">Search languages</string>
+
+    <string name="bitchord_android_no_languages_match">No languages match</string>
+
+
+
+    <string name="bitchord_android_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_android_cast_dialog_title">Cast</string>
+    <string name="bitchord_android_cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="bitchord_android_cast_searching">Looking for devices…</string>
+    <string name="bitchord_android_cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="bitchord_android_cast_device_connecting">Connecting…</string>
+    <string name="bitchord_android_cast_device_connected">Casting</string>
+    <string name="bitchord_android_cast_stop">Stop casting</string>
+    <string name="bitchord_android_cast_track_unsupported">This track can\'t be cast</string>
+    <string name="bitchord_android_cast_connect_failed">Couldn\'t connect to the receiver</string>
+    <string name="bitchord_android_audio_pipeline_subtitle">Percorso del segnale in tempo reale, dal decoder all\'uscita</string>
+
+    <string name="bitchord_android_pipeline_track_info">Track Info</string>
+
+    <string name="bitchord_android_pipeline_decoder">Decoder</string>
+
+    <string name="bitchord_android_pipeline_resampler">Resampler</string>
+
+    <string name="bitchord_android_pipeline_dsp">DSP</string>
+
+    <string name="bitchord_android_pipeline_output_device">Output Device</string>
+
+    <string name="bitchord_android_pipeline_source">Source</string>
+
+    <string name="bitchord_android_pipeline_format">Format</string>
+
+    <string name="bitchord_android_pipeline_bit_depth">Bit Depth</string>
+
+    <string name="bitchord_android_pipeline_sample_rate">Sample Rate</string>
+
+    <string name="bitchord_android_pipeline_bitrate">Bitrate</string>
+
+    <string name="bitchord_android_pipeline_channels">Channels</string>
+
+    <string name="bitchord_android_pipeline_decoder_name">Decoder Name</string>
+
+    <string name="bitchord_android_pipeline_io_rate">I/O Rate</string>
+
+    <string name="bitchord_android_pipeline_type">Type</string>
+
+    <string name="bitchord_android_pipeline_cutoff">Cutoff</string>
+
+    <string name="bitchord_android_pipeline_quality">Quality</string>
+
+    <string name="bitchord_android_pipeline_pcm_format">PCM Format</string>
+
+    <string name="bitchord_android_pipeline_eq_preset">EQ Preset</string>
+
+    <string name="bitchord_android_pipeline_stereo_expand">Stereo Expand</string>
+
+    <string name="bitchord_android_pipeline_buffers">Buffers</string>
+
+    <string name="bitchord_android_pipeline_output_api">Output API</string>
+
+    <string name="bitchord_android_pipeline_device_name">Device Name</string>
+
+
+
+    <string name="bitchord_android_shared_link">Shared link</string>
+
+    <string name="bitchord_android_song_will_play_next">Song will play next</string>
+
+    <string name="bitchord_android_song_added_to_queue">Song added to queue</string>
+    <string name="bitchord_android_song_added_to_playlist">Aggiunto alla playlist</string>
+    <string name="bitchord_android_song_already_in_playlist">Già nella playlist</string>
+    <plurals name="bitchord_android_add_to_playlists_count">
+        <item quantity="one">Aggiungi a %1$d playlist</item>
+        <item quantity="other">Aggiungi a %1$d playlist</item>
+    </plurals>
+    <plurals name="bitchord_android_added_to_playlists_notice">
+        <item quantity="one">Aggiunto a %1$d playlist</item>
+        <item quantity="other">Aggiunto a %1$d playlist</item>
+    </plurals>
+    <string name="bitchord_android_party_queue_full">La coda è piena (massimo %d brani nel party)</string>
+
+
+
+
+
+
+
+
+
+
+
+    <string name="bitchord_android_source_needs_lossless_output">Richiede un’uscita lossless · usa un dispositivo compatibile con il lossless</string>
+    <string name="bitchord_android_source_needs_lossless_bt_codec">Richiede un’uscita lossless · il Bluetooth usa %1$s; usa un dispositivo compatibile con il lossless</string>
+    <string name="bitchord_android_source_needs_lossless_bt_unknown">Richiede un’uscita lossless · impossibile sapere quale codec Bluetooth è in uso</string>
+    <string name="bitchord_android_source_downloads_on">Download consentiti</string>
+    <string name="bitchord_android_source_downloads_off">Solo streaming</string>
+    <string name="bitchord_android_lossless_output_permission">Controlla codec Bluetooth</string>
+    <string name="bitchord_android_lossless_output_permission_detail">Consenti Dispositivi nelle vicinanze perché le cuffie LDAC o LHDC sblocchino i componenti lossless</string>
+    <string name="bitchord_android_cached_songs">Brani in cache</string>
+    <string name="bitchord_android_cached_songs_subtitle">Brani di YouTube e JioSaavn nella cache dei brani</string>
+    <string name="bitchord_android_cached_songs_empty">Ancora nessun brano in cache. I brani che riproduci da YouTube o JioSaavn appariranno qui.</string>
+    <string name="bitchord_android_cached_song_partial">Parziale</string>
+    <string name="bitchord_android_remove_from_cache">Rimuovi dalla cache</string>
+    <string name="bitchord_android_cached_song_remove">Rimuovi</string>
+    <string name="bitchord_android_removed_from_cache">Rimosso dalla cache dei brani</string>
+    <string name="bitchord_android_show_cache_folder">Mostra cartella dei brani in cache</string>
+    <string name="bitchord_android_show_cache_folder_subtitle">Aggiunge alla Libreria una cartella con i brani di YouTube e JioSaavn conservati nella cache</string>
+    <string name="bitchord_android_song_cache_unlimited">Illimitata</string>
+    <string name="bitchord_android_song_cache_unlimited_subtitle">Nessun limite. L’audio in cache può crescere fino a riempire la memoria.</string>
+    <string name="bitchord_android_clear_song_cache_title">Svuotare la cache dei brani?</string>
+    <string name="bitchord_android_clear_song_cache_warning">Tutti i brani in cache verranno eliminati e la cartella dei brani in cache verrà svuotata. Verranno riprodotti di nuovo in streaming la prossima volta.</string>
+    <string name="bitchord_android_import_spotify">Importa da Spotify</string>
+    <string name="bitchord_android_import_spotify_subtitle">Da un collegamento playlist</string>
+    <string name="bitchord_android_local_playlist_subtitle">%1$d brani · Su questo dispositivo</string>
+    <string name="bitchord_android_lossless_output_permission_denied">L’autorizzazione Dispositivi nelle vicinanze è spenta</string>
+    <string name="bitchord_android_lossless_output_permission_denied_detail">Tocca per aprire Impostazioni e consentire Dispositivi nelle vicinanze — senza, non possiamo leggere il tuo codec Bluetooth</string>
+    <string name="bitchord_android_recent_album">Album recente</string>
+    <string name="bitchord_android_recent_ep">EP recente</string>
+    <string name="bitchord_android_recent_single">Singolo recente</string>
+    <string name="bitchord_android_spotify">Spotify</string>
+    <string name="bitchord_android_spotify_connect_subtitle">Accedi per caricare le tue playlist. La riproduzione usa YouTube Music.</string>
+    <string name="bitchord_android_spotify_disconnect">Disconnetti</string>
+    <string name="bitchord_android_spotify_empty_playlists">Nessuna playlist su questo account</string>
+    <string name="bitchord_android_spotify_empty_tracks">Questa playlist non ha brani</string>
+    <string name="bitchord_android_spotify_import_button">Importa</string>
+    <string name="bitchord_android_spotify_import_description">Incolla il collegamento di una playlist pubblica. I brani vengono abbinati su YouTube Music.</string>
+    <string name="bitchord_android_spotify_import_description_local">Incolla il collegamento di una playlist pubblica. I brani vengono abbinati su YouTube Music e salvati su questo dispositivo.</string>
+    <string name="bitchord_android_spotify_import_done">«%1$s» importata</string>
+    <string name="bitchord_android_spotify_import_empty_playlist">Nessun brano in questa playlist</string>
+    <string name="bitchord_android_spotify_import_failed">Impossibile importare la playlist: %1$s</string>
+    <string name="bitchord_android_spotify_import_fetching">Lettura della playlist Spotify…</string>
+    <string name="bitchord_android_spotify_import_hint">open.spotify.com/playlist/…</string>
+    <string name="bitchord_android_spotify_import_invalid">Non è un collegamento a una playlist Spotify.</string>
+    <string name="bitchord_android_spotify_import_local_fallback">Impossibile crearla su YouTube Music, quindi «%1$s» è stata salvata su questo dispositivo.</string>
+    <string name="bitchord_android_spotify_import_matching">Abbinamento brani %1$d di %2$d</string>
+    <string name="bitchord_android_spotify_import_none">Nessuno di quei brani è stato trovato su YouTube Music.</string>
+    <string name="bitchord_android_spotify_import_title">Importa playlist Spotify</string>
+    <string name="bitchord_android_spotify_import_unmatched">%1$d brani non sono stati trovati su YouTube Music</string>
+    <string name="bitchord_android_spotify_library_subtitle">Le tue playlist Spotify</string>
+    <string name="bitchord_android_spotify_sign_in">Accedi con Spotify</string>
+    <string name="bitchord_android_spotify_use_spdc_token">Usa token sp_dc</string>
+    <string name="bitchord_android_spotify_track_unavailable">Impossibile trovare quel brano su YouTube Music</string>
+    <string name="bitchord_android_artist_signatures">Firme degli artisti</string>
+    <string name="bitchord_android_artist_signatures_subtitle">Mostra una firma a mano quando Apple Music non ha un logo del titolo</string>
+    <string name="bitchord_android_artist_signatures_url">URL dell\'API delle firme</string>
+    <string name="bitchord_android_artist_signatures_url_hint">https://signatures.example.com</string>
+    <string name="bitchord_android_artist_signatures_unconfigured">Non configurato — tocca per impostare l\'URL dell\'API</string>
+    <string name="bitchord_android_artist_signatures_test_failed">Impossibile raggiungere l\'API a questo URL</string>
+    <string name="bitchord_android_search_source_addons">Addon</string>
+    <string name="bitchord_android_search_addons_none">Nessun addon attivo. Aggiungine uno in Impostazioni → Fonti.</string>
+    <string name="bitchord_android_app_icon">Icona dell’app</string>
+    <string name="bitchord_android_app_icon_default">Predefinita</string>
+    <string name="bitchord_android_show_queue_history">Mostra cronologia della coda</string>
+    <string name="bitchord_android_show_queue_history_subtitle">Mostra fino a 25 brani riprodotti sopra «In riproduzione» nella coda</string>
+    <string name="bitchord_android_not_enough_this_week">Ascolta ancora qualche brano questa settimana per sbloccare il tuo Replay.</string>
+    <string name="bitchord_android_replay_artist_start_week">Per tutta la settimana, </string>
+    <string name="bitchord_android_replay_songs_end_week"> hanno riempito la tua settimana.</string>
+    <string name="bitchord_android_replay_summary_end_week">settimana</string>
+    <string name="bitchord_android_replay_this_week">Questa settimana</string>
+    <string name="bitchord_android_replay_period_weekly">Settimanale</string>
+    <string name="bitchord_android_replay_period_monthly">Mensile</string>
+    <string name="bitchord_android_replay_period_yearly">Annuale</string>
+    <string name="bitchord_android_replay_period_lifetime">Di sempre</string>
+    <string name="bitchord_android_onboarding_title">Milioni di brani, in streaming su Music</string>
+    <string name="bitchord_android_onboarding_name_prompt">Come vuoi che ti chiamiamo?</string>
+    <string name="bitchord_android_onboarding_name_hint">Il tuo nome</string>
+    <string name="bitchord_android_onboarding_name_footer">Gli amici lo vedono quando usi Ascolto condiviso. Potrai cambiarlo più tardi in Impostazioni.</string>
+    <string name="bitchord_android_onboarding_next">Avanti</string>
+    <string name="bitchord_android_onboarding_connect_title">Collega il tuo account YouTube</string>
+    <string name="bitchord_android_onboarding_connect_body">Porta con te libreria, playlist e mix e avvia una sessione di Ascolto condiviso con gli amici.</string>
+    <string name="bitchord_android_onboarding_sign_in_google">Accedi con Google</string>
+    <string name="bitchord_android_onboarding_skip_sign_in">Salta l’accesso</string>
+    <string name="bitchord_android_onboarding_back">Indietro</string>
+    <string name="bitchord_android_wear_os_section">Music per Wear OS</string>
+    <string name="bitchord_android_wear_os_page_title">Wear OS</string>
+    <string name="bitchord_android_wear_os_your_watches">I tuoi orologi</string>
+    <string name="bitchord_android_wear_os_value_none">Nessun orologio</string>
+    <string name="bitchord_android_wear_os_value_not_installed">Non installato</string>
+    <string name="bitchord_android_wear_os_value_up_to_date">Aggiornato</string>
+    <string name="bitchord_android_wear_os_looking">Ricerca di orologi in corso…</string>
+    <string name="bitchord_android_wear_os_no_watch">Nessun orologio connesso</string>
+    <string name="bitchord_android_wear_os_no_watch_subtitle">Prima associa un orologio Wear OS a questo telefono nella sua app companion.</string>
+    <string name="bitchord_android_wear_os_checking">Controllo in corso…</string>
+    <string name="bitchord_android_wear_os_not_installed">Music non è su questo orologio</string>
+    <string name="bitchord_android_wear_os_up_to_date">Aggiornato · %1$s</string>
+    <string name="bitchord_android_wear_os_update_available">Aggiornamento disponibile</string>
+    <string name="bitchord_android_wear_os_unknown">Installato · impossibile controllare la versione</string>
+    <string name="bitchord_android_wear_os_sending">Invio al tuo orologio…</string>
+    <string name="bitchord_android_wear_os_sent">Inviato: completa sull’orologio se richiesto</string>
+    <string name="bitchord_android_wear_os_send_failed">Impossibile inviare l’aggiornamento (%1$s)</string>
+    <string name="bitchord_android_wear_os_install">Installa</string>
+    <string name="bitchord_android_wear_os_update">Aggiorna</string>
+    <string name="bitchord_android_wear_os_install_title">Installa sul tuo orologio</string>
+    <string name="bitchord_android_wear_os_step_wifi">Collega l’orologio alla stessa rete Wi-Fi di questo telefono.</string>
+    <string name="bitchord_android_wear_os_step_developer">Attiva le Opzioni sviluppatore sull’orologio. Galaxy Watch: Impostazioni → Informazioni sull’orologio → Informazioni software → tocca cinque volte Versione software. Pixel Watch: Impostazioni → Sistema → Informazioni → tocca sette volte Numero build.</string>
+    <string name="bitchord_android_wear_os_step_debugging">In Opzioni sviluppatore attiva Debug ADB e Debug wireless.</string>
+    <string name="bitchord_android_wear_os_step_pair">Tocca Associa nuovo dispositivo, poi inserisci il codice a sei cifre mostrato dall’orologio.</string>
+    <string name="bitchord_android_wear_os_searching">Ricerca del tuo orologio sul Wi-Fi…</string>
+    <string name="bitchord_android_wear_os_found">Orologio trovato</string>
+    <string name="bitchord_android_wear_os_pairing">Associazione in corso…</string>
+    <string name="bitchord_android_wear_os_installing">Installazione di Music sul tuo orologio…</string>
+    <string name="bitchord_android_wear_os_installed">Installato. Puoi disattivare di nuovo il Debug wireless.</string>
+    <string name="bitchord_android_wear_os_failed">Non ha funzionato (%1$s). Controlla il codice e riprova.</string>
+    <string name="bitchord_android_wear_os_unsupported">L’installazione su un orologio richiede Android 11 o successivo su questo telefono.</string>
+    <string name="bitchord_android_wear_os_code_hint">Codice di associazione</string>
+    <string name="bitchord_android_wear_os_done">Fine</string>
+    <string name="bitchord_android_signed_by">Firmato da %1$s</string>
+    <string name="bitchord_android_song_info">Informazioni sul brano</string>
+    <string name="bitchord_android_song_info_album">Album</string>
+    <string name="bitchord_android_song_info_release_date">Data di uscita</string>
+    <string name="bitchord_android_song_info_views">Riproduzioni / visualizzazioni</string>
+    <string name="bitchord_android_song_info_likes">Mi piace</string>
+    <string name="bitchord_android_song_info_comments">Commenti</string>
+    <string name="bitchord_android_song_info_unavailable">Non disponibile</string>
+    <string name="bitchord_android_song_info_error">Impossibile caricare alcune informazioni.</string>
+    <string name="bitchord_android_song_info_retry">Riprova</string>
+    <string name="bitchord_android_no_audio_version">No audio version found for this video</string>
+    <string name="bitchord_android_no_video_version">No video version found for this song</string>
+    <string name="bitchord_android_version_switch_in_party">Everyone in Listen Together hears the same version</string>
+    <string name="bitchord_android_opened_file">File aperto</string>
+    <string name="bitchord_android_folders">Cartelle</string>
+    <string name="bitchord_android_folder">Cartella</string>
+    <string name="bitchord_android_no_local_folders">Nessuna cartella con musica</string>
+    <string name="bitchord_android_offline_playlist_empty">Questa playlist è ancora vuota. Aggiungi brani dal loro menu.</string>
+    <string name="bitchord_android_offline_liked_empty">I brani che ti piacciono su questo dispositivo compaiono qui</string>
+    <string name="bitchord_android_saved_on_this_device">Salvata su questo dispositivo</string>
+    <string name="bitchord_android_direct_source_stream_in_party">Disattivato durante una festa Listen Together</string>
+    <string name="bitchord_android_direct_source_stream">Streaming diretto dalla fonte</string>
+    <string name="bitchord_android_find_your_mood">Trova il tuo mood</string>
+    <string name="bitchord_android_progressive_blur">Sfocatura progressiva</string>
+    <string name="bitchord_android_glass_performance">Prestazioni migliori per il vetro</string>
+    <string name="bitchord_android_remove_from_history">Rimuovi dalla cronologia</string>
+    <string name="bitchord_android_remove_from_history_failed">Impossibile rimuovere dalla cronologia</string>
+    <string name="bitchord_android_addon_blocked_title">Impossibile riprodurre questo brano</string>
+    <string name="bitchord_android_addon_blocked_quality">La qualità audio su %1$s è impostata su %2$s. I brani di %3$s si riproducono solo in Lossless: cambiala in Impostazioni → Qualità audio per riprodurre questo.</string>
+    <string name="bitchord_android_addon_blocked_watch">La musica viene riprodotta dall\'orologio, che limita l\'audio sotto Lossless. I brani di %1$s torneranno a suonare quando il telefono riprenderà la musica.</string>
+    <string name="bitchord_android_download_addon_left_out_title">Download senza %1$s</string>
+    <string name="bitchord_android_download_addon_not_allowed">%1$s non consente i download, quindi i tuoi brani vengono salvati dalle altre fonti.</string>
+    <string name="bitchord_android_download_addon_needs_lossless_output">%1$s fornisce musica solo con cuffie cablate, USB o di classe LDAC collegate. I download lo saltano finché non ne colleghi una, quindi i tuoi brani vengono salvati dalle altre fonti.</string>
+    <string name="bitchord_android_show_listen_together_button">Mostra il pulsante Ascoltare insieme</string>
+    <string name="bitchord_android_show_listen_together_button_subtitle">Se disattivato, il lettore mostra solo il pulsante dell\'uscita audio tra il testo e la coda</string>
+    <string name="bitchord_android_font">Carattere</string>
+    <string name="bitchord_android_font_default">Predefinito</string>
+    <string name="bitchord_android_font_legacy">Classico</string>
+    <string name="bitchord_android_font_default_subtitle">SF Pro Display · Pesi di Apple Music</string>
+    <string name="bitchord_android_font_legacy_subtitle">SF Pro Display · Pesi marcati originali</string>
+    <string name="bitchord_android_font_footer">Classico riporta il carattere più marcato e compatto che l\'app usava prima di essere allineata ad Apple Music.</string>
+    <string name="bitchord_android_bit_perfect_output">Uscita bit-perfect</string>
+    <string name="bitchord_android_bit_perfect_bypassed_footer">L\'uscita bit-perfect è pronta, quindi le impostazioni in grigio vengono ignorate e le versioni Dolby Atmos non vengono richieste. Tornano a funzionare quando il DAC viene scollegato o la modalità è disattivata.</string>
+    <string name="bitchord_android_bit_perfect_sheet_warning">Invia il brano al DAC senza modifiche. Equalizzatore, normalizzazione del volume, dissolvenza incrociata, Automix, velocità di riproduzione e volume di Music vengono ignorati.</string>
+    <string name="bitchord_android_bit_perfect_mode_off_subtitle">L\'audio passa dal mixer di Android e dagli effetti di Music.</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_android">DAC USB</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_android_subtitle">Android 14 apre il DAC alla frequenza e alla profondità di bit di ciascun brano, senza mixaggio né ricampionamento.</string>
+    <string name="bitchord_android_bit_perfect_requires_android_14">Richiede Android 14 o versioni successive</string>
+    <string name="bitchord_android_bit_perfect_mode_dap_exclusive">DAC integrato (AAudio esclusivo)</string>
+    <string name="bitchord_android_bit_perfect_mode_dap_exclusive_subtitle">Per lettori musicali con DAC proprio. Apre l\'uscita cuffie o linea in esclusiva alla frequenza di ciascun brano. Non tutti i dispositivi concedono la modalità esclusiva.</string>
+    <string name="bitchord_android_bit_perfect_requires_android_8_1">Richiede Android 8.1 o versioni successive</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_direct">DAC USB (driver diretto)</string>
+    <string name="bitchord_android_bit_perfect_mode_usb_direct_subtitle">Music gestisce direttamente il DAC, su qualsiasi versione di Android, e ne imposta il volume sul DAC. Richiede l\'autorizzazione USB. Può essere molto più forte dell\'uscita normale.</string>
+    <string name="bitchord_android_dac_volume">Volume del DAC</string>
+    <string name="bitchord_android_dac_volume_subtitle">Impostato sul DAC stesso; la musica non viene riscalata</string>
+    <string name="bitchord_android_usb_allow_fixed_volume">Consenti DAC senza controllo del volume</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_subtitle">Altrimenti questo DAC riproduce tramite l\'uscita normale</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_confirm_title">Riprodurre a piena scala?</string>
+    <string name="bitchord_android_usb_allow_fixed_volume_confirm_message">Music non può impostare il volume di questo tipo di DAC, quindi riproduce a piena scala e solo la sua manopola, se presente, controlla il livello. Può essere pericolosamente forte con cuffie sensibili.</string>
+    <string name="bitchord_android_convert_for_limited_dac">Converti per DAC meno potenti</string>
+    <string name="bitchord_android_convert_for_limited_dac_subtitle">Converte i brani oltre il limite del tuo DAC nel suo formato più alto. I brani potrebbero impiegare più tempo ad avviarsi e non saranno bit-perfect rispetto all\'originale.</string>
+    <string name="bitchord_android_bit_perfect_confirm_title">Attivare l\'uscita bit-perfect?</string>
+    <string name="bitchord_android_bit_perfect_confirm_message">Il DAC riceve la musica a piena scala e i tasti del volume del telefono potrebbero smettere di funzionare. Abbassa il DAC o l\'amplificatore prima di riprodurre.</string>
+    <string name="bitchord_android_bit_perfect_status_active">%1$s · %2$s kHz · %3$d bit</string>
+    <string name="bitchord_android_bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d bit · massimo del DAC, convertito dal formato di questo brano</string>
+    <string name="bitchord_android_bit_perfect_status_inexact">%1$s · non esatto: questa sorgente non è PCM lossless</string>
+    <string name="bitchord_android_bit_perfect_status_waiting">In attesa di un brano lossless su un\'uscita supportata</string>
+    <string name="bitchord_android_bit_perfect_status_unavailable">Non disponibile per questo brano (%1$s)</string>
+    <string name="bitchord_android_find_a_playlist">Cerca una playlist</string>
+    <string name="bitchord_android_no_playlists_match">Nessuna playlist corrisponde a “%1$s”</string>
+    <string name="bitchord_android_hide_lyrics_preview">Nascondi testo</string>
+    <string name="bitchord_android_hide_lyrics_preview_subtitle">Nasconde la riga del testo nel player</string>
+    <string name="bitchord_android_show_total_duration">Mostra durata totale</string>
+    <string name="bitchord_android_show_total_duration_subtitle">Mostra la durata completa del brano invece del tempo rimanente</string>
+    <string name="bitchord_android_sleep_timer_fade_out">Dissolvenza prima della pausa</string>
+    <string name="bitchord_android_sleep_timer_fade_out_subtitle">Abbassa gradualmente il volume negli ultimi 30 secondi</string>
+    <string name="bitchord_android_disable_spotify_canvas">Disattiva Spotify Canvas</string>
+    <string name="bitchord_android_disable_spotify_canvas_subtitle">Non usare mai Spotify Canvas. Le copertine animate arrivano dalle altre fonti</string>
+    <plurals name="bitchord_android_queue_removed_count">
+        <item quantity="one">%1$d brano rimosso</item>
+        <item quantity="other">%1$d brani rimossi</item>
+    </plurals>
+    <string name="bitchord_android_queue_removed_song">%1$s rimosso</string>
+    <string name="bitchord_android_queue_undo_action">Annulla</string>
+    <string name="bitchord_android_queue_cleared">Coda svuotata</string>
+    <string name="bitchord_android_queue_selected_count">Selezionati: %1$d</string>
+    <string name="bitchord_android_queue_playlist_added">Aggiunti %1$d brani su %2$d</string>
+    <string name="bitchord_android_queue_playlist_partial">%1$s (%2$d incompatibili, %3$d già presenti, %4$d non riusciti)</string>
+    <!-- Google Drive backup (DriveBackupScreen) -->
+    <string name="bitchord_android_drive_backup_title">Backup su Google Drive</string>
+    <string name="bitchord_android_drive_backup_unavailable">Il backup su Google Drive richiede i servizi Google Play, non presenti su questo dispositivo.</string>
+    <string name="bitchord_android_drive_backup_never">Mai</string>
+    <string name="bitchord_android_drive_restore_failed">Ripristino non riuscito: %1$s</string>
+    <string name="bitchord_android_drive_account_header">Account Google</string>
+    <string name="bitchord_android_drive_connect_failed">Impossibile connettersi: %1$s</string>
+    <string name="bitchord_android_drive_connect">Collega Google Drive</string>
+    <string name="bitchord_android_drive_connect_subtitle">Scegli un account di questo telefono per il backup</string>
+    <string name="bitchord_android_drive_sign_in_again_subtitle">L\'accesso a Google Drive è stato rimosso. Accedi di nuovo per continuare i backup.</string>
+    <string name="bitchord_android_drive_sign_in_again">Accedi</string>
+    <string name="bitchord_android_drive_restore_header">Ripristina</string>
+    <string name="bitchord_android_drive_backup_footer">I backup sono conservati in una cartella dell\'app nascosta nel tuo Google Drive e occupano spazio di archiviazione. Password e accessi non sono mai inclusi. Per eliminarlo, apri Drive → Impostazioni → Gestisci app.</string>
+    <string name="bitchord_android_drive_restore_connect_first">Collega prima un account Google</string>
+    <string name="bitchord_android_drive_restore_action">Ripristina</string>
+    <string name="bitchord_android_drive_disconnect_confirm_title">Scollegare Google Drive?</string>
+    <string name="bitchord_android_drive_backup_restoring">Ripristino…</string>
+    <string name="bitchord_android_drive_frequency_daily">Giornaliero</string>
+    <string name="bitchord_android_drive_frequency_weekly">Settimanale</string>
+    <string name="bitchord_android_drive_frequency_monthly">Mensile</string>
+    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
+    <string name="bitchord_android_drive_auto_sync_header">Sincronizzazione automatica</string>
+    <string name="bitchord_android_drive_auto_sync_footer">Questo telefono carica la sua cronologia di ascolto e scarica quella degli altri tuoi dispositivi in background quando la batteria non è scarica. Una sincronizzazione manuale conta per la pianificazione.</string>
+    <string name="bitchord_android_drive_choose_device">Scegli il dispositivo di questo telefono</string>
+    <string name="bitchord_android_drive_choose_device_subtitle">Esegui il backup come nuovo dispositivo o ripristina come uno già presente su Drive</string>
+    <string name="bitchord_android_drive_device_not_set">Scegli dispositivo</string>
+    <string name="bitchord_android_drive_device_synced">Sincronizzato il %1$s</string>
+    <string name="bitchord_android_drive_devices_checking">Ricerca dei dispositivi…</string>
+    <string name="bitchord_android_drive_devices_failed">Impossibile caricare i dispositivi: %1$s</string>
+    <string name="bitchord_android_drive_devices_footer">L\'ascolto di tutti i dispositivi si somma in Replay. Tocca un dispositivo per eliminarne il backup.</string>
+    <string name="bitchord_android_drive_devices_header">Dispositivi</string>
+    <string name="bitchord_android_drive_devices_none">Ancora nessun dispositivo in questo account</string>
+    <string name="bitchord_android_drive_devices_none_other">Ancora nessun altro dispositivo in questo account</string>
+    <string name="bitchord_android_drive_devices_title">Backup o ripristino come</string>
+    <string name="bitchord_android_drive_forked_notice">Un altro telefono è stato ripristinato come questo dispositivo, quindi questo telefono ora si sincronizza come %1$s.</string>
+    <string name="bitchord_android_drive_new_device">Backup come nuovo dispositivo</string>
+    <string name="bitchord_android_drive_new_device_footer">L\'ascolto di questo telefono resta un dispositivo a sé. Quello degli altri tuoi dispositivi si aggiunge in Replay.</string>
+    <string name="bitchord_android_drive_remove_confirm_title">Eliminare il backup di %1$s?</string>
+    <string name="bitchord_android_drive_remove_confirm_body">Il suo backup viene eliminato da Google Drive e il suo ascolto esce da Replay su tutti i tuoi dispositivi. Non si può annullare.</string>
+    <string name="bitchord_android_drive_delete_mine_body">Il backup di questo telefono viene eliminato da Google Drive e la sincronizzazione automatica viene disattivata. Replay su questo telefono conserva tutto, e Sincronizza ora avvia un nuovo backup.</string>
+    <string name="bitchord_android_drive_rename">Rinomina</string>
+    <string name="bitchord_android_drive_rename_title">Rinomina questo telefono</string>
+    <string name="bitchord_android_drive_rename_message">Gli altri tuoi dispositivi mostreranno questo telefono con questo nome.</string>
+    <string name="bitchord_android_drive_restore_as_done">Ora sincronizzato come %1$s · %2$s</string>
+    <string name="bitchord_android_drive_restore_as_footer">Questo telefono diventa il dispositivo scelto: la sua cronologia di ascolto e le sue impostazioni sostituiscono quelle di questo telefono.</string>
+    <string name="bitchord_android_drive_restore_as_header">Ripristina come</string>
+    <string name="bitchord_android_drive_restore_as_subtitle">Scegli un dispositivo su Drive da cui continuare</string>
+    <string name="bitchord_android_drive_restore_as_title">Ripristina come un altro dispositivo</string>
+    <string name="bitchord_android_drive_sync_done">Sincronizzato ora</string>
+    <string name="bitchord_android_drive_sync_downloading">Download da %1$s · %2$d di %3$d</string>
+    <string name="bitchord_android_drive_sync_failed">Sincronizzazione non riuscita: %1$s</string>
+    <string name="bitchord_android_drive_sync_last">Ultima sincronizzazione</string>
+    <string name="bitchord_android_drive_sync_now">Sincronizza ora</string>
+    <string name="bitchord_android_drive_sync_preparing">Preparazione della sincronizzazione…</string>
+    <string name="bitchord_android_drive_sync_uploading">Caricamento del mese %1$d di %2$d</string>
+    <string name="bitchord_android_drive_this_phone">Questo telefono</string>
+    <string name="bitchord_android_drive_this_phone_header">Questo telefono</string>
+    <string name="bitchord_android_drive_this_phone_subtitle">Il dispositivo con cui questo telefono esegue il backup</string>
+    <string name="bitchord_android_drive_restore_confirm_title">Ripristinare come %1$s?</string>
+    <string name="bitchord_android_drive_restore_confirm_body">Questo telefono diventa %1$s. La sua cronologia di ascolto e le sue impostazioni sostituiscono quelle di questo telefono, che da ora si sincronizza come %1$s. Gli accessi non sono inclusi.</string>
+    <string name="bitchord_android_drive_disconnect_confirm_body">La sincronizzazione si ferma. Tutto ciò che è su Drive viene mantenuto e l\'ascolto degli altri dispositivi viene rimosso da Replay su questo telefono finché non ti ricolleghi.</string>
+    <string name="bitchord_android_drive_backup_row_subtitle">Backup e sincronizzazione di Replay tra i tuoi dispositivi</string>
+    <string name="bitchord_android_drive_over_cellular">Sincronizza con dati mobili</string>
+    <string name="bitchord_android_drive_over_cellular_subtitle">Se disattivato, le sincronizzazioni automatiche attendono il Wi-Fi</string>
+    <string name="bitchord_android_automix_art_transition">Transizione copertina</string>
+    <string name="bitchord_android_automix_art_transition_subtitle">Sfuma le copertine tra i brani durante AutoMix.</string>
+    <string name="bitchord_android_automix_mini_art_transition">Transizione copertina nel mini player</string>
+    <string name="bitchord_android_automix_mini_art_transition_subtitle">Mostra le transizioni delle copertine nel mini player durante AutoMix.</string>
+    <string name="bitchord_android_show_best_part">Pulsante Parte migliore</string>
+    <string name="bitchord_android_show_best_part_subtitle">Un pulsante sulla copertina che salta alla parte del brano più riascoltata</string>
+    <string name="bitchord_android_replay_year_open">Apri il tuo Replay %1$s</string>
+    <string name="bitchord_android_replay_year_building">Stiamo preparando il tuo anno…</string>
+    <string name="bitchord_android_replay_year_opener_start">Il tuo</string>
+    <string name="bitchord_android_replay_year_opener_end">su Music</string>
+    <string name="bitchord_android_replay_year_opener_detail">Ripercorriamo quello che hai ascoltato.</string>
+    <string name="bitchord_android_replay_year_minutes_start">Quest’anno hai ascoltato per</string>
+    <plurals name="bitchord_android_replay_year_minutes_word">
+        <item quantity="one">minuto</item>
+        <item quantity="many">minuti</item>
+        <item quantity="other">minuti</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_minutes_days_start">Cioè</string>
+    <string name="bitchord_android_replay_year_minutes_days_value">%1$s giorni</string>
+    <string name="bitchord_android_replay_year_minutes_hours_value">%1$s ore</string>
+    <string name="bitchord_android_replay_year_minutes_days_end">di musica.</string>
+    <string name="bitchord_android_replay_year_busiest_start">Il tuo giorno più intenso è stato</string>
+    <string name="bitchord_android_replay_year_busiest_minutes">%1$s minuti di musica in un giorno</string>
+    <string name="bitchord_android_replay_year_busiest_song">Soprattutto %1$s</string>
+    <string name="bitchord_android_replay_year_clock_start">Ti accendevi verso le</string>
+    <string name="bitchord_android_replay_year_night_owl">Nottambulo</string>
+    <string name="bitchord_android_replay_year_night_owl_detail">Gran parte dei tuoi ascolti è avvenuta dopo le 22.</string>
+    <string name="bitchord_android_replay_year_early_bird">Mattiniero</string>
+    <string name="bitchord_android_replay_year_early_bird_detail">Le tue giornate iniziavano con la musica prima delle 10.</string>
+    <string name="bitchord_android_replay_year_golden_hour">Ora d’oro</string>
+    <string name="bitchord_android_replay_year_golden_hour_detail">La musica usciva di sera.</string>
+    <string name="bitchord_android_replay_year_daytime">Sognatore diurno</string>
+    <string name="bitchord_android_replay_year_daytime_detail">Hai tenuto la musica accesa per tutto il giorno.</string>
+    <string name="bitchord_android_replay_year_all_day">A ogni ora</string>
+    <string name="bitchord_android_replay_year_all_day_detail">Mattina, pomeriggio o notte, c’era sempre qualcosa in riproduzione.</string>
+    <string name="bitchord_android_replay_year_genres_start">Il tuo sound di quest’anno</string>
+    <string name="bitchord_android_replay_year_artist_start">Il tuo artista preferito di quest’anno è stato…</string>
+    <string name="bitchord_android_replay_year_minutes_together">%1$s minuti insieme</string>
+    <string name="bitchord_android_replay_year_top_artists">I tuoi artisti preferiti</string>
+    <string name="bitchord_android_replay_year_song_start">E il tuo brano dell’anno…</string>
+    <plurals name="bitchord_android_replay_year_played_times">
+        <item quantity="one">Riprodotto %1$s volta</item>
+        <item quantity="many">Riprodotto %1$s volte</item>
+        <item quantity="other">Riprodotto %1$s volte</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_top_songs">Gli altri tuoi brani preferiti</string>
+    <string name="bitchord_android_replay_year_albums">Gli album in cui hai vissuto</string>
+    <string name="bitchord_android_replay_year_months">Il tuo anno, mese per mese</string>
+    <string name="bitchord_android_replay_year_discovery_start">Quest’anno hai esplorato</string>
+    <plurals name="bitchord_android_replay_year_songs_word">
+        <item quantity="one">brano</item>
+        <item quantity="many">brani</item>
+        <item quantity="other">brani</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_year_artists_word">
+        <item quantity="one">artista</item>
+        <item quantity="many">artisti</item>
+        <item quantity="other">artisti</item>
+    </plurals>
+    <plurals name="bitchord_android_replay_year_albums_word">
+        <item quantity="one">album</item>
+        <item quantity="many">album</item>
+        <item quantity="other">album</item>
+    </plurals>
+    <string name="bitchord_android_replay_year_summary_title">Il tuo %1$s</string>
+    <string name="bitchord_android_replay_year_summary_artists">Artisti preferiti</string>
+    <string name="bitchord_android_replay_year_summary_songs">Brani preferiti</string>
+    <string name="bitchord_android_replay_year_summary_minutes">Minuti ascoltati</string>
+    <string name="bitchord_android_replay_year_mute">Disattiva l’audio della storia</string>
+    <string name="bitchord_android_replay_year_unmute">Riattiva l’audio della storia</string>
+</resources>

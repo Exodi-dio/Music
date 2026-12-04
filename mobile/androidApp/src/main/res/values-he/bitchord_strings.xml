@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bitchord_analysis_complete">נותח</string>
+    <string name="bitchord_analysis_in_progress">מנתח…</string>
+    <string name="bitchord_analysis_refining">נותח, משפר…</string>
+    <string name="bitchord_audio_output">Audio output</string>
+    <string name="bitchord_audio_output_playing">Playing here</string>
+    <string name="bitchord_audio_pipeline">Audio Pipeline</string>
+    <string name="bitchord_automix_analysis_status">Automix · השיר הזה: %1$s · הבא: %2$s</string>
+    <string name="bitchord_automix_not_supported_video">Automix אינו נתמך בקטעי וידאו</string>
+    <string name="bitchord_automix_stopped_in_party">Automix: הופסק בהאזנה ביחד</string>
+    <string name="bitchord_autoplay">הפעלה אוטומטית</string>
+    <string name="bitchord_autoplay_empty_description">מוזיקה דומה תמשיך להתנגן</string>
+    <string name="bitchord_autoplay_off">הפעלה אוטומטית כבויה</string>
+    <string name="bitchord_autoplay_on">הפעלה אוטומטית מופעלת</string>
+    <string name="bitchord_autoplay_queue_description">מוזיקה דומה, נבחרה להתנגן בהמשך</string>
+    <string name="bitchord_bit_depth">%1$d-ביט</string>
+    <string name="bitchord_cancel">ביטול</string>
+    <string name="bitchord_cast">Cast</string>
+    <string name="bitchord_cast_casting">Casting</string>
+    <string name="bitchord_cast_connecting">Connecting…</string>
+    <string name="bitchord_cast_row_subtitle">Chromecast and Google Cast speakers</string>
+    <string name="bitchord_channel_count">%1$d ערוצים</string>
+    <string name="bitchord_choose_lyrics_provider">בחירת ספק מילים</string>
+    <string name="bitchord_clear">ניקוי</string>
+    <string name="bitchord_close_lyrics">סגור מילים</string>
+    <string name="bitchord_data_saver">Data-Saver</string>
+    <string name="bitchord_decrease_lyrics_offset">Decrease lyrics offset</string>
+    <string name="bitchord_downgraded_from">↓ מ-%1$s</string>
+    <string name="bitchord_drag_to_reorder">גרור כדי לשנות סדר</string>
+    <string name="bitchord_failed">נכשל</string>
+    <string name="bitchord_hi_res_lossless">ללא אובדן נתונים ברזולוציה גבוהה</string>
+    <string name="bitchord_high_quality">איכות גבוהה</string>
+    <string name="bitchord_high_quality_upgrading">איכות גבוהה, משדרג</string>
+    <string name="bitchord_increase_lyrics_offset">Increase lyrics offset</string>
+    <string name="bitchord_instrumental">אינסטרומנטלי</string>
+    <string name="bitchord_like">לייק</string>
+    <string name="bitchord_listen_together">להאזין ביחד</string>
+    <string name="bitchord_listen_together_away">מרוחק — המקום נשמר</string>
+    <string name="bitchord_listen_together_host">מארח</string>
+    <string name="bitchord_listen_together_in_party">במסיבה · %1$s</string>
+    <string name="bitchord_listen_together_jam">הג׳אם של %1$s</string>
+    <string name="bitchord_listen_together_jam_unnamed">מאזינים ביחד</string>
+    <string name="bitchord_listen_together_manage">ניהול</string>
+    <string name="bitchord_listen_together_open">להאזין ביחד</string>
+    <string name="bitchord_listen_together_open_count">מאזינים ביחד · %1$d</string>
+    <string name="bitchord_listen_together_you">אתם</string>
+    <string name="bitchord_mixing">מיקס</string>
+    <string name="bitchord_lossless">Lossless</string>
+    <string name="bitchord_lyrics_already_in_language">המילים כבר ב%1$s</string>
+    <string name="bitchord_lyrics_already_romanized">המילים האלה כבר כתובות באותיות לטיניות</string>
+    <string name="bitchord_lyrics_by">מילים מאת %1$s</string>
+    <string-array name="bitchord_lyrics_intro_lines">
+        <item>הקצב מתקרב</item>
+        <item>השיר מתחיל</item>
+        <item>מתחממים</item>
+        <item>קובעים את האווירה</item>
+        <item>קודם בס, אחר כך מילים</item>
+        <item>חכה לזה</item>
+        <item>תרגיש את ההתגברות</item>
+        <item>רק הגרוב בינתיים</item>
+        <item>הפזמון בדרך</item>
+        <item>תן לזה לנשום</item>
+        <item>הכן את השירה</item>
+        <item>תווים ראשונים</item>
+    </string-array>
+    <string-array name="bitchord_lyrics_loading_lines">
+        <item>משיג את המילים</item>
+        <item>מוצא את המילים</item>
+        <item>מביא את הבתים</item>
+        <item>המילים נטענות</item>
+        <item>בודק את דף המילים</item>
+        <item>מחפש בספר השירים</item>
+        <item>מסדר את המילים</item>
+        <item>מילים בדרך</item>
+        <item>בודק בארכיונים</item>
+        <item>מוצא את המילים הנכונות</item>
+        <item>המילים מתחברות</item>
+        <item>כמעט מצאתי את המילים</item>
+    </string-array>
+    <string name="bitchord_lyrics_not_available">מילים לא זמינות</string>
+    <string name="bitchord_lyrics_offset">Lyrics offset</string>
+    <string name="bitchord_lyrics_offset_description">Positive values show lyrics later</string>
+    <string name="bitchord_lyrics_offset_reset">Reset</string>
+    <string name="bitchord_lyrics_provider_current">הספק הנוכחי</string>
+    <string name="bitchord_lyrics_provider_fetching">מביא מילים…</string>
+    <string name="bitchord_lyrics_provider_found">נמצאו מילים · הקישו לשימוש</string>
+    <string name="bitchord_lyrics_provider_not_fetched">הקישו כדי להביא</string>
+    <string name="bitchord_lyrics_provider_not_found">לא נמצאו מילים</string>
+    <string name="bitchord_lyrics_romanization_unavailable">תעתיק לטיני לא זמין למילים האלה</string>
+    <string name="bitchord_lyrics_romanized">הגייה בתעתיק לטיני</string>
+    <string name="bitchord_lyrics_saved_with_download">מילים נשמרו יחד עם ההורדה הזו</string>
+    <string name="bitchord_lyrics_share_pick_limit">הכרטיס מלא</string>
+    <string name="bitchord_lyrics_translated_to">תורגם ל%1$s</string>
+    <string name="bitchord_lyrics_translation_unavailable">התרגום אינו זמין כרגע</string>
+    <string name="bitchord_medium_quality">Medium Quality</string>
+    <string name="bitchord_mono">מונו</string>
+    <string name="bitchord_more">עוד</string>
+    <string name="bitchord_next_from">הבא מתוך: %1$s</string>
+    <string name="bitchord_next_in_queue">הבא בתור</string>
+    <string name="bitchord_no_lyrics_for_track">אין מילים לרצועה זו</string>
+    <string name="bitchord_no_lyrics_found">לא נמצאו מילים</string>
+    <string name="bitchord_now_playing">מתנגן כעת</string>
+    <string name="bitchord_open_lyrics">Lyrics</string>
+    <string name="bitchord_pause">השהה</string>
+    <string name="bitchord_play">הפעלה</string>
+    <string name="bitchord_played_by">Played by %1$s</string>
+    <string name="bitchord_playing_from">Playing from %1$s</string>
+    <string name="bitchord_playing_radio">מנגן רדיו %1$s</string>
+    <string name="bitchord_queue">תור ההשמעה</string>
+    <string name="bitchord_remove_from_liked">הסר ממוזיקה שאהבתי</string>
+    <string name="bitchord_remove_from_queue">הסר מהתור</string>
+    <string name="bitchord_repeat_all">חזור על הכל</string>
+    <string name="bitchord_repeat_off">חזרה כבויה</string>
+    <string name="bitchord_repeat_one">חזור על אחד</string>
+    <string name="bitchord_romanize_lyrics">תעתיק לטיני למילים</string>
+    <string name="bitchord_romanizing_lyrics">מתעתק את המילים…</string>
+    <string name="bitchord_show_original_lyrics">הצג מילים מקוריות</string>
+    <string name="bitchord_shuffle_off">ערבוב כבוי</string>
+    <string name="bitchord_shuffle_on">ערבוב מופעל</string>
+    <string name="bitchord_stereo">סטריאו</string>
+    <string name="bitchord_translate_lyrics">תרגם מילים</string>
+    <string name="bitchord_translating_lyrics_to">מתרגם ל%1$s…</string>
+    <string name="bitchord_up_next">הבא בתור</string>
+    <string name="bitchord_upgrading_quality">משדרג איכות</string>
+    <string name="bitchord_waiting">ממתין</string>
+    <string name="bitchord_widget_next">הבא</string>
+    <string name="bitchord_widget_previous">הקודם</string>
+    <string name="bitchord_wired_headphones">Wired headphones</string>
+    <string name="bitchord_usb_audio">USB audio</string>
+    <string name="bitchord_hdmi_output">HDMI</string>
+    <string name="bitchord_personal_phone">%1$s’s Phone</string>
+    <string name="bitchord_this_phone">This phone</string>
+    <string name="bitchord_albums">אלבומים</string>
+    <string name="bitchord_artists">אמנים</string>
+    <string name="bitchord_card_plays_format">%1$s השמעות</string>
+    <string name="bitchord_card_songs_format">%1$s שירים</string>
+    <string name="bitchord_card_views_format">%1$s צפיות</string>
+    <string name="bitchord_clear_search">ניקוי חיפוש</string>
+    <string name="bitchord_downloaded">הורד</string>
+    <string name="bitchord_explore">גלה</string>
+    <string name="bitchord_library">ספרייה</string>
+    <string name="bitchord_library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-YouTube Music.</string>
+    <string name="bitchord_new_playlist">פלייליסט חדש</string>
+    <string name="bitchord_on_device">במכשיר</string>
+    <string name="bitchord_personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
+    <string name="bitchord_pinned">נעוץ</string>
+    <string name="bitchord_play_next">נגן הבא</string>
+    <string name="bitchord_playlist">רשימת השמעה</string>
+    <string name="bitchord_playlist_action">פלייליסט</string>
+    <string name="bitchord_playlists">פלייליסטים</string>
+    <string name="bitchord_recent_search_edit">עריכת “%1$s”</string>
+    <string name="bitchord_recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
+    <string name="bitchord_recent_searches">חיפושים אחרונים</string>
+    <string name="bitchord_replay_subtitle">השירים, האמנים, האלבומים והז\'אנרים המובילים שלך</string>
+    <string name="bitchord_retry">ניסיון חוזר</string>
+    <string name="bitchord_saved_to_youtube_music">נשמר ל-YouTube Music</string>
+    <string name="bitchord_search">חיפוש</string>
+    <string name="bitchord_search_empty">חפשו מיליוני שירים ב-YouTube Music.</string>
+    <string name="bitchord_search_hint">אמנים, שירים, מילות שיר ועוד</string>
+    <string name="bitchord_selected">נבחר</string>
+    <string name="bitchord_share">שתף</string>
+    <string name="bitchord_shelf_artists_on_the_rise">אמנים בצמיחה</string>
+    <string name="bitchord_shelf_chart">מצעד</string>
+    <string name="bitchord_shelf_charts">מצעדים</string>
+    <string name="bitchord_shelf_concerts">הופעות</string>
+    <string name="bitchord_shelf_featured_playlists_for_you">פלייליסטים מומלצים עבורך</string>
+    <string name="bitchord_shelf_for_you">עבורך</string>
+    <string name="bitchord_shelf_forgotten_favorites">מועדפים שנשכחו</string>
+    <string name="bitchord_shelf_from_the_community">מהקהילה</string>
+    <string name="bitchord_shelf_from_your_library">מהספרייה שלך</string>
+    <string name="bitchord_shelf_hits_today">הלהיטים של היום</string>
+    <string name="bitchord_shelf_listen_again">האזן שוב</string>
+    <string name="bitchord_shelf_mixed_for_you">מיקסים עבורך</string>
+    <string name="bitchord_shelf_new_releases">יציאות חדשות</string>
+    <string name="bitchord_shelf_quick_picks">בחירות מהירות</string>
+    <string name="bitchord_shelf_recents">אחרונים</string>
+    <string name="bitchord_shelf_recommended_music_videos">קליפים מומלצים</string>
+    <string name="bitchord_shelf_shorts">Shorts</string>
+    <string name="bitchord_shelf_similar_to">דומה ל-%1$s</string>
+    <string name="bitchord_shelf_single">סינגל</string>
+    <string name="bitchord_shelf_song_item">שיר</string>
+    <string name="bitchord_shelf_top_music_videos">קליפים מובילים</string>
+    <string name="bitchord_shelf_top_tunes_right_now">השירים החמים עכשיו</string>
+    <string name="bitchord_shelf_trending">פופולרי עכשיו</string>
+    <string name="bitchord_shelf_trending_community_playlists">פלייליסטים קהילתיים פופולריים</string>
+    <string name="bitchord_shelf_youtube_charts">מצעדי YouTube</string>
+    <string name="bitchord_show_all">הצג הכול</string>
+    <string name="bitchord_sign_in">התחברות</string>
+    <string name="bitchord_sign_in_youtube_music">התחברות ל-YouTube Music</string>
+    <string name="bitchord_subscriptions">מנויים</string>
+    <string name="bitchord_your_replay">ה-Replay שלך</string>
+    <string name="bitchord_your_listening_experience">חווית ההאזנה שלך</string>
+    <string name="bitchord_default_replay_holder">מאזין BitChord</string>
+    <string name="bitchord_member_since">חבר מאז</string>
+    <string name="bitchord_import_spotify">ייבוא מ-Spotify</string>
+    <string name="bitchord_import_spotify_subtitle">מקישור לפלייליסט</string>
+    <string name="bitchord_search_library_empty">מחפש את השירים בתיקיית המוזיקה המקומית שלכם.</string>
+    <string name="bitchord_search_library_hint">שירים, אמנים ואלבומים</string>
+    <string name="bitchord_search_library_no_results">אין דבר במוזיקה המקומית שתואם ל-„%1$s”.</string>
+    <string name="bitchord_queue_selected_count">%1$d נבחרו</string>
+    <string name="bitchord_queue_select_all">בחירת הכול</string>
+    <string name="bitchord_queue_select">בחירה</string>
+    <string name="bitchord_queue_close_selection">סגירת מצב הבחירה</string>
+    <string name="bitchord_queue_add_to_playlist">פלייליסט</string>
+    <string name="bitchord_queue_download">הורדה</string>
+    <string name="bitchord_queue_selection_remove">הסר</string>
+    <string name="bitchord_queue_add_all_to_playlist">הוספת הכול לפלייליסט</string>
+    <string name="bitchord_add_to_queue">הוסף לתור</string>
+    <string name="bitchord_mixes_yours">המיקסים שלך</string>
+    <string name="bitchord_mixes_none">עדיין אין מיקסים. המשיכו להאזין ו-YouTube Music ייצור עבורכם מיקסים.</string>
+</resources>

@@ -18,7 +18,19 @@ internal fun queueForAvailableTracks(
 ): PlaybackQueueSnapshot = snapshot.copy(
     originalTrackIds = snapshot.originalTrackIds.filter(availableTrackIds::contains),
     activeTrackIds = snapshot.activeTrackIds.filter(availableTrackIds::contains),
+    userTrackIds = snapshot.userTrackIds.intersect(availableTrackIds),
+    autoplayTrackIds = snapshot.autoplayTrackIds.intersect(availableTrackIds),
 )
+
+/** Mood Radio always excludes the active queue and optionally everything already played this session. */
+internal fun moodRadioExclusions(
+    sessionPlayedTrackIds: Set<String>,
+    activeQueueTrackIds: Set<String>,
+    dontRepeatSuggestions: Boolean,
+): Set<String> = if (dontRepeatSuggestions) sessionPlayedTrackIds + activeQueueTrackIds else activeQueueTrackIds
+
+/** BitChord's Stop music on close preference leaves background playback untouched when disabled. */
+internal fun shouldStopPlaybackOnTaskRemoved(preferenceEnabled: Boolean): Boolean = preferenceEnabled
 
 /** Android sends this action when the current music output is about to become audible. */
 internal fun audioBecomingNoisyRequiresPause(action: String?): Boolean =
