@@ -176,6 +176,7 @@ class PlaybackQueue(private val random: Random = Random.Default) {
             userAdded -= trackId
             autoplayAdded -= trackId
         }
+        retainTiers()
         currentIndex = plan.newTargetIndex
         return QueueTransition.Play(trackId)
     }
