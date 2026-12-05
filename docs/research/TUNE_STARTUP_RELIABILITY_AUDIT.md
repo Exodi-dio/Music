@@ -35,6 +35,6 @@ The saved queue restore path in `PlaybackService` catches restoration failures, 
 
 ## Verification required
 
-1. GitHub-hosted shared and Android host tests plus prod/debug assembly must pass on the exact release commit.
+1. **Cloud verification passed:** commit `36cbd6d4f3095f36394b3fcc1b094457ab4b971b` passed shared and Android host tests plus assembly in Mobile CI `47537327235`; signed production run `47538927594` also passed.
 2. Owner acceptance should cover cold launch with a saved paused queue, repeated force-close/reopen, launching from the playback notification after process death, and Automix both disabled and previously enabled.
 3. If any close still occurs, capture the new `FATAL EXCEPTION` block. The fixes above target the two concrete startup-order defects; they are not presented as device-verified proof that every possible startup cause is exhausted.

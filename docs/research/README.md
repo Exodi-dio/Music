@@ -8,7 +8,7 @@ These reports are part of the project's context-compaction safety mechanism. Del
 | `BITCHORD_AUDIT.md` | Six requested screen families, assets, motion, dependencies, license and local-data port map | BitChord `a085ac6fa7690f017f10ad49a22992c68061cd5f`; complete |
 | `RETRO_MUSIC_AUDIT.md` | Home information architecture, profile/avatar/banner, local history and Compose adaptation | Retro Music `41af88df479c9571592327d0ccc53901f6a67b6e`; complete |
 | `PLATFORM_AND_BRANDING_RESEARCH.md` | Adaptive/themed/dark-mode launcher icons, live appearance, verifiable rebrand references | Platform research; complete |
-| `TUNE_OLED_INSIGHTS_AUDIT.md` | OLED/shared Insights chart semantics, contrast, labels and responsive layout | Tune 2.0.7 source audit; implementation fixes applied, cloud verification pending |
+| `TUNE_OLED_INSIGHTS_AUDIT.md` | OLED/shared Insights chart semantics, contrast, labels and responsive layout | Tune 2.0.7 source audit; fixes cloud-verified in CI `47537327235`, owner visual acceptance pending |
 | `TUNE_STARTUP_RELIABILITY_AUDIT.md` | BitChord initialization race and service-first process recreation | Tune 2.0.7 source audit; fixes applied, owner device verification pending |
 
 See [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md) for delegation session IDs and current implementation status.
