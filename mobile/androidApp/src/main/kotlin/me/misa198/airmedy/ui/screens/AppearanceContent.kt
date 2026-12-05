@@ -1,12 +1,15 @@
 package me.misa198.airmedy.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.components.ActionList
 import me.misa198.airmedy.ui.components.ActionListContainerStyle
@@ -14,8 +17,52 @@ import me.misa198.airmedy.ui.components.ActionListDivider
 import me.misa198.airmedy.ui.components.ActionListDividerStyle
 import me.misa198.airmedy.ui.components.ActionListItem
 import me.misa198.airmedy.ui.components.Card
+import me.misa198.airmedy.ui.components.LabeledCard
 import me.misa198.airmedy.ui.components.Selection
 import me.misa198.airmedy.ui.components.SelectionOption
+
+internal data class PlayerAppearanceState(
+    val fullScreenCoverArtAvailable: Boolean = true,
+    val fullScreenCoverArt: Boolean = true,
+    val lyricsPreviewHidden: Boolean = false,
+    val syncedLyricsEnabled: Boolean = true,
+    val showTotalDuration: Boolean = false,
+    val playerTheme: PlayerTheme = PlayerTheme.DEFAULT,
+    val animatedCoverArt: Boolean = true,
+    val animatedCoverOverCellular: Boolean = false,
+    val blurUnfocusedLyrics: Boolean = true,
+    val hideVolumeBar: Boolean = false,
+    val hideStatusBarInPlayer: Boolean = false,
+    val hideSongStatus: Boolean = false,
+    val reduceAnimation: Boolean = false,
+    val reduceDynamicBlur: Boolean = false,
+    val disableBlendEffects: Boolean = false,
+    val swipeToPlayNext: Boolean = false,
+    val stopOnTaskRemoved: Boolean = true,
+    val sleepTimerFadeOut: Boolean = true,
+)
+
+internal data class PlayerAppearanceCallbacks(
+    val onFullScreenCoverArtChanged: (Boolean) -> Unit = {},
+    val onHideLyricsPreviewChanged: (Boolean) -> Unit = {},
+    val onShowTotalDurationChanged: (Boolean) -> Unit = {},
+    val onPlayerThemeSelected: (PlayerTheme) -> Unit = {},
+    val onAnimatedCoverArtChanged: (Boolean) -> Unit = {},
+    val onAnimatedCoverOverCellularChanged: (Boolean) -> Unit = {},
+    val onBlurUnfocusedLyricsChanged: (Boolean) -> Unit = {},
+    val onHideVolumeBarChanged: (Boolean) -> Unit = {},
+    val onHideStatusBarInPlayerChanged: (Boolean) -> Unit = {},
+    val onHideSongStatusChanged: (Boolean) -> Unit = {},
+    val onReduceAnimationChanged: (Boolean) -> Unit = {},
+    val onReduceDynamicBlurChanged: (Boolean) -> Unit = {},
+    val onDisableBlendEffectsChanged: (Boolean) -> Unit = {},
+    val onSwipeToPlayNextChanged: (Boolean) -> Unit = {},
+    val onStopOnTaskRemovedChanged: (Boolean) -> Unit = {},
+    val onSleepTimerFadeOutChanged: (Boolean) -> Unit = {},
+    val onSongTransitionSelected: () -> Unit = {},
+    val onVolumeNormalizationSelected: () -> Unit = {},
+    val onEqualizerSelected: () -> Unit = {},
+)
 
 @Composable
 internal fun AppearanceContent(
@@ -23,6 +70,8 @@ internal fun AppearanceContent(
     onThemeModeSelected: (ThemeMode) -> Unit,
     reduceTransparency: Boolean,
     onReduceTransparencyChanged: (Boolean) -> Unit,
+    playerState: PlayerAppearanceState = PlayerAppearanceState(),
+    playerCallbacks: PlayerAppearanceCallbacks = PlayerAppearanceCallbacks(),
     modifier: Modifier = Modifier,
     hazeState: HazeState? = null,
 ) {
@@ -42,20 +91,174 @@ internal fun AppearanceContent(
             )
             ActionListDivider(style = ActionListDividerStyle.FullWidth)
             ActionList(
+                items = buildList {
+                    add(switchItem(R.string.appearance_reduce_transparency, reduceTransparency, onReduceTransparencyChanged))
+                    if (playerState.fullScreenCoverArtAvailable) {
+                        add(
+                            switchItem(
+                                R.string.bitchord_android_full_screen_cover_art,
+                                playerState.fullScreenCoverArt,
+                                playerCallbacks.onFullScreenCoverArtChanged,
+                            ),
+                        )
+                    }
+                    add(
+                        switchItem(
+                            R.string.appearance_hide_lyrics_preview,
+                            playerState.lyricsPreviewHidden,
+                            playerCallbacks.onHideLyricsPreviewChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_reduce_animation,
+                            playerState.reduceAnimation,
+                            playerCallbacks.onReduceAnimationChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_reduce_dynamic_blur,
+                            playerState.reduceDynamicBlur,
+                            playerCallbacks.onReduceDynamicBlurChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_disable_blend_effects,
+                            playerState.disableBlendEffects,
+                            playerCallbacks.onDisableBlendEffectsChanged,
+                        ),
+                    )
+                },
+                containerStyle = ActionListContainerStyle.Plain,
+                dividerStyle = ActionListDividerStyle.FullWidth,
+            )
+        }
+        LabeledCard(label = stringResource(R.string.full_screen_player)) {
+            Selection(
+                labelRes = R.string.appearance_player_background,
+                options = PlayerTheme.entries.map { playerTheme ->
+                    SelectionOption(value = playerTheme, labelRes = playerTheme.labelRes)
+                },
+                selectedValue = playerState.playerTheme,
+                onValueSelected = playerCallbacks.onPlayerThemeSelected,
+                hazeState = hazeState,
+            )
+            ActionListDivider(style = ActionListDividerStyle.FullWidth)
+            ActionList(
+                items = buildList {
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_show_total_duration,
+                            playerState.showTotalDuration,
+                            playerCallbacks.onShowTotalDurationChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_animated_cover_art,
+                            playerState.animatedCoverArt,
+                            playerCallbacks.onAnimatedCoverArtChanged,
+                        ),
+                    )
+                    if (playerState.animatedCoverArt) {
+                        add(
+                            switchItem(
+                                R.string.bitchord_android_animated_cover_cellular,
+                                playerState.animatedCoverOverCellular,
+                                playerCallbacks.onAnimatedCoverOverCellularChanged,
+                            ),
+                        )
+                    }
+                    if (playerState.syncedLyricsEnabled) {
+                        add(
+                            switchItem(
+                                R.string.bitchord_android_blur_unfocused_lyrics,
+                                playerState.blurUnfocusedLyrics,
+                                playerCallbacks.onBlurUnfocusedLyricsChanged,
+                            ),
+                        )
+                    }
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_hide_volume_bar,
+                            playerState.hideVolumeBar,
+                            playerCallbacks.onHideVolumeBarChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_hide_status_bar_in_player,
+                            playerState.hideStatusBarInPlayer,
+                            playerCallbacks.onHideStatusBarInPlayerChanged,
+                        ),
+                    )
+                    add(
+                        switchItem(
+                            R.string.appearance_hide_song_status,
+                            playerState.hideSongStatus,
+                            playerCallbacks.onHideSongStatusChanged,
+                        ),
+                    )
+                },
+                containerStyle = ActionListContainerStyle.Plain,
+                dividerStyle = ActionListDividerStyle.FullWidth,
+            )
+        }
+        LabeledCard(label = stringResource(R.string.settings_playback)) {
+            ActionList(
                 items = listOf(
                     ActionListItem(
-                        labelRes = R.string.appearance_reduce_transparency,
-                        trailingContent = {
-                            Switch(
-                                checked = reduceTransparency,
-                                onCheckedChange = onReduceTransparencyChanged,
-                            )
-                        },
-                        onClick = { onReduceTransparencyChanged(!reduceTransparency) },
+                        labelRes = R.string.song_transition_title,
+                        onClick = playerCallbacks.onSongTransitionSelected,
+                    ),
+                    ActionListItem(
+                        labelRes = R.string.playback_volume_normalization,
+                        onClick = playerCallbacks.onVolumeNormalizationSelected,
+                    ),
+                    ActionListItem(
+                        labelRes = R.string.equalizer_title,
+                        onClick = playerCallbacks.onEqualizerSelected,
+                    ),
+                    switchItem(
+                        R.string.bitchord_android_play_next_on_swipe,
+                        playerState.swipeToPlayNext,
+                        playerCallbacks.onSwipeToPlayNextChanged,
+                    ),
+                    switchItem(
+                        R.string.bitchord_android_stop_music_on_close,
+                        playerState.stopOnTaskRemoved,
+                        playerCallbacks.onStopOnTaskRemovedChanged,
+                    ),
+                    switchItem(
+                        R.string.appearance_sleep_timer_fade_out,
+                        playerState.sleepTimerFadeOut,
+                        playerCallbacks.onSleepTimerFadeOutChanged,
                     ),
                 ),
                 containerStyle = ActionListContainerStyle.Plain,
+                dividerStyle = ActionListDividerStyle.FullWidth,
             )
         }
     }
 }
+
+private fun switchItem(
+    @StringRes labelRes: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) = ActionListItem(
+    labelRes = labelRes,
+    trailingContent = {
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    },
+    onClick = { onCheckedChange(!checked) },
+)
+
+private val PlayerTheme.labelRes: Int
+    @StringRes get() = when (this) {
+        PlayerTheme.DEFAULT -> R.string.bitchord_android_player_theme_default
+        PlayerTheme.LEGACY -> R.string.bitchord_android_player_theme_legacy
+        PlayerTheme.SIMPLE -> R.string.bitchord_android_player_theme_simple
+    }

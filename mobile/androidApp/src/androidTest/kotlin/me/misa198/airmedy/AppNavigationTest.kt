@@ -351,12 +351,25 @@ class AppNavigationTest {
     }
 
     @Test
+    fun settingsRootOmitsPlaybackDestination() {
+        val harness = AppHarness(AppUiState(selectedDestination = AppDestination.Settings))
+        composeTestRule.setContent { harness.Render() }
+
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).assertDoesNotExist()
+    }
+
+    @Test
     fun appearanceOpensAndThemeSelectionDispatchesIntents() {
         val harness = AppHarness(AppUiState(selectedDestination = AppDestination.Settings))
         composeTestRule.setContent { harness.Render() }
 
         composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
-        composeTestRule.onNodeWithText(string(R.string.appearance_theme_title)).assertIsDisplayed()
+        val themeTitle = composeTestRule.onNodeWithText(string(R.string.appearance_theme_title)).assertIsDisplayed()
+        val titleLayouts = mutableListOf<TextLayoutResult>()
+        themeTitle.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { titleLayouts(it) }
+        assertEquals("Theme must stay on one line", 1, titleLayouts.single().lineCount)
+        composeTestRule.onNodeWithText(string(R.string.bitchord_android_full_screen_cover_art)).assertExists()
+        composeTestRule.onNodeWithText(string(R.string.appearance_hide_lyrics_preview)).assertExists()
         composeTestRule.onNodeWithText(string(R.string.theme_system)).performClick()
         composeTestRule.onNodeWithText(string(R.string.theme_dark)).performClick()
 
@@ -395,7 +408,7 @@ class AppNavigationTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).performClick()
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.song_transition_title)).performClick()
         composeTestRule.onAllNodesWithText(string(R.string.playback_crossfade_duration)).assertCountEquals(0)
         composeTestRule.onNodeWithContentDescription(string(R.string.playback_crossfade)).performClick()
@@ -421,7 +434,7 @@ class AppNavigationTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).performClick()
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_title)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_enable)).performClick()
         assertEquals(true, enabled)
@@ -448,7 +461,7 @@ class AppNavigationTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).performClick()
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_title)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_profile_menu)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_profile_reset)).performClick()
@@ -472,7 +485,7 @@ class AppNavigationTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).performClick()
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_title)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_profile_menu)).performClick()
         composeTestRule.onNodeWithContentDescription(string(R.string.equalizer_profile_delete)).performClick()
@@ -497,7 +510,7 @@ class AppNavigationTest {
             )
         }
 
-        composeTestRule.onNodeWithContentDescription(string(R.string.settings_playback)).performClick()
+        composeTestRule.onNodeWithContentDescription(string(R.string.settings_appearance)).performClick()
         val expectedCardLeft = with(composeTestRule.density) { 24.dp.toPx() }
         val songTransitionLeft = composeTestRule
             .onNodeWithContentDescription(string(R.string.song_transition_title))

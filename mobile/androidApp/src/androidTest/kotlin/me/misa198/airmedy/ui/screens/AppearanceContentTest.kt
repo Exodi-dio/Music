@@ -55,6 +55,37 @@ class AppearanceContentTest {
     }
 
     @Test
+    fun playerAppearanceTogglesCoverAndLyricsPreview() {
+        var fullScreen = true
+        var lyricsHidden = false
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerState = PlayerAppearanceState(
+                        fullScreenCoverArt = fullScreen,
+                        lyricsPreviewHidden = lyricsHidden,
+                    ),
+                    playerCallbacks = PlayerAppearanceCallbacks(
+                        onFullScreenCoverArtChanged = { fullScreen = it },
+                        onHideLyricsPreviewChanged = { lyricsHidden = it },
+                    ),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).performClick()
+
+        assertEquals(false, fullScreen)
+        assertTrue(lyricsHidden)
+    }
+
+    @Test
     fun appearanceContentDisplaysThemeAndReduceTransparencyItems() {
         var selectedThemeMode: ThemeMode? = null
         var reduceTransparencyState = false

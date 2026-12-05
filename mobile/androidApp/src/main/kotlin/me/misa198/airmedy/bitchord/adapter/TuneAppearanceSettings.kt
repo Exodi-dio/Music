@@ -1,0 +1,97 @@
+package me.misa198.airmedy.bitchord.adapter
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.chrisbanes.haze.HazeState
+import me.misa198.airmedy.bitchord.player.fullBleedArtworkAvailable
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.settings.ThemeMode
+import me.misa198.airmedy.ui.screens.AppearanceContent
+import me.misa198.airmedy.ui.screens.PlayerAppearanceCallbacks
+import me.misa198.airmedy.ui.screens.PlayerAppearanceState
+
+/** Supplies BitChord's persisted player preferences to Tune's native Appearance screen. */
+@Composable
+internal fun TuneAppearanceSettings(
+    themeMode: ThemeMode,
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    reduceTransparency: Boolean,
+    onReduceTransparencyChanged: (Boolean) -> Unit,
+    onSongTransitionSelected: () -> Unit,
+    onVolumeNormalizationSelected: () -> Unit,
+    onEqualizerSelected: () -> Unit,
+    modifier: Modifier = Modifier,
+    hazeState: HazeState? = null,
+) {
+    val fullScreenCoverArt by AppSettings.fullBleedArtwork.collectAsStateWithLifecycle()
+    val lyricsPreviewHidden by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
+    val syncedLyricsEnabled by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
+    val showTotalDuration by AppSettings.showTotalDuration.collectAsStateWithLifecycle()
+    val playerTheme by AppSettings.playerTheme.collectAsStateWithLifecycle()
+    val animatedCoverArt by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
+    val animatedCoverOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
+    val blurUnfocusedLyrics by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
+    val hideVolumeBar by AppSettings.hideVolumeBar.collectAsStateWithLifecycle()
+    val hideStatusBarInPlayer by AppSettings.hideStatusBarInPlayer.collectAsStateWithLifecycle()
+    val hideSongStatus by AppSettings.hideSongStatus.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+    val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
+    val swipeToPlayNext by AppSettings.swipeToPlayNext.collectAsStateWithLifecycle()
+    val stopOnTaskRemoved by AppSettings.stopOnTaskRemoved.collectAsStateWithLifecycle()
+    val sleepTimerFadeOut by AppSettings.sleepTimerFadeOut.collectAsStateWithLifecycle()
+
+    AppearanceContent(
+        themeMode = themeMode,
+        onThemeModeSelected = onThemeModeSelected,
+        reduceTransparency = reduceTransparency,
+        onReduceTransparencyChanged = onReduceTransparencyChanged,
+        playerState = PlayerAppearanceState(
+            fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
+            fullScreenCoverArt = fullScreenCoverArt,
+            lyricsPreviewHidden = lyricsPreviewHidden,
+            syncedLyricsEnabled = syncedLyricsEnabled,
+            showTotalDuration = showTotalDuration,
+            playerTheme = playerTheme,
+            animatedCoverArt = animatedCoverArt,
+            animatedCoverOverCellular = animatedCoverOverCellular,
+            blurUnfocusedLyrics = blurUnfocusedLyrics,
+            hideVolumeBar = hideVolumeBar,
+            hideStatusBarInPlayer = hideStatusBarInPlayer,
+            hideSongStatus = hideSongStatus,
+            reduceAnimation = reduceAnimation,
+            reduceDynamicBlur = reduceDynamicBlur,
+            disableBlendEffects = disableBlendEffects,
+            swipeToPlayNext = swipeToPlayNext,
+            stopOnTaskRemoved = stopOnTaskRemoved,
+            sleepTimerFadeOut = sleepTimerFadeOut,
+        ),
+        playerCallbacks = PlayerAppearanceCallbacks(
+            onFullScreenCoverArtChanged = AppSettings::setFullBleedArtwork,
+            onHideLyricsPreviewChanged = AppSettings::setHideLyricsPreview,
+            onShowTotalDurationChanged = AppSettings::setShowTotalDuration,
+            onPlayerThemeSelected = AppSettings::setPlayerTheme,
+            onAnimatedCoverArtChanged = AppSettings::setAnimatedCanvas,
+            onAnimatedCoverOverCellularChanged = AppSettings::setCanvasOverCellular,
+            onBlurUnfocusedLyricsChanged = AppSettings::setLyricsBlur,
+            onHideVolumeBarChanged = AppSettings::setHideVolumeBar,
+            onHideStatusBarInPlayerChanged = AppSettings::setHideStatusBarInPlayer,
+            onHideSongStatusChanged = AppSettings::setHideSongStatus,
+            onReduceAnimationChanged = AppSettings::setReduceAnimation,
+            onReduceDynamicBlurChanged = AppSettings::setReduceDynamicBlur,
+            onDisableBlendEffectsChanged = AppSettings::setDisableBlendEffects,
+            onSwipeToPlayNextChanged = AppSettings::setSwipeToPlayNext,
+            onStopOnTaskRemovedChanged = AppSettings::setStopOnTaskRemoved,
+            onSleepTimerFadeOutChanged = AppSettings::setSleepTimerFadeOut,
+            onSongTransitionSelected = onSongTransitionSelected,
+            onVolumeNormalizationSelected = onVolumeNormalizationSelected,
+            onEqualizerSelected = onEqualizerSelected,
+        ),
+        modifier = modifier,
+        hazeState = hazeState,
+    )
+}

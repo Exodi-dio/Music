@@ -234,3 +234,19 @@ Accordingly, the active candidate is **Tune 2.0.7 (`versionCode 21`)** with thes
 - Back pops nested pages, returns another root destination to Home, then asks for exit confirmation on Home instead of closing abruptly.
 - Rename visible branding and release assets to **Tune**. The existing repository and `music-X.Y.Z` tag protocol remain for update compatibility; the updater accepts Tune assets and older Music assets.
 - Run compilation/tests/package checks only in GitHub Actions. Do not claim the recurring-close fix or visual touch-ups are owner-verified until the owner installs the new APK.
+
+## 11. Tune 2.0.8 settings and menu consistency — 2026-12-06
+
+After the 2.0.7 update, the owner supplied screenshots and requested:
+
+> Great, now a few more minor fixes. You'll push the inapp update with the new improvements so I don't manually download everything since the app works fine functionality wise. As seen by the images, menu windows don't match, the now Playing screen 3 dot menu ui should match our app's menu ui as seen on the appearance settings with the appearance options menu, next wording still resemble bitchord on the 3 dot now Playing screen menu, "saved to downloads-delete" should just read "delete track" in red and remove track info, next, add the "hide lyrics preview" setting in the app from bitchord to toggle of the lyrics previews that show up on the now Playing screen. Next, on the appearance settings screen, both "theme" settings shows the word theme vertically, that's a bug, fix it, playback settings should be removed, and all it's settings options should go to appearances, so take playback settings to appearance settings. Lastly the ui on playback settings doesn't match our app ui, referenced by the sync settings screen. Note, use OUR ui style for EVERY settings screen. And bring back the find lyrics option to the now Playing three dot menu as well, and on the home screen remove the "most replayed" Tab or tag, make the fixes, I'll wait for the update
+
+The active candidate is **Tune 2.0.8 (`versionCode 22`)**:
+
+- Use Tune's anchored popup presentation and `ContextActionMenu` rows for Now Playing, including Find lyrics and a destructive red Delete track action with confirmation. Remove Track info and the Saved to Downloads wording/action.
+- Add the persisted Hide lyrics preview switch to Appearance and keep Full-screen cover art working.
+- Remove Playback from the Settings root; consolidate working player/audio options in Appearance with native Tune cards, controls, and typography. `SettingsPlayback` may remain only as a compatibility alias.
+- Use native Tune UI on every settings route, including Lyrics provider settings, Song transition, Volume normalization, Equalizer, Local music, Integrations, and About.
+- Fix the one-character/vertical Theme label regression.
+- Remove Home's Most played quick-action chip without deleting listening history or library data.
+- Publish a signed in-app update with Tune assets; no manual download workflow or device testing is required from the owner beyond installing the update and accepting the result.

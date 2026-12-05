@@ -46,7 +46,6 @@ import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.components.HomeContent
 import me.misa198.airmedy.ui.components.StackPageLayout
 import me.misa198.airmedy.ui.screens.AboutContent
-import me.misa198.airmedy.ui.screens.AppearanceContent
 import me.misa198.airmedy.ui.screens.LibraryContent
 import me.misa198.airmedy.ui.screens.LibrarySearchContent
 import me.misa198.airmedy.ui.screens.LibrarySearchUiState
@@ -57,8 +56,8 @@ import me.misa198.airmedy.ui.screens.InsightUiState
 import me.misa198.airmedy.ui.screens.SettingsContent
 import me.misa198.airmedy.ui.screens.IntegrationContent
 import me.misa198.airmedy.ui.screens.LastFmContent
-import me.misa198.airmedy.bitchord.adapter.BitChordPlayerSettings
-import me.misa198.airmedy.bitchord.screens.SettingsCategory
+import me.misa198.airmedy.bitchord.adapter.TuneAppearanceSettings
+import me.misa198.airmedy.ui.screens.LyricsContent
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
 import me.misa198.airmedy.ui.screens.EqualizerContent
@@ -236,6 +235,8 @@ internal fun AppDestinationContent(
     val lastFmStatus = settings.lastFmStatus
     val onLastFmConnect = settings.onLastFmConnect
     val onLastFmDisconnect = settings.onLastFmDisconnect
+    val lyricsSettings = settings.lyricsSettings
+    val onLyricsSourceChanged = settings.onLyricsSourceChanged
     val crossfadeSeconds = settings.crossfadeSeconds
     val lastEnabledCrossfadeSeconds = settings.lastEnabledCrossfadeSeconds
     val onCrossfadeSecondsChanged = settings.onCrossfadeSecondsChanged
@@ -378,7 +379,7 @@ internal fun AppDestinationContent(
                                 )
                                 .testTag("settings-page-scroll")
                             when (currentPage.page) {
-                            AppStackPage.SettingsAppearance -> AppearanceContent(
+                            AppStackPage.SettingsAppearance, AppStackPage.SettingsPlayback -> TuneAppearanceSettings(
                                 modifier = settingsPageModifier,
                                 themeMode = themeMode,
                                 reduceTransparency = reduceTransparency,
@@ -388,6 +389,15 @@ internal fun AppDestinationContent(
                                 onReduceTransparencyChanged = { enabled ->
                                     onIntent(AppIntent.SetReduceTransparency(enabled))
                                 },
+                                onSongTransitionSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsSongTransition))
+                                },
+                                onVolumeNormalizationSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsVolumeNormalization))
+                                },
+                                onEqualizerSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer))
+                                },
                                 hazeState = hazeState,
                             )
                             AppStackPage.SettingsSync -> LocalLibraryContent(
@@ -396,14 +406,6 @@ internal fun AppDestinationContent(
                                 onRemoveFolder = settings.onRemoveAudioFolder,
                                 onReconcile = settings.onReconcileLocalLibrary,
                                 modifier = settingsPageModifier,
-                            )
-                            AppStackPage.SettingsPlayback -> BitChordPlayerSettings(
-                                section = SettingsCategory.PLAYBACK,
-                                contentPadding = contentPadding,
-                                settings = settings,
-                                themeMode = themeMode,
-                                onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
-                                onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                             )
                             AppStackPage.SettingsSongTransition -> SongTransitionContent(
                                 crossfadeSeconds = crossfadeSeconds,
@@ -444,13 +446,13 @@ internal fun AppDestinationContent(
                                 onDisconnect = onLastFmDisconnect,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsLyrics -> BitChordPlayerSettings(
-                                section = SettingsCategory.APPEARANCE,
-                                contentPadding = contentPadding,
-                                settings = settings,
-                                themeMode = themeMode,
-                                onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
-                                onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
+                            AppStackPage.SettingsLyrics -> LyricsContent(
+                                preferredSource = lyricsSettings.preferredSource,
+                                onSourceChanged = onLyricsSourceChanged,
+                                modifier = settingsPageModifier,
+                                plugins = settings.lyricsPluginSettings,
+                                onPluginAction = settings.onLyricsPluginAction,
+                                onInstallPlugin = settings.onInstallLyricsPlugin,
                             )
                             AppStackPage.SettingsAbout -> AboutContent(
                                 modifier = settingsPageModifier,
@@ -464,9 +466,6 @@ internal fun AppDestinationContent(
                                 modifier = settingsPageModifier,
                                 onAppearanceSelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsAppearance))
-                                },
-                                onPlaybackSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsPlayback))
                                 },
                                 onLibrarySelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsSync))

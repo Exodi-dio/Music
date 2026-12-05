@@ -661,9 +661,19 @@ internal fun App(
                 },
                 onListenTogether = {},
                 onQueueAddAllToPlaylist = { songs ->
+                    setFullScreenPlayerVisible(false)
                     trackContextSheet = TrackContextBottomSheetRequest.Playlist(songs.map { it.videoId })
                 },
-                onDeleteTrack = null,
+                onFindLyrics = { selected ->
+                    playback.queueTracks.firstOrNull { it.id == selected.videoId }?.let { track ->
+                        setFullScreenPlayerVisible(false)
+                        trackContextSheet = TrackContextBottomSheetRequest.FindLyrics(track)
+                    }
+                },
+                onDeleteTrack = { selected ->
+                    setFullScreenPlayerVisible(false)
+                    library.tracks.onDeleteTrack(selected.videoId)
+                },
             )
             trackContextSheet?.let { request ->
                 TrackContextBottomSheet(

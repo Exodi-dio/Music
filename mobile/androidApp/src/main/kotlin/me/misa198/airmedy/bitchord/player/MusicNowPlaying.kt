@@ -28,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import me.misa198.airmedy.bitchord.components.MenuAnchor
+import me.misa198.airmedy.ui.components.AnchoredPopupMenuHost
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
@@ -53,8 +55,6 @@ import me.misa198.airmedy.bitchord.LyricsProviderState
 import me.misa198.airmedy.bitchord.lyrics.LyricsProviderOption
 import me.misa198.airmedy.bitchord.lyrics.lyricsProviderIdFromSource
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
-import me.misa198.airmedy.bitchord.components.IosMenuPopover
-import me.misa198.airmedy.bitchord.components.SongActionsMenu
 import me.misa198.airmedy.bitchord.adapter.bitChordLyrics
 import me.misa198.airmedy.bitchord.adapter.bitChordLyricsSource
 import me.misa198.airmedy.bitchord.model.LikeStatus
@@ -96,6 +96,7 @@ internal fun MusicNowPlaying(
     onOpenPlaybackSource: () -> Unit,
     onListenTogether: () -> Unit,
     onQueueAddAllToPlaylist: (List<Song>) -> Unit,
+    onFindLyrics: (Song) -> Unit,
     onDeleteTrack: ((Song) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -155,6 +156,7 @@ internal fun MusicNowPlaying(
 
     val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     var menuSong by remember { mutableStateOf<Song?>(null) }
+    var menuAnchor by remember { mutableStateOf<Rect?>(null) }
     var lyricsOffsetOpen by remember { mutableStateOf(false) }
     val playerMenuHaze = remember { HazeState() }
     var mounted by remember { mutableStateOf(false) }
@@ -343,9 +345,15 @@ internal fun MusicNowPlaying(
                             true
                         }
                     },
-                    onQueueSongMenu = { _, queueSong -> menuSong = queueSong },
+                    onQueueSongMenu = { _, queueSong ->
+                        menuAnchor = MenuAnchor.consume()
+                        menuSong = queueSong
+                    },
                     onQueueAddAllToPlaylist = onQueueAddAllToPlaylist,
-                    onOpenMenu = { menuSong = song },
+                    onOpenMenu = {
+                        menuAnchor = MenuAnchor.consume()
+                        menuSong = song
+                    },
                     onOpenAlbum = onOpenAlbum,
                     onOpenArtist = onOpenArtist,
                     onOpenPlaybackSource = onOpenPlaybackSource,
@@ -383,71 +391,39 @@ internal fun MusicNowPlaying(
                     modifier = Modifier.hazeSource(playerMenuHaze),
                 )
                 AirmedyTheme(themeMode = menuThemeMode) {
-                IosMenuPopover(
-                    item = menuSong,
-                    anchor = null,
-                    onDismiss = { menuSong = null },
-                    hazeState = playerMenuHaze,
-                ) { selected ->
-                    val selectedTrack = tracksById[selected.videoId]
-                    val selectedFavorite = selectedTrack?.isFavorite() == true
-                    SongActionsMenu(
-                        song = selected,
-                        signedIn = false,
-                        likeStatus = if (selectedFavorite) LikeStatus.LIKE else LikeStatus.INDIFFERENT,
-                        onPlayNext = {
-                            playback.onTrackPlayNext(selected.videoId)
-                            menuSong = null
-                        },
-                        onAddToQueue = {
-                            playback.onTrackAddToQueue(selected.videoId)
-                            menuSong = null
-                        },
-                        onStartRadio = if (selected.videoId in playback.moodRadioEligibleTrackIds) {
-                            {
-                                playback.onStartMoodRadio(selected.videoId)
+                    AnchoredPopupMenuHost(hazeState = playerMenuHaze, dismissKey = song.videoId) {
+                        LocalPlayerActionsMenu(
+                            song = menuSong,
+                            anchorBoundsInWindow = menuAnchor,
+                            favorite = menuSong?.let { tracksById[it.videoId]?.isFavorite() } == true,
+                            onDismiss = {
                                 menuSong = null
-                            }
-                        } else {
-                            null
-                        },
-                        onDownload = {},
-                        onToggleLike = {
-                            playback.onFavoriteToggle(selected.videoId, !selectedFavorite)
-                        },
-                        onToggleDislike = {},
-                        onAddToPlaylist = {
-                            menuSong = null
-                            onQueueAddAllToPlaylist(listOf(selected))
-                        },
-                        onOpenAlbum = { albumId ->
-                            menuSong = null
-                            onOpenAlbum(albumId)
-                        },
-                        onOpenArtist = { artistId ->
-                            menuSong = null
-                            onOpenArtist(artistId, selected.artist)
-                        },
-                        onDeleteTrack = onDeleteTrack?.let { delete ->
-                            {
-                                delete(selected)
-                                menuSong = null
-                            }
-                        },
-                        showSleepTimer = true,
-                        onLyricsOffset = {
-                            menuSong = null
-                            lyricsOffsetOpen = true
-                        },
-                        onAutomixOverview = if (PlayerSettings.smartFadeEnabled.value) {
-                            {
-                                menuSong = null
-                                MixViewRequest.open = true
-                            }
-                        } else null,
-                        fromQueue = true,
-                    )
-                }
+                                menuAnchor = null
+                            },
+                            onToggleFavorite = {
+                                menuSong?.let { selected ->
+                                    val selectedFavorite = tracksById[selected.videoId]?.isFavorite() == true
+                                    playback.onFavoriteToggle(selected.videoId, !selectedFavorite)
+                                }
+                            },
+                            onAddToPlaylist = {
+                                menuSong?.let { onQueueAddAllToPlaylist(listOf(it)) }
+                            },
+                            onFindLyrics = {
+                                menuSong?.let(onFindLyrics)
+                            },
+                            onOpenAlbum = {
+                                menuSong?.albumId?.let(onOpenAlbum)
+                            },
+                            onOpenArtist = {
+                                menuSong?.let { onOpenArtist(it.artistId, it.artist) }
+                            },
+                            onLyricsOffset = { lyricsOffsetOpen = true },
+                            onDeleteTrack = onDeleteTrack?.let { delete ->
+                                { menuSong?.let(delete) }
+                            },
+                        )
+                    }
                 }
                 MixViewOverlay(playerMenuHaze)
                 }

@@ -446,11 +446,6 @@ class MainActivity : ComponentActivity() {
                                 tracksViewModel.setSortOrder(SortOrder.Descending)
                                 viewModel.dispatch(AppIntent.OpenPage(AppStackPage.LibraryTracks))
                             }
-                            HomeQuickAction.MostPlayed -> {
-                                tracksViewModel.setSortOption(TrackSortOption.PlayCount)
-                                tracksViewModel.setSortOrder(SortOrder.Descending)
-                                viewModel.dispatch(AppIntent.OpenPage(AppStackPage.LibraryTracks))
-                            }
                             HomeQuickAction.Favorites -> {
                                 viewModel.dispatch(AppIntent.OpenPlaylistDetails(FavoritesPlaylistId))
                             }

@@ -29,7 +29,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Dp
@@ -247,4 +249,56 @@ fun AnchoredPopupMenu(
     ) {
         anchor()
     }
+}
+
+/**
+ * Shows the same app menu over a host in the current window when the anchor is
+ * measured by an imported screen rather than by [AnchoredPopupMenu] itself.
+ */
+@Composable
+fun WindowAnchoredPopupMenu(
+    expanded: Boolean,
+    anchorBoundsInWindow: Rect?,
+    onDismissRequest: () -> Unit,
+    offset: DpOffset = DpOffset.Zero,
+    width: Dp,
+    hazeState: HazeState? = null,
+    shape: Shape = RoundedCornerShape(28.dp),
+    menu: @Composable () -> Unit,
+) {
+    val host = LocalAnchoredPopupMenuHost.current
+    val id = remember { Any() }
+    var hostBoundsInWindow by remember { mutableStateOf<Rect?>(null) }
+
+    DisposableEffect(host, id) {
+        onDispose { host?.dismiss(id) }
+    }
+    SideEffect {
+        val anchor = anchorBoundsInWindow
+        val hostBounds = hostBoundsInWindow
+        if (expanded && host != null && anchor != null && hostBounds != null) {
+            host.show(
+                AnchoredPopupMenuRequest(
+                    id = id,
+                    anchorRightPx = anchor.right - hostBounds.left,
+                    anchorTopPx = anchor.top - hostBounds.top,
+                    anchorBottomPx = anchor.bottom - hostBounds.top,
+                    offset = offset,
+                    width = width,
+                    shape = shape,
+                    hazeState = hazeState,
+                    onDismissRequest = onDismissRequest,
+                    menu = menu,
+                ),
+            )
+        } else {
+            host?.dismiss(id)
+        }
+    }
+
+    Box(
+        Modifier.fillMaxSize().onGloballyPositioned { coordinates ->
+            hostBoundsInWindow = coordinates.boundsInWindow()
+        },
+    )
 }

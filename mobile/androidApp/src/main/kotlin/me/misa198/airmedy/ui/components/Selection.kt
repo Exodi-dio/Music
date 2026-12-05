@@ -109,7 +109,6 @@ private fun <T> SelectionValue(
                 color = colors.textMuted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
             )
             MaterialSymbol(
                 symbol = MaterialSymbols.UnfoldMore,

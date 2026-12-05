@@ -49,7 +49,7 @@ internal fun ContextActionMenu(entries: List<ContextActionMenuEntry>, modifier: 
 @Composable
 private fun ContextActionMenuAction(entry: ContextActionMenuEntry.Action) {
     val colors = LocalAirmedyColors.current
-    val contentColor = if (entry.destructive) colors.primary else colors.textMain
+    val contentColor = if (entry.destructive) MaterialTheme.colorScheme.error else colors.textMain
     Row(
         Modifier
             .fillMaxWidth()
