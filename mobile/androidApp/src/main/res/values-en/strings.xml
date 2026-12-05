@@ -1,5 +1,11 @@
 <resources>
-    <string name="app_name">Music</string>
+    <string name="app_name">Tune</string>
+    <string name="exit_confirmation_title">Exit Tune?</string>
+    <string name="exit_confirmation_message">Are you sure you want to exit Tune?</string>
+    <string name="exit_action">Exit</string>
+    <string name="player_favorite">Favorite</string>
+    <string name="player_favorited">Favorited</string>
+    <string name="player_go_to_artist">Go to artist</string>
     <string name="destination_home">Home</string>
     <string name="home_greeting_morning">Good morning</string>
     <string name="home_greeting_afternoon">Good afternoon</string>
@@ -113,7 +119,7 @@
     <string name="sync_insufficient_storage_description">Not enough storage to sync. Needs %1$s; %2$s is currently available.</string>
     <string name="close">Close</string>
     <string name="ok">OK</string>
-    <string name="playback_notification_channel">Music playback</string>
+    <string name="playback_notification_channel">Tune playback</string>
     <string name="player_previous">Previous</string>
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
@@ -464,7 +470,7 @@
     <string name="app_update_progress_unknown">%1$.1f MB downloaded</string>
     <string name="about_check_updates">Check for updates</string>
     <string name="app_update_checking">Checking…</string>
-    <string name="app_update_up_to_date">Music is up to date</string>
+    <string name="app_update_up_to_date">Tune is up to date</string>
     <string name="app_update_check_failed">Could not check for updates. Try again later.</string>
     <string name="sync_local_network_title">Local network access</string>
     <string name="sync_local_network_description">Allow local network access to find, pair with, and sync your desktop. Offline playback remains available.</string>

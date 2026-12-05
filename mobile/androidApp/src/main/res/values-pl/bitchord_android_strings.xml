@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_app_name">Tune</string>
     <string name="bitchord_android_playback_channel_name">Teraz gra</string>
     <string name="bitchord_android_download_channel_name">Pobrane</string>
     <string name="bitchord_android_download_channel_description">Utwory są zapisywane do folderu Muzyka</string>
@@ -110,10 +110,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">Nie można było otworzyć ustawień Dolby Atmos</string>
     <string name="bitchord_android_update_available">Dostępna aktualizacja: v%1$s</string>
     <string name="bitchord_android_software_update">Aktualizacja oprogramowania</string>
-    <string name="bitchord_android_update_available_body">Music %1$s jest dostępny do pobrania.</string>
-    <string name="bitchord_android_update_downloading_body">Pobieranie Music %1$s…</string>
-    <string name="bitchord_android_update_ready_body">Music %1$s jest gotowy do zainstalowania.</string>
-    <string name="bitchord_android_update_failed_body">Nie udało się pobrać Music %1$s.</string>
+    <string name="bitchord_android_update_available_body">Tune %1$s jest dostępny do pobrania.</string>
+    <string name="bitchord_android_update_downloading_body">Pobieranie Tune %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Tune %1$s jest gotowy do zainstalowania.</string>
+    <string name="bitchord_android_update_failed_body">Nie udało się pobrać Tune %1$s.</string>
     <string name="bitchord_android_download_now">Pobierz teraz</string>
     <string name="bitchord_android_install_now">Zainstaluj teraz</string>
     <string name="bitchord_android_later">Później</string>

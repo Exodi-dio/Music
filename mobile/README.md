@@ -1,4 +1,6 @@
-# Music Mobile
+# Tune Mobile
+
+> **Tune 2.0.7 note (2026-12-06):** the visible app and release assets are now named Tune; the repository and `music-X.Y.Z` update tags remain unchanged for compatibility. BitChord SF Pro is scoped to Now Playing, Lyrics, Queue, and their track titles. Playback settings retain the ported player options with Tune's active theme and Material switches, including Full-screen cover art in Playback. The player menu uses Tune's surface/type and only available local actions. Back pops pages, returns another root to Home, and asks for confirmation before exiting from Home. Startup installs BitChord hosts before their settings collectors and initializes the sync runtime for service-first process recreation.
 
 > **Standalone migration note (2026-11-30):** This document retains upstream Airmedy architecture details for the temporary compatibility bridge. The active product is Music, a standalone local-first derivative. `local/` now supplies persisted SAF folders, recursive local metadata/art indexing, and automatic observer/safety reconciliation. Playback accepts content URIs as well as private files. Settings → Library replaces the former desktop Sync journey, and the activity/manifest pairing entry points have been disconnected. Legacy protocol/store names and desktop-pending playlist mutations remain during migration and are tracked for removal in `docs/IMPLEMENTATION_PLAN.md`. Native FFmpeg/AAudio—not Media3—is the playback engine. All verification runs in GitHub Actions without an emulator or device.
 

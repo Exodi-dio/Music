@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_app_name">Tune</string>
     <string name="bitchord_android_playback_channel_name">מתנגן כעת</string>
     <string name="bitchord_android_download_channel_name">הורדות</string>
     <string name="bitchord_android_download_channel_description">שירים שנשמרים בתיקיית המוזיקה שלך</string>
@@ -109,10 +109,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">לא ניתן לפתוח את הגדרות Dolby Atmos</string>
     <string name="bitchord_android_update_available">עדכון זמין: גרסה %1$s</string>
     <string name="bitchord_android_software_update">עדכון תוכנה</string>
-    <string name="bitchord_android_update_available_body">Music %1$s זמין להורדה.</string>
-    <string name="bitchord_android_update_downloading_body">מוריד את Music %1$s…</string>
-    <string name="bitchord_android_update_ready_body">Music %1$s מוכן להתקנה.</string>
-    <string name="bitchord_android_update_failed_body">לא ניתן היה להוריד את Music %1$s.</string>
+    <string name="bitchord_android_update_available_body">Tune %1$s זמין להורדה.</string>
+    <string name="bitchord_android_update_downloading_body">מוריד את Tune %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Tune %1$s מוכן להתקנה.</string>
+    <string name="bitchord_android_update_failed_body">לא ניתן היה להוריד את Tune %1$s.</string>
     <string name="bitchord_android_download_now">הורדה עכשיו</string>
     <string name="bitchord_android_install_now">התקנה עכשיו</string>
     <string name="bitchord_android_later">מאוחר יותר</string>

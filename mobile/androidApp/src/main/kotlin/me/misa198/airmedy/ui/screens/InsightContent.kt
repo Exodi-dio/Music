@@ -2,13 +2,14 @@ package me.misa198.airmedy.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -57,9 +58,18 @@ internal fun InsightContent(
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                SectionHeader(R.string.insight_library_section, Modifier.weight(1f))
-                InsightPeriodSelector(state.libraryPeriod, onLibraryPeriodSelected, Modifier.testTag("insight-library-period"))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth < 480.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        SectionHeader(R.string.insight_library_section)
+                        InsightPeriodSelector(state.libraryPeriod, onLibraryPeriodSelected, Modifier.testTag("insight-library-period"))
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SectionHeader(R.string.insight_library_section, Modifier.weight(1f))
+                        InsightPeriodSelector(state.libraryPeriod, onLibraryPeriodSelected, Modifier.testTag("insight-library-period"))
+                    }
+                }
             }
         }
         item {
@@ -93,11 +103,23 @@ internal fun InsightContent(
             )
         }
         item {
-            Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                SectionHeader(R.string.insight_listening_section, Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SourceControl(state, onSourceSelected, Modifier.testTag("insight-source-filter"))
-                    InsightPeriodSelector(state.listeningPeriod, onListeningPeriodSelected, Modifier.testTag("insight-listening-period"))
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                if (maxWidth < 560.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        SectionHeader(R.string.insight_listening_section)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            SourceControl(state, onSourceSelected, Modifier.weight(1f).testTag("insight-source-filter"))
+                            InsightPeriodSelector(state.listeningPeriod, onListeningPeriodSelected, Modifier.testTag("insight-listening-period"))
+                        }
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SectionHeader(R.string.insight_listening_section, Modifier.weight(1f))
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            SourceControl(state, onSourceSelected, Modifier.testTag("insight-source-filter"))
+                            InsightPeriodSelector(state.listeningPeriod, onListeningPeriodSelected, Modifier.testTag("insight-listening-period"))
+                        }
+                    }
                 }
             }
         }
@@ -132,7 +154,7 @@ internal fun InsightContent(
                             subtitle = formatDuration(artist.listenedSeconds),
                             artworkPath = artist.artworkPath,
                             artworkShape = CircleShape,
-                            modifier = Modifier.size(112.dp, 168.dp),
+                            modifier = Modifier.width(112.dp).heightIn(min = 168.dp),
                             fallbackSymbol = MaterialSymbols.People,
                             onClick = { onArtistClick(artist.id) },
                         )
@@ -188,14 +210,28 @@ internal fun InsightContent(
 @Composable
 private fun ListeningHero(state: ListeningInsightState) {
     ChartCard(R.string.insight_total_time, MaterialSymbols.MusicNote) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-            Column {
-                Text(formatDuration(state.listenedSeconds), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = LocalAirmedyColors.current.textMain)
-                state.changePercent?.let {
-                    Text(stringResource(R.string.insight_change_value, it), style = MaterialTheme.typography.labelMedium, color = LocalAirmedyColors.current.textMuted)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            if (maxWidth < 360.dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column {
+                        Text(formatDuration(state.listenedSeconds), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = LocalAirmedyColors.current.textMain)
+                        state.changePercent?.let {
+                            Text(stringResource(R.string.insight_change_value, it), style = MaterialTheme.typography.labelMedium, color = LocalAirmedyColors.current.textMuted)
+                        }
+                    }
+                    Text(stringResource(R.string.insight_plays_value, state.plays), style = MaterialTheme.typography.labelLarge, color = LocalAirmedyColors.current.textMuted, maxLines = 1)
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Bottom) {
+                    Column(Modifier.weight(1f)) {
+                        Text(formatDuration(state.listenedSeconds), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = LocalAirmedyColors.current.textMain)
+                        state.changePercent?.let {
+                            Text(stringResource(R.string.insight_change_value, it), style = MaterialTheme.typography.labelMedium, color = LocalAirmedyColors.current.textMuted)
+                        }
+                    }
+                    Text(stringResource(R.string.insight_plays_value, state.plays), style = MaterialTheme.typography.labelLarge, color = LocalAirmedyColors.current.textMuted, maxLines = 1)
                 }
             }
-            Text(stringResource(R.string.insight_plays_value, state.plays), style = MaterialTheme.typography.labelLarge, color = LocalAirmedyColors.current.textMuted)
         }
         if (state.listenedSeconds > 0) {
             InsightBarChart(state.activity, stringResource(R.string.insight_activity_description), Modifier.padding(top = 20.dp))
@@ -208,7 +244,6 @@ private fun QualityCard(values: List<InsightQuality>) {
     ChartCard(R.string.insight_audio_quality, MaterialSymbols.GraphicEq) {
         if (values.isEmpty()) EmptyInsightText(R.string.insight_no_audio_quality)
         else {
-            val colors = LocalAirmedyColors.current
             InsightDonut(values.map { it.count to qualityColor(it.quality) }, number(values.sumOf { it.count }), stringResource(R.string.insight_audio_quality_description))
             values.forEach { BreakdownRow(qualityLabel(it.quality), it.count, values.sumOf { value -> value.count }, qualityColor(it.quality)) }
         }
@@ -229,19 +264,19 @@ private fun GenreCard(values: List<InsightBreakdown>) {
 
 @Composable
 private fun OutcomeCard(state: ListeningInsightState) {
-    val values = listOf(
-        stringResource(R.string.insight_completed) to state.completed,
-        stringResource(R.string.insight_skipped) to state.skipped,
-        stringResource(R.string.insight_stopped) to state.stopped,
-    ).sortedByDescending { it.second }
     val colors = LocalAirmedyColors.current
-    val palette = listOf(colors.primary, colors.qualityHiRes, colors.textMuted)
+    val palette = colors.insightChartPalette
+    val values = listOf(
+        Triple(stringResource(R.string.insight_completed), state.completed, palette.getOrElse(0) { colors.primary }),
+        Triple(stringResource(R.string.insight_skipped), state.skipped, palette.getOrElse(2) { colors.qualityHiRes }),
+        Triple(stringResource(R.string.insight_stopped), state.stopped, palette.getOrElse(4) { colors.textMuted }),
+    ).sortedByDescending { it.second }
     val total = values.sumOf { it.second }
     ChartCard(R.string.insight_playback_outcomes, MaterialSymbols.MusicNote) {
         if (total == 0) EmptyInsightText(R.string.insight_no_outcomes)
         else {
-            InsightDonut(values.mapIndexed { index, value -> value.second to palette[index] }, stringResource(R.string.insight_attempts_value, total), stringResource(R.string.insight_outcomes_description))
-            values.forEachIndexed { index, value -> BreakdownRow(value.first, value.second, total, palette[index]) }
+            InsightDonut(values.map { it.second to it.third }, stringResource(R.string.insight_attempts_value, total), stringResource(R.string.insight_outcomes_description))
+            values.forEach { value -> BreakdownRow(value.first, value.second, total, value.third) }
         }
     }
 }

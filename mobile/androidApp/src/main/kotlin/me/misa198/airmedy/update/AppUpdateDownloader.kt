@@ -17,12 +17,12 @@ internal class AppUpdateDownloader(private val context: Context) {
         onProgress: (downloadedBytes: Long, totalBytes: Long) -> Unit,
     ): File = withContext(Dispatchers.IO) {
         val folder = File(context.cacheDir, "updates").apply { mkdirs() }
-        val output = File(folder, "Music-${update.version}.apk")
+        val output = File(folder, "Tune-${update.version}.apk")
         val connection = (URL(update.releaseUrl).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 20_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "Music-Android")
+            setRequestProperty("User-Agent", "Tune-Android")
             setRequestProperty("Accept", "application/octet-stream")
         }
         try {

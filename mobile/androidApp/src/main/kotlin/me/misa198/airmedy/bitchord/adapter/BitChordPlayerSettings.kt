@@ -2,7 +2,6 @@ package me.misa198.airmedy.bitchord.adapter
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.rememberHazeState
 import me.misa198.airmedy.SettingsDestinationModel
 import me.misa198.airmedy.R
@@ -27,20 +25,20 @@ import me.misa198.airmedy.bitchord.screens.SignatureApiEditor
 import me.misa198.airmedy.bitchord.screens.SpotifyCanvasAuthScreen
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.bitchord.settings.BitPerfectMode
-import me.misa198.airmedy.bitchord.theme.BitChordTheme
+import me.misa198.airmedy.settings.ThemeMode
+import me.misa198.airmedy.ui.theme.AirmedyTheme
 
-/** Mounts only BitChord's player-related settings, never its account/library screens. */
+/** Mounts only BitChord's player-related settings with Tune's type and controls. */
 @Composable
 internal fun BitChordPlayerSettings(
     section: SettingsCategory,
     contentPadding: PaddingValues,
     settings: SettingsDestinationModel,
+    themeMode: ThemeMode,
     onEqualizer: () -> Unit,
     onOpenExternalUrl: (String) -> Unit,
 ) {
-    val dark = isSystemInDarkTheme()
-    val font by AppSettings.appFont.collectAsStateWithLifecycle()
-    BitChordTheme(darkTheme = dark, font = font) {
+    AirmedyTheme(themeMode = themeMode) {
         val hazeState = rememberHazeState()
         var choice by remember { mutableStateOf<SettingsChoiceKind?>(null) }
         var showLyricsSources by remember { mutableStateOf(false) }

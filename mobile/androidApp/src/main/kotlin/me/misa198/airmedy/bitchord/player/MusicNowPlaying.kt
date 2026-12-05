@@ -61,12 +61,16 @@ import me.misa198.airmedy.bitchord.model.LikeStatus
 import me.misa198.airmedy.bitchord.model.QueueTier
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.playback.PlaybackPosition
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.bitchord.theme.BitChordTheme
 import me.misa198.airmedy.bitchord.utils.guardSheetFromContentTouches
 import me.misa198.airmedy.lyrics.LyricsSearchResult
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.player.RepeatMode
+import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.sync.LibraryTrack
 import me.misa198.airmedy.ui.screens.isFavorite
+import me.misa198.airmedy.ui.theme.AirmedyTheme
 
 internal fun musicQueueTier(
     trackId: String,
@@ -85,6 +89,7 @@ internal fun MusicNowPlaying(
     visible: Boolean,
     playback: PlaybackModel,
     lyricsProviders: List<LyricsProviderOption>,
+    menuThemeMode: ThemeMode,
     onDismiss: () -> Unit,
     onOpenAlbum: (String) -> Unit,
     onOpenArtist: (String?, String) -> Unit,
@@ -250,6 +255,8 @@ internal fun MusicNowPlaying(
                 },
         ) {
             CompositionLocalProvider(LocalPlayerDock provides dock.takeUnless { reduceMotion }) {
+                val playerFont by AppSettings.appFont.collectAsStateWithLifecycle()
+                BitChordTheme(darkTheme = true, font = playerFont) {
                 val latestSong = rememberUpdatedState(song)
                 val lyrics = bitChordLyrics(playback.lyrics)
                 val repeatMode = when (playback.queue.repeatMode) {
@@ -375,6 +382,7 @@ internal fun MusicNowPlaying(
                     menuOpen = { menuSong != null },
                     modifier = Modifier.hazeSource(playerMenuHaze),
                 )
+                AirmedyTheme(themeMode = menuThemeMode) {
                 IosMenuPopover(
                     item = menuSong,
                     anchor = null,
@@ -395,9 +403,13 @@ internal fun MusicNowPlaying(
                             playback.onTrackAddToQueue(selected.videoId)
                             menuSong = null
                         },
-                        onStartRadio = {
-                            playback.onStartMoodRadio(selected.videoId)
-                            menuSong = null
+                        onStartRadio = if (selected.videoId in playback.moodRadioEligibleTrackIds) {
+                            {
+                                playback.onStartMoodRadio(selected.videoId)
+                                menuSong = null
+                            }
+                        } else {
+                            null
                         },
                         onDownload = {},
                         onToggleLike = {
@@ -433,10 +445,12 @@ internal fun MusicNowPlaying(
                                 MixViewRequest.open = true
                             }
                         } else null,
-                        fromQueue = selected.videoId != song.videoId,
+                        fromQueue = true,
                     )
                 }
+                }
                 MixViewOverlay(playerMenuHaze)
+                }
             }
         }
     }

@@ -19,6 +19,16 @@ class GitHubAppReleaseSourceTest {
         assertEquals("https://api.github.com/repos/Exodi-dio/Music/releases/tags/music-1.10.0", urls.last())
     }
 
+    @Test fun prefersTuneApkWhileRetainingMusicCompatibility() = runTest {
+        val tuneRelease = release().replace("Music-1.10.0.apk", "Tune-1.10.0.apk")
+        val source = GitHubAppReleaseSource { tuneRelease }
+
+        assertEquals(
+            "https://github.com/Exodi-dio/Music/releases/download/music-1.10.0/Tune-1.10.0.apk",
+            source.androidRelease("android-v1.10.0")!!.releaseUrl,
+        )
+    }
+
     @Test fun acceptsPrereleasesAndEmptyNotes() = runTest {
         val source = GitHubAppReleaseSource { release().replace("\"New features\"", "null") }
         assertEquals("", source.androidRelease("android-v1.10.0")!!.notes)

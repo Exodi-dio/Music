@@ -107,7 +107,7 @@ fun SongActionsMenu(
     likeStatus: LikeStatus,
     onPlayNext: () -> Unit,
     onAddToQueue: () -> Unit,
-    onStartRadio: () -> Unit,
+    onStartRadio: (() -> Unit)?,
     onDownload: () -> Unit,
     /**
      * Copies this track to the WebDAV server. Null hides the row — the caller
@@ -120,7 +120,7 @@ fun SongActionsMenu(
     onToggleDislike: () -> Unit,
     onAddToPlaylist: () -> Unit,
     onOpenAlbum: (String) -> Unit,
-    onOpenArtist: (String) -> Unit,
+    onOpenArtist: (String?) -> Unit,
     modifier: Modifier = Modifier,
     onRemoveFromPlaylist: (() -> Unit)? = null,
     /**
@@ -221,7 +221,7 @@ fun SongActionsMenu(
                 if (canRate) {
                     IosMenuQuickAction(
                         icon = if (liked) SfIcons.StarFill else SfIcons.Star,
-                        label = stringResource(R.string.bitchord_android_like),
+                        label = stringResource(if (liked) R.string.player_favorited else R.string.player_favorite),
                         tint = if (liked) palette.accent else null,
                         onClick = onToggleLike,
                     )
@@ -318,13 +318,15 @@ fun SongActionsMenu(
         // Where the track goes next, and what is kept of it. The file rows
         // ride in this group rather than one of their own because for a
         // device file they can all be absent, and a group may not be empty.
-        if (startsGroup()) IosMenuSeparator()
-        ActionRow(
-            icon = SfIcons.Radio,
-            label = stringResource(R.string.bitchord_android_start_radio),
-            accent = palette.accent,
-            onClick = onStartRadio,
-        )
+        if ((onStartRadio != null || !fromQueue) && startsGroup()) IosMenuSeparator()
+        onStartRadio?.let { startRadio ->
+            ActionRow(
+                icon = SfIcons.Radio,
+                label = stringResource(R.string.track_context_start_mood_radio),
+                accent = palette.accent,
+                onClick = startRadio,
+            )
+        }
         if (!fromQueue) {
             ActionRow(
                 icon = SfIcons.PlayNext,
@@ -370,27 +372,27 @@ fun SongActionsMenu(
         // Names where each one leads under it, as a menu's "Go to" does.
         when (val id = song.albumId) {
             null -> if (resolvingLinks) {
-                LoadingActionRow(SfIcons.Album, stringResource(R.string.bitchord_android_open_album), palette)
+                LoadingActionRow(SfIcons.Album, stringResource(R.string.track_context_go_to_album), palette)
             }
             else -> ActionRow(
                 SfIcons.Album,
-                stringResource(R.string.bitchord_android_open_album),
+                stringResource(R.string.track_context_go_to_album),
                 accent = palette.accent,
                 description = song.albumName,
             ) { onOpenAlbum(id) }
         }
-        when (val id = song.artistId) {
-            null -> if (resolvingLinks) {
-                LoadingActionRow(SfIcons.Artist, stringResource(R.string.bitchord_android_open_artist), palette)
-            }
-            else -> ActionRow(
+        val artistId = song.artistId
+        if (artistId == null && resolvingLinks) {
+            LoadingActionRow(SfIcons.Artist, stringResource(R.string.player_go_to_artist), palette)
+        } else if (artistId != null || song.artist.isNotBlank()) {
+            ActionRow(
                 SfIcons.Artist,
-                stringResource(R.string.bitchord_android_open_artist),
+                stringResource(R.string.player_go_to_artist),
                 accent = palette.accent,
                 description = song.artist.takeIf { it.isNotBlank() },
-            ) { onOpenArtist(id) }
+            ) { onOpenArtist(artistId) }
         }
-        ActionRow(SfIcons.Info, stringResource(R.string.bitchord_android_song_info), accent = palette.accent) {
+        ActionRow(SfIcons.Info, stringResource(R.string.track_context_track_info), accent = palette.accent) {
             showingSongInfo = true
         }
 

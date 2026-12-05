@@ -98,6 +98,19 @@ class MainViewModelTest {
     }
 
     @Test
+    fun `back from another destination root returns home before exit`() = runTest {
+        val viewModel = MainViewModel(FakeThemeModeStore())
+        activateState(viewModel)
+
+        viewModel.dispatch(AppIntent.SelectDestination(AppDestination.Settings))
+        viewModel.dispatch(AppIntent.NavigateBack)
+        advanceUntilIdle()
+
+        assertEquals(AppDestination.Home, viewModel.uiState.value.selectedDestination)
+        assertEquals(AppStackPage.Root, viewModel.uiState.value.currentPage)
+    }
+
+    @Test
     fun `opening genre details selects the genre and pushes the library page`() = runTest {
         val viewModel = MainViewModel(FakeThemeModeStore())
         activateState(viewModel)

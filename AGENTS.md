@@ -10,7 +10,7 @@
 
 ## Non-negotiable owner requirements
 
-- App name: **Music**. Standalone local-first Android player derived from Airmedy.
+- App name: **Tune** (renamed from Music for 2.0.7). Standalone local-first Android player derived from Airmedy.
 - Remove PC/desktop pairing and sync, but preserve Airmedy's non-PC online lyrics/integrations.
 - Faithfully port the requested BitChord screens/assets/motion and adapt Retro Music Home/profile/banner as documented.
 - Monochrome accents, light/dark/AMOLED, adaptive and Material You themed icons, live appearance updates.

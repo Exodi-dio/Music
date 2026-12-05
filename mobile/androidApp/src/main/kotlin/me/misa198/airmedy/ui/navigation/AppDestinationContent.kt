@@ -20,9 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -60,11 +57,8 @@ import me.misa198.airmedy.ui.screens.InsightUiState
 import me.misa198.airmedy.ui.screens.SettingsContent
 import me.misa198.airmedy.ui.screens.IntegrationContent
 import me.misa198.airmedy.ui.screens.LastFmContent
-import me.misa198.airmedy.ui.screens.LyricsContent
 import me.misa198.airmedy.bitchord.adapter.BitChordPlayerSettings
 import me.misa198.airmedy.bitchord.screens.SettingsCategory
-import me.misa198.airmedy.bitchord.screens.EqualizerScreen
-import me.misa198.airmedy.bitchord.screens.EqualizerPresetPage
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
 import me.misa198.airmedy.ui.screens.EqualizerContent
@@ -242,18 +236,11 @@ internal fun AppDestinationContent(
     val lastFmStatus = settings.lastFmStatus
     val onLastFmConnect = settings.onLastFmConnect
     val onLastFmDisconnect = settings.onLastFmDisconnect
-    val lyricsSettings = settings.lyricsSettings
-    val onLyricsGlowChanged = settings.onLyricsGlowChanged
-    val onLyricsSourceChanged = settings.onLyricsSourceChanged
     val crossfadeSeconds = settings.crossfadeSeconds
     val lastEnabledCrossfadeSeconds = settings.lastEnabledCrossfadeSeconds
     val onCrossfadeSecondsChanged = settings.onCrossfadeSecondsChanged
     val blendArtworkDuringCrossfade = settings.blendArtworkDuringCrossfade
     val onBlendArtworkDuringCrossfadeChanged = settings.onBlendArtworkDuringCrossfadeChanged
-    val showFullscreenQualityBadge = settings.showFullscreenQualityBadge
-    val onShowFullscreenQualityBadgeChanged = settings.onShowFullscreenQualityBadgeChanged
-    val keepScreenOnForLyrics = settings.keepScreenOnForLyrics
-    val onKeepScreenOnForLyricsChanged = settings.onKeepScreenOnForLyricsChanged
     val normalizationAvailable = settings.normalizationAvailable
     val normalization = settings.normalization
     val onNormalizationChanged = settings.onNormalizationChanged
@@ -414,6 +401,7 @@ internal fun AppDestinationContent(
                                 section = SettingsCategory.PLAYBACK,
                                 contentPadding = contentPadding,
                                 settings = settings,
+                                themeMode = themeMode,
                                 onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
                                 onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                             )
@@ -431,20 +419,13 @@ internal fun AppDestinationContent(
                                 onNormalizationChanged = onNormalizationChanged,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsEqualizer -> {
-                                var showPresets by remember { mutableStateOf(false) }
-                                if (showPresets) {
-                                    EqualizerPresetPage(
-                                        onChosen = { showPresets = false },
-                                        contentPadding = contentPadding,
-                                    )
-                                } else {
-                                    EqualizerScreen(
-                                        contentPadding = contentPadding,
-                                        onOpenPresets = { showPresets = true },
-                                    )
-                                }
-                            }
+                            AppStackPage.SettingsEqualizer -> EqualizerContent(
+                                settings = equalizer,
+                                onEnabledChanged = onEqualizerEnabledChanged,
+                                onPresetSelected = onEqualizerPresetSelected,
+                                onBandChanged = onEqualizerBandChanged,
+                                modifier = settingsPageModifier,
+                            )
                             AppStackPage.SettingsSyncScanner -> LocalLibraryContent(
                                 state = settings.localLibrary,
                                 onAddFolder = settings.onAddAudioFolder,
@@ -467,6 +448,7 @@ internal fun AppDestinationContent(
                                 section = SettingsCategory.APPEARANCE,
                                 contentPadding = contentPadding,
                                 settings = settings,
+                                themeMode = themeMode,
                                 onEqualizer = { onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer)) },
                                 onOpenExternalUrl = { onIntent(AppIntent.OpenExternalUrl(it)) },
                             )

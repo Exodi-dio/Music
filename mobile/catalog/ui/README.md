@@ -1,8 +1,8 @@
 # Android Compose UI
 
-> **Music migration note (2026-11-30):** The visible Settings Sync page is replaced by `LocalLibraryContent`, backed by `LocalLibraryUiState` and folder add/remove/reconcile callbacks. The header Add action opens SAF `OpenDocumentTree`, not the old scanner. `SettingsDestinationModel.localLibrary` is the active state; legacy sync fields remain temporarily for source/test compatibility but have no active pairing flow. The legacy `SettingsSync` page enum still maps to Local music until navigation cleanup. The app label is Music and inherited rose-primary rules are superseded by the owner's pending monochrome conversion. Desktop-sync statements elsewhere in this catalog describe the upstream bridge, not desired end-state behavior.
+> **Music migration note (2026-11-30):** The visible Settings Sync page is replaced by `LocalLibraryContent`, backed by `LocalLibraryUiState` and folder add/remove/reconcile callbacks. The header Add action opens SAF `OpenDocumentTree`, not the old scanner. `SettingsDestinationModel.localLibrary` is the active state; legacy sync fields remain temporarily for source/test compatibility but have no active pairing flow. The legacy `SettingsSync` page enum still maps to Local music until navigation cleanup. The app label is Tune and inherited rose-primary rules are superseded by monochrome conversion. Desktop-sync statements elsewhere in this catalog describe the upstream bridge, not desired end-state behavior.
 
-> **Player-only migration note (2026-12-05):** starting from 2.0.5 `d3c1762`, `App.kt` mounts BitChord `MusicNowPlaying` for the fullscreen player while retaining the Airmedy mini player and non-player screens. `AppDestinationContent` mounts BitChord `SettingsScreen` only for `SettingsPlayback` and `SettingsLyrics`, plus the original `EqualizerScreen`/`EqualizerPresetPage`. The Retro Home profile card/editor/accent is removed. BitChord's player model, artwork, lyrics, queue and native queue semantics remain local; no BitChord Home, Library, Replay or detail routes are part of this slice.
+> **Player-only migration note (2026-12-05):** starting from 2.0.5 `d3c1762`, `App.kt` mounts BitChord `MusicNowPlaying` for the fullscreen player while retaining the Airmedy mini player and non-player screens. `AppDestinationContent` mounts BitChord `SettingsScreen` only for `SettingsPlayback` and `SettingsLyrics`, with Tune's active theme and Material switches; `SettingsEqualizer` uses Tune's `EqualizerContent`. BitChord SF Pro is scoped inside the mounted player so its track titles, Lyrics, and Queue use the real type scale. Full-screen cover art is a persisted Playback switch. The three-dot menu uses Tune surface/type tokens and omits redundant queue actions and unavailable Mood Radio. Back pops nested pages, returns other roots to Home, then shows Tune's exit-confirmation dialog. The Retro Home profile card/editor/accent stays removed; no BitChord Home, Library, Replay or detail routes are included.
 
 This catalog records the Android UI boundaries and contracts in `androidApp`.
 Mobile does not share Vue, Tailwind, or UI code with desktop; iOS remains frozen
@@ -157,7 +157,12 @@ neutral surfaces inspired by desktop Black. System continues to follow Light/Dar
 selection persistence, and palette invariants on the host; `AppearanceContentTest`
 covers OLED selection and Compose/Material token propagation.
 Primary remains monochrome; inactive controls use themed foreground rather
-than an unrelated accent. At the owner's explicit request, `rememberProfileAccent`
+than an unrelated accent. Insights consumes the six neutral, distinct values in
+`AirmedyColors.insightChartPalette`; outcome colors stay attached to their
+semantics after sorting. Donut center labels are capped to the 82dp opening,
+one-point ranges render one edge label, metric pairs stack below 600dp, and
+section controls/listening metrics move to compact layouts instead of crowding.
+At the owner's explicit request, `rememberProfileAccent`
 extracts one muted hue from the enabled Home banner (or avatar fallback), and
 `AirmedyTheme.withProfileAccent` blends only 3.5–9% into background/player/card/
 glass/secondary/navigation surfaces while preserving their alpha. Primary,

@@ -93,6 +93,24 @@ class AppNavigationTest {
     }
 
     @Test
+    fun homeBackConfirmsBeforeRequestingExit() {
+        var exitRequests = 0
+        composeTestRule.setContent { App(onExitRequested = { exitRequests++ }) }
+
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(string(R.string.exit_confirmation_title)).assertIsDisplayed()
+        assertEquals(0, exitRequests)
+
+        composeTestRule.onNodeWithText(string(R.string.cancel)).performClick()
+        composeTestRule.onNodeWithText(string(R.string.exit_confirmation_title)).assertDoesNotExist()
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(string(R.string.exit_action)).performClick()
+        assertEquals(1, exitRequests)
+    }
+
+    @Test
     fun insufficientStorageAlertIsGlobalAndDismissible() {
         var dismissed = false
         composeTestRule.setContent {

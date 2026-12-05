@@ -30,6 +30,7 @@ data class AirmedyColors(
     val foregroundSubtle: Color,
     val success: Color,
     val navigationActive: Color,
+    val insightChartPalette: List<Color> = emptyList(),
     // Neutral quality badges; palettes override these with theme-appropriate values.
     val qualityHiRes: Color = Color(0xFF3F3F3F),
     val qualityDsd: Color = Color(0xFF525252),
@@ -56,6 +57,10 @@ internal val LightColors = AirmedyColors(
     foregroundSubtle = Color.White.copy(alpha = 0.46f),
     success = Color(0xFF16A34A),
     navigationActive = Color.Black.copy(alpha = 0.08f),
+    insightChartPalette = listOf(
+        Color(0xFF0A0A0A), Color(0xFF3F3F3F), Color(0xFF525252),
+        Color(0xFF717171), Color(0xFFA1A1A1), Color(0xFFD4D4D4),
+    ),
     // Quality badges stay neutral so the shell has no competing accent hue.
     qualityHiRes = Color(0xFF3F3F3F),
     qualityDsd = Color(0xFF525252),
@@ -80,6 +85,10 @@ internal val DarkColors = AirmedyColors(
     foregroundSubtle = Color.White.copy(alpha = 0.46f),
     success = Color(0xFF4ADE80),
     navigationActive = Color.White.copy(alpha = 0.12f),
+    insightChartPalette = listOf(
+        Color.White, Color(0xFFE4E4E4), Color(0xFFA1A1A1),
+        Color(0xFF717171), Color(0xFF525252), Color(0xFF3F3F3F),
+    ),
     qualityHiRes = Color(0xFFD4D4D4),
     qualityDsd = Color(0xFFA1A1A1),
     qualityDsdSurface = Color(0xFFE4E4E4),

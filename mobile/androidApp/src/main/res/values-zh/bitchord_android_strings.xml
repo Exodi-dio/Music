@@ -1,5 +1,5 @@
 <resources>
-    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_app_name">Tune</string>
     <string name="bitchord_android_playback_channel_name">正在播放</string>
     <string name="bitchord_android_download_channel_name">下载</string>
     <string name="bitchord_android_download_channel_description">正在保存到你的音乐文件夹的歌曲</string>
@@ -102,10 +102,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">无法打开杜比全景声设置</string>
     <string name="bitchord_android_update_available">有可用更新：v%1$s</string>
     <string name="bitchord_android_software_update">软件更新</string>
-    <string name="bitchord_android_update_available_body">Music %1$s 现已可供下载。</string>
-    <string name="bitchord_android_update_downloading_body">正在下载 Music %1$s…</string>
-    <string name="bitchord_android_update_ready_body">Music %1$s 已准备好安装。</string>
-    <string name="bitchord_android_update_failed_body">无法下载 Music %1$s。</string>
+    <string name="bitchord_android_update_available_body">Tune %1$s 现已可供下载。</string>
+    <string name="bitchord_android_update_downloading_body">正在下载 Tune %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Tune %1$s 已准备好安装。</string>
+    <string name="bitchord_android_update_failed_body">无法下载 Tune %1$s。</string>
     <string name="bitchord_android_download_now">立即下载</string>
     <string name="bitchord_android_install_now">立即安装</string>
     <string name="bitchord_android_later">以后再说</string>

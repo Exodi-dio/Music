@@ -68,9 +68,10 @@ class InsightContentTest {
         }
 
         composeTestRule.onNodeWithTag("insight-page").assertIsDisplayed()
-        val libraryWidth = composeTestRule.onNodeWithTag("insight-library-size").fetchSemanticsNode().boundsInRoot.width
-        val playlistWidth = composeTestRule.onNodeWithTag("insight-playlists").fetchSemanticsNode().boundsInRoot.width
-        assertTrue(libraryWidth > playlistWidth)
+        val libraryBounds = composeTestRule.onNodeWithTag("insight-library-size").fetchSemanticsNode().boundsInRoot
+        val playlistBounds = composeTestRule.onNodeWithTag("insight-playlists").fetchSemanticsNode().boundsInRoot
+        assertEquals(libraryBounds.width, playlistBounds.width, 0f)
+        assertTrue(playlistBounds.top >= libraryBounds.bottom)
         composeTestRule.onAllNodesWithText("Insight will appear here.").assertCountEquals(0)
         composeTestRule.onAllNodesWithText("7D").onLast().performClick()
         composeTestRule.onNodeWithText("30D").performClick()
@@ -106,14 +107,19 @@ class InsightContentTest {
         }
 
         composeTestRule.onNodeWithContentDescription("Single library growth point").assertIsDisplayed()
+        composeTestRule.onAllNodesWithText("2026").assertCountEquals(1)
     }
 
     @Test
     fun donutChartDisplaysASingleValue() {
         composeTestRule.setContent {
-            AirmedyTheme(ThemeMode.Dark) { InsightDonut(listOf(1 to LocalAirmedyColors.current.primary), "1", "Single donut value") }
+            AirmedyTheme(ThemeMode.Oled) {
+                InsightDonut(listOf(1 to LocalAirmedyColors.current.primary), "1,000,000 plays", "Single donut value")
+            }
         }
 
         composeTestRule.onNodeWithContentDescription("Single donut value").assertIsDisplayed()
+        val centerBounds = composeTestRule.onNodeWithTag("insight-donut-center").fetchSemanticsNode().boundsInRoot
+        assertTrue("Center text must stay inside the 82dp opening", centerBounds.width <= 82f)
     }
 }

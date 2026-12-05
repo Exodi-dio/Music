@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
@@ -106,6 +107,9 @@ private fun <T> SelectionValue(
                 text = option?.label.orEmpty().ifBlank { option?.labelRes?.let { stringResource(it) }.orEmpty() },
                 style = MaterialTheme.typography.bodyLarge,
                 color = colors.textMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             MaterialSymbol(
                 symbol = MaterialSymbols.UnfoldMore,

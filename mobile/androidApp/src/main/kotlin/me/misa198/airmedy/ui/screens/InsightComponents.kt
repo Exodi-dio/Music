@@ -32,6 +32,7 @@ import me.misa198.airmedy.ui.components.MaterialSymbol
 import me.misa198.airmedy.ui.components.Selection
 import me.misa198.airmedy.ui.components.SelectionOption
 import me.misa198.airmedy.ui.components.TrackAudioQuality
+import me.misa198.airmedy.ui.theme.AirmedyColors
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
 @Composable
@@ -96,10 +97,10 @@ internal fun MetricPair(
     second: Pair<Int, String>,
     secondModifier: Modifier = Modifier,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        MetricCard(first.first, first.second, Modifier.weight(1f))
-        MetricCard(second.first, second.second, secondModifier.weight(1f))
-    }
+    ResponsivePair(
+        first = { MetricCard(first.first, first.second, Modifier.fillMaxWidth()) },
+        second = { MetricCard(second.first, second.second, secondModifier.fillMaxWidth()) },
+    )
 }
 
 @Composable
@@ -147,20 +148,24 @@ internal fun qualityLabel(value: TrackAudioQuality): String = stringResource(whe
     TrackAudioQuality.Unknown -> R.string.track_info_quality_unknown
 })
 
+private fun AirmedyColors.insightChartColors(): List<Color> = insightChartPalette.ifEmpty {
+    listOf(primary, qualityHiRes, qualityDsd, textMuted, textMain.copy(alpha = .65f), buttonSecondary)
+}
+
 @Composable
 internal fun qualityColor(value: TrackAudioQuality): Color {
-    val colors = LocalAirmedyColors.current
+    val palette = LocalAirmedyColors.current.insightChartColors()
     return when (value) {
-        TrackAudioQuality.Lossy -> colors.primary
-        TrackAudioQuality.Lossless -> colors.success
-        TrackAudioQuality.HiRes -> colors.qualityHiRes
-        TrackAudioQuality.Dsd -> colors.qualityDsd
-        TrackAudioQuality.Unknown -> colors.textMuted
+        TrackAudioQuality.Lossy -> palette[0]
+        TrackAudioQuality.Lossless -> palette[1]
+        TrackAudioQuality.HiRes -> palette[2]
+        TrackAudioQuality.Dsd -> palette[3]
+        TrackAudioQuality.Unknown -> palette[4]
     }
 }
 
 @Composable
 internal fun insightPalette(index: Int): Color {
-    val colors = LocalAirmedyColors.current
-    return listOf(colors.primary, colors.success, colors.qualityHiRes, colors.qualityDsd, colors.textMain.copy(alpha = .65f), colors.textMuted)[index.coerceAtMost(5)]
+    val palette = LocalAirmedyColors.current.insightChartColors()
+    return palette[index.coerceIn(0, palette.lastIndex)]
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_app_name">Tune</string>
     <string name="bitchord_android_playback_channel_name">Lecture en cours</string>
     <string name="bitchord_android_download_channel_name">Téléchargements</string>
     <string name="bitchord_android_download_channel_description">Chansons enregistrées dans votre dossier Musique</string>
@@ -108,10 +108,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">Impossible d\'ouvrir les paramètres Dolby Atmos</string>
     <string name="bitchord_android_update_available">Mise à jour disponible : v%1$s</string>
     <string name="bitchord_android_software_update">Mise à jour logicielle</string>
-    <string name="bitchord_android_update_available_body">Music %1$s est disponible au téléchargement.</string>
-    <string name="bitchord_android_update_downloading_body">Téléchargement de Music %1$s…</string>
-    <string name="bitchord_android_update_ready_body">Music %1$s est prêt à être installé.</string>
-    <string name="bitchord_android_update_failed_body">Impossible de télécharger Music %1$s.</string>
+    <string name="bitchord_android_update_available_body">Tune %1$s est disponible au téléchargement.</string>
+    <string name="bitchord_android_update_downloading_body">Téléchargement de Tune %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Tune %1$s est prêt à être installé.</string>
+    <string name="bitchord_android_update_failed_body">Impossible de télécharger Tune %1$s.</string>
     <string name="bitchord_android_download_now">Télécharger maintenant</string>
     <string name="bitchord_android_install_now">Installer maintenant</string>
     <string name="bitchord_android_later">Plus tard</string>

@@ -28,6 +28,17 @@ class AirmedyThemeTest {
     }
 
     @Test
+    fun `Insights chart palettes are neutral and distinct in every appearance`() {
+        listOf(LightColors, DarkColors, OledColors).forEach { colors ->
+            assertEquals(6, colors.insightChartPalette.size)
+            assertEquals(6, colors.insightChartPalette.toSet().size)
+            colors.insightChartPalette.forEach { color ->
+                assertTrue(color.red == color.green && color.green == color.blue)
+            }
+        }
+    }
+
+    @Test
     fun `OLED uses pure black backgrounds and keeps dark foreground colors`() {
         assertEquals(Color.Black, OledColors.background)
         assertEquals(Color.Black, OledColors.playerBackdrop)

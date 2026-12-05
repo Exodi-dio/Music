@@ -9,7 +9,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Reads Music's own GitHub releases and exposes the installable ARM64 APK asset. */
+/** Reads Tune's GitHub releases and exposes the installable ARM64 APK asset. */
 internal class GitHubAppReleaseSource(
     private val fetch: suspend (String) -> String = ::fetchReleaseJson,
 ) : AppReleaseSource {
@@ -18,7 +18,7 @@ internal class GitHubAppReleaseSource(
     override suspend fun latestAndroidTag(): String {
         val releases = json.decodeFromString<List<GitHubRelease>>(fetch("$ReleasesUrl?per_page=20"))
         val release = releases.firstOrNull { it.isUsableMusicRelease() }
-            ?: throw IllegalStateException("No Music release is available")
+            ?: throw IllegalStateException("No Tune release is available")
         return "android-v" + release.musicVersion()
     }
 
@@ -37,7 +37,8 @@ internal class GitHubAppReleaseSource(
     private fun GitHubRelease.musicVersion(): String = tag.removePrefix("music-")
 
     private fun GitHubRelease.apkAsset(version: String): ReleaseAsset? =
-        assets.firstOrNull { it.name == "Music-$version.apk" && it.state == "uploaded" }
+        assets.firstOrNull { it.name == "Tune-$version.apk" && it.state == "uploaded" }
+            ?: assets.firstOrNull { it.name == "Music-$version.apk" && it.state == "uploaded" }
             ?: assets.firstOrNull { it.name.endsWith(".apk") && !it.name.contains("unminified") && it.state == "uploaded" }
 
     companion object {
@@ -67,7 +68,7 @@ private suspend fun fetchReleaseJson(address: String): String = withContext(Disp
         connectTimeout = 10_000
         readTimeout = 10_000
         setRequestProperty("Accept", "application/vnd.github+json")
-        setRequestProperty("User-Agent", "Music-Android")
+        setRequestProperty("User-Agent", "Tune-Android")
     }
     try {
         check(connection.responseCode == HttpURLConnection.HTTP_OK) { "Update check HTTP ${connection.responseCode}" }

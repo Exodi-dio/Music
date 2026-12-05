@@ -164,12 +164,16 @@ class MainViewModel(
 
     private fun navigateBack() {
         val destination = selectedDestination.value
-        val poppedPage = destinationStacks.value.getValue(destination).takeIf { it.size > 1 }?.last()
-        destinationStacks.update { stacks ->
-            val stack = stacks.getValue(destination)
-            if (stack.size > 1) stacks + (destination to stack.dropLast(1)) else stacks
+        val stack = destinationStacks.value.getValue(destination)
+        if (stack.size <= 1) {
+            if (destination != AppDestination.Home) selectedDestination.value = AppDestination.Home
+            return
         }
-        poppedPage?.let { page -> invalidatePoppedPageState(destination, page) }
+        val poppedPage = stack.last()
+        destinationStacks.update { stacks ->
+            stacks + (destination to stack.dropLast(1))
+        }
+        invalidatePoppedPageState(destination, poppedPage)
     }
 
     private fun invalidatePoppedPageState(destination: AppDestination, page: AppStackPage) {

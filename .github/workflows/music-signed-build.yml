@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.5
+        default: 2.0.7
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.5
+        default: music-2.0.7
         type: string
 
 permissions:
@@ -152,12 +152,16 @@ jobs:
             grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$SIGNATURES"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             ! grep -qi "^testOnly=" <<< "$BADGING"
+            grep -q "versionCode='21'" <<< "$BADGING"
+            grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
+            grep -q "application-label:'Tune'" <<< "$BADGING"
+            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
             unzip -l "$APK" | grep -q 'lib/arm64-v8a/libavcodec.so'
             ! unzip -l "$APK" | grep -q 'lib/x86_64/'
             if [[ "$variant" == release ]]; then
-              cp "$APK" "dist/Music-${{ inputs.version }}.apk"
+              cp "$APK" "dist/Tune-${{ inputs.version }}.apk"
             else
-              cp "$APK" "dist/Music-${{ inputs.version }}-unminified.apk"
+              cp "$APK" "dist/Tune-${{ inputs.version }}-unminified.apk"
             fi
           done
           (cd dist && shasum -a 256 -- *.apk > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
@@ -165,10 +169,10 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Music-signed-arm64-v8a-${{ inputs.version }}
+          name: Tune-signed-arm64-v8a-${{ inputs.version }}
           path: |
-            dist/Music-${{ inputs.version }}.apk
-            dist/Music-${{ inputs.version }}-unminified.apk
+            dist/Tune-${{ inputs.version }}.apk
+            dist/Tune-${{ inputs.version }}-unminified.apk
             dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
@@ -177,21 +181,22 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          name: Music ${{ inputs.version }}
+          name: Tune ${{ inputs.version }}
           target_commitish: ${{ github.sha }}
           prerelease: true
           generate_release_notes: true
           body: |
             ## What's new
-            - More reliable local playback through direct FFmpeg descriptor I/O, plus Dolby Digital/Atmos, DTS, Matroska, and broader audio-format indexing.
-            - Profile picture and banner crop editor with drag, pinch, and zoom controls.
-            - Subtle banner/avatar color blending across the app and frosted surfaces while retaining the monochrome UI.
-            - Check for updates from About, with release notes, in-app download progress, and installation.
-            - Expanded audio-format and crop/update host tests.
+            - Renamed the app to Tune and fixed startup ordering for saved sessions and player settings.
+            - Applied BitChord typography to Now Playing, Lyrics, and Queue while keeping Tune controls in Playback settings.
+            - Added the full-screen cover-art switch; off restores the regular square card.
+            - Polished the local track menu, OLED Insights charts/layout, and back-to-Home navigation with exit confirmation.
+
+            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner device acceptance remains separate.
 
             Commit: `${{ github.sha }}`
             Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           files: |
-            dist/Music-${{ inputs.version }}.apk
-            dist/Music-${{ inputs.version }}-unminified.apk
+            dist/Tune-${{ inputs.version }}.apk
+            dist/Tune-${{ inputs.version }}-unminified.apk
             dist/SHA256SUMS

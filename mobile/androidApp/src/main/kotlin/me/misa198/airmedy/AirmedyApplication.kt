@@ -21,12 +21,14 @@ internal class AirmedyApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Settings and Automix read these hosts from their initial coroutines.
+        // Install both synchronously before any of those collectors can start.
+        PlayerPlatform.install(bitChordPlayerHost)
+        AppUi.install(bitChordAppUiHost)
         AppSettings.initialize(this)
         AppleArtistArtRepository.initialize(this)
         ArtistSignatureRepository.initialize(this)
         OfflinePlaylists.init(this, getString(R.string.bitchord_android_auto_liked))
         AutomixModels.install(this)
-        PlayerPlatform.install(bitChordPlayerHost)
-        AppUi.install(bitChordAppUiHost)
     }
 }

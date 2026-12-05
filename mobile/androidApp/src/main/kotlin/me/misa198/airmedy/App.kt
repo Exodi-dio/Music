@@ -135,6 +135,7 @@ internal fun App(
     onIntent: (AppIntent) -> Unit = {},
     onFullScreenPlayerVisibilityChanged: (Boolean) -> Unit = {},
     onDismissSyncFailure: () -> Unit = {},
+    onExitRequested: () -> Unit = {},
     playerFoldingFeatures: List<PlayerFoldingFeature> = emptyList(),
     appUpdate: AppUpdate? = null,
     appUpdateDownloadState: me.misa198.airmedy.update.AppUpdateDownloadState = me.misa198.airmedy.update.AppUpdateDownloadState.Idle,
@@ -289,8 +290,15 @@ internal fun App(
         val showPlaylistAddAction = currentPage == AppStackPage.LibraryPlaylists
         var showCreatePlaylistSheet by rememberSaveable { mutableStateOf(false) }
         var showLyricsInfoSheet by rememberSaveable { mutableStateOf(false) }
+        var showExitConfirmation by rememberSaveable { mutableStateOf(false) }
         var createPlaylistForTracks by remember { mutableStateOf<List<String>?>(null) }
-        BackHandler(enabled = showBack) { onIntent(AppIntent.NavigateBack) }
+        val isHomeRoot = uiState.selectedDestination == AppDestination.Home && currentPage == AppStackPage.Root
+        BackHandler(enabled = !isHomeRoot) {
+            if (appUpdate != null) onDismissAppUpdate() else onIntent(AppIntent.NavigateBack)
+        }
+        BackHandler(enabled = isHomeRoot) {
+            if (appUpdate != null) onDismissAppUpdate() else showExitConfirmation = true
+        }
 
         val isContentScrolled by remember(uiState.selectedDestination, currentPage, homeListState, insightListState, libraryListState, tracksListState, artistsListState, albumsListState, artistDetailsListState, genreDetailsListState, composerDetailsListState, genresListState, composersListState, playlistsListState) {
             derivedStateOf {
@@ -627,6 +635,7 @@ internal fun App(
                 visible = isFullScreenPlayerVisible,
                 playback = playback,
                 lyricsProviders = lyricsProviders,
+                menuThemeMode = uiState.themeMode,
                 onDismiss = {
                     setFullScreenPlayerVisible(false)
                     isFullScreenPlayerOpeningFromSwipe = false
@@ -672,6 +681,19 @@ internal fun App(
                         trackContextSheet = null
                         createPlaylistForTracks = trackIds
                         showCreatePlaylistSheet = true
+                    },
+                )
+            }
+            if (showExitConfirmation) {
+                AirmedyDialog(
+                    title = stringResource(R.string.exit_confirmation_title),
+                    description = stringResource(R.string.exit_confirmation_message),
+                    dismissLabel = stringResource(R.string.cancel),
+                    onDismiss = { showExitConfirmation = false },
+                    confirmLabel = stringResource(R.string.exit_action),
+                    onConfirm = {
+                        showExitConfirmation = false
+                        onExitRequested()
                     },
                 )
             }

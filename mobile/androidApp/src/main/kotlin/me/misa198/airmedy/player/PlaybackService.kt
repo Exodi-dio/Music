@@ -96,6 +96,8 @@ class PlaybackService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        // Android may recreate the service before the activity after process death.
+        AndroidSyncRuntime.initialize(applicationContext)
         AndroidPlaybackRuntime.initialize(applicationContext, AndroidSyncRuntime.syncStore())
         lastFm = AndroidLastFmRuntime.initialize(applicationContext, AndroidSyncRuntime.syncStore())
         listeningTracker = ListeningTracker(runBlocking { PairingPreferences(applicationContext).identity().id }) { UUID.randomUUID().toString() }

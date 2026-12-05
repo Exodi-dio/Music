@@ -702,6 +702,7 @@ class MainActivity : ComponentActivity() {
                     updateSystemBarAppearance(darkTheme, visible)
                 },
                 onDismissSyncFailure = AndroidSyncRuntime::idle,
+                onExitRequested = ::finish,
             )
         }
     }

@@ -100,53 +100,29 @@ data class IosMenuColors(
     val pressed: Color,
 )
 
-private val DarkMenu = IosMenuColors(
-    dark = true,
-    fill = Color(0xFF1C1C1E),
-    rim = Color.White.copy(alpha = 0.10f),
-    // Below full strength for [additiveChrome], which both panels draw their
-    // rows through here: solid white would stay solid white under it.
-    label = Color.White.copy(alpha = 0.75f),
-    secondaryLabel = Color.White.copy(alpha = 0.60f),
-    separator = Color.White.copy(alpha = 0.10f),
-    pressed = Color.White.copy(alpha = 0.10f),
-)
-
-/** [DarkMenu] with "Disable blend effects" on: the rows laid over the frost at full strength again. */
-private val PlainDarkMenu = DarkMenu.copy(
-    label = Color.White,
-    secondaryLabel = Color.White.copy(alpha = 0.70f),
-)
-
-private val LightMenu = IosMenuColors(
-    dark = false,
-    fill = Color(0xFFF6F6F7),
-    rim = Color.Black.copy(alpha = 0.06f),
-    label = Color(0xFF1A1A1A),
-    secondaryLabel = Color(0xFF1A1A1A).copy(alpha = 0.55f),
-    separator = Color.Black.copy(alpha = 0.09f),
-    pressed = Color.Black.copy(alpha = 0.07f),
-)
-
-/** The panel colours for the theme in force. */
+/** The panel colours for Tune's active appearance. */
 @Composable
 fun iosMenuColors(): IosMenuColors {
-    val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    return when {
-        MaterialTheme.colorScheme.background.luminance() >= 0.5f -> LightMenu
-        plain -> PlainDarkMenu
-        else -> DarkMenu
-    }
+    val colors = me.misa198.airmedy.ui.theme.LocalAirmedyColors.current
+    return IosMenuColors(
+        dark = MaterialTheme.colorScheme.background.luminance() < 0.5f,
+        fill = colors.glassOpaque,
+        rim = colors.borderGlass,
+        label = colors.textMain,
+        secondaryLabel = colors.textMuted,
+        separator = colors.borderGlass,
+        pressed = colors.navigationActive,
+    )
 }
 
 /** The panel's silhouette: a large, continuously curved corner. */
-val IosMenuShape: Shape = RoundedCornerShape(30.dp).continuous()
+val IosMenuShape: Shape = RoundedCornerShape(28.dp).continuous()
 
 /** [IosMenuShape]'s plain rounded-rect twin, for a shadow drawn while it scales. */
-private val IosMenuShadowShape: Shape = RoundedCornerShape(30.dp)
+private val IosMenuShadowShape: Shape = RoundedCornerShape(28.dp)
 
 /** Wide enough for "Remove from listening history" on one line or two. */
-val IosMenuWidth = 256.dp
+val IosMenuWidth = 272.dp
 
 /**
  * Shadow, slab and rim — the menu's material, without its contents.

@@ -1,11 +1,11 @@
-# Music — Product Requirements and Preserved Brief
+# Tune — Product Requirements and Preserved Brief
 
-**Status:** Active source of truth  
-**Project:** Music, an unofficial standalone Android local music player  
+**Status:** Active source of truth; current visible name is **Tune** (section 10)
+**Project:** Tune, an unofficial standalone Android local music player formerly named Music
 **Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
 **UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
 **Repository:** https://github.com/Exodi-dio/Music (public, created with owner confirmation)
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-06
 
 This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
@@ -213,3 +213,24 @@ Accordingly:
 - Port only BitChord's Now Playing, Lyrics, Queue and player-related settings with the actual implementations, fonts, icons, artwork, blur/background effects, transitions, sheets and behavior. No BitChord Home, Library, Replay or detail screens are authorized in this slice.
 - Preserve Music's native FFmpeg/AAudio playback, SAF library, local queue persistence, metadata, lyrics providers, favorites, integrations and updater. Streaming-only actions remain hidden and do not replace local playback.
 - The candidate is Music 2.0.6 (`versionCode 20`). Cloud verification and owner device acceptance remain separate.
+
+## 10. Tune 2.0.7 owner touch-ups — 2026-12-05
+
+After installing 2.0.6, the owner requested:
+
+> Don't worry I installed it already only a few bugs, first the bitchord font should apply to the track name on the now Playing screen and queue as well, other than that everything is spot on, the OLED appearance option has insights ui issues so fix those, on playback settings its using bitchord ui toggles font, that area use our ui style, also add the option from bitchord where you can disable and enable fullscreen cover art, also returning to previous screens should eventually leas you to the home screen then an exist confirmation. Instead of returning to previous screens and you leave the app all of a sudden. Finish these touch ups and let me know, and rename to Tune instead of music, next is the window that pops up when you press the 3 dot menu on the now Playing screen, polish that window to fit our ui. Same with wording. Optimize wording and options for local playback. Fix the bugs and release new apk, you did a good job man. Also one more thing, it worked when I opened it before but every time I open the app now it automatically kicks me out, properly fix all these bugs
+
+The owner then clarified:
+
+> The now Playing screen is full screen art by default but it doesn't have it's toggle switch to turn it off to the regular card cover art screen. TAKEN FROM BITCHORD OFCOURSE.
+
+Accordingly, the active candidate is **Tune 2.0.7 (`versionCode 21`)** with these focused requirements:
+
+- Fix startup ordering rather than clearing app data or hiding the failure. Preserve the saved library, queue, settings, native FFmpeg/AAudio engine, and updater.
+- Scope BitChord's real SF Pro typography to Now Playing, Lyrics, Queue, and their track names. Keep Tune's native typography and Material switches in Playback settings.
+- Expose BitChord's persisted **Full-screen cover art** preference in Playback settings. It defaults on; off must return to the regular square/card cover.
+- Correct OLED Insights readability, neutral chart semantics, label collisions, and responsive crowding without weakening existing text contrast.
+- Polish the player three-dot menu with Tune surfaces/type and local actions only; hide redundant queue insertion and unavailable Mood Radio actions.
+- Back pops nested pages, returns another root destination to Home, then asks for exit confirmation on Home instead of closing abruptly.
+- Rename visible branding and release assets to **Tune**. The existing repository and `music-X.Y.Z` tag protocol remain for update compatibility; the updater accepts Tune assets and older Music assets.
+- Run compilation/tests/package checks only in GitHub Actions. Do not claim the recurring-close fix or visual touch-ups are owner-verified until the owner installs the new APK.

@@ -1,5 +1,5 @@
 <resources>
-    <string name="bitchord_android_app_name">Music</string>
+    <string name="bitchord_android_app_name">Tune</string>
     <string name="bitchord_android_playback_channel_name">กำลังเล่น</string>
     <string name="bitchord_android_download_channel_name">การดาวน์โหลด</string>
     <string name="bitchord_android_download_channel_description">เพลงที่กำลังบันทึกลงในโฟลเดอร์เพลงของคุณ</string>
@@ -106,10 +106,10 @@
     <string name="bitchord_android_dolby_atmos_open_failed">เปิดการตั้งค่า Dolby Atmos ไม่ได้</string>
     <string name="bitchord_android_update_available">มีอัปเดต: v%1$s</string>
     <string name="bitchord_android_software_update">การอัปเดตซอฟต์แวร์</string>
-    <string name="bitchord_android_update_available_body">Music %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
-    <string name="bitchord_android_update_downloading_body">กำลังดาวน์โหลด Music %1$s…</string>
-    <string name="bitchord_android_update_ready_body">Music %1$s พร้อมติดตั้งแล้ว</string>
-    <string name="bitchord_android_update_failed_body">ดาวน์โหลด Music %1$s ไม่สำเร็จ</string>
+    <string name="bitchord_android_update_available_body">Tune %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
+    <string name="bitchord_android_update_downloading_body">กำลังดาวน์โหลด Tune %1$s…</string>
+    <string name="bitchord_android_update_ready_body">Tune %1$s พร้อมติดตั้งแล้ว</string>
+    <string name="bitchord_android_update_failed_body">ดาวน์โหลด Tune %1$s ไม่สำเร็จ</string>
     <string name="bitchord_android_download_now">ดาวน์โหลดตอนนี้</string>
     <string name="bitchord_android_install_now">ติดตั้งตอนนี้</string>
     <string name="bitchord_android_later">ภายหลัง</string>
