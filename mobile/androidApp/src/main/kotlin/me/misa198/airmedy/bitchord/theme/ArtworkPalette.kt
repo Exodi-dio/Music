@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.ImageBitmap
 import coil3.compose.LocalPlatformContext
 import me.misa198.airmedy.bitchord.graphics.ColorUtils
+import me.misa198.airmedy.bitchord.graphics.Swatch
 import me.misa198.airmedy.bitchord.graphics.forPixelAccess
 import me.misa198.airmedy.bitchord.graphics.paletteSwatches
 import me.misa198.airmedy.bitchord.graphics.toImageBitmap
