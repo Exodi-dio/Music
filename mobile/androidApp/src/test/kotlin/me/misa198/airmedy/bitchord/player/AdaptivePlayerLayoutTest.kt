@@ -1,7 +1,10 @@
 package me.misa198.airmedy.bitchord.player
 
+import me.misa198.airmedy.bitchord.graphics.Swatch
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.bitchord.theme.adaptiveArtworkUsesDark
+import me.misa198.airmedy.bitchord.theme.artworkColorDistance
+import me.misa198.airmedy.bitchord.theme.selectAdaptiveAccent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,5 +31,25 @@ class AdaptivePlayerLayoutTest {
         assertTrue(adaptiveArtworkUsesDark(0.20f))
         assertFalse(adaptiveArtworkUsesDark(0.80f))
         assertFalse(adaptiveArtworkUsesDark(1f))
+    }
+
+    @Test
+    fun adaptiveAccentUsesDistinctArtworkColourInsteadOfBackgroundColour() {
+        val green = Swatch(0xFF176B3A.toInt(), population = 800)
+        val lightGreen = Swatch(0xFF3D8B57.toInt(), population = 120)
+        val red = Swatch(0xFFC9343C.toInt(), population = 36)
+
+        val selected = selectAdaptiveAccent(green, listOf(green, lightGreen, red))
+
+        assertEquals(red.rgb, selected.rgb)
+        assertTrue(artworkColorDistance(selected.rgb, green.rgb) >= 0.18f)
+    }
+
+    @Test
+    fun monochromeArtworkStillHasAStableFallback() {
+        val charcoal = Swatch(0xFF242424.toInt(), population = 600)
+        val grey = Swatch(0xFF888888.toInt(), population = 100)
+
+        assertEquals(grey.rgb, selectAdaptiveAccent(charcoal, listOf(charcoal, grey)).rgb)
     }
 }

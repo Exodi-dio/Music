@@ -48,6 +48,8 @@ class AdaptivePlayerLayoutTest {
         compose.onNodeWithTag("adaptive_lyrics_panel").assertIsDisplayed()
         compose.onNodeWithText("Lyrics panel").assertIsDisplayed()
         compose.onNodeWithTag("adaptive_controls").assertIsDisplayed()
+        compose.onNodeWithText("Lyrics status").assertIsDisplayed()
+        compose.onNodeWithText("Panel actions").assertIsDisplayed()
     }
 
     @Composable
@@ -74,7 +76,6 @@ class AdaptivePlayerLayoutTest {
                     hasArtwork = false,
                     title = "Local song",
                     artist = "Local artist",
-                    origin = null,
                     favorite = false,
                     shuffleEnabled = false,
                     repeatMode = RepeatModes.OFF,
@@ -85,7 +86,6 @@ class AdaptivePlayerLayoutTest {
                     onOpenMenu = onOpenMenu,
                     onOpenAlbum = null,
                     onOpenArtist = null,
-                    onOpenOrigin = null,
                     onShowMain = {},
                     onToggleLyrics = {},
                     onToggleQueue = {},
@@ -100,7 +100,8 @@ class AdaptivePlayerLayoutTest {
                     volume = null,
                     lyricsPanel = { Text("Lyrics panel", modifier = it) },
                     queuePanel = { Text("Queue panel", modifier = it) },
-                    outputCaption = { Text("This phone") },
+                    lyricsStatus = { Text("Lyrics status") },
+                    panelActions = { Text("Panel actions") },
                 )
             }
         }

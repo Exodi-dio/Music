@@ -1,7 +1,7 @@
 # Tune Adaptive Player Audit
 
 **Date:** 2026-12-06
-**Status:** Tune 2.0.9 cloud-verified in Mobile CI `47603706626` and signed run `47605115994`; published as an official release, owner acceptance pending
+**Status:** Tune 2.0.10 published; Tune 2.0.11 lyrics/palette/layout repairs implemented, cloud verification pending
 **Verification boundary:** source/resource inspection only; no local build/test, emulator, or device was used
 
 ## Reference mapping
@@ -39,4 +39,12 @@ The owner's current/reference screenshots exposed a hard full-bleed seam, oversi
 
 `ActionListItem.enabled` now controls click semantics, disabled accessibility state, and label opacity. Under Adaptive, Full-screen cover art remains interactive while player-specific preview/duration/animation/blur/volume/status switches are visibly disabled. App theme/transparency and nonvisual playback actions remain available; the other player themes keep every previous option.
 
-These 2.0.10 changes require fresh cloud verification and owner visual acceptance. The 2.0.9 verification evidence above is retained for the fallback, not presented as proof of the new repairs.
+These 2.0.10 changes passed Mobile CI `47667306650` and signed run `47670012641` and were published as official release `music-2.0.10`. The owner's subsequent visual feedback is handled below; earlier verification is not evidence for 2.0.11.
+
+## 2.0.11 regular Lyrics and multi-color palette repair
+
+The 78% lyric scale was a deviation and is removed. Adaptive uses the same 34sp/41sp synced and 30sp/38sp plain lyric styles as the regular player. The layout root cause was the missing 30dp parent gutter: `LyricsPanel` and `InlineQueue` deliberately bleed that gutter outward before applying their own content padding, so omitting it shifted the panels. Adaptive now restores that container, the regular 54dp artwork/60dp header, compact 16sp metadata, lyrics status slot, regular no-volume transport spacing, and the existing `playerActions` row. Lyrics behavior remains in `NowPlayingScreen`.
+
+`ArtworkPalette` keeps separate dominant and Adaptive-accent seeds. `selectAdaptiveAccent` prefers a saturated swatch at least 0.18 normalized RGB distance from the dominant swatch, preventing a large green population from eliminating a smaller red detail. Only Adaptive maps that accent to `onBackground`, `onBackgroundVariant`, `accent`, and divider; existing detail palettes and other player themes are unchanged. Lightness is adjusted toward 4.5:1 against the generated background while retaining hue. Thus green/red artwork can produce a green background and red title, lyric, transport, scrubber, timestamp, mode, and footer foregrounds. A monochrome cover uses its available neutral swatch.
+
+Adaptive main no longer mounts origin or output captions and has no duplicate footer More. Its footer is Audio output/Lyrics/Queue with SpaceBetween placement; the regular metadata Star/More menu remains. The Lyrics panel intentionally uses the regular `playerActions`, including its own output behavior. Host tests cover green/red accent selection and monochrome fallback; Compose source asserts regular Lyrics status/actions. Fresh CI and owner visual acceptance are required.

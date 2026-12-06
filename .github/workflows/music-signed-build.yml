@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.10
+        default: 2.0.11
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.10
+        default: music-2.0.11
         type: string
 
 permissions:
@@ -123,7 +123,7 @@ jobs:
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             grep -q "package: name='me.misa198.airmedy.app'" <<< "$BADGING"
             ! grep -qi "^testOnly=" <<< "$BADGING"
-            grep -q "versionCode='24'" <<< "$BADGING"
+            grep -q "versionCode='25'" <<< "$BADGING"
             grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             grep -q "application-label:'Tune'" <<< "$BADGING"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
@@ -158,12 +158,12 @@ jobs:
           generate_release_notes: true
           body: |
             ## What's new
-            - Corrected Adaptive to use Tune's regular Star and More buttons, removed its lyric preview and volume slider, reduced oversized lyrics, and smoothed full-bleed artwork blending.
-            - Adaptive now leaves only Full-screen cover art interactive in Appearance; unsupported player-specific switches are visibly disabled.
-            - New updates now present **Please update** with **Update** and **Cancel** on every app launch until installed, with faster buffered downloads and less progress overhead.
-            - Release packaging now requires Tune's established application ID and signing certificate, preventing incompatible APKs from being published accidentally.
+            - Adaptive Lyrics now retain the regular Now Playing typography, sizing, gutters, header metrics, status, and control order; only their artwork-driven colors change.
+            - Adaptive now selects a distinct secondary artwork color for titles, lyrics, transport, sliders, mode controls, and footer icons instead of forcing white or black chrome over a dominant-color background.
+            - Removed Adaptive main's extra origin/output captions and duplicate footer More action, retaining the reference's Audio output, Lyrics, and Queue footer and the regular Star/More metadata controls.
+            - Preserved the 2.0.10 updater, disabled Appearance options, smooth full-bleed artwork, stable package identity, and stable signing-certificate enforcement.
 
-            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner device acceptance remains separate.
+            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner visual/device acceptance remains separate.
 
             Commit: `${{ github.sha }}`
             Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

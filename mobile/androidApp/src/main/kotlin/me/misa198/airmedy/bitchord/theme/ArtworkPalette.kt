@@ -132,7 +132,9 @@ private fun rememberConvertedArtworkPalette(
     val knownUpFront = remember(imageUrl) { decoded != null }
     val adaptiveDark = seed?.let { adaptiveArtworkUsesDark(relativeLuminance(it.dominant.toArgb())) } ?: true
 
-    val target = seed?.toPalette(dark ?: adaptiveDark) ?: ArtworkPalette(
+    val target = seed?.let { colors ->
+        if (dark == null) colors.toAdaptivePalette(adaptiveDark) else colors.toPalette(dark)
+    } ?: ArtworkPalette(
         background = scheme.background,
         wash = scheme.background,
         elevated = scheme.surfaceVariant,
@@ -220,6 +222,7 @@ private const val TINT_FADE_MS = 260
 private data class Seed(
     val dominant: Color,
     val vibrant: Color,
+    val adaptiveAccent: Color,
     val edge: Color,
     val topBandLuminance: Float,
 )
@@ -250,6 +253,7 @@ private fun seedOf(bitmap: ImageBitmap): Seed? {
     return Seed(
         dominant = Color(dominant.rgb),
         vibrant = Color(vibrant.rgb),
+        adaptiveAccent = Color(selectAdaptiveAccent(dominant, accentCandidates).rgb),
         edge = bitmap.bottomEdgeColor(),
         topBandLuminance = bitmap.topBandRelativeLuminance(),
     )
@@ -262,9 +266,40 @@ private fun seedOf(bitmap: ImageBitmap): Seed? {
 private fun ArtworkKeyColors.toSeed() = Seed(
     dominant = background,
     vibrant = accent,
+    adaptiveAccent = accent,
     edge = background,
     topBandLuminance = relativeLuminance(background.toArgb()),
 )
+
+/**
+ * Adaptive's controls need a colour of their own, not the background colour or
+ * a guaranteed white/black foreground. Prefer a saturated swatch that is also
+ * visibly distinct from the dominant one: on a green sleeve with red details,
+ * green owns the background while red remains eligible to own the controls.
+ */
+internal fun selectAdaptiveAccent(dominant: Swatch, candidates: List<Swatch>): Swatch {
+    require(candidates.isNotEmpty())
+    val distinct = candidates.filter { artworkColorDistance(it.rgb, dominant.rgb) >= 0.18f }
+    return (distinct.ifEmpty { candidates }).maxBy { swatch ->
+        rgbSaturation(swatch.rgb) * sqrt(swatch.population.toFloat())
+    }
+}
+
+internal fun artworkColorDistance(first: Int, second: Int): Float {
+    val red = ((first shr 16) and 0xFF) - ((second shr 16) and 0xFF)
+    val green = ((first shr 8) and 0xFF) - ((second shr 8) and 0xFF)
+    val blue = (first and 0xFF) - (second and 0xFF)
+    return sqrt((red * red + green * green + blue * blue).toFloat() / 3f) / 255f
+}
+
+private fun rgbSaturation(rgb: Int): Float {
+    val red = (rgb shr 16) and 0xFF
+    val green = (rgb shr 8) and 0xFF
+    val blue = rgb and 0xFF
+    val maximum = maxOf(red, green, blue)
+    if (maximum == 0) return 0f
+    return (maximum - minOf(red, green, blue)).toFloat() / maximum
+}
 
 private const val SWATCH_COUNT = 24
 
@@ -342,6 +377,40 @@ internal fun topBandScrimAlpha(artworkLuminance: Float?): Float {
 
 private const val PLAYER_STATUS_SCRIM_MIN_ALPHA = 0.16f
 private const val PLAYER_STATUS_SCRIM_MAX_ALPHA = 0.65f
+
+private fun Seed.toAdaptivePalette(dark: Boolean): ArtworkPalette {
+    val base = toPalette(dark)
+    val controls = adaptiveAccent.withHsl(
+        saturation = { adaptedArtworkSaturation(it, minimum = 0.48f, maximum = 1f) },
+        lightness = { it.coerceIn(if (dark) 0.58f else 0.26f, if (dark) 0.78f else 0.46f) },
+    ).legibleOn(base.background, dark)
+    return base.copy(
+        accent = controls,
+        onBackground = controls,
+        onBackgroundVariant = controls.copy(alpha = 0.74f),
+        divider = controls.copy(alpha = 0.24f),
+    )
+}
+
+/** Preserve the accent's hue, moving only its lightness far enough to remain readable. */
+private fun Color.legibleOn(background: Color, dark: Boolean): Color {
+    var adjusted = this
+    repeat(8) {
+        if (artworkContrastRatio(adjusted, background) >= 4.5f) return adjusted
+        adjusted = adjusted.withHsl(
+            lightness = { (it + if (dark) 0.06f else -0.06f).coerceIn(0.08f, 0.94f) },
+        )
+    }
+    return adjusted
+}
+
+internal fun artworkContrastRatio(first: Color, second: Color): Float {
+    val firstLuminance = relativeLuminance(first.toArgb())
+    val secondLuminance = relativeLuminance(second.toArgb())
+    val lighter = maxOf(firstLuminance, secondLuminance)
+    val darker = minOf(firstLuminance, secondLuminance)
+    return (lighter + 0.05f) / (darker + 0.05f)
+}
 
 private fun Seed.toPalette(dark: Boolean): ArtworkPalette = if (dark) {
     ArtworkPalette(

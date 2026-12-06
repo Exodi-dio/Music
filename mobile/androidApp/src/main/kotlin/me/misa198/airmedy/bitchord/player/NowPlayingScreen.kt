@@ -2086,7 +2086,6 @@ fun NowPlayingScreen(
                     topArtworkLuminance = artTopLuminance,
                     title = song.title,
                     artist = song.artist,
-                    origin = if (hideSongStatus) null else playbackOriginText(song, playedBy),
                     favorite = likeStatus == LikeStatus.LIKE,
                     shuffleEnabled = shuffleEnabled,
                     repeatMode = repeatMode,
@@ -2097,7 +2096,6 @@ fun NowPlayingScreen(
                     onOpenMenu = onOpenMenu,
                     onOpenAlbum = song.albumId?.let { albumId -> { onOpenAlbum(albumId) } },
                     onOpenArtist = { onOpenArtist(song.artistId, song.artist) },
-                    onOpenOrigin = openPlaybackOrigin,
                     onShowMain = {
                         queueOpen = false
                         closeLyrics()
@@ -2177,7 +2175,6 @@ fun NowPlayingScreen(
                                 picked = lyricPicker.picks,
                                 onPickLine = lyricPicker.pick,
                                 onTogglePick = lyricPicker.toggle,
-                                textScale = 0.78f,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }
@@ -2210,13 +2207,24 @@ fun NowPlayingScreen(
                             modifier = panelModifier,
                         )
                     },
-                    outputCaption = {
-                        OutputCaption(
-                            accountName = accountName,
-                            onOpenOutput = openAudioOutput,
-                            onOpenMembers = openListenTogetherMembers,
-                        )
+                    lyricsStatus = {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(lyricSlotHeight),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            LyricsStatusWithChange(
+                                status = lyricsTranslation.status,
+                                onStatusClick = { showLyricsProviders = true },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .offset(y = 6.dp)
+                                    .padding(vertical = 4.dp),
+                            )
+                        }
                     },
+                    panelActions = playerActions,
                     panelAccessory = {
                         if (adaptivePane == AdaptivePlayerPane.LYRICS) {
                             if (lyricsControlsOpen && !lyricPicker.picking) {
