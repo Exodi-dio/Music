@@ -2061,6 +2061,8 @@ fun NowPlayingScreen(
         val adaptiveVersionAligning by PlayerSettings.versionAlignmentInProgress.collectAsStateWithLifecycle()
         val adaptiveTransitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()
         val adaptivePane = adaptivePlayerPane(lyricsOpen, queueOpen)
+        val adaptiveFrostOff by PlayerSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+        val adaptiveFrost = if (adaptiveFrostOff) null else PlayerPlatform.host.rememberPlayerFrost()
         val adaptiveControlsVisible = when (adaptivePane) {
             AdaptivePlayerPane.MAIN -> true
             AdaptivePlayerPane.LYRICS -> lyricsControlsOpen && !lyricPicker.picking
@@ -2071,7 +2073,7 @@ fun NowPlayingScreen(
                 modifier = modifier,
                 chrome = false,
                 softened = false,
-                frost = frost,
+                frost = adaptiveFrost,
                 live = false,
                 overlayOpen = { overlayOpen.value && !currentMenuOpen() },
                 overlays = playerOverlays,
@@ -2111,7 +2113,7 @@ fun NowPlayingScreen(
                     background = { backgroundModifier ->
                         fullArtworkBlurContent(
                             backgroundModifier.then(
-                                if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
+                                if (!adaptiveFrostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
                             ),
                         )
                     },
@@ -2188,7 +2190,7 @@ fun NowPlayingScreen(
                             trigger = lyricsTranslation.transition,
                             reduceMotion = lyricsTranslation.reduceMotion,
                             modifier = panelModifier.then(
-                                if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = 1f) else Modifier,
+                                if (!adaptiveFrostOff) Modifier.hazeSource(queueHaze, zIndex = 1f) else Modifier,
                             ),
                         ) { particleProgress ->
                             LyricsPanel(
