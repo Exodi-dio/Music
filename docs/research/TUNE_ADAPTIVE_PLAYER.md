@@ -1,7 +1,7 @@
 # Tune Adaptive Player Audit
 
 **Date:** 2026-12-06
-**Status:** Tune 2.0.9 implementation present; cloud verification pending
+**Status:** Tune 2.0.9 cloud-verified in Mobile CI `47603706626` and signed run `47605115994`; published as an official release, owner acceptance pending
 **Verification boundary:** source/resource inspection only; no local build/test, emulator, or device was used
 
 ## Reference mapping
@@ -31,4 +31,4 @@ The existing pre-blurred artwork movable content supplies card and panel backgro
 - `AppearanceContentTest` covers choosing Adaptive from Player style.
 - Existing player/menu/settings tests continue to guard the other themes and local actions.
 
-Cloud compilation and host tests are required before release. Visual parity, cover-specific readability, motion, and device acceptance remain the owner's separate verification step.
+Mobile CI `47603706626` passed shared tests, Android host tests, and assembly. Signed run `47605115994` passed production builds, manifest/stable-signature/ARM64/16 KB checks, and published the official `music-2.0.9` release. Downloaded checksums and direct local-header alignment checks also passed. Visual parity, cover-specific readability, motion, and device acceptance remain the owner's separate verification step.
