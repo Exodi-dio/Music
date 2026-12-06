@@ -1,0 +1,34 @@
+# Tune Adaptive Player Audit
+
+**Date:** 2026-12-06
+**Status:** Tune 2.0.9 implementation present; cloud verification pending
+**Verification boundary:** source/resource inspection only; no local build/test, emulator, or device was used
+
+## Reference mapping
+
+The owner supplied four references and clarified that the circular tick position beside Favorite is Tune's existing three-dot menu position. Adaptive applies only to the unified Now Playing/Lyrics/Queue player, not to the rest of Tune.
+
+- Appearance → Full-screen player → Player style exposes Adaptive as a fourth persisted `PlayerTheme`. Default, Legacy, and Simple keep their original rendering branches.
+- Full-screen cover art selects the full-bleed top hero or the square/card layout. Both use the existing `PlayerArtwork`/AutoMix cover pipeline.
+- Title and artist lead the metadata row; Favorite and the circular three-dot action sit at its trailing edge. The menu calls the original `onOpenMenu` through `menuAnchor`, so Tune's 2.0.8 `AnchoredPopupMenu` and all local actions remain unchanged.
+- The existing `TransportRow`, `PlayerScrubber`, quality label, volume row, output sheet, current-lyric strip, and panel callbacks are reused. Shuffle and Repeat have their own row; Audio output, Lyrics, and Queue form the footer.
+- Lyrics and Queue retain their existing imported components and local behavior. No new Queue layout was inferred from the absent reference. Their compact artwork/header, palette, controls, and background belong to the same Adaptive presentation.
+
+## Integration architecture
+
+`AdaptivePlayerLayout.kt` is a dedicated composition inside the existing `NowPlayingScreen` host. It is not another playback screen or service. The parent continues to own playback state, queue selection/editing, lyrics preparation/translation/sharing, sheets, back handling, output selection, and menu state.
+
+`rememberAdaptiveArtworkPalette` reuses the existing cached 128-pixel artwork decode. Unlike detail pages, Adaptive chooses its light/dark conversion from the cover's dominant relative luminance rather than Tune's global theme. A shared gradient/scrim protects foregrounds, and full-bleed status icons additionally use the existing top-band luminance sample.
+
+`LocalPlayerInk` is null by default, preserving every existing theme's white controls. Adaptive supplies the contrast-corrected `ArtworkPalette.onBackground`; shared player controls, lyric rows, and queue rows consume it through `playerInk`/`chromeWhite`. `LocalAdaptiveAccent` similarly scopes selected Shuffle/Repeat/footer states to Adaptive's cover accent.
+
+The existing pre-blurred artwork movable content supplies card and panel backgrounds. Reduced motion switches pane crossfades to snaps, while the existing reduced-animation/dynamic-blur settings continue to govern shared controls and lyrics.
+
+## Regression coverage
+
+- Android host tests cover persisted enum identity/order, panel selection, and luminance decisions.
+- Compose test source covers card vs full-bleed structure, the real menu callback, and Lyrics panel/control mounting.
+- `AppearanceContentTest` covers choosing Adaptive from Player style.
+- Existing player/menu/settings tests continue to guard the other themes and local actions.
+
+Cloud compilation and host tests are required before release. Visual parity, cover-specific readability, motion, and device acceptance remain the owner's separate verification step.

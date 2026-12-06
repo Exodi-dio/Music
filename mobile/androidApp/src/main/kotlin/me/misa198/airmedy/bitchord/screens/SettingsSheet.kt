@@ -1886,6 +1886,7 @@ private fun PlayerTheme.localizedLabel(): String = stringResource(
         PlayerTheme.DEFAULT -> R.string.bitchord_android_player_theme_default
         PlayerTheme.LEGACY -> R.string.bitchord_android_player_theme_legacy
         PlayerTheme.SIMPLE -> R.string.bitchord_android_player_theme_simple
+        PlayerTheme.ADAPTIVE -> R.string.bitchord_android_player_theme_adaptive
     },
 )
 
@@ -1895,6 +1896,7 @@ private fun PlayerTheme.description(): String = stringResource(
         PlayerTheme.DEFAULT -> R.string.bitchord_android_player_theme_default_subtitle
         PlayerTheme.LEGACY -> R.string.bitchord_android_player_theme_legacy_subtitle
         PlayerTheme.SIMPLE -> R.string.bitchord_android_player_theme_simple_subtitle
+        PlayerTheme.ADAPTIVE -> R.string.bitchord_android_player_theme_adaptive_subtitle
     },
 )
 

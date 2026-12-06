@@ -37,6 +37,9 @@ enum class PlayerTheme {
 
     /** The cover blurred across the whole screen, as the lyrics and queue are. */
     SIMPLE,
+
+    /** The reference layout and contrast-safe colours derived from the current cover. */
+    ADAPTIVE,
 }
 
 /** The surface that was last open inside the expanded player. */

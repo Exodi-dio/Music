@@ -157,6 +157,7 @@ import me.misa198.airmedy.bitchord.theme.rememberScreenOrientation
 import me.misa198.airmedy.bitchord.theme.StatusBarIcons
 import me.misa198.airmedy.bitchord.theme.stableStatusBarInsets
 import me.misa198.airmedy.bitchord.theme.rememberArtworkTopBandLuminance
+import me.misa198.airmedy.bitchord.theme.rememberAdaptiveArtworkPalette
 import me.misa198.airmedy.bitchord.theme.topBandScrimAlpha
 import me.misa198.airmedy.bitchord.LyricsProviderState
 import me.misa198.airmedy.bitchord.haptics.Haptic
@@ -2052,6 +2053,240 @@ fun NowPlayingScreen(
                 )
             }
         }
+    }
+
+    if (playerTheme == PlayerTheme.ADAPTIVE) {
+        val adaptivePalette = rememberAdaptiveArtworkPalette(remoteArt, ART_PX)
+        val adaptiveReduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+        val adaptiveVersionAligning by PlayerSettings.versionAlignmentInProgress.collectAsStateWithLifecycle()
+        val adaptiveTransitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()
+        val adaptivePane = adaptivePlayerPane(lyricsOpen, queueOpen)
+        val adaptiveControlsVisible = when (adaptivePane) {
+            AdaptivePlayerPane.MAIN -> true
+            AdaptivePlayerPane.LYRICS -> lyricsControlsOpen && !lyricPicker.picking
+            AdaptivePlayerPane.QUEUE -> queueControlsOpen && !queueSelection.active
+        }
+        CompositionLocalProvider(LocalPlayerInk provides adaptivePalette.onBackground) {
+            FrostedPlayerFrame(
+                modifier = modifier,
+                chrome = false,
+                softened = false,
+                frost = frost,
+                live = false,
+                overlayOpen = { overlayOpen.value && !currentMenuOpen() },
+                overlays = playerOverlays,
+            ) {
+                AdaptivePlayerLayout(
+                    palette = adaptivePalette,
+                    pane = adaptivePane,
+                    fullBleedArtwork = fullBleedArt && playerFillsWindow(windowWidth),
+                    hasArtwork = remoteArt != null,
+                    topArtworkLuminance = artTopLuminance,
+                    title = song.title,
+                    artist = song.artist,
+                    origin = if (hideSongStatus) null else playbackOriginText(song, playedBy),
+                    favorite = likeStatus == LikeStatus.LIKE,
+                    shuffleEnabled = shuffleEnabled,
+                    repeatMode = repeatMode,
+                    controlsVisible = adaptiveControlsVisible,
+                    reduceMotion = adaptiveReduceMotion,
+                    artworkScale = artScale,
+                    onToggleFavorite = onToggleLike,
+                    onOpenMenu = onOpenMenu,
+                    onOpenAlbum = song.albumId?.let { albumId -> { onOpenAlbum(albumId) } },
+                    onOpenArtist = { onOpenArtist(song.artistId, song.artist) },
+                    onOpenOrigin = openPlaybackOrigin,
+                    onShowMain = {
+                        queueOpen = false
+                        closeLyrics()
+                    },
+                    onToggleLyrics = toggleLyrics,
+                    onToggleQueue = toggleQueue,
+                    onToggleShuffle = onToggleShuffle,
+                    onCycleRepeat = onCycleRepeat,
+                    onOpenOutput = openAudioOutput,
+                    artwork = { artworkModifier ->
+                        AutoMixPlayerCover(art, autoMixFrames, artworkModifier)
+                    },
+                    background = { backgroundModifier ->
+                        fullArtworkBlurContent(
+                            backgroundModifier.then(
+                                if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
+                            ),
+                        )
+                    },
+                    lyricPreview = when {
+                        lyricsOpen -> {
+                            {
+                                LyricsStatusWithChange(
+                                    status = lyricsTranslation.status,
+                                    onStatusClick = { showLyricsProviders = true },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                        syncedLyricsEnabled && !hideLyricsPreview -> {
+                            {
+                                CurrentLyricStrip(
+                                    lines = lyricsTranslation.displayedLyrics,
+                                    trackKey = song.videoId,
+                                    playhead = lyricsPlayhead,
+                                    isPlaying = isPlaying && position.advancing,
+                                    durationMs = durationMs,
+                                    lyricsUnavailable = lyricsUnavailable,
+                                    loadingText = lyricsLoadingText,
+                                    onClick = openLyrics,
+                                )
+                            }
+                        }
+                        else -> null
+                    },
+                    scrubber = {
+                        PlayerScrubber(
+                            shown = shown,
+                            durationMs = durationMs,
+                            loading = adaptiveVersionAligning || audioVersionSwitching,
+                            mixing = mixing && !scrub.scrubbing,
+                            transitionWindow = adaptiveTransitionWindow
+                                ?.takeIf { !scrub.scrubbing && it.end > it.start }
+                                ?.let { it.start..it.end },
+                            onScrub = onScrub,
+                            onScrubFinished = onScrubFinished,
+                        ) {
+                            PlaybackQualityLabel(
+                                song = song,
+                                isLoading = isLoading,
+                                modifier = Modifier.align(Alignment.Center).padding(horizontal = 8.dp),
+                            )
+                        }
+                    },
+                    transport = {
+                        TransportRow(
+                            isPlaying = isPlaying,
+                            isLoading = isLoading || audioVersionSwitching,
+                            previousEnabled = !controlsLocked && (hasPrevious || pastRestartPoint),
+                            nextEnabled = !controlsLocked && hasNext,
+                            onPrevious = onPrevious,
+                            onPlayPause = onPlayPause,
+                            onNext = onNext,
+                            animationsActive = adaptiveControlsVisible,
+                        )
+                    },
+                    volume = if (hideVolumeBar) {
+                        null
+                    } else {
+                        {
+                            VolumeRow(
+                                value = { volume.level.value },
+                                onValueChange = onVolumeChange,
+                                onValueChangeFinished = onVolumeChangeFinished,
+                            )
+                        }
+                    },
+                    lyricsPanel = { panelModifier ->
+                        LyricsTranslationMotion(
+                            trigger = lyricsTranslation.transition,
+                            reduceMotion = lyricsTranslation.reduceMotion,
+                            modifier = panelModifier.then(
+                                if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = 1f) else Modifier,
+                            ),
+                        ) { particleProgress ->
+                            LyricsPanel(
+                                lines = lyrics.orEmpty(),
+                                subLines = lyricsTranslation.subLines,
+                                trackKey = song.videoId,
+                                playhead = lyricsPlayhead,
+                                looking = !lyricsUnavailable,
+                                isPlaying = isPlaying && position.advancing,
+                                active = adaptivePane == AdaptivePlayerPane.LYRICS,
+                                onSeekToLine = seekToLyric,
+                                controlsOpen = lyricsControlsOpen,
+                                onRevealControls = { lyricsControlsOpen = true },
+                                onHideControls = { lyricsControlsOpen = false },
+                                translationProgress = particleProgress,
+                                onScrollingChange = { lyricsScrolling = it },
+                                canPick = lyricsShareEnabled,
+                                picking = lyricPicker.picking,
+                                picked = lyricPicker.picks,
+                                onPickLine = lyricPicker.pick,
+                                onTogglePick = lyricPicker.toggle,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
+                    },
+                    queuePanel = { panelModifier ->
+                        InlineQueue(
+                            queue = queue,
+                            currentIndex = queueIndex,
+                            autoplayEnabled = autoplayEnabled,
+                            controlsLocked = controlsLocked,
+                            hazeState = queueHaze,
+                            onJumpTo = onJumpTo,
+                            onRemove = onRemoveFromQueue,
+                            onMove = onMoveInQueue,
+                            onClear = onClearQueue,
+                            onSongMenu = onQueueSongMenu,
+                            onScrollingChange = { queueScrolling = it },
+                            onSwipeToQueue = onQueueSwipeToQueue,
+                            gesturesEnabled = adaptivePane == AdaptivePlayerPane.QUEUE,
+                            undoNotice = queueUndoNotice,
+                            selection = queueSelection,
+                            onBulkAction = onQueueBulkAction,
+                            onRemoveSelected = onQueueRemoveEntries,
+                            downloadEnabled = false,
+                            onDragActiveChange = onQueueDragActiveChange,
+                            onAddAllToPlaylist = onQueueAddAllToPlaylist,
+                            collapsePlayerOnScroll = true,
+                            onRevealPlayer = { if (!queueSelection.active) queueControlsOpen = true },
+                            onHidePlayer = { queueControlsOpen = false },
+                            modifier = panelModifier,
+                        )
+                    },
+                    outputCaption = {
+                        OutputCaption(
+                            accountName = accountName,
+                            onOpenOutput = openAudioOutput,
+                            onOpenMembers = openListenTogetherMembers,
+                        )
+                    },
+                    panelAccessory = {
+                        if (adaptivePane == AdaptivePlayerPane.LYRICS) {
+                            if (lyricsControlsOpen && !lyricPicker.picking) {
+                                Box(Modifier.align(Alignment.BottomStart)) {
+                                    RomanizationToggleButton(
+                                        state = lyricsTranslation.romanizationState,
+                                        showingRomanization = lyricsTranslation.showingRomanization,
+                                        enabled = !lyrics.isNullOrEmpty(),
+                                        onClick = lyricsTranslation.toggleRomanization,
+                                    )
+                                }
+                                Box(Modifier.align(Alignment.BottomEnd)) {
+                                    TranslationToggleButton(
+                                        state = lyricsTranslation.translationState,
+                                        showingTranslation = lyricsTranslation.showingTranslation,
+                                        enabled = !lyrics.isNullOrEmpty(),
+                                        onClick = lyricsTranslation.toggleTranslation,
+                                    )
+                                }
+                            }
+                            if (lyricPicker.picking) {
+                                LyricsPickBar(
+                                    shareEnabled = lyricPicker.picks.isNotEmpty() && !lyricPicker.overBudget,
+                                    onCancel = lyricPicker.cancel,
+                                    onShare = lyricPicker.share,
+                                    hazeState = queueHaze,
+                                    modifier = Modifier.align(Alignment.BottomCenter),
+                                )
+                            }
+                        }
+                    },
+                    modifier = Modifier
+                        .recordBackdrop(backdropLayer)
+                        .hazeSource(playerHaze),
+                )
+            }
+        }
+        return
     }
 
     // Docking into the mini player — see [PlayerDock]. Both shapes of the

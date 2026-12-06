@@ -399,6 +399,8 @@
     <string name="bitchord_android_player_theme_default">Default</string>
     <string name="bitchord_android_player_theme_legacy">Legacy</string>
     <string name="bitchord_android_player_theme_simple">Simple</string>
+    <string name="bitchord_android_player_theme_adaptive">Adaptive</string>
+    <string name="bitchord_android_player_theme_adaptive_subtitle">Reference layout with colours that adapt to the playing cover</string>
     <string name="bitchord_android_player_theme_default_subtitle">The cover\'s own colours carry on below it</string>
     <string name="bitchord_android_player_theme_simple_subtitle">A soft blur of the cover behind the whole player</string>
     <string name="bitchord_android_player_theme_legacy_subtitle">Brings back the drifting colour blobs behind the player from v1.5</string>

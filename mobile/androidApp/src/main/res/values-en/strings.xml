@@ -9,7 +9,7 @@
     <string name="player_delete_track_confirm_title">Delete track?</string>
     <string name="player_delete_track_confirm_message">“%1$s” will be permanently deleted from this device.</string>
     <string name="appearance_hide_lyrics_preview">Hide lyrics preview</string>
-    <string name="appearance_player_background">Player background</string>
+    <string name="appearance_player_background">Player style</string>
     <string name="appearance_hide_song_status">Hide playing source</string>
     <string name="appearance_sleep_timer_fade_out">Fade out before sleep timer pauses</string>
     <string name="destination_home">Home</string>

@@ -250,3 +250,22 @@ The active candidate is **Tune 2.0.8 (`versionCode 22`)**:
 - Fix the one-character/vertical Theme label regression.
 - Remove Home's Most played quick-action chip without deleting listening history or library data.
 - Publish a signed in-app update with Tune assets; no manual download workflow or device testing is required from the owner beyond installing the update and accepting the result.
+
+## 12. Adaptive player theme — 2026-12-06
+
+The owner approved Tune 2.0.8 and supplied four artwork-driven player references while explaining the earlier promised feature for Tune's two intended users. The clarified direction is:
+
+> These are all she sent, I don't think queue is present, but then the now Playing screen as a whole determines the queue theme anyway. Adaptive will be the now Playing screen theme option name yes. And we'll have to put it at a relevant area or settings section of the appearance settings. The tick button beside favorite is where our menu button sits on our tune ui rn, so that tick will be our 3 dot menu for now Playing screen, and the adaptive theme should be on the now Playing, lyrics and queue screens only, aka the now Playing screen(because they're basically one) think you can pull it off? Because the layout and button button placements are different. Don't build anything yet.
+
+After the design discussion, the owner explicitly authorized implementation and publication:
+
+> Haa, as always I can't count on you genius. Begin and release as official release and not pre release. Once finished let me know I'll go test
+
+The active candidate is **Tune 2.0.9 (`versionCode 23`)**, published as a normal official release rather than a prerelease:
+
+- Add **Adaptive** under Appearance → Full-screen player as a fourth persisted player style. Rename the existing Player background selector to Player style because the new option changes layout as well as color. Default, Legacy, and Simple must remain unchanged.
+- Faithfully implement the supplied references' artwork-driven Now Playing presentation, including both full-bleed and square/card cover states, left-aligned title/artist with Favorite and the circular action on the right, large central transport, separate Shuffle/Repeat controls, seek/times/truthful quality information, and bottom Audio output/Lyrics/Queue actions.
+- The reference's circular tick slot becomes Tune's existing three-dot menu trigger and opens the same Tune anchored local-actions menu introduced in 2.0.8. Do not add a dummy check/download action or a second menu.
+- Apply one cached, contrast-corrected artwork palette across Now Playing, Lyrics, Queue, and their compact player chrome. Keep the rest of Tune monochrome. No Queue redesign is inferred from absent references; preserve its existing local behavior and layout.
+- Keep Full-screen cover art, Hide lyrics preview, duration, volume/status visibility, reduced motion/blur, lyrics synchronization/seeking, queue editing/persistence, favorites, output, and every existing playback callback working. Preserve native FFmpeg/AAudio playback and the app shell.
+- Run compilation/tests/package checks only in GitHub Actions. Publish `music-2.0.9` with `prerelease: false` and Tune assets for the in-app updater. Owner/her device acceptance remains separate from implementation and cloud verification.

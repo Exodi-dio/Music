@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.8
+        default: 2.0.9
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.8
+        default: music-2.0.9
         type: string
 
 permissions:
@@ -152,7 +152,7 @@ jobs:
             grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$SIGNATURES"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             ! grep -qi "^testOnly=" <<< "$BADGING"
-            grep -q "versionCode='22'" <<< "$BADGING"
+            grep -q "versionCode='23'" <<< "$BADGING"
             grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             grep -q "application-label:'Tune'" <<< "$BADGING"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
@@ -183,14 +183,14 @@ jobs:
           tag_name: ${{ inputs.tag }}
           name: Tune ${{ inputs.version }}
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          prerelease: false
           generate_release_notes: true
           body: |
             ## What's new
-            - Matched the Now Playing menu to Tune's anchored menus, with Find lyrics and a red Delete track action.
-            - Added Hide lyrics preview and moved player/playback controls into Appearance using Tune's native settings UI.
-            - Removed the separate Playback destination, fixed vertical Theme text, and removed Home's Most played quick action.
-            - Kept full-screen cover art, sleep timer, lyrics, equalizer, crossfade, and normalization controls working with persisted settings.
+            - Added **Adaptive**, a new artwork-driven player style under Appearance → Full-screen player → Player style.
+            - Added the reference-inspired full-bleed and square/card layouts, repositioned Favorite/menu, transport, Shuffle/Repeat, seek, output, Lyrics, and Queue controls.
+            - Applied one contrast-corrected cover palette across Now Playing, Lyrics, and Queue while preserving their existing local playback behavior.
+            - Kept Tune's real three-dot menu, Find lyrics, favorites, queue editing, synchronized lyrics, native FFmpeg/AAudio playback, and existing appearance preferences working. Default, Legacy, and Simple remain available.
 
             Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner device acceptance remains separate.
 

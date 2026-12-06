@@ -104,6 +104,21 @@ fun rememberArtworkPalette(
      */
     artPx: Int = CARD_ART_PX,
     keyColors: ArtworkKeyColors? = null,
+): ArtworkPalette = rememberConvertedArtworkPalette(imageUrl, artPx, keyColors, dark)
+
+/** Chooses light or dark foregrounds from the cover itself, independently of Tune's app theme. */
+@Composable
+internal fun rememberAdaptiveArtworkPalette(
+    imageUrl: String?,
+    artPx: Int = CARD_ART_PX,
+): ArtworkPalette = rememberConvertedArtworkPalette(imageUrl, artPx, keyColors = null, dark = null)
+
+@Composable
+private fun rememberConvertedArtworkPalette(
+    imageUrl: String?,
+    artPx: Int,
+    keyColors: ArtworkKeyColors?,
+    dark: Boolean?,
 ): ArtworkPalette {
     val scheme = MaterialTheme.colorScheme
     val reduceAnimation = LocalBitChordReduceAnimation.current
@@ -115,8 +130,9 @@ fun rememberArtworkPalette(
     // is nothing to crossfade *from* and animating would only put a delay in
     // front of a surface that could already be right.
     val knownUpFront = remember(imageUrl) { decoded != null }
+    val adaptiveDark = seed?.let { adaptiveArtworkUsesDark(relativeLuminance(it.dominant.toArgb())) } ?: true
 
-    val target = seed?.toPalette(dark) ?: ArtworkPalette(
+    val target = seed?.toPalette(dark ?: adaptiveDark) ?: ArtworkPalette(
         background = scheme.background,
         wash = scheme.background,
         elevated = scheme.surfaceVariant,
@@ -143,6 +159,8 @@ fun rememberArtworkPalette(
         divider = animateColorAsState(target.divider, spec, label = "tintDivider").value,
     )
 }
+
+internal fun adaptiveArtworkUsesDark(luminance: Float): Boolean = luminance < 0.48f
 
 /**
  * Reads top-band relative luminance from the cached palette decode.

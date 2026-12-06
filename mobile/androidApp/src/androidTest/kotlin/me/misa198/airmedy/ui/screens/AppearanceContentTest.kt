@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.theme.AirmedyTheme
 import org.junit.Assert.assertEquals
@@ -83,6 +84,28 @@ class AppearanceContentTest {
 
         assertEquals(false, fullScreen)
         assertTrue(lyricsHidden)
+    }
+
+    @Test
+    fun adaptivePlayerStyleIsAvailableInFullScreenPlayerSettings() {
+        var selected: PlayerTheme? = null
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerCallbacks = PlayerAppearanceCallbacks(onPlayerThemeSelected = { selected = it }),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.appearance_player_background)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_player_theme_adaptive)).performClick()
+
+        assertEquals(PlayerTheme.ADAPTIVE, selected)
     }
 
     @Test

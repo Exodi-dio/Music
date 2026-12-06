@@ -11,5 +11,6 @@ These reports are part of the project's context-compaction safety mechanism. Del
 | `TUNE_OLED_INSIGHTS_AUDIT.md` | OLED/shared Insights chart semantics, contrast, labels and responsive layout | Tune 2.0.7 source audit; fixes cloud-verified in CI `47537327235`, owner visual acceptance pending |
 | `TUNE_STARTUP_RELIABILITY_AUDIT.md` | BitChord initialization race and service-first process recreation | Tune 2.0.7 source audit; fixes applied, owner device verification pending |
 | `TUNE_SETTINGS_CONSOLIDATION.md` | Native settings routes, Appearance player controls, Theme layout and omitted nonfunctional options | Tune 2.0.8 source audit; fixes cloud-verified in CI `47578625969`, owner acceptance pending |
+| `TUNE_ADAPTIVE_PLAYER.md` | Adaptive reference layout, cover palette/contrast, shared player integration and regression coverage | Tune 2.0.9 source audit; cloud verification pending |
 
 See [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md) for delegation session IDs and current implementation status.

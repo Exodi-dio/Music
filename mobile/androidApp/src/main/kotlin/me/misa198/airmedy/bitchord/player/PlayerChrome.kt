@@ -17,6 +17,16 @@ import androidx.compose.ui.graphics.layer.drawLayer
  */
 internal val LocalPlayerChrome = compositionLocalOf { false }
 
+/** Adaptive's contrast-corrected foreground. Null preserves every imported theme's white chrome. */
+internal val LocalPlayerInk = compositionLocalOf<Color?> { null }
+
+@Composable
+@ReadOnlyComposable
+internal fun playerInk(alpha: Float = 1f): Color {
+    val ink = LocalPlayerInk.current ?: Color.White
+    return ink.copy(alpha = ink.alpha * alpha)
+}
+
 /**
  * Whether the boosted chrome (the bottom row, the bars, the timestamps) is
  * dodged a touch less: over the mesh backdrops, which are already lit with
@@ -37,8 +47,11 @@ private const val CHROME_ALPHA_DROP = 0.15f
 /** White at [alpha], or that less [CHROME_ALPHA_DROP] while the blend is on. */
 @Composable
 @ReadOnlyComposable
-internal fun chromeWhite(alpha: Float): Color =
-    Color.White.copy(alpha = if (LocalPlayerChrome.current) alpha - CHROME_ALPHA_DROP else alpha)
+internal fun chromeWhite(alpha: Float): Color {
+    val adapted = LocalPlayerInk.current
+    if (adapted != null) return adapted.copy(alpha = adapted.alpha * alpha)
+    return Color.White.copy(alpha = if (LocalPlayerChrome.current) alpha - CHROME_ALPHA_DROP else alpha)
+}
 
 /**
  * What [vibrantChrome] content is drawn in: a neutral ink, so the hue is all the backdrop's.
