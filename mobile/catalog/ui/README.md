@@ -75,16 +75,19 @@ and `AppUpdateViewModel`. The `prod` flavor starts one automatic check per
 Activity/ViewModel session; recomposition, configuration changes, and foreground
 returns retain that check and pending dialog. The `dev` flavor does not start it.
 Shared `CheckForAppUpdate` accepts the source's `android-vX.Y.Z` compatibility tag
-and owns numeric version comparison and already-shown eligibility. The Android
-source maps that tag to `Exodi-dio/Music`'s `music-X.Y.Z` release/APK asset.
-The version is persisted atomically before exposing dialog state; errors skip
-presentation, log through the Android host, and permit retry next session.
+and owns numeric version comparison. Automatic checks include previously shown
+versions, so a newer release is offered on every launch until installed; Cancel
+still suppresses duplicate checks within that launch. The Android source maps the
+tag to `Exodi-dio/Music`'s `music-X.Y.Z` release/APK asset. The version is persisted
+atomically before exposing dialog state; errors skip presentation, log through the
+Android host, and permit retry next session.
 
 `App` receives immutable update/download state and callbacks. `AppUpdateDialog`
-shows a localized title, version and Markdown notes, streams the selected APK
-with determinate/indeterminate byte progress, reports failure, and opens the
-package installer through `FileProvider` after download. Later/Back/outside taps
-dismiss and cancel the active download. Settings → About → Check for updates
+shows **Please update**, version and Markdown notes, streams the selected APK
+with 256 KiB reads and throttled determinate/indeterminate byte progress,
+reports failure, and opens the package installer through `FileProvider` after
+download. Cancel/Back/outside taps dismiss and cancel the active download; the
+next launch offers the newer release again. Settings → About → Check for updates
 calls `checkNow`, which includes previously dismissed versions and renders
 checking/up-to-date/failure status in the row; an available release uses the same
 in-app dialog. Android host tests cover source parsing, manual rechecks, state
@@ -362,9 +365,9 @@ and the trailing fade in light and dark themes.
 
 ### Adaptive player style
 
-`PlayerTheme.ADAPTIVE` is a fourth persisted player style selected through Tune's native Appearance screen. `AdaptivePlayerLayout` owns only presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. The existing `PlayerArtwork`/AutoMix cover and pre-blurred background pipelines supply artwork. Full-screen cover art chooses a top full-bleed hero or square/card cover. The metadata row uses Favorite plus the circular three-dot menu; transport, a separate Shuffle/Repeat row, scrubber, optional volume, and Audio output/Lyrics/Queue footer reuse the shared controls.
+`PlayerTheme.ADAPTIVE` is a fourth persisted player style selected through Tune's native Appearance screen. `AdaptivePlayerLayout` owns only presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. The existing `PlayerArtwork`/AutoMix cover and pre-blurred background pipelines supply artwork. Full-screen cover art chooses a top full-bleed hero or square/card cover. The metadata row uses the regular `CircleGlyph` Star and More buttons; transport, a separate Shuffle/Repeat row, scrubber, and Audio output/Lyrics/Queue/More footer reuse the shared controls. Adaptive never mounts a lyric preview or volume slider. Full-bleed artwork uses an offscreen `DstIn` alpha feather into the palette, and Adaptive lyrics use 78% of the imported text scale.
 
-`rememberAdaptiveArtworkPalette` derives light/dark conversion from cover luminance, independently of the app theme. `LocalPlayerInk` defaults to null so Default/Legacy/Simple retain white chrome; Adaptive supplies the palette foreground to shared controls, lyric rows, and queue rows. Full-bleed status icons use the existing top-band luminance sample. Lyrics and Queue preserve their imported content/interactions rather than gaining an unreferenced redesign. `adaptivePlayerPane` and palette decisions have host coverage; card/full-bleed structure, menu, and panel semantics have Compose test source. Device visual acceptance remains separate.
+`rememberAdaptiveArtworkPalette` derives light/dark conversion from cover luminance, independently of the app theme. `LocalPlayerInk` defaults to null so Default/Legacy/Simple retain white chrome; Adaptive supplies the palette foreground to shared controls, lyric rows, and queue rows. Full-bleed status icons use the existing top-band luminance sample. Lyrics and Queue preserve their imported content/interactions rather than gaining an unreferenced redesign. `ActionListItem.enabled` controls click behavior, disabled semantics, and label opacity: under Adaptive, only Full-screen cover art remains interactive among player-specific Appearance switches. `adaptivePlayerPane` and palette decisions have host coverage; card/full-bleed structure, menu, and panel semantics have Compose test source. Device visual acceptance remains separate.
 
 ### Fullscreen artwork background
 

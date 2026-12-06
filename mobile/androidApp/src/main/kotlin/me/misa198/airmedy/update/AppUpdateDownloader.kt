@@ -24,6 +24,8 @@ internal class AppUpdateDownloader(private val context: Context) {
             instanceFollowRedirects = true
             setRequestProperty("User-Agent", "Tune-Android")
             setRequestProperty("Accept", "application/octet-stream")
+            setRequestProperty("Accept-Encoding", "identity")
+            setRequestProperty("Cache-Control", "no-cache")
         }
         try {
             check(connection.responseCode in 200..299) { "Download HTTP ${connection.responseCode}" }
@@ -38,6 +40,8 @@ internal class AppUpdateDownloader(private val context: Context) {
                     temporary.outputStream().use { stream ->
                         val buffer = ByteArray(DownloadBufferSize)
                         var downloaded = 0L
+                        var lastProgressBytes = 0L
+                        var lastProgressNanos = System.nanoTime()
                         onProgress(0L, total)
                         while (true) {
                             ensureActive()
@@ -45,8 +49,14 @@ internal class AppUpdateDownloader(private val context: Context) {
                             if (read < 0) break
                             stream.write(buffer, 0, read)
                             downloaded += read
-                            onProgress(downloaded, total)
+                            val now = System.nanoTime()
+                            if (downloaded - lastProgressBytes >= ProgressByteInterval || now - lastProgressNanos >= ProgressTimeNanos) {
+                                onProgress(downloaded, total)
+                                lastProgressBytes = downloaded
+                                lastProgressNanos = now
+                            }
                         }
+                        onProgress(downloaded, total)
                         stream.fd.sync()
                     }
                 }
@@ -65,7 +75,9 @@ internal class AppUpdateDownloader(private val context: Context) {
     }
 
     private companion object {
-        const val DownloadBufferSize = 64 * 1024
+        const val DownloadBufferSize = 256 * 1024
+        const val ProgressByteInterval = 256 * 1024L
+        const val ProgressTimeNanos = 100_000_000L
     }
 }
 

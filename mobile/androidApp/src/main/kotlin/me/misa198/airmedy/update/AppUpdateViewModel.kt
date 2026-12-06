@@ -37,10 +37,11 @@ internal class AppUpdateViewModel(
     private val checkStatus = MutableStateFlow(AppUpdateCheckStatus.Idle)
     val checkState = checkStatus.asStateFlow()
 
+    /** Every launch offers a newer release again until it is installed; repeated checks in one launch do not. */
     fun checkOnce() {
         if (started) return
         started = true
-        runCheck(includeShown = false, reportStatus = false)
+        runCheck(includeShown = true, reportStatus = false)
     }
 
     /** A manual About-page check also finds a release whose automatic notice was dismissed. */

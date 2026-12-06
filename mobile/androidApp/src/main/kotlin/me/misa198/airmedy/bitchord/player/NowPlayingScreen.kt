@@ -2117,32 +2117,7 @@ fun NowPlayingScreen(
                             ),
                         )
                     },
-                    lyricPreview = when {
-                        lyricsOpen -> {
-                            {
-                                LyricsStatusWithChange(
-                                    status = lyricsTranslation.status,
-                                    onStatusClick = { showLyricsProviders = true },
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                            }
-                        }
-                        syncedLyricsEnabled && !hideLyricsPreview -> {
-                            {
-                                CurrentLyricStrip(
-                                    lines = lyricsTranslation.displayedLyrics,
-                                    trackKey = song.videoId,
-                                    playhead = lyricsPlayhead,
-                                    isPlaying = isPlaying && position.advancing,
-                                    durationMs = durationMs,
-                                    lyricsUnavailable = lyricsUnavailable,
-                                    loadingText = lyricsLoadingText,
-                                    onClick = openLyrics,
-                                )
-                            }
-                        }
-                        else -> null
-                    },
+                    lyricPreview = null,
                     scrubber = {
                         PlayerScrubber(
                             shown = shown,
@@ -2174,17 +2149,7 @@ fun NowPlayingScreen(
                             animationsActive = adaptiveControlsVisible,
                         )
                     },
-                    volume = if (hideVolumeBar) {
-                        null
-                    } else {
-                        {
-                            VolumeRow(
-                                value = { volume.level.value },
-                                onValueChange = onVolumeChange,
-                                onValueChangeFinished = onVolumeChangeFinished,
-                            )
-                        }
-                    },
+                    volume = null,
                     lyricsPanel = { panelModifier ->
                         LyricsTranslationMotion(
                             trigger = lyricsTranslation.transition,
@@ -2212,6 +2177,7 @@ fun NowPlayingScreen(
                                 picked = lyricPicker.picks,
                                 onPickLine = lyricPicker.pick,
                                 onTogglePick = lyricPicker.toggle,
+                                textScale = 0.78f,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

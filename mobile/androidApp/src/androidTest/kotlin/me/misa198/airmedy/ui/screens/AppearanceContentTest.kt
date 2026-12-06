@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.Color
 import me.misa198.airmedy.ui.theme.AirmedyColors
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -106,6 +108,27 @@ class AppearanceContentTest {
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_player_theme_adaptive)).performClick()
 
         assertEquals(PlayerTheme.ADAPTIVE, selected)
+    }
+
+    @Test
+    fun adaptiveStyleLeavesOnlyCoverLayoutSwitchEnabled() {
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_show_total_duration)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_hide_volume_bar)).assertIsNotEnabled()
     }
 
     @Test

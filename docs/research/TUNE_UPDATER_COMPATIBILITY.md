@@ -1,0 +1,28 @@
+# Tune Updater and Compatibility Audit
+
+**Date:** 2026-12-07
+**Status:** Tune 2.0.10 implementation present; cloud verification pending
+**Verification boundary:** source/resource and published-workflow inspection only; no local build, emulator, or device install was used
+
+## Owner-visible failures mapped
+
+- **Automatic update notice:** `AppUpdateViewModel.checkOnce` previously called `CheckForAppUpdate(includeShown = false)`, so a release dismissed once was suppressed on later launches. It now includes shown releases, but the `started` guard still permits only one prompt per ViewModel/app launch. `markShown` remains a record, not an automatic-prompt suppression gate. The updated host test verifies one request in the first launch and the same update offered again in a new ViewModel.
+- **Prompt wording/actions:** default English resources now show **Please update**, **Update**, and **Cancel**. Download completion still opens Android's package installer through the existing FileProvider grant.
+- **Download overhead:** the existing streaming download used 64 KiB reads and published UI state for every read. Tune 2.0.10 uses 256 KiB reads, publishes at 256 KiB or 100 ms boundaries plus completion, requests identity encoding, and retains redirect handling, private temporary files, size validation, and atomic rename.
+- **Official releases:** `GitHubAppReleaseSource` does not require `prerelease = true`; it accepts any published, non-draft `music-X.Y.Z` release with an uploaded APK and prefers `Tune-X.Y.Z.apk`. The 2.0.9 API check confirmed this behavior for an official release.
+
+## Signing and in-place installation
+
+The established production application ID is `me.misa198.airmedy.app`. The stable signing certificate SHA-256 is:
+
+`460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985`
+
+Published 2.0.7, 2.0.8, and 2.0.9 assets used that certificate. Their version codes increase monotonically, so Android permits in-place upgrades between those stable-signed prod packages.
+
+The previous workflow could generate and retain a new signing key if secrets were missing. That fallback is removed. Tune 2.0.10 requires all four stable signing secrets, verifies v1+v2 signatures, asserts the exact certificate digest and production package name on both minified and unminified APKs, and fails before publication if any identity check fails.
+
+Android does not permit an APK signed with certificate B to update an installation signed with certificate A. If an older installation came from an ephemeral/different-key or different-application-ID build, the only platform-supported migration is a one-time uninstall/reinstall (or restoring that original signing key). No new APK or updater can bypass that check. The hard workflow gate prevents new incompatible releases; it does not claim to make differently signed historical packages interchangeable.
+
+## Cloud acceptance boundary
+
+Host tests must pass for the every-launch prompt. Production CI must pass the exact package/certificate gate, normal manifest/version/ARM64/16 KB checks, and official-release publication. The owner must separately verify visual Adaptive corrections, actual download speed, installer behavior, and upgrade from a stable-signed installation.

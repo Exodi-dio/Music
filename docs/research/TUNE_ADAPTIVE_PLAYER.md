@@ -31,4 +31,12 @@ The existing pre-blurred artwork movable content supplies card and panel backgro
 - `AppearanceContentTest` covers choosing Adaptive from Player style.
 - Existing player/menu/settings tests continue to guard the other themes and local actions.
 
-Mobile CI `47603706626` passed shared tests, Android host tests, and assembly. Signed run `47605115994` passed production builds, manifest/stable-signature/ARM64/16 KB checks, and published the official `music-2.0.9` release. Downloaded checksums and direct local-header alignment checks also passed. Visual parity, cover-specific readability, motion, and device acceptance remain the owner's separate verification step.
+Mobile CI `47603706626` passed shared tests, Android host tests, and assembly. Signed run `47605115994` passed production builds, manifest/stable-signature/ARM64/16 KB checks, and published the official `music-2.0.9` release. Downloaded checksums and direct local-header alignment checks also passed.
+
+## 2.0.10 owner-feedback repairs
+
+The owner's current/reference screenshots exposed a hard full-bleed seam, oversized lyrics, an unwanted lyric preview and volume slider, and custom heart/menu buttons inconsistent with Tune. Adaptive now uses the regular `CircleGlyph` Star/More controls, removes preview/volume from its composition, scales lyric text to 78%, and applies an offscreen `DstIn` alpha feather to the hero artwork. The footer also exposes the reference's More action through the same anchored menu.
+
+`ActionListItem.enabled` now controls click semantics, disabled accessibility state, and label opacity. Under Adaptive, Full-screen cover art remains interactive while player-specific preview/duration/animation/blur/volume/status switches are visibly disabled. App theme/transparency and nonvisual playback actions remain available; the other player themes keep every previous option.
+
+These 2.0.10 changes require fresh cloud verification and owner visual acceptance. The 2.0.9 verification evidence above is retained for the fallback, not presented as proof of the new repairs.

@@ -79,6 +79,7 @@ internal fun AppearanceContent(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SettingsSectionSpacing),
     ) {
+        val adaptivePlayer = playerState.playerTheme == PlayerTheme.ADAPTIVE
         Card {
             Selection(
                 labelRes = R.string.appearance_theme_title,
@@ -107,6 +108,7 @@ internal fun AppearanceContent(
                             R.string.appearance_hide_lyrics_preview,
                             playerState.lyricsPreviewHidden,
                             playerCallbacks.onHideLyricsPreviewChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -114,6 +116,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_reduce_animation,
                             playerState.reduceAnimation,
                             playerCallbacks.onReduceAnimationChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -121,6 +124,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_reduce_dynamic_blur,
                             playerState.reduceDynamicBlur,
                             playerCallbacks.onReduceDynamicBlurChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -128,6 +132,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_disable_blend_effects,
                             playerState.disableBlendEffects,
                             playerCallbacks.onDisableBlendEffectsChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                 },
@@ -153,6 +158,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_show_total_duration,
                             playerState.showTotalDuration,
                             playerCallbacks.onShowTotalDurationChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -160,6 +166,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_animated_cover_art,
                             playerState.animatedCoverArt,
                             playerCallbacks.onAnimatedCoverArtChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     if (playerState.animatedCoverArt) {
@@ -168,6 +175,7 @@ internal fun AppearanceContent(
                                 R.string.bitchord_android_animated_cover_cellular,
                                 playerState.animatedCoverOverCellular,
                                 playerCallbacks.onAnimatedCoverOverCellularChanged,
+                                enabled = !adaptivePlayer,
                             ),
                         )
                     }
@@ -177,6 +185,7 @@ internal fun AppearanceContent(
                                 R.string.bitchord_android_blur_unfocused_lyrics,
                                 playerState.blurUnfocusedLyrics,
                                 playerCallbacks.onBlurUnfocusedLyricsChanged,
+                                enabled = !adaptivePlayer,
                             ),
                         )
                     }
@@ -185,6 +194,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_hide_volume_bar,
                             playerState.hideVolumeBar,
                             playerCallbacks.onHideVolumeBarChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -192,6 +202,7 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_hide_status_bar_in_player,
                             playerState.hideStatusBarInPlayer,
                             playerCallbacks.onHideStatusBarInPlayerChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -199,6 +210,7 @@ internal fun AppearanceContent(
                             R.string.appearance_hide_song_status,
                             playerState.hideSongStatus,
                             playerCallbacks.onHideSongStatusChanged,
+                            enabled = !adaptivePlayer,
                         ),
                     )
                 },
@@ -248,12 +260,18 @@ private fun switchItem(
     @StringRes labelRes: Int,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) = ActionListItem(
     labelRes = labelRes,
     trailingContent = {
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
     },
-    onClick = { onCheckedChange(!checked) },
+    onClick = if (enabled) {
+        { onCheckedChange(!checked) }
+    } else {
+        null
+    },
+    enabled = enabled,
 )
 
 private val PlayerTheme.labelRes: Int

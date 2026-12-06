@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -43,6 +44,7 @@ data class ActionListItem(
     val leadingIconTint: Color? = null,
     val trailingContent: (@Composable RowScope.() -> Unit)? = null,
     val onClick: (() -> Unit)? = null,
+    val enabled: Boolean = true,
 )
 
 /** A vertical list of optional actions with adaptable leading and trailing content. */
@@ -87,7 +89,7 @@ private fun ActionListRow(
 ) {
     val colors = LocalAirmedyColors.current
     val label = stringResource(item.labelRes)
-    val clickModifier = item.onClick?.let { onClick ->
+    val clickModifier = item.onClick?.takeIf { item.enabled }?.let { onClick ->
         Modifier.clickable(
             onClick = onClick,
             role = Role.Button,
@@ -99,7 +101,10 @@ private fun ActionListRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .semantics(mergeDescendants = true) { contentDescription = label }
+            .semantics(mergeDescendants = true) {
+                contentDescription = label
+                if (!item.enabled) disabled()
+            }
             .then(clickModifier)
             .padding(horizontal = horizontalContentPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -118,11 +123,11 @@ private fun ActionListRow(
                 .weight(1f)
                 .padding(start = if (item.leadingSymbol != null) 16.dp else 0.dp),
             style = MaterialTheme.typography.bodyLarge,
-            color = colors.textMain,
+            color = colors.textMain.copy(alpha = if (item.enabled) 1f else 0.38f),
         )
         when {
             item.trailingContent != null -> Row(modifier = Modifier.padding(start = 12.dp), content = item.trailingContent)
-            item.onClick != null -> MaterialSymbol(
+            item.onClick != null && item.enabled -> MaterialSymbol(
                 symbol = MaterialSymbols.ChevronRight,
                 contentDescription = null,
                 size = 20.dp,

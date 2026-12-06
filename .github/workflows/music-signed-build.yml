@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.9
+        default: 2.0.10
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.9
+        default: music-2.0.10
         type: string
 
 permissions:
@@ -53,50 +53,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          : "${MOBILE_KEYSTORE_BASE64:?Stable Tune signing key is required}"
+          : "${MOBILE_KEYSTORE_PASSWORD:?Stable Tune keystore password is required}"
+          : "${MOBILE_KEY_ALIAS:?Stable Tune signing alias is required}"
+          : "${MOBILE_KEY_PASSWORD:?Stable Tune key password is required}"
           KEYSTORE="$RUNNER_TEMP/music-signing.jks"
-          GENERATED_SIGNING=false
-          if [[ -n "${MOBILE_KEYSTORE_BASE64}" && -n "${MOBILE_KEYSTORE_PASSWORD}" && -n "${MOBILE_KEY_ALIAS}" && -n "${MOBILE_KEY_PASSWORD}" ]]; then
-            base64 -D <<< "$MOBILE_KEYSTORE_BASE64" > "$KEYSTORE"
-            SIGNING_PASSWORD="$MOBILE_KEYSTORE_PASSWORD"
-            SIGNING_ALIAS="$MOBILE_KEY_ALIAS"
-            KEY_PASSWORD="$MOBILE_KEY_PASSWORD"
-          else
-            GENERATED_SIGNING=true
-            SIGNING_PASSWORD="$(openssl rand -hex 32)"
-            SIGNING_ALIAS="music"
-            KEY_PASSWORD="$SIGNING_PASSWORD"
-            keytool -genkeypair \
-              -keystore "$KEYSTORE" \
-              -storetype JKS \
-              -storepass "$SIGNING_PASSWORD" \
-              -keypass "$KEY_PASSWORD" \
-              -alias "$SIGNING_ALIAS" \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Music, OU=Personal Android Build, O=Exodi-dio"
-          fi
-          echo "::add-mask::$SIGNING_PASSWORD"
-          echo "::add-mask::$KEY_PASSWORD"
+          base64 -D <<< "$MOBILE_KEYSTORE_BASE64" > "$KEYSTORE"
+          echo "::add-mask::$MOBILE_KEYSTORE_PASSWORD"
+          echo "::add-mask::$MOBILE_KEY_PASSWORD"
           echo "MOBILE_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "MOBILE_KEYSTORE_PASSWORD=$SIGNING_PASSWORD" >> "$GITHUB_ENV"
-          echo "MOBILE_KEY_ALIAS=$SIGNING_ALIAS" >> "$GITHUB_ENV"
-          echo "MOBILE_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
-          echo "GENERATED_SIGNING=$GENERATED_SIGNING" >> "$GITHUB_ENV"
+          echo "MOBILE_KEYSTORE_PASSWORD=$MOBILE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "MOBILE_KEY_ALIAS=$MOBILE_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "MOBILE_KEY_PASSWORD=$MOBILE_KEY_PASSWORD" >> "$GITHUB_ENV"
           echo "sdk.dir=$ANDROID_HOME" > mobile/local.properties
-
-      - name: Retain newly generated signing key in GitHub Secrets
-        if: env.GENERATED_SIGNING == 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          base64 < "$MOBILE_KEYSTORE_FILE" | tr -d '\n' | gh secret set MOBILE_KEYSTORE_BASE64
-          printf '%s' "$MOBILE_KEYSTORE_PASSWORD" | gh secret set MOBILE_KEYSTORE_PASSWORD
-          printf '%s' "$MOBILE_KEY_ALIAS" | gh secret set MOBILE_KEY_ALIAS
-          printf '%s' "$MOBILE_KEY_PASSWORD" | gh secret set MOBILE_KEY_PASSWORD
-          echo "Music signing key retained in repository Actions secrets."
 
       - name: Restore Android FFmpeg
         id: cache-ffmpeg
@@ -150,9 +119,11 @@ jobs:
             echo "$SIGNATURES"
             grep -q 'Verified using v1 scheme (JAR signing): true' <<< "$SIGNATURES"
             grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$SIGNATURES"
+            grep -qi 'Signer #1 certificate SHA-256 digest: 460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985' <<< "$SIGNATURES"
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
+            grep -q "package: name='me.misa198.airmedy.app'" <<< "$BADGING"
             ! grep -qi "^testOnly=" <<< "$BADGING"
-            grep -q "versionCode='23'" <<< "$BADGING"
+            grep -q "versionCode='24'" <<< "$BADGING"
             grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             grep -q "application-label:'Tune'" <<< "$BADGING"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
@@ -187,12 +158,12 @@ jobs:
           generate_release_notes: true
           body: |
             ## What's new
-            - Added **Adaptive**, a new artwork-driven player style under Appearance → Full-screen player → Player style.
-            - Added the reference-inspired full-bleed and square/card layouts, repositioned Favorite/menu, transport, Shuffle/Repeat, seek, output, Lyrics, and Queue controls.
-            - Applied one contrast-corrected cover palette across Now Playing, Lyrics, and Queue while preserving their existing local playback behavior.
-            - Kept Tune's real three-dot menu, Find lyrics, favorites, queue editing, synchronized lyrics, native FFmpeg/AAudio playback, and existing appearance preferences working. Default, Legacy, and Simple remain available.
+            - Corrected Adaptive to use Tune's regular Star and More buttons, removed its lyric preview and volume slider, reduced oversized lyrics, and smoothed full-bleed artwork blending.
+            - Adaptive now leaves only Full-screen cover art interactive in Appearance; unsupported player-specific switches are visibly disabled.
+            - New updates now present **Please update** with **Update** and **Cancel** on every app launch until installed, with faster buffered downloads and less progress overhead.
+            - Release packaging now requires Tune's established application ID and signing certificate, preventing incompatible APKs from being published accidentally.
 
-            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner device acceptance remains separate.
+            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner device acceptance remains separate.
 
             Commit: `${{ github.sha }}`
             Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

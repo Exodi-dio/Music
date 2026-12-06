@@ -4,7 +4,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -37,16 +36,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.misa198.airmedy.bitchord.components.menuAnchor
@@ -126,7 +127,7 @@ internal fun AdaptivePlayerLayout(
         if (fullBleedMain) {
             if (hasArtwork) {
                 Box(Modifier.fillMaxWidth().fillMaxHeight(0.68f).align(Alignment.TopCenter)) {
-                    artwork(Modifier.fillMaxSize())
+                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
                 }
             }
             Box(Modifier.matchParentSize().background(palette.background.copy(alpha = 0.12f)))
@@ -376,19 +377,18 @@ private fun AdaptivePanelPlayer(
                 onOpenArtist = null,
                 modifier = Modifier.weight(1f),
             )
-            AdaptiveCircleAction(
-                icon = if (favorite) BitChordIcons.HeartFilled else BitChordIcons.Heart,
+            CircleGlyph(
+                icon = if (favorite) BitChordIcons.StarFilled else BitChordIcons.Star,
                 contentDescription = stringResource(if (favorite) Res.string.remove_from_liked else Res.string.like),
                 onClick = onToggleFavorite,
-                palette = palette,
                 active = favorite,
+                haptic = if (favorite) Haptic.ToggleOff else Haptic.ToggleOn,
             )
             Spacer(Modifier.width(8.dp))
-            AdaptiveCircleAction(
+            CircleGlyph(
                 icon = Icons.Rounded.MoreHoriz,
                 contentDescription = stringResource(Res.string.more),
                 onClick = onOpenMenu,
-                palette = palette,
                 modifier = Modifier.menuAnchor().testTag("adaptive_menu"),
             )
         }
@@ -481,19 +481,18 @@ private fun AdaptiveControlDeck(
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.width(12.dp))
-                AdaptiveCircleAction(
-                    icon = if (favorite) BitChordIcons.HeartFilled else BitChordIcons.Heart,
+                CircleGlyph(
+                    icon = if (favorite) BitChordIcons.StarFilled else BitChordIcons.Star,
                     contentDescription = stringResource(if (favorite) Res.string.remove_from_liked else Res.string.like),
                     onClick = onToggleFavorite,
-                    palette = palette,
                     active = favorite,
+                    haptic = if (favorite) Haptic.ToggleOff else Haptic.ToggleOn,
                 )
                 Spacer(Modifier.width(8.dp))
-                AdaptiveCircleAction(
+                CircleGlyph(
                     icon = Icons.Rounded.MoreHoriz,
                     contentDescription = stringResource(Res.string.more),
                     onClick = onOpenMenu,
-                    palette = palette,
                     modifier = Modifier.menuAnchor().testTag("adaptive_menu"),
                 )
             }
@@ -522,6 +521,7 @@ private fun AdaptiveControlDeck(
             onToggleLyrics = onToggleLyrics,
             onToggleQueue = onToggleQueue,
             onOpenOutput = onOpenOutput,
+            onOpenMenu = onOpenMenu,
         )
         Box(Modifier.fillMaxWidth().height(20.dp), contentAlignment = Alignment.Center) { outputCaption() }
     }
@@ -612,6 +612,7 @@ private fun AdaptiveFooter(
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
     onOpenOutput: () -> Unit,
+    onOpenMenu: () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -635,36 +636,11 @@ private fun AdaptiveFooter(
             onClick = onToggleQueue,
             active = queueOpen,
         )
-    }
-}
-
-@Composable
-private fun AdaptiveCircleAction(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    palette: ArtworkPalette,
-    active: Boolean = false,
-    modifier: Modifier = Modifier,
-) {
-    val haptics = rememberHaptics()
-    Box(
-        modifier = modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(palette.elevated.copy(alpha = if (active) 0.92f else 0.62f))
-            .border(1.dp, palette.onBackground.copy(alpha = 0.12f), CircleShape)
-            .clickable(role = Role.Button) {
-                haptics.play(if (active) Haptic.ToggleOff else Haptic.ToggleOn)
-                onClick()
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            tint = if (active) palette.accent else palette.onBackground,
-            modifier = Modifier.size(21.dp),
+        AdaptivePlainAction(
+            icon = Icons.Rounded.MoreHoriz,
+            contentDescription = stringResource(Res.string.more),
+            onClick = onOpenMenu,
+            modifier = Modifier.menuAnchor(),
         )
     }
 }
@@ -676,10 +652,11 @@ private fun AdaptivePlainAction(
     onClick: () -> Unit,
     active: Boolean = false,
     trailingLabel: String? = null,
+    modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
     Row(
-        modifier = Modifier
+        modifier = modifier
             .size(52.dp)
             .clip(CircleShape)
             .clickable(
@@ -704,6 +681,23 @@ private fun AdaptivePlainAction(
         }
     }
 }
+
+/** Feathers the full-bleed hero into the cover-derived background instead of leaving a hard horizontal seam. */
+private fun Modifier.adaptiveHeroFade(): Modifier = this
+    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        drawRect(
+            brush = Brush.verticalGradient(
+                0f to Color.Black,
+                0.48f to Color.Black,
+                1f to Color.Transparent,
+                startY = 0f,
+                endY = size.height,
+            ),
+            blendMode = BlendMode.DstIn,
+        )
+    }
 
 @Composable
 private fun AdaptiveDismissHandle() {

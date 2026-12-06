@@ -14,7 +14,7 @@ class AppUpdateViewModelTest {
     @Before fun setUp() { Dispatchers.setMain(StandardTestDispatcher()) }
     @After fun tearDown() { Dispatchers.resetMain() }
 
-    @Test fun checksOnceAndPersistsBeforeShowingEvenWhenDismissed() = runTest {
+    @Test fun checksOncePerLaunchAndOffersDismissedUpdateAgainNextLaunch() = runTest {
         val store = Notices()
         var requests = 0
         val checker = checker(store) { requests++; "android-v2.0.0" }
@@ -31,7 +31,8 @@ class AppUpdateViewModelTest {
         val reopened = AppUpdateViewModel(checker, "1.0.0") { throw AssertionError(it) }
         reopened.checkOnce()
         advanceUntilIdle()
-        assertNull(reopened.update.value)
+        assertEquals("2.0.0", reopened.update.value?.version)
+        assertEquals(2, requests)
     }
 
     @Test fun errorsDoNotShowDialogAndNextLaunchCanRetry() = runTest {

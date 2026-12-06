@@ -5,7 +5,7 @@
 **Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
 **UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
 **Repository:** https://github.com/Exodi-dio/Music (public, created with owner confirmation)
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 
 This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
 
@@ -269,3 +269,19 @@ The active candidate is **Tune 2.0.9 (`versionCode 23`)**, published as a normal
 - Apply one cached, contrast-corrected artwork palette across Now Playing, Lyrics, Queue, and their compact player chrome. Keep the rest of Tune monochrome. No Queue redesign is inferred from absent references; preserve its existing local behavior and layout.
 - Keep Full-screen cover art, Hide lyrics preview, duration, volume/status visibility, reduced motion/blur, lyrics synchronization/seeking, queue editing/persistence, favorites, output, and every existing playback callback working. Preserve native FFmpeg/AAudio playback and the app shell.
 - Run compilation/tests/package checks only in GitHub Actions. Publish `music-2.0.9` with `prerelease: false` and Tune assets for the in-app updater. Owner/her device acceptance remains separate from implementation and cloud verification.
+
+## 13. Adaptive consistency and updater repair — 2026-12-06
+
+After installing 2.0.9, the owner supplied current-vs-reference screenshots and reported:
+
+> We're close, ui is just broken, also the theme should remove the volume thingy from now Playing screen too, also the fullscreen artwork on this theme didn't blend, it was buggy, themed now Playing screen should not have lyric preview, put back the star over the heart button for the favourite button, same with the menu button all as is from our regular now Playing screen. Also when switched to themed now Playing screen, all appearance options related to now Playing that actively adds or removes aspects will be grayed out, only full screen artwork toggle should be left, no volume slider on themed by default, because the references don't have that, also the inapp updater doesn't work, so in the build, everytime there's a new update a please update window pops up everytime you open the App with a cancel and update, the updater should download apps quick, and also when I install new releases over the older already installed versions they aren't compatible and don't install over so make the apks compatible.but yeah fix the inconsistencies
+
+The active candidate is **Tune 2.0.10 (`versionCode 24`)**, again published as an official release:
+
+- Adaptive uses the regular Now Playing `CircleGlyph` Star and More controls and the existing anchored menu. Remove its lyric preview and volume slider, scale oversized lyric text to the references, and feather full-bleed artwork smoothly into the cover-derived background without a hard seam.
+- Under Adaptive, disable and gray out all player-specific appearance switches that would add/remove/alter the reference presentation; only Player style and Full-screen cover art remain interactive. Global app theme/transparency and nonvisual playback/audio actions remain available. Preserve those settings for Default/Legacy/Simple.
+- Every app launch checks for a newer release and presents **Please update** with **Update** and **Cancel** until the new version is installed. Repeated checks within one launch do not duplicate the prompt. Manual About checks continue to work.
+- Use larger buffered download reads and throttled progress publication to reduce overhead and open the package installer promptly after a complete download.
+- Require the established `me.misa198.airmedy.app` package identity and stable signing certificate in the release workflow. Missing signing secrets must fail the build; never generate a replacement release key. Verify the exact certificate on both APK variants before publication.
+- Android cannot install an APK signed with one certificate over an installation signed with another. Stable Tune/Music releases using the established certificate update in place; an installation from an obsolete ephemeral/different key requires a one-time uninstall/reinstall and cannot be made cross-signature compatible by a new APK.
+- Run all compilation/tests/package checks in GitHub Actions and verify the official release and updater resolution. Owner visual/install acceptance remains separate.
