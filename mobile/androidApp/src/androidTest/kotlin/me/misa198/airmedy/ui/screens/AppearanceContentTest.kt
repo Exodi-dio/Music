@@ -135,7 +135,7 @@ class AppearanceContentTest {
     }
 
     @Test
-    fun adaptiveStyleKeepsCoverLayoutAndBlurSwitchesEnabled() {
+    fun adaptiveStyleDisablesCoverLayoutAndKeepsBlurSwitchesEnabled() {
         composeTestRule.setContent {
             AirmedyTheme(themeMode = ThemeMode.Dark) {
                 AppearanceContent(
@@ -149,7 +149,7 @@ class AppearanceContentTest {
         }
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsNotEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_dynamic_blur)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_blur_unfocused_lyrics)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).assertIsNotEnabled()

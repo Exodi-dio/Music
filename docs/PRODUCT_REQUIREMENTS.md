@@ -374,3 +374,19 @@ The owner then explicitly said **Begin** and clarified: **“remember, pre relea
 - Add slight bottom breathing room, reduce only footer target/icon sizes slightly, and make non-fullscreen Adaptive artwork follow the regular player's 30dp gutter and 20dp/60dp title reservation so it is not low and undersized.
 - Build/test/package only in GitHub Actions. Publish only the normal APK and checksum through the owner's **Exodi-dio** profile, with notes limited to **What's new** and **Bug fixes**.
 - **Updater boundary:** Tune 2.0.13 and this candidate intentionally reject GitHub prereleases. Consequently 2.0.13 cannot discover the 2.0.14 prerelease automatically. The owner installs the prerelease manually for visual testing. After approval, publish a new official version so the installed prerelease can exercise the real in-app update path; do not mark 2.0.14 latest or claim that stable 2.0.13 can detect it. The existing highest-numeric official-release selection remains covered by host tests.
+
+## 20. Clear full-screen Adaptive artwork — 2026-12-08
+
+After testing the 2.0.14 prerelease, the owner supplied current/reference screenshots and requested the final artwork corrections:
+
+> Tested it and I have 2 final fixes, our player, the gradient overlaps the album art and tints it, and it's ABIT too enlarged and low res, use the screenshot as reference, see how the gradient isn't tall, and the top half is crystal clear? Fix those, release next pre release, I'll test it and give you the heads up on the latest releases update. And the last fix: disable fullscreen artwork toggle for the adaptive theme, I noticed it suits fullscreen artwork by default more than without it.
+
+The owner also explicitly confirmed that **Default, Legacy, and Simple are perfect as they are**; no rendering or preference behavior may change for those themes.
+
+The next candidate is **Tune 2.0.15 (`versionCode 29`)**, again a prerelease rather than Latest:
+
+- Adaptive always uses full-screen artwork on phone-sized fullscreen players, independent of the previously saved card preference. Appearance shows Full-screen cover art on but disabled while Adaptive is selected. Do not overwrite the saved preference; it still applies when another player style is selected.
+- Keep the upper artwork free of color overlays. Place Adaptive's primary-color wash behind the raw cover and reveal it only through a short bottom alpha fade, rather than painting a tall tinted gradient over the image.
+- Reduce excessive center-crop enlargement by using top-aligned `ContentScale.FillWidth` only for Adaptive's hero and its AutoMix still transitions. Preserve the existing 1200px cover request. Default, Legacy, Simple, mini players, and other cover call sites retain `ContentScale.Crop` and center alignment.
+- Shorten the hero/fade region to match the supplied reference: a 58% viewport hero with the final 28% of that region reserved for the fade. The upper artwork stays sharp and untinted while the backdrop remains continuous across Lyrics/Queue.
+- Keep all 2.0.14 palette, blur, deck-motion, footer, and dock improvements. Publish only the normal APK/checksum through Exodi-dio with What's new and Bug fixes notes. Do not mark the release Latest; the owner will explicitly approve the later official/update test.

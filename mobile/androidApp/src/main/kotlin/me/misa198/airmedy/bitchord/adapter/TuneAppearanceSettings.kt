@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.bitchord.player.fullBleedArtworkAvailable
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.screens.AppearanceContent
 import me.misa198.airmedy.ui.screens.PlayerAppearanceCallbacks
@@ -57,7 +58,7 @@ internal fun TuneAppearanceSettings(
         onShowInsightsChanged = onShowInsightsChanged,
         playerState = PlayerAppearanceState(
             fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
-            fullScreenCoverArt = fullScreenCoverArt,
+            fullScreenCoverArt = if (playerTheme == PlayerTheme.ADAPTIVE) true else fullScreenCoverArt,
             lyricsPreviewHidden = lyricsPreviewHidden,
             syncedLyricsEnabled = syncedLyricsEnabled,
             showTotalDuration = showTotalDuration,

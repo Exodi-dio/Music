@@ -137,17 +137,6 @@ internal fun AdaptivePlayerLayout(
                 animationSpec = if (reduceMotion) tween(0) else tween(280, easing = FastOutSlowInEasing),
                 label = "adaptiveHeroVisibility",
             )
-            if (heroAlpha > 0f) {
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.68f)
-                        .align(Alignment.TopCenter)
-                        .graphicsLayer { alpha = heroAlpha },
-                ) {
-                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
-                }
-            }
             val fullBleedScrim = Brush.verticalGradient(
                 0f to palette.wash.copy(alpha = 0.04f),
                 0.38f to palette.wash.copy(alpha = 0.10f),
@@ -160,7 +149,20 @@ internal fun AdaptivePlayerLayout(
                 1f to palette.background.copy(alpha = 0.86f),
             )
             Box(Modifier.matchParentSize().background(cardScrim).graphicsLayer { alpha = 1f - heroAlpha })
+            // The primary wash stays behind the artwork. Only the hero's short
+            // bottom alpha fade reveals it, so no gradient tints the clear art.
             Box(Modifier.matchParentSize().background(fullBleedScrim).graphicsLayer { alpha = heroAlpha })
+            if (heroAlpha > 0f) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.58f)
+                        .align(Alignment.TopCenter)
+                        .graphicsLayer { alpha = heroAlpha },
+                ) {
+                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
+                }
+            }
 
             Column(
                 modifier = Modifier
@@ -576,7 +578,9 @@ internal fun AdaptivePlainAction(
     }
 }
 
-/** Feathers the full-bleed hero into the cover-derived background instead of leaving a hard horizontal seam. */
+internal const val ADAPTIVE_HERO_OPAQUE_FRACTION = 0.72f
+
+/** Keeps the upper artwork clear and fades only the short lower edge into the backdrop. */
 private fun Modifier.adaptiveHeroFade(): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
@@ -584,7 +588,7 @@ private fun Modifier.adaptiveHeroFade(): Modifier = this
         drawRect(
             brush = Brush.verticalGradient(
                 0f to Color.Black,
-                0.48f to Color.Black,
+                ADAPTIVE_HERO_OPAQUE_FRACTION to Color.Black,
                 1f to Color.Transparent,
                 startY = 0f,
                 endY = size.height,

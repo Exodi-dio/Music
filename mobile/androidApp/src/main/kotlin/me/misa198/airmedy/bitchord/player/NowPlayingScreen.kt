@@ -2085,7 +2085,7 @@ fun NowPlayingScreen(
                 AdaptivePlayerLayout(
                     palette = adaptivePalette,
                     pane = adaptivePane,
-                    fullBleedArtwork = fullBleedArt && playerFillsWindow(windowWidth),
+                    fullBleedArtwork = playerFillsWindow(windowWidth),
                     hasArtwork = remoteArt != null,
                     topArtworkLuminance = artTopLuminance,
                     title = song.title,
@@ -2106,7 +2106,13 @@ fun NowPlayingScreen(
                     onToggleQueue = toggleQueue,
                     onOpenOutput = openAudioOutput,
                     artwork = { artworkModifier ->
-                        AutoMixPlayerCover(art, autoMixFrames, artworkModifier)
+                        AutoMixPlayerCover(
+                            art = art,
+                            frames = autoMixFrames,
+                            modifier = artworkModifier,
+                            contentScale = ContentScale.FillWidth,
+                            alignment = Alignment.TopCenter,
+                        )
                     },
                     background = { backgroundModifier ->
                         key(currentBlurSnapKey.value) {

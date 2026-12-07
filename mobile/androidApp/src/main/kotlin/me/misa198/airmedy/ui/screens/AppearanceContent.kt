@@ -105,6 +105,7 @@ internal fun AppearanceContent(
                                 R.string.bitchord_android_full_screen_cover_art,
                                 playerState.fullScreenCoverArt,
                                 playerCallbacks.onFullScreenCoverArtChanged,
+                                enabled = !adaptivePlayer,
                             ),
                         )
                     }

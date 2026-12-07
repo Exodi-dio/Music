@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.ImageBitmap
@@ -314,6 +315,8 @@ internal fun AutoMixCover(
     frames: AutoMixCoverFrames?,
     modifier: Modifier,
     blur: Boolean,
+    contentScale: ContentScale = ContentScale.Crop,
+    alignment: Alignment = Alignment.Center,
     fallback: @Composable (Modifier) -> Unit,
 ) {
     if (frames == null) {
@@ -324,11 +327,14 @@ internal fun AutoMixCover(
     val incoming = frames.incoming
     Box(modifier) {
         if (incoming == null) {
-            DecodedCover(base, Modifier.fillMaxSize())
+            DecodedCover(base, Modifier.fillMaxSize(), contentScale, alignment)
         } else {
             val eased = { AutoMixArtworkTuning.revealProgress(frames.progress()) }
-            DecodedCover(base, Modifier.fillMaxSize())
-            AutoMixIncomingStill(incoming, eased, frames.generation, blur = blur)
+            DecodedCover(base, Modifier.fillMaxSize(), contentScale, alignment)
+            AutoMixIncomingStill(
+                incoming, eased, frames.generation, blur = blur,
+                contentScale = contentScale, alignment = alignment,
+            )
         }
     }
 }
@@ -341,8 +347,15 @@ internal fun AutoMixIncomingStill(
     generation: Long,
     polish: Boolean = true,
     blur: Boolean = true,
+    contentScale: ContentScale = ContentScale.Crop,
+    alignment: Alignment = Alignment.Center,
 ) {
-    DecodedCover(result, Modifier.fillMaxSize().then(autoMixIncomingMask(eased, generation, polish, blur)))
+    DecodedCover(
+        result,
+        Modifier.fillMaxSize().then(autoMixIncomingMask(eased, generation, polish, blur)),
+        contentScale,
+        alignment,
+    )
 }
 
 @Composable
@@ -379,19 +392,40 @@ internal fun AutoMixGestureCover(
 }
 
 @Composable
-internal fun DecodedCover(result: DecodedAutoMixCover, modifier: Modifier) {
+internal fun DecodedCover(
+    result: DecodedAutoMixCover,
+    modifier: Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+    alignment: Alignment = Alignment.Center,
+) {
     val context = LocalPlatformContext.current
     val painter = result.painter ?: remember(result.image, context) { result.image.asPainter(context) }
-    Image(painter, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
+    Image(
+        painter,
+        contentDescription = null,
+        modifier = modifier,
+        contentScale = contentScale,
+        alignment = alignment,
+    )
 }
 
 @Composable
-internal fun AutoMixPlayerCover(art: PlayerArtwork, frames: AutoMixCoverFrames?, modifier: Modifier) {
-    AutoMixCover(frames, modifier, blur = true) { artworkModifier ->
+internal fun AutoMixPlayerCover(
+    art: PlayerArtwork,
+    frames: AutoMixCoverFrames?,
+    modifier: Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+    alignment: Alignment = Alignment.Center,
+) {
+    AutoMixCover(
+        frames, modifier, blur = true,
+        contentScale = contentScale, alignment = alignment,
+    ) { artworkModifier ->
         AsyncImage(
             model = art.request,
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            contentScale = contentScale,
+            alignment = alignment,
             onState = art::onState,
             modifier = artworkModifier,
         )

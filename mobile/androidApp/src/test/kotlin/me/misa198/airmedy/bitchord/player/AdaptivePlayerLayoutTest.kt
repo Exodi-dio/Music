@@ -88,6 +88,12 @@ class AdaptivePlayerLayoutTest {
     }
 
     @Test
+    fun heroKeepsTheUpperArtworkClearAndUsesAShortBottomFade() {
+        assertTrue(ADAPTIVE_HERO_OPAQUE_FRACTION >= 0.70f)
+        assertTrue(1f - ADAPTIVE_HERO_OPAQUE_FRACTION <= 0.30f)
+    }
+
+    @Test
     fun adaptiveLyricsFontDefaultsToSfAndOffersReferenceVariants() {
         assertEquals(AdaptiveLyricsFont.DEFAULT, AdaptiveLyricsFont.entries.first())
         assertEquals(12, AdaptiveLyricsFont.entries.size)
