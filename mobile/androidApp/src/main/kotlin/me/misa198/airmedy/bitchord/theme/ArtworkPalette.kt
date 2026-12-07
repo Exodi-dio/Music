@@ -254,7 +254,7 @@ private fun seedOf(bitmap: ImageBitmap): Seed? {
     return Seed(
         dominant = Color(dominant.rgb),
         vibrant = Color(vibrant.rgb),
-        adaptiveAccent = Color(selectAdaptiveAccent(dominant, accentCandidates).rgb),
+        adaptiveAccent = Color(selectAdaptiveAccent(dominant, all).rgb),
         edge = bitmap.bottomEdgeColor(),
         topBandLuminance = bitmap.topBandRelativeLuminance(),
     )
@@ -280,10 +280,45 @@ private fun ArtworkKeyColors.toSeed() = Seed(
  */
 internal fun selectAdaptiveAccent(dominant: Swatch, candidates: List<Swatch>): Swatch {
     require(candidates.isNotEmpty())
-    val distinct = candidates.filter { artworkColorDistance(it.rgb, dominant.rgb) >= 0.18f }
-    return (distinct.ifEmpty { candidates }).maxBy { swatch ->
-        rgbSaturation(swatch.rgb) * sqrt(swatch.population.toFloat())
+    // Hue separation comes before population. Otherwise a lighter shade of the
+    // background can outscore the smaller, genuinely different colour that
+    // should own the controls. Neutral artwork still gets a neutral fallback.
+    val separateHues = candidates.filter { swatch ->
+        rgbSaturation(swatch.rgb) >= 0.14f &&
+            artworkColorDistance(swatch.rgb, dominant.rgb) >= 0.18f &&
+            artworkHueDistance(swatch.rgb, dominant.rgb) >= 18f
     }
+    val distinct = candidates.filter {
+        it.rgb != dominant.rgb && artworkColorDistance(it.rgb, dominant.rgb) >= 0.26f
+    }
+    val pool = separateHues.ifEmpty { distinct }.ifEmpty { candidates }
+    return pool.maxBy { swatch ->
+        val separation = artworkColorDistance(swatch.rgb, dominant.rgb)
+        val saturation = rgbSaturation(swatch.rgb)
+        (0.35f + saturation) * (1f + separation) * swatch.population.toFloat().pow(0.25f)
+    }
+}
+
+private fun artworkHueDistance(first: Int, second: Int): Float {
+    fun hue(rgb: Int): Float? {
+        val red = ((rgb shr 16) and 0xFF) / 255f
+        val green = ((rgb shr 8) and 0xFF) / 255f
+        val blue = (rgb and 0xFF) / 255f
+        val maximum = maxOf(red, green, blue)
+        val minimum = minOf(red, green, blue)
+        val delta = maximum - minimum
+        if (delta == 0f) return null
+        val value = when (maximum) {
+            red -> ((green - blue) / delta) % 6f
+            green -> (blue - red) / delta + 2f
+            else -> (red - green) / delta + 4f
+        } * 60f
+        return if (value < 0f) value + 360f else value
+    }
+    val firstHue = hue(first) ?: return 0f
+    val secondHue = hue(second) ?: return 0f
+    val difference = kotlin.math.abs(firstHue - secondHue)
+    return minOf(difference, 360f - difference)
 }
 
 internal fun artworkColorDistance(first: Int, second: Int): Float {
@@ -302,7 +337,7 @@ private fun rgbSaturation(rgb: Int): Float {
     return (maximum - minOf(red, green, blue)).toFloat() / maximum
 }
 
-private const val SWATCH_COUNT = 24
+private const val SWATCH_COUNT = 32
 
 /**
  * The mean of the artwork's bottom band — what a blur wide enough to lose the
@@ -380,29 +415,66 @@ private const val PLAYER_STATUS_SCRIM_MIN_ALPHA = 0.16f
 private const val PLAYER_STATUS_SCRIM_MAX_ALPHA = 0.65f
 
 private fun Seed.toAdaptivePalette(dark: Boolean): ArtworkPalette {
-    val base = toPalette(dark)
+    // Adaptive is a lit artwork wash, not the near-black/pale detail-page tint.
+    // The dominant swatch owns this primary surface; a separate artwork swatch
+    // below owns every control, so the two roles cannot collapse into one tone.
+    val background = dominant.withHsl(
+        saturation = { adaptedArtworkSaturation(it, minimum = 0.26f, maximum = 0.76f) },
+        lightness = { adaptiveBackgroundLightness(it, dark) },
+    )
+    val wash = edge.withHsl(
+        saturation = { adaptedArtworkSaturation(it, minimum = 0.24f, maximum = 0.72f) },
+        lightness = {
+            if (dark) it.coerceIn(0.44f, 0.64f) else it.coerceIn(0.66f, 0.84f)
+        },
+    )
     val controls = adaptiveAccent.withHsl(
-        saturation = { adaptedArtworkSaturation(it, minimum = 0.48f, maximum = 1f) },
-        lightness = { it.coerceIn(if (dark) 0.58f else 0.26f, if (dark) 0.78f else 0.46f) },
-    ).legibleOn(base.background, dark)
-    return base.copy(
+        saturation = { adaptedArtworkSaturation(it, minimum = 0.44f, maximum = 1f) },
+    ).legibleOn(background)
+    return ArtworkPalette(
+        background = background,
+        wash = wash,
+        elevated = background.withHsl(
+            lightness = { (it + if (dark) 0.08f else -0.08f).coerceIn(0.12f, 0.88f) },
+        ),
         accent = controls,
         onBackground = controls,
-        onBackgroundVariant = controls.copy(alpha = 0.74f),
-        divider = controls.copy(alpha = 0.24f),
+        onBackgroundVariant = controls.copy(alpha = 0.78f),
+        divider = controls.copy(alpha = 0.26f),
     )
 }
 
-/** Preserve the accent's hue, moving only its lightness far enough to remain readable. */
-private fun Color.legibleOn(background: Color, dark: Boolean): Color {
-    var adjusted = this
-    repeat(8) {
-        if (artworkContrastRatio(adjusted, background) >= 4.5f) return adjusted
-        adjusted = adjusted.withHsl(
-            lightness = { (it + if (dark) 0.06f else -0.06f).coerceIn(0.08f, 0.94f) },
-        )
+internal fun adaptiveBackgroundLightness(source: Float, darkArtwork: Boolean): Float =
+    if (darkArtwork) source.coerceIn(0.36f, 0.54f) else source.coerceIn(0.58f, 0.74f)
+
+/** Preserve the secondary hue and move its lightness in the direction that reads best. */
+private fun Color.legibleOn(background: Color): Color {
+    fun adjust(step: Float): Color {
+        var adjusted = this@legibleOn
+        repeat(18) {
+            if (artworkContrastRatio(adjusted, background) >= 4.5f) return adjusted
+            adjusted = adjusted.withHsl(
+                lightness = { (it + step).coerceIn(0.06f, 0.94f) },
+            )
+        }
+        return adjusted
     }
-    return adjusted
+
+    val lighter = adjust(0.05f)
+    val darker = adjust(-0.05f)
+    val lighterContrast = artworkContrastRatio(lighter, background)
+    val darkerContrast = artworkContrastRatio(darker, background)
+    return when {
+        lighterContrast >= 4.5f && darkerContrast >= 4.5f -> {
+            val original = relativeLuminance(toArgb())
+            if (kotlin.math.abs(relativeLuminance(lighter.toArgb()) - original) <=
+                kotlin.math.abs(relativeLuminance(darker.toArgb()) - original)
+            ) lighter else darker
+        }
+        lighterContrast >= 4.5f -> lighter
+        darkerContrast >= 4.5f -> darker
+        else -> if (lighterContrast >= darkerContrast) lighter else darker
+    }
 }
 
 internal fun artworkContrastRatio(first: Color, second: Color): Float {

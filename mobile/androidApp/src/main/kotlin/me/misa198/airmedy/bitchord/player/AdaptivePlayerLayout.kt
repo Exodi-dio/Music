@@ -1,8 +1,20 @@
 package me.misa198.airmedy.bitchord.player
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.snap
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -32,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +80,9 @@ internal fun adaptivePlayerPane(lyricsOpen: Boolean, queueOpen: Boolean): Adapti
     queueOpen -> AdaptivePlayerPane.QUEUE
     else -> AdaptivePlayerPane.MAIN
 }
+
+internal fun adaptivePaneDirection(from: AdaptivePlayerPane, to: AdaptivePlayerPane): Int =
+    if (to.ordinal >= from.ordinal) 1 else -1
 
 /** Joi Tunes presentation over Tune's existing playback, lyrics, queue, output, and menu ownership. */
 @Composable
@@ -113,31 +129,38 @@ internal fun AdaptivePlayerLayout(
                 .background(palette.background)
                 .testTag("adaptive_player"),
         ) {
-            if (fullBleedMain) {
-                if (hasArtwork) {
-                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.68f).align(Alignment.TopCenter)) {
-                        artwork(Modifier.fillMaxSize().adaptiveHeroFade())
-                    }
+            // One blurred backdrop stays mounted across all three panes. The hero
+            // dissolves over it instead of replacing the whole background.
+            background(Modifier.fillMaxSize())
+            val heroAlpha by animateFloatAsState(
+                targetValue = if (fullBleedMain && hasArtwork) 1f else 0f,
+                animationSpec = if (reduceMotion) tween(0) else tween(280, easing = FastOutSlowInEasing),
+                label = "adaptiveHeroVisibility",
+            )
+            if (heroAlpha > 0f) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.68f)
+                        .align(Alignment.TopCenter)
+                        .graphicsLayer { alpha = heroAlpha },
+                ) {
+                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
                 }
-                Box(Modifier.matchParentSize().background(palette.background.copy(alpha = 0.12f)))
-            } else {
-                background(Modifier.fillMaxSize())
             }
-            val scrim = if (fullBleedMain) {
-                Brush.verticalGradient(
-                    0f to palette.wash.copy(alpha = 0.08f),
-                    0.38f to palette.wash.copy(alpha = 0.18f),
-                    0.64f to palette.background.copy(alpha = 0.72f),
-                    1f to palette.background,
-                )
-            } else {
-                Brush.verticalGradient(
-                    0f to palette.wash.copy(alpha = 0.64f),
-                    0.52f to palette.background.copy(alpha = 0.84f),
-                    1f to palette.background.copy(alpha = 0.97f),
-                )
-            }
-            Box(Modifier.matchParentSize().background(scrim))
+            val fullBleedScrim = Brush.verticalGradient(
+                0f to palette.wash.copy(alpha = 0.04f),
+                0.38f to palette.wash.copy(alpha = 0.10f),
+                0.64f to palette.background.copy(alpha = 0.42f),
+                1f to palette.background.copy(alpha = 0.90f),
+            )
+            val cardScrim = Brush.verticalGradient(
+                0f to palette.wash.copy(alpha = 0.38f),
+                0.52f to palette.background.copy(alpha = 0.60f),
+                1f to palette.background.copy(alpha = 0.86f),
+            )
+            Box(Modifier.matchParentSize().background(cardScrim).graphicsLayer { alpha = 1f - heroAlpha })
+            Box(Modifier.matchParentSize().background(fullBleedScrim).graphicsLayer { alpha = heroAlpha })
 
             Column(
                 modifier = Modifier
@@ -147,147 +170,143 @@ internal fun AdaptivePlayerLayout(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 AdaptiveDismissHandle()
-                Crossfade(
+                AnimatedContent(
                     targetState = pane,
-                    animationSpec = if (reduceMotion) snap() else tween(260),
+                    transitionSpec = {
+                        if (reduceMotion) {
+                            EnterTransition.None togetherWith ExitTransition.None
+                        } else {
+                            val direction = adaptivePaneDirection(initialState, targetState)
+                            (
+                                fadeIn(tween(220, delayMillis = 40)) +
+                                    slideInHorizontally(tween(280, easing = FastOutSlowInEasing)) { width ->
+                                        direction * width / 10
+                                    }
+                                ).togetherWith(
+                                fadeOut(tween(160)) +
+                                    slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { width ->
+                                        -direction * width / 10
+                                    },
+                            )
+                        }.using(SizeTransform(clip = false))
+                    },
                     label = "adaptivePlayerPane",
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                 ) { currentPane ->
                     when (currentPane) {
-                        AdaptivePlayerPane.MAIN -> AdaptiveMainPlayer(
+                        AdaptivePlayerPane.MAIN -> AdaptiveMainArtwork(
                             palette = palette,
                             fullBleedArtwork = fullBleedArtwork,
                             hasArtwork = hasArtwork,
-                            title = title,
-                            artist = artist,
-                            favorite = favorite,
                             artworkScale = artworkScale,
-                            onToggleFavorite = onToggleFavorite,
-                            onOpenMenu = onOpenMenu,
-                            onOpenAlbum = onOpenAlbum,
-                            onOpenArtist = onOpenArtist,
-                            onToggleLyrics = onToggleLyrics,
-                            onToggleQueue = onToggleQueue,
-                            onOpenOutput = onOpenOutput,
                             artwork = artwork,
-                            scrubber = scrubber,
-                            transport = transport,
                         )
-                        else -> AdaptivePanelPlayer(
+                        else -> AdaptivePanelContent(
                             pane = currentPane,
                             palette = palette,
                             title = title,
                             artist = artist,
                             favorite = favorite,
                             hasArtwork = hasArtwork,
-                            controlsVisible = controlsVisible,
                             onToggleFavorite = onToggleFavorite,
                             onOpenMenu = onOpenMenu,
                             onShowMain = onShowMain,
-                            onToggleLyrics = onToggleLyrics,
-                            onToggleQueue = onToggleQueue,
-                            onOpenOutput = onOpenOutput,
                             artwork = artwork,
-                            scrubber = scrubber,
-                            transport = transport,
                             lyricsPanel = lyricsPanel,
                             queuePanel = queuePanel,
                             panelAccessory = panelAccessory,
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AdaptiveMainPlayer(
-    palette: ArtworkPalette,
-    fullBleedArtwork: Boolean,
-    hasArtwork: Boolean,
-    title: String,
-    artist: String,
-    favorite: Boolean,
-    artworkScale: Float,
-    onToggleFavorite: () -> Unit,
-    onOpenMenu: () -> Unit,
-    onOpenAlbum: (() -> Unit)?,
-    onOpenArtist: (() -> Unit)?,
-    onToggleLyrics: () -> Unit,
-    onToggleQueue: () -> Unit,
-    onOpenOutput: () -> Unit,
-    artwork: @Composable (Modifier) -> Unit,
-    scrubber: @Composable () -> Unit,
-    transport: @Composable () -> Unit,
-) {
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        BoxWithConstraints(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (!fullBleedArtwork) {
-                val side = minOf(maxWidth, maxHeight - 12.dp).coerceAtLeast(128.dp)
-                val shape = RoundedCornerShape(22.dp)
-                Box(
-                    modifier = Modifier
-                        .size(side)
-                        .graphicsLayer {
-                            scaleX = artworkScale
-                            scaleY = artworkScale
-                        }
-                        .shadow(18.dp, shape, clip = false)
-                        .clip(shape)
-                        .background(palette.elevated)
-                        .testTag("adaptive_card_artwork"),
-                    contentAlignment = Alignment.Center,
+                AnimatedVisibility(
+                    visible = controlsVisible,
+                    enter = if (reduceMotion) EnterTransition.None else {
+                        fadeIn(tween(200)) + expandVertically(tween(240, easing = FastOutSlowInEasing))
+                    },
+                    exit = if (reduceMotion) ExitTransition.None else {
+                        fadeOut(tween(160)) + shrinkVertically(tween(220, easing = FastOutSlowInEasing))
+                    },
                 ) {
-                    if (hasArtwork) artwork(Modifier.fillMaxSize()) else AdaptiveArtworkFallback(palette)
+                    AdaptiveControlDeck(
+                        palette = palette,
+                        title = title,
+                        artist = artist,
+                        favorite = favorite,
+                        onToggleFavorite = onToggleFavorite,
+                        onOpenMenu = onOpenMenu,
+                        onOpenAlbum = if (pane == AdaptivePlayerPane.MAIN) onOpenAlbum else null,
+                        onOpenArtist = if (pane == AdaptivePlayerPane.MAIN) onOpenArtist else null,
+                        onToggleLyrics = onToggleLyrics,
+                        onToggleQueue = onToggleQueue,
+                        onOpenOutput = onOpenOutput,
+                        scrubber = scrubber,
+                        transport = transport,
+                        lyricsOpen = pane == AdaptivePlayerPane.LYRICS,
+                        queueOpen = pane == AdaptivePlayerPane.QUEUE,
+                        showMetadata = pane == AdaptivePlayerPane.MAIN,
+                        reduceMotion = reduceMotion,
+                        modifier = Modifier.padding(bottom = 16.dp),
+                    )
                 }
             }
         }
-        AdaptiveControlDeck(
-            palette = palette,
-            title = title,
-            artist = artist,
-            favorite = favorite,
-            onToggleFavorite = onToggleFavorite,
-            onOpenMenu = onOpenMenu,
-            onOpenAlbum = onOpenAlbum,
-            onOpenArtist = onOpenArtist,
-            onToggleLyrics = onToggleLyrics,
-            onToggleQueue = onToggleQueue,
-            onOpenOutput = onOpenOutput,
-            scrubber = scrubber,
-            transport = transport,
-            lyricsOpen = false,
-            queueOpen = false,
-            modifier = Modifier.padding(bottom = 10.dp),
-        )
     }
 }
 
 @Composable
-private fun AdaptivePanelPlayer(
+private fun AdaptiveMainArtwork(
+    palette: ArtworkPalette,
+    fullBleedArtwork: Boolean,
+    hasArtwork: Boolean,
+    artworkScale: Float,
+    artwork: @Composable (Modifier) -> Unit,
+) {
+    if (fullBleedArtwork) return
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 30.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        // Match the regular player's 30dp gutter and reserve its 20dp title gap
+        // plus 60dp metadata row. Centring the whole group keeps the cover high
+        // enough instead of centring the image alone in the remaining space.
+        val side = adaptiveCardArtworkSide(maxWidth, maxHeight)
+        val shape = RoundedCornerShape(22.dp)
+        Box(
+            modifier = Modifier
+                .padding(bottom = 80.dp)
+                .size(side)
+                .graphicsLayer {
+                    scaleX = artworkScale
+                    scaleY = artworkScale
+                }
+                .shadow(18.dp, shape, clip = false)
+                .clip(shape)
+                .background(palette.elevated)
+                .testTag("adaptive_card_artwork"),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (hasArtwork) artwork(Modifier.fillMaxSize()) else AdaptiveArtworkFallback(palette)
+        }
+    }
+}
+
+internal fun adaptiveCardArtworkSide(maxWidth: androidx.compose.ui.unit.Dp, maxHeight: androidx.compose.ui.unit.Dp) =
+    minOf(maxWidth, maxHeight - 80.dp).coerceAtLeast(54.dp)
+
+@Composable
+private fun AdaptivePanelContent(
     pane: AdaptivePlayerPane,
     palette: ArtworkPalette,
     title: String,
     artist: String,
     favorite: Boolean,
     hasArtwork: Boolean,
-    controlsVisible: Boolean,
     onToggleFavorite: () -> Unit,
     onOpenMenu: () -> Unit,
     onShowMain: () -> Unit,
-    onToggleLyrics: () -> Unit,
-    onToggleQueue: () -> Unit,
-    onOpenOutput: () -> Unit,
     artwork: @Composable (Modifier) -> Unit,
-    scrubber: @Composable () -> Unit,
-    transport: @Composable () -> Unit,
     lyricsPanel: @Composable (Modifier) -> Unit,
     queuePanel: @Composable (Modifier) -> Unit,
     panelAccessory: @Composable BoxScope.() -> Unit,
@@ -348,27 +367,6 @@ private fun AdaptivePanelPlayer(
             else queuePanel(Modifier.fillMaxSize())
             panelAccessory()
         }
-        if (controlsVisible) {
-            AdaptiveControlDeck(
-                palette = palette,
-                title = title,
-                artist = artist,
-                favorite = favorite,
-                onToggleFavorite = onToggleFavorite,
-                onOpenMenu = onOpenMenu,
-                onOpenAlbum = null,
-                onOpenArtist = null,
-                onToggleLyrics = onToggleLyrics,
-                onToggleQueue = onToggleQueue,
-                onOpenOutput = onOpenOutput,
-                scrubber = scrubber,
-                transport = transport,
-                lyricsOpen = pane == AdaptivePlayerPane.LYRICS,
-                queueOpen = pane == AdaptivePlayerPane.QUEUE,
-                showMetadata = false,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
-        }
     }
 }
 
@@ -390,6 +388,7 @@ private fun AdaptiveControlDeck(
     lyricsOpen: Boolean,
     queueOpen: Boolean,
     showMetadata: Boolean = true,
+    reduceMotion: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -399,37 +398,47 @@ private fun AdaptiveControlDeck(
             .padding(horizontal = 20.dp)
             .testTag("adaptive_controls"),
     ) {
-        if (showMetadata) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                AdaptiveMetadata(
-                    title = title,
-                    artist = artist,
-                    palette = palette,
-                    onOpenAlbum = onOpenAlbum,
-                    onOpenArtist = onOpenArtist,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(12.dp))
-                CircleGlyph(
-                    icon = if (favorite) BitChordIcons.StarFilled else BitChordIcons.Star,
-                    contentDescription = stringResource(if (favorite) Res.string.remove_from_liked else Res.string.like),
-                    onClick = onToggleFavorite,
-                    active = favorite,
-                    haptic = if (favorite) Haptic.ToggleOff else Haptic.ToggleOn,
-                )
-                Spacer(Modifier.width(8.dp))
-                CircleGlyph(
-                    icon = Icons.Rounded.MoreHoriz,
-                    contentDescription = stringResource(Res.string.more),
-                    onClick = onOpenMenu,
-                    modifier = Modifier.menuAnchor().testTag("adaptive_menu"),
-                )
+        AnimatedVisibility(
+            visible = showMetadata,
+            enter = if (reduceMotion) EnterTransition.None else {
+                fadeIn(tween(200)) + expandVertically(tween(240, easing = FastOutSlowInEasing))
+            },
+            exit = if (reduceMotion) ExitTransition.None else {
+                fadeOut(tween(140)) + shrinkVertically(tween(200, easing = FastOutSlowInEasing))
+            },
+        ) {
+            Column {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    AdaptiveMetadata(
+                        title = title,
+                        artist = artist,
+                        palette = palette,
+                        onOpenAlbum = onOpenAlbum,
+                        onOpenArtist = onOpenArtist,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    CircleGlyph(
+                        icon = if (favorite) BitChordIcons.StarFilled else BitChordIcons.Star,
+                        contentDescription = stringResource(if (favorite) Res.string.remove_from_liked else Res.string.like),
+                        onClick = onToggleFavorite,
+                        active = favorite,
+                        haptic = if (favorite) Haptic.ToggleOff else Haptic.ToggleOn,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    CircleGlyph(
+                        icon = Icons.Rounded.MoreHoriz,
+                        contentDescription = stringResource(Res.string.more),
+                        onClick = onOpenMenu,
+                        modifier = Modifier.menuAnchor().testTag("adaptive_menu"),
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
             }
         }
-        Spacer(Modifier.height(4.dp))
         transport()
         scrubber()
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         AdaptiveFooter(
             lyricsOpen = lyricsOpen,
             queueOpen = queueOpen,
@@ -499,6 +508,7 @@ private fun AdaptiveFooter(
             icon = BitChordIcons.AirPlay,
             contentDescription = stringResource(Res.string.audio_output),
             onClick = onOpenOutput,
+            compact = true,
             modifier = Modifier.testTag("adaptive_output"),
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -507,17 +517,20 @@ private fun AdaptiveFooter(
                 contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
                 onClick = onToggleLyrics,
                 active = lyricsOpen,
+                compact = true,
             )
             AdaptivePlainAction(
                 icon = BitChordIcons.Queue,
                 contentDescription = stringResource(Res.string.queue),
                 onClick = onToggleQueue,
                 active = queueOpen,
+                compact = true,
             )
             AdaptivePlainAction(
                 icon = Icons.Rounded.MoreHoriz,
                 contentDescription = stringResource(Res.string.more),
                 onClick = onOpenMenu,
+                compact = true,
                 modifier = Modifier.menuAnchor(),
             )
         }
@@ -531,12 +544,13 @@ internal fun AdaptivePlainAction(
     onClick: () -> Unit,
     active: Boolean = false,
     trailingLabel: String? = null,
+    compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
     Row(
         modifier = modifier
-            .size(52.dp)
+            .size(if (compact) 48.dp else 52.dp)
             .clip(CircleShape)
             .background(if (active) LocalAdaptiveAccent.current.copy(alpha = 0.24f) else Color.Transparent)
             .clickable(
@@ -554,7 +568,7 @@ internal fun AdaptivePlainAction(
             imageVector = icon,
             contentDescription = contentDescription,
             tint = if (active) LocalAdaptiveAccent.current else playerInk(alpha = 0.86f),
-            modifier = Modifier.size(25.dp),
+            modifier = Modifier.size(if (compact) 22.dp else 25.dp),
         )
         trailingLabel?.let {
             Text(text = it, color = LocalAdaptiveAccent.current, fontSize = 11.sp, fontWeight = FontWeight.Bold)

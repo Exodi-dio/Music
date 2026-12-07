@@ -135,7 +135,7 @@ class AppearanceContentTest {
     }
 
     @Test
-    fun adaptiveStyleLeavesOnlyCoverLayoutSwitchEnabled() {
+    fun adaptiveStyleKeepsCoverLayoutAndBlurSwitchesEnabled() {
         composeTestRule.setContent {
             AirmedyTheme(themeMode = ThemeMode.Dark) {
                 AppearanceContent(
@@ -150,9 +150,34 @@ class AppearanceContentTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_dynamic_blur)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_blur_unfocused_lyrics)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).assertIsNotEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_show_total_duration)).assertIsNotEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_hide_volume_bar)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun navigationDockOnlyOffersTheInsightsVisibilitySwitch() {
+        var visible = true
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    showInsights = visible,
+                    onShowInsightsChanged = { visible = it },
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.appearance_navigation_dock)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.appearance_show_insights)).performClick()
+
+        assertEquals(false, visible)
     }
 
     @Test

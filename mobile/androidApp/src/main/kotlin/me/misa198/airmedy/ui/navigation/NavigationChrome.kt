@@ -37,6 +37,7 @@ internal fun PlaybackState.showsMiniPlayer(): Boolean = when (this) {
 internal fun NavigationChrome(
     selectedDestination: AppDestination,
     playbackState: PlaybackState,
+    destinations: List<AppDestination> = AppDestination.entries,
     playbackQueue: PlaybackQueueSnapshot = PlaybackQueueSnapshot(),
     hazeState: HazeState?,
     compact: Boolean = false,
@@ -144,6 +145,7 @@ internal fun NavigationChrome(
             }
             FloatingNavigationBar(
                 selectedDestination = selectedDestination,
+                destinations = destinations,
                 hazeState = hazeState,
                 onDestinationSelected = onDestinationSelected,
                 fullNavigationContentAlpha = fullNavigationContentAlpha,

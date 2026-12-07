@@ -125,6 +125,7 @@ internal fun AppDestinationContent(
     themeMode: ThemeMode,
     reduceTransparency: Boolean,
     hazeState: HazeState?,
+    showInsights: Boolean = true,
     navigationBottomPadding: Dp,
     homeListState: LazyListState,
     insightListState: LazyListState = androidx.compose.foundation.lazy.rememberLazyListState(),
@@ -388,6 +389,10 @@ internal fun AppDestinationContent(
                                 },
                                 onReduceTransparencyChanged = { enabled ->
                                     onIntent(AppIntent.SetReduceTransparency(enabled))
+                                },
+                                showInsights = showInsights,
+                                onShowInsightsChanged = { visible ->
+                                    onIntent(AppIntent.SetShowInsights(visible))
                                 },
                                 onSongTransitionSelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsSongTransition))

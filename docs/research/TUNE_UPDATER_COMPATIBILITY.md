@@ -30,3 +30,9 @@ The 2.0.11 release API check exposed a live ordering failure: the list began wit
 ## Cloud acceptance boundary
 
 Host tests must pass for the every-launch prompt. Production CI must pass the exact package/certificate gate, normal manifest/version/ARM64/16 KB checks, and official-release publication. The owner must separately verify visual Adaptive corrections, actual download speed, installer behavior, and upgrade from a stable-signed installation.
+
+## 2.0.14 prerelease test boundary
+
+The source now reads the renamed `Exodi-dio/Tune` API directly; legacy `Exodi-dio/Music` URLs still redirect for older installed builds. Official-only selection is intentionally unchanged: drafts and prereleases are rejected, and the highest numeric official `music-X.Y.Z` version wins independent of API order.
+
+Tune 2.0.14 is an owner-test **prerelease** and is not latest. Existing stable 2.0.13 therefore cannot discover it through the in-app updater. This is a platform/API behavior of the already-installed updater, not something the uninstalled 2.0.14 APK can change retroactively. The owner installs 2.0.14 manually for visual testing. After explicit approval, a subsequent official version provides a valid 2.0.14 → official in-app update test. Do not promote 2.0.14 to latest or claim that stable 2.0.13 can see it.

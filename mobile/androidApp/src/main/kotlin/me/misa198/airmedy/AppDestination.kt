@@ -7,6 +7,9 @@ enum class AppDestination {
     Settings,
 }
 
+fun visibleAppDestinations(showInsights: Boolean): List<AppDestination> =
+    AppDestination.entries.filter { showInsights || it != AppDestination.Insight }
+
 /** Pages that can be placed on a destination's independent navigation stack. */
 enum class AppStackPage {
     Root,

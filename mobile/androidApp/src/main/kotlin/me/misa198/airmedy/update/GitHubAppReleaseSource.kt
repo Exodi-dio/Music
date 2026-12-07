@@ -45,7 +45,7 @@ internal class GitHubAppReleaseSource(
             ?: assets.firstOrNull { it.name.endsWith(".apk") && !it.name.contains("unminified") && it.state == "uploaded" }
 
     companion object {
-        private const val ReleasesUrl = "https://api.github.com/repos/Exodi-dio/Music/releases"
+        private const val ReleasesUrl = "https://api.github.com/repos/Exodi-dio/Tune/releases"
     }
 }
 

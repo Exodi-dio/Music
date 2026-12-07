@@ -174,6 +174,7 @@ internal fun App(
         ) {
         val hazeState = if (uiState.reduceTransparency) null else rememberHazeState()
         val currentStackPage = uiState.stackFor(uiState.selectedDestination).currentStackPage(uiState.selectedDestination)
+        val navigationDestinations = remember(uiState.showInsights) { visibleAppDestinations(uiState.showInsights) }
         val homeListState = remember(uiState.pageStateGenerationFor(AppDestination.Home, AppStackPage.Root)) { LazyListState() }
         val insightListState = remember(uiState.pageStateGenerationFor(AppDestination.Insight, AppStackPage.Root)) { LazyListState() }
         val libraryListState = remember(uiState.pageStateGenerationFor(AppDestination.Library, AppStackPage.Root)) { LazyListState() }
@@ -352,6 +353,7 @@ internal fun App(
                 themeMode = uiState.themeMode,
                 reduceTransparency = uiState.reduceTransparency,
                 hazeState = hazeState,
+                showInsights = uiState.showInsights,
                 navigationBottomPadding = navigationBottomPadding,
                 homeListState = homeListState,
                 insightListState = insightListState,
@@ -560,6 +562,7 @@ internal fun App(
             val currentPlaybackTrack = playback.queueTracks.firstOrNull { it.id == currentPlaybackTrackId }
             NavigationChrome(
                 selectedDestination = uiState.selectedDestination,
+                destinations = navigationDestinations,
                 playbackState = playbackState,
                 playbackQueue = playbackQueue,
                 hazeState = hazeState,

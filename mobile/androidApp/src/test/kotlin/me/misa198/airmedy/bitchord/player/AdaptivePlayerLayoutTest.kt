@@ -3,7 +3,9 @@ package me.misa198.airmedy.bitchord.player
 import me.misa198.airmedy.bitchord.graphics.Swatch
 import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
+import androidx.compose.ui.unit.dp
 import me.misa198.airmedy.bitchord.theme.adaptiveArtworkUsesDark
+import me.misa198.airmedy.bitchord.theme.adaptiveBackgroundLightness
 import me.misa198.airmedy.bitchord.theme.artworkColorDistance
 import me.misa198.airmedy.bitchord.theme.selectAdaptiveAccent
 import org.junit.Assert.assertEquals
@@ -47,11 +49,42 @@ class AdaptivePlayerLayoutTest {
     }
 
     @Test
+    fun adaptiveAccentRejectsAPopularShadeOfThePrimaryHue() {
+        val purple = Swatch(0xFF56358A.toInt(), population = 500)
+        val lightPurple = Swatch(0xFF7654AC.toInt(), population = 1_200)
+        val orange = Swatch(0xFFE07A32.toInt(), population = 42)
+
+        assertEquals(orange.rgb, selectAdaptiveAccent(purple, listOf(purple, lightPurple, orange)).rgb)
+    }
+
+    @Test
+    fun adaptiveBackgroundStaysInABrighterArtworkWashRange() {
+        assertEquals(0.36f, adaptiveBackgroundLightness(0.08f, darkArtwork = true), 0f)
+        assertEquals(0.54f, adaptiveBackgroundLightness(0.90f, darkArtwork = true), 0f)
+        assertEquals(0.58f, adaptiveBackgroundLightness(0.20f, darkArtwork = false), 0f)
+        assertEquals(0.74f, adaptiveBackgroundLightness(0.95f, darkArtwork = false), 0f)
+    }
+
+    @Test
     fun monochromeArtworkStillHasAStableFallback() {
         val charcoal = Swatch(0xFF242424.toInt(), population = 600)
         val grey = Swatch(0xFF888888.toInt(), population = 100)
 
         assertEquals(grey.rgb, selectAdaptiveAccent(charcoal, listOf(charcoal, grey)).rgb)
+    }
+
+    @Test
+    fun paneMotionFollowsPlayerOrderWithoutRebuildingTheDeck() {
+        assertEquals(1, adaptivePaneDirection(AdaptivePlayerPane.MAIN, AdaptivePlayerPane.LYRICS))
+        assertEquals(1, adaptivePaneDirection(AdaptivePlayerPane.LYRICS, AdaptivePlayerPane.QUEUE))
+        assertEquals(-1, adaptivePaneDirection(AdaptivePlayerPane.QUEUE, AdaptivePlayerPane.MAIN))
+    }
+
+    @Test
+    fun cardArtworkUsesRegularPlayerWidthAndTitleReservation() {
+        assertEquals(300.dp, adaptiveCardArtworkSide(300.dp, 500.dp))
+        assertEquals(280.dp, adaptiveCardArtworkSide(500.dp, 360.dp))
+        assertEquals(54.dp, adaptiveCardArtworkSide(300.dp, 80.dp))
     }
 
     @Test

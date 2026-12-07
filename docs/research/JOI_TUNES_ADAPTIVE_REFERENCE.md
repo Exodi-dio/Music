@@ -55,3 +55,13 @@ Arabic-script lyrics retain the existing Vazirmatn fallback rather than being fo
 ## Implementation and verification status
 
 The 2.0.12 source now implements the unified five-action transport, thumbed progress bar, four-action footer with real output/menu callbacks, shared Main/Lyrics/Queue deck, Queue summary/actions/rows, persisted lyric font selection, and numeric official-release updater selection. Static diff/resource/import checks pass. Mobile CI `47732205567` and signed run `47733519860` passed. Official release `music-2.0.12` is published; both downloaded assets passed `SHA256SUMS` (`Tune-2.0.12.apk`: `889f06dba193737fa7779ab40f0525b37c73c4ef940d46ce5cfdbead781e46e0`). Video-motion tuning and picture-perfect/device parity can only be accepted by the owner after cloud-built APK testing.
+
+## 2.0.14 owner-comparison refinement
+
+The owner's newer comparisons isolate three remaining visual causes:
+
+- The old Adaptive palette reused the detail page's 13% dark or 91% pale background and the shared blurred-cover renderer added another 34–64% black scrim. Adaptive now uses a 36–54% dark-art or 58–74% light-art HSL primary range, bypasses only its own shared black scrim, and keeps the cached blurred artwork visible beneath a primary-color wash. Other player themes keep the original scrim.
+- Population-weighted saturation could choose a lighter shade of the dominant hue. The secondary selector now requires real hue separation when a chromatic candidate exists, uses a fourth-root population weight, and only then falls back to distinct neutrals/monochrome tones. The primary remains dominant-driven; the secondary drives `LocalPlayerInk` and `LocalAdaptiveAccent`.
+- Crossfading entire Main/Lyrics/Queue screens duplicated and remeasured the transport, scrubber, and footer. Those controls now have one persistent call site. AnimatedContent moves only the changing content, metadata expands/collapses in place, and the blurred background never remounts for pane changes. Reduced motion still snaps.
+
+The card cover uses the regular player's 30dp horizontal gutter and reserves 80dp (20dp title gap + 60dp metadata) instead of centering an undersized image alone. Footer actions are slightly smaller at 48dp targets/22dp icons, with 16dp bottom space; transport Shuffle/Repeat remain at their original size. Adaptive's Reduce dynamic blur and Blur unfocused lyrics settings are interactive again. Host tests cover hue choice, brightness ranges, pane direction, and card sizing. Cloud compilation and owner device comparison remain required; this is not yet a visual-parity claim.

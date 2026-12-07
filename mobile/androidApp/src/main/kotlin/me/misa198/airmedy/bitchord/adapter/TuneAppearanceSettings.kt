@@ -21,6 +21,8 @@ internal fun TuneAppearanceSettings(
     onThemeModeSelected: (ThemeMode) -> Unit,
     reduceTransparency: Boolean,
     onReduceTransparencyChanged: (Boolean) -> Unit,
+    showInsights: Boolean = true,
+    onShowInsightsChanged: (Boolean) -> Unit = {},
     onSongTransitionSelected: () -> Unit,
     onVolumeNormalizationSelected: () -> Unit,
     onEqualizerSelected: () -> Unit,
@@ -51,6 +53,8 @@ internal fun TuneAppearanceSettings(
         onThemeModeSelected = onThemeModeSelected,
         reduceTransparency = reduceTransparency,
         onReduceTransparencyChanged = onReduceTransparencyChanged,
+        showInsights = showInsights,
+        onShowInsightsChanged = onShowInsightsChanged,
         playerState = PlayerAppearanceState(
             fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
             fullScreenCoverArt = fullScreenCoverArt,

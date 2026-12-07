@@ -16,7 +16,7 @@ class GitHubAppReleaseSourceTest {
         assertEquals("1.10.0", update.version)
         assertEquals("New features", update.notes)
         assertEquals(ApkUrl, update.releaseUrl)
-        assertEquals("https://api.github.com/repos/Exodi-dio/Music/releases/tags/music-1.10.0", urls.last())
+        assertEquals("https://api.github.com/repos/Exodi-dio/Tune/releases/tags/music-1.10.0", urls.last())
     }
 
     @Test fun prefersTuneApkWhileRetainingMusicCompatibility() = runTest {
@@ -24,7 +24,7 @@ class GitHubAppReleaseSourceTest {
         val source = GitHubAppReleaseSource { tuneRelease }
 
         assertEquals(
-            "https://github.com/Exodi-dio/Music/releases/download/music-1.10.0/Tune-1.10.0.apk",
+            "https://github.com/Exodi-dio/Tune/releases/download/music-1.10.0/Tune-1.10.0.apk",
             source.androidRelease("android-v1.10.0")!!.releaseUrl,
         )
     }
@@ -73,6 +73,6 @@ class GitHubAppReleaseSourceTest {
     private fun release() = """{"tag_name":"music-1.10.0","draft":false,"prerelease":false,"published_at":"2026-10-31T00:00:00Z","body":"New features","assets":[{"name":"Music-1.10.0.apk","state":"uploaded","browser_download_url":"$ApkUrl"}]}"""
 
     private companion object {
-        const val ApkUrl = "https://github.com/Exodi-dio/Music/releases/download/music-1.10.0/Music-1.10.0.apk"
+        const val ApkUrl = "https://github.com/Exodi-dio/Tune/releases/download/music-1.10.0/Music-1.10.0.apk"
     }
 }

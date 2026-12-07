@@ -104,6 +104,8 @@
     <string name="appearance_title">Appearance</string>
     <string name="appearance_theme_title">Theme</string>
     <string name="appearance_reduce_transparency">Reduce transparency</string>
+    <string name="appearance_navigation_dock">Navigation dock</string>
+    <string name="appearance_show_insights">Show Insights</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_sync">Library</string>
     <string name="local_library_title">Local music</string>

@@ -42,8 +42,11 @@ dependency in a composable.
 
 ## Navigation and shell
 
-The four root destinations are Home, Insight, Library, and Settings. Each has
-its own stack; switching tabs preserves the page in every other tab.
+Home, Library, and Settings are fixed root destinations; Insight is the fourth by
+default and can be hidden through Appearance → Navigation dock → Show Insights.
+Each destination has its own stack; switching tabs preserves the page in every
+other tab. The dock uses visible-list indices for its indicator and drag targets,
+so hiding Insight does not shift Library or Settings onto the wrong slot.
 `AppDestinationContent` is the common router and owns the transition host and
 nested-scroll signal. Page metadata (title and direction) belongs in
 `ui/navigation/AppNavigationMetadata.kt`, not in individual screens.
@@ -367,11 +370,11 @@ and the trailing fade in light and dark themes.
 
 ### Adaptive player style
 
-`PlayerTheme.ADAPTIVE` is Tune's Joi Tunes-referenced fourth player style. `AdaptivePlayerLayout` owns presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. Main, Lyrics, and Queue share one deck: Shuffle/Previous/Play-Pause/Next/Repeat in a single `TransportRow`, elapsed/remaining/quality above a thumbed `ThinSlider`, and Audio output/Lyrics/Queue/More in the footer. Output opens Tune's real local output sheet. Main offers full-bleed or square/card artwork and never mounts lyric preview or volume.
+`PlayerTheme.ADAPTIVE` is Tune's Joi Tunes-referenced fourth player style. `AdaptivePlayerLayout` owns presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. Main, Lyrics, and Queue share one persistent deck: Shuffle/Previous/Play-Pause/Next/Repeat in a single `TransportRow`, elapsed/remaining/quality above a thumbed `ThinSlider`, and Audio output/Lyrics/Queue/More in the footer. Output opens Tune's real local output sheet. Only the content region and metadata animate between panes; the deck and cached blur do not crossfade into duplicate copies. Main offers full-bleed or square/card artwork and never mounts lyric preview or volume. Card artwork uses the regular 30dp gutter and 20dp/60dp title reservation; footer icons are 22dp in 48dp targets with 16dp bottom space.
 
 Lyrics retain the regular 34sp/41sp synced and 30sp/38sp plain typography and the 30dp parent gutter required by the panel's deliberate bleed. `LocalAdaptiveLyricsFont` changes only lyric faces: SF Pro by default, with Serif, Courier Prime Typewriter, UnifrakturCook Blackletter, Instrument Serif, Playfair Display, DM Serif Display, Cormorant Garamond, Space Grotesk, Comfortaa, Caveat, and Dancing Script alternatives persisted through `MusicPlayerSettings` and exposed in native Appearance. Variable upstreams are packaged as static Regular/Bold instances with OFL texts. Arabic-script lines retain Vazirmatn. Queue adds a real duration/current-position summary, Shuffle/Autoplay actions, Continue Playing heading, leading drag handles, and trailing row menus while reusing existing local editing behavior.
 
-`rememberAdaptiveArtworkPalette` selects a chromatic swatch visibly distinct from the dominant background and supplies its lightness-corrected hue through `LocalPlayerInk`; other player themes retain white chrome. Full-bleed artwork uses an offscreen `DstIn` feather, and full-bleed status icons use top-band luminance. `ActionListItem.enabled` continues to disable unsupported player-specific switches under Adaptive. Host tests cover accent selection, font identity, queue duration, and numeric official updater selection; Compose source covers the shared deck/output, menu, panel mounting, and Appearance font selection. Video-verified motion and owner visual acceptance remain separate.
+`rememberAdaptiveArtworkPalette` gives the dominant swatch a brighter primary wash and selects a genuinely hue-distinct secondary for `LocalPlayerInk`/`LocalAdaptiveAccent`; same-hue population cannot override a real secondary hue, and monochrome covers retain neutral fallbacks. Adaptive bypasses the shared blurred renderer's black scrim and supplies its own wash; other player themes retain their original treatment. Full-bleed artwork uses an offscreen `DstIn` feather, and full-bleed status icons use top-band luminance. Reduce dynamic blur and Blur unfocused lyrics remain interactive under Adaptive, while unsupported add/remove switches stay disabled. Host tests cover accent selection, brightness ranges, pane direction, card sizing, font identity, queue duration, dock visibility, and numeric official updater selection; Compose source covers the shared deck/output, menu, panel mounting, and Appearance switches. Owner visual acceptance remains separate.
 
 ### Fullscreen artwork background
 

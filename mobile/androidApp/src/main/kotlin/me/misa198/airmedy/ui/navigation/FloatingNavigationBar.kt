@@ -74,6 +74,7 @@ internal fun FloatingNavigationBar(
     selectedDestination: AppDestination,
     hazeState: HazeState?,
     onDestinationSelected: (AppDestination) -> Unit,
+    destinations: List<AppDestination> = AppDestination.entries,
     fullNavigationContentAlpha: Float = 1f,
     onCompactClick: () -> Unit = {},
     height: Dp = FloatingNavigationHeight,
@@ -122,11 +123,12 @@ internal fun FloatingNavigationBar(
                             translationY = contentTranslationY,
                         ),
                 ) {
-            val itemWidth = maxWidth / AppDestination.entries.size
+            val itemWidth = maxWidth / destinations.size
             val maxIndicatorOffset = maxWidth - itemWidth
+            val selectedIndex = destinations.indexOf(selectedDestination).coerceAtLeast(0)
             var isDragging by remember { mutableStateOf(false) }
             var dragOffset by remember { mutableStateOf(0.dp) }
-            val targetOffset = if (isDragging) dragOffset else itemWidth * selectedDestination.ordinal
+            val targetOffset = if (isDragging) dragOffset else itemWidth * selectedIndex
             val indicatorOffset by animateDpAsState(
                 targetValue = targetOffset,
                 animationSpec = if (isDragging) snap() else spring(
@@ -138,11 +140,11 @@ internal fun FloatingNavigationBar(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .pointerInput(itemWidth, maxIndicatorOffset, selectedDestination) {
+                    .pointerInput(itemWidth, maxIndicatorOffset, selectedDestination, destinations) {
                         detectDragGestures(
                             onDragStart = {
                                 isDragging = true
-                                dragOffset = itemWidth * selectedDestination.ordinal
+                                dragOffset = itemWidth * selectedIndex
                             },
                             onDragCancel = { isDragging = false },
                             onDragEnd = {
@@ -150,8 +152,8 @@ internal fun FloatingNavigationBar(
                                 // The leading edge can still be in the previous slot when the
                                 // pill visually covers nearly all of the next destination.
                                 val destinationIndex = ((dragOffset + (itemWidth / 2)) / itemWidth).toInt()
-                                    .coerceIn(0, AppDestination.entries.lastIndex)
-                                val destination = AppDestination.entries[destinationIndex]
+                                    .coerceIn(0, destinations.lastIndex)
+                                val destination = destinations[destinationIndex]
                                 // A drag is only a selection gesture when it finishes in a
                                 // different slot. In particular, returning to the original
                                 // tab must not reselect it and reset its stack.
@@ -177,6 +179,7 @@ internal fun FloatingNavigationBar(
                         .background(colors.navigationActive),
                 )
                 FloatingNavigationVisuals(
+                    destinations = destinations,
                     foreground = colors.textMain,
                     filled = true,
                     modifier = Modifier
@@ -188,6 +191,7 @@ internal fun FloatingNavigationBar(
                         ),
                 )
                 FloatingNavigationVisuals(
+                    destinations = destinations,
                     foreground = colors.primary,
                     filled = true,
                     modifier = Modifier
@@ -202,7 +206,7 @@ internal fun FloatingNavigationBar(
                     modifier = Modifier.fillMaxSize(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    AppDestination.entries.forEach { destination ->
+                    destinations.forEach { destination ->
                         FloatingNavigationTarget(
                             destination = destination,
                             selected = destination == selectedDestination,
@@ -267,6 +271,7 @@ private fun Modifier.navigationForegroundMask(
 
 @Composable
 private fun FloatingNavigationVisuals(
+    destinations: List<AppDestination>,
     foreground: Color,
     filled: Boolean,
     modifier: Modifier = Modifier,
@@ -275,7 +280,7 @@ private fun FloatingNavigationVisuals(
         modifier = modifier.clearAndSetSemantics { },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppDestination.entries.forEach { destination ->
+        destinations.forEach { destination ->
             FloatingNavigationVisual(
                 destination = destination,
                 foreground = foreground,

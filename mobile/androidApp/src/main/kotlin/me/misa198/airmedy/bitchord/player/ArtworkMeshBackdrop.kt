@@ -236,6 +236,7 @@ fun FullArtworkBlurBackdrop(
 internal fun FullArtworkBlurBackdrop(
     image: ImageBitmap?, modifier: Modifier, mix: AutoMixAmbientMix?, currentIsOutgoing: Boolean,
     immediate: Boolean = false,
+    scrim: Brush? = FullArtworkScrim,
 ) {
     Box(modifier = modifier.fillMaxSize().background(FallbackBackdrop)) {
         val history = remember { BlurLayers() }
@@ -258,10 +259,9 @@ internal fun FullArtworkBlurBackdrop(
             }
         }
 
-        // Everything on this is white: the lyrics, the queue and the main
-        // player's controls. Preserve the cover's colour and layout, but keep
-        // bright sleeves from lowering contrast.
-        Canvas(Modifier.fillMaxSize()) { drawRect(brush = FullArtworkScrim) }
+        // Imported themes keep the original dark contrast scrim. Adaptive supplies
+        // its own primary-colour wash so the same blur is not darkened twice.
+        if (scrim != null) Canvas(Modifier.fillMaxSize()) { drawRect(brush = scrim) }
     }
 }
 

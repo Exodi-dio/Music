@@ -2023,8 +2023,8 @@ fun NowPlayingScreen(
         artPx = ART_PX,
         seed = blurSeed,
         currentSelectionOnly = ambient.direct != null,
-        prepare = playerTheme == PlayerTheme.SIMPLE || landscape || tabletArtworkBackdrop ||
-            lyricsOpen || queueOpen || playerPrewarmStage >= 1,
+        prepare = playerTheme == PlayerTheme.SIMPLE || playerTheme == PlayerTheme.ADAPTIVE ||
+            landscape || tabletArtworkBackdrop || lyricsOpen || queueOpen || playerPrewarmStage >= 1,
     )
     val blurMix = ambient.mixFor(blurSeed != null)
     val heldBlurAvailable = remember(blurMix) {
@@ -2109,11 +2109,18 @@ fun NowPlayingScreen(
                         AutoMixPlayerCover(art, autoMixFrames, artworkModifier)
                     },
                     background = { backgroundModifier ->
-                        fullArtworkBlurContent(
-                            backgroundModifier.then(
-                                if (!adaptiveFrostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
-                            ),
-                        )
+                        key(currentBlurSnapKey.value) {
+                            FullArtworkBlurBackdrop(
+                                currentFullArtworkBlurImage.value,
+                                backgroundModifier.then(
+                                    if (!adaptiveFrostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
+                                ),
+                                currentBlurMix.value,
+                                currentBlurIsOutgoing.value,
+                                immediate = directBlur.value,
+                                scrim = null,
+                            )
+                        }
                     },
                     scrubber = {
                         PlayerScrubber(

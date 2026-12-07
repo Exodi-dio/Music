@@ -73,6 +73,8 @@ internal fun AppearanceContent(
     onThemeModeSelected: (ThemeMode) -> Unit,
     reduceTransparency: Boolean,
     onReduceTransparencyChanged: (Boolean) -> Unit,
+    showInsights: Boolean = true,
+    onShowInsightsChanged: (Boolean) -> Unit = {},
     playerState: PlayerAppearanceState = PlayerAppearanceState(),
     playerCallbacks: PlayerAppearanceCallbacks = PlayerAppearanceCallbacks(),
     modifier: Modifier = Modifier,
@@ -127,7 +129,6 @@ internal fun AppearanceContent(
                             R.string.bitchord_android_reduce_dynamic_blur,
                             playerState.reduceDynamicBlur,
                             playerCallbacks.onReduceDynamicBlurChanged,
-                            enabled = !adaptivePlayer,
                         ),
                     )
                     add(
@@ -141,6 +142,18 @@ internal fun AppearanceContent(
                 },
                 containerStyle = ActionListContainerStyle.Plain,
                 dividerStyle = ActionListDividerStyle.FullWidth,
+            )
+        }
+        LabeledCard(label = stringResource(R.string.appearance_navigation_dock)) {
+            ActionList(
+                items = listOf(
+                    switchItem(
+                        R.string.appearance_show_insights,
+                        showInsights,
+                        onShowInsightsChanged,
+                    ),
+                ),
+                containerStyle = ActionListContainerStyle.Plain,
             )
         }
         LabeledCard(label = stringResource(R.string.full_screen_player)) {
@@ -200,7 +213,6 @@ internal fun AppearanceContent(
                                 R.string.bitchord_android_blur_unfocused_lyrics,
                                 playerState.blurUnfocusedLyrics,
                                 playerCallbacks.onBlurUnfocusedLyricsChanged,
-                                enabled = !adaptivePlayer,
                             ),
                         )
                     }

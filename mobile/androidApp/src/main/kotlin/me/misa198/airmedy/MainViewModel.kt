@@ -24,6 +24,7 @@ data class AppUiState(
     val selectedDestination: AppDestination = AppDestination.Home,
     val themeMode: ThemeMode = ThemeMode.System,
     val reduceTransparency: Boolean = false,
+    val showInsights: Boolean = true,
     val selectedAlbumId: String? = null,
     val selectedArtistId: String? = null,
     val selectedGenreId: String? = null,
@@ -71,6 +72,8 @@ class MainViewModel(
             selectedAlbumId = albumId,
             destinationStacks = pages,
         )
+    }.combine(themeModeStore.showInsights) { state, showInsights ->
+        state.copy(showInsights = showInsights)
     }.combine(selectedArtistId) { state, artistId ->
         state.copy(selectedArtistId = artistId)
     }.combine(selectedGenreId) { state, genreId ->
@@ -100,6 +103,7 @@ class MainViewModel(
             AppIntent.NavigateBack -> navigateBack()
             is AppIntent.SetThemeMode -> setThemeMode(intent.themeMode)
             is AppIntent.SetReduceTransparency -> setReduceTransparency(intent.enabled)
+            is AppIntent.SetShowInsights -> setShowInsights(intent.visible)
             is AppIntent.OpenExternalUrl -> _effects.trySend(AppEffect.OpenExternalUrl(intent.url))
         }
     }
@@ -211,6 +215,15 @@ class MainViewModel(
     private fun setReduceTransparency(enabled: Boolean) {
         viewModelScope.launch {
             themeModeStore.setReduceTransparency(enabled)
+        }
+    }
+
+    private fun setShowInsights(visible: Boolean) {
+        if (!visible && selectedDestination.value == AppDestination.Insight) {
+            selectedDestination.value = AppDestination.Home
+        }
+        viewModelScope.launch {
+            themeModeStore.setShowInsights(visible)
         }
     }
 

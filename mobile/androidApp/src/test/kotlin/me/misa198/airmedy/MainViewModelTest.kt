@@ -223,6 +223,25 @@ class MainViewModelTest {
     }
 
     @Test
+    fun `hiding insights persists the preference and leaves a hidden destination`() = runTest {
+        val store = FakeThemeModeStore()
+        val viewModel = MainViewModel(store)
+        activateState(viewModel)
+        viewModel.dispatch(AppIntent.SelectDestination(AppDestination.Insight))
+
+        viewModel.dispatch(AppIntent.SetShowInsights(false))
+        advanceUntilIdle()
+
+        assertEquals(listOf(false), store.savedShowInsights)
+        assertEquals(false, viewModel.uiState.value.showInsights)
+        assertEquals(AppDestination.Home, viewModel.uiState.value.selectedDestination)
+        assertEquals(
+            listOf(AppDestination.Home, AppDestination.Library, AppDestination.Settings),
+            visibleAppDestinations(showInsights = false),
+        )
+    }
+
+    @Test
     fun `opening an external url emits one host effect`() = runTest {
         val viewModel = MainViewModel(FakeThemeModeStore())
         val expected = AppEffect.OpenExternalUrl("https://example.com")
@@ -256,10 +275,13 @@ class MainViewModelTest {
 private class FakeThemeModeStore(initialThemeMode: ThemeMode = ThemeMode.System) : ThemeModeStore {
     private val mutableThemeMode = MutableStateFlow(initialThemeMode)
     private val mutableReduceTransparency = MutableStateFlow(false)
+    private val mutableShowInsights = MutableStateFlow(true)
     override val themeMode: Flow<ThemeMode> = mutableThemeMode
     override val reduceTransparency: Flow<Boolean> = mutableReduceTransparency
+    override val showInsights: Flow<Boolean> = mutableShowInsights
     val savedModes = mutableListOf<ThemeMode>()
     val savedReduceTransparencyValues = mutableListOf<Boolean>()
+    val savedShowInsights = mutableListOf<Boolean>()
 
     override suspend fun setThemeMode(themeMode: ThemeMode) {
         savedModes += themeMode
@@ -269,6 +291,11 @@ private class FakeThemeModeStore(initialThemeMode: ThemeMode = ThemeMode.System)
     override suspend fun setReduceTransparency(enabled: Boolean) {
         savedReduceTransparencyValues += enabled
         mutableReduceTransparency.value = enabled
+    }
+
+    override suspend fun setShowInsights(visible: Boolean) {
+        savedShowInsights += visible
+        mutableShowInsights.value = visible
     }
 
 }
