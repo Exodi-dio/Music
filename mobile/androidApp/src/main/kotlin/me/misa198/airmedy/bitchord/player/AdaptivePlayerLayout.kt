@@ -48,6 +48,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
@@ -107,6 +109,7 @@ internal fun AdaptivePlayerLayout(
     onToggleQueue: () -> Unit,
     onOpenOutput: () -> Unit,
     artwork: @Composable (Modifier) -> Unit,
+    heroArtwork: @Composable (Modifier) -> Unit = artwork,
     background: @Composable (Modifier) -> Unit,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
@@ -160,7 +163,7 @@ internal fun AdaptivePlayerLayout(
                         .align(Alignment.TopCenter)
                         .graphicsLayer { alpha = heroAlpha },
                 ) {
-                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
+                    AdaptiveHeroArtwork(heroArtwork)
                 }
             }
 
@@ -578,7 +581,41 @@ internal fun AdaptivePlainAction(
     }
 }
 
+@Composable
+private fun AdaptiveHeroArtwork(artwork: @Composable (Modifier) -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        // The blur is made from the exact same crop as the sharp cover, rather
+        // than fading into a separately scaled and visibly flat backdrop.
+        artwork(
+            Modifier
+                .fillMaxSize()
+                .blur(24.dp, BlurredEdgeTreatment.Unbounded)
+                .adaptiveHeroBlurReveal(),
+        )
+        artwork(Modifier.fillMaxSize().adaptiveHeroFade())
+    }
+}
+
 internal const val ADAPTIVE_HERO_OPAQUE_FRACTION = 0.72f
+internal const val ADAPTIVE_HERO_BLUR_START_FRACTION = 0.56f
+internal const val ADAPTIVE_HERO_TRANSITION_END_FRACTION = 0.96f
+
+private fun Modifier.adaptiveHeroBlurReveal(): Modifier = this
+    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        drawRect(
+            brush = Brush.verticalGradient(
+                0f to Color.Transparent,
+                ADAPTIVE_HERO_BLUR_START_FRACTION to Color.Transparent,
+                ADAPTIVE_HERO_TRANSITION_END_FRACTION to Color.Black,
+                1f to Color.Black,
+                startY = 0f,
+                endY = size.height,
+            ),
+            blendMode = BlendMode.DstIn,
+        )
+    }
 
 /** Keeps the upper artwork clear and fades only the short lower edge into the backdrop. */
 private fun Modifier.adaptiveHeroFade(): Modifier = this
@@ -589,6 +626,7 @@ private fun Modifier.adaptiveHeroFade(): Modifier = this
             brush = Brush.verticalGradient(
                 0f to Color.Black,
                 ADAPTIVE_HERO_OPAQUE_FRACTION to Color.Black,
+                ADAPTIVE_HERO_TRANSITION_END_FRACTION to Color.Transparent,
                 1f to Color.Transparent,
                 startY = 0f,
                 endY = size.height,

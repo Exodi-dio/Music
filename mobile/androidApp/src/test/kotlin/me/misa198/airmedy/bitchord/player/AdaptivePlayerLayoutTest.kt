@@ -90,7 +90,9 @@ class AdaptivePlayerLayoutTest {
     @Test
     fun heroKeepsTheUpperArtworkClearAndUsesAShortBottomFade() {
         assertTrue(ADAPTIVE_HERO_OPAQUE_FRACTION >= 0.70f)
-        assertTrue(1f - ADAPTIVE_HERO_OPAQUE_FRACTION <= 0.30f)
+        assertTrue(ADAPTIVE_HERO_BLUR_START_FRACTION < ADAPTIVE_HERO_OPAQUE_FRACTION)
+        assertTrue(ADAPTIVE_HERO_TRANSITION_END_FRACTION > ADAPTIVE_HERO_OPAQUE_FRACTION)
+        assertTrue(ADAPTIVE_HERO_TRANSITION_END_FRACTION - ADAPTIVE_HERO_BLUR_START_FRACTION <= 0.40f)
     }
 
     @Test

@@ -1,5 +1,7 @@
 # Tune Mobile
 
+> **Tune 2.0.16 note (2026-12-08):** Adaptive's hero now uses a moderate top-aligned crop and a real 24dp blurred copy of the same pixels for the short bottom transition, eliminating the hard edge/flat lower field from 2.0.15. The upper art stays untinted; Lyrics/Queue thumbnails, wide cards, Default, Legacy, Simple, and mini players retain their existing rendering. This remains a prerelease, not Latest.
+
 > **Tune 2.0.15 note (2026-12-08):** Adaptive's full-screen hero now uses top-aligned width scaling to avoid excessive crop, keeps its upper artwork free of tint, and uses a short bottom fade. Adaptive forces full-screen artwork on phones; Appearance shows its cover switch on/disabled without changing the saved preference for other styles. Default, Legacy, Simple, and all non-Adaptive cover call sites retain their original Crop/Center behavior. This remains a prerelease, not Latest.
 
 > **Tune 2.0.14 note (2026-12-07):** this is an owner-test prerelease, not latest. Adaptive uses a brighter primary artwork wash with a hue-distinct secondary control color, keeps its blurred background and control deck mounted across Main/Lyrics/Queue, and enables both blur options. Footer spacing/size and non-fullscreen cover geometry now follow the reference/regular-player measurements. Appearance → Navigation dock offers only Show Insights; Home, Library, and Settings remain fixed. Stable 2.0.13 cannot discover this prerelease, so install it manually; a later official version is needed for the real in-app update test.

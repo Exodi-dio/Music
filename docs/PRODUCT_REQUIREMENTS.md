@@ -390,3 +390,16 @@ The next candidate is **Tune 2.0.15 (`versionCode 29`)**, again a prerelease rat
 - Reduce excessive center-crop enlargement by using top-aligned `ContentScale.FillWidth` only for Adaptive's hero and its AutoMix still transitions. Preserve the existing 1200px cover request. Default, Legacy, Simple, mini players, and other cover call sites retain `ContentScale.Crop` and center alignment.
 - Shorten the hero/fade region to match the supplied reference: a 58% viewport hero with the final 28% of that region reserved for the fade. The upper artwork stays sharp and untinted while the backdrop remains continuous across Lyrics/Queue.
 - Keep all 2.0.14 palette, blur, deck-motion, footer, and dock improvements. Publish only the normal APK/checksum through Exodi-dio with What's new and Bug fixes notes. Do not mark the release Latest; the owner will explicitly approve the later official/update test.
+
+## 21. Reference-matched crop and real bottom blur — 2026-12-08
+
+After installing 2.0.15, the owner supplied a current Gone screenshot and the reference again. The width-fit correction left a hard horizontal edge and a flat lower field instead of the reference's blurred transition. The owner clarified:
+
+> Alright yk what, scale hhe artwork properly and fix the blur. It should be EXACTLY like the reference. That's the only issue
+
+The next candidate is **Tune 2.0.16 (`versionCode 30`)**, still prerelease only:
+
+- Replace the overcorrected hero-only `FillWidth` with a moderate `Crop` inside the shorter 58% viewport. This is less enlarged than the original 68% center-crop but fills the entire fade viewport, preventing an early hard edge.
+- Scope that crop and top alignment to a new `heroArtwork` slot only. Adaptive's Lyrics/Queue thumbnails and wide card retain their original centered cover rendering; all other themes and mini players remain unchanged.
+- Draw a real 24dp blurred copy of the exact same hero crop beneath the sharp cover. Reveal the blur from 56% to 96% of the hero while the sharp cover remains opaque through 72% and fades out by 96%. The upper art remains untinted, and the lower transition comes from identical pixels rather than a separately scaled flat backdrop.
+- Keep the primary wash behind both layers, the 2.0.15 disabled/on Adaptive cover switch, and every other approved improvement. Build/test/package in GitHub Actions and publish only the normal APK/checksum as an Exodi-dio-authored prerelease. Do not mark Latest without the owner's explicit heads-up.

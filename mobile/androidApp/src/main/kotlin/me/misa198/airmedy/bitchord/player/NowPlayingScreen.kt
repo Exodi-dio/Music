@@ -2106,11 +2106,14 @@ fun NowPlayingScreen(
                     onToggleQueue = toggleQueue,
                     onOpenOutput = openAudioOutput,
                     artwork = { artworkModifier ->
+                        AutoMixPlayerCover(art, autoMixFrames, artworkModifier)
+                    },
+                    heroArtwork = { artworkModifier ->
                         AutoMixPlayerCover(
                             art = art,
                             frames = autoMixFrames,
                             modifier = artworkModifier,
-                            contentScale = ContentScale.FillWidth,
+                            contentScale = ContentScale.Crop,
                             alignment = Alignment.TopCenter,
                         )
                     },
