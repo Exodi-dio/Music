@@ -1,7 +1,7 @@
 # Tune 2.0.13 Touch-up Audit
 
 **Date:** 2026-12-07
-**Status:** Black launcher and expanded fonts implemented; cloud verification pending
+**Status:** Tune 2.0.13 published; owner launcher/font/updater acceptance pending
 **Boundary:** Source/resource inspection and font metadata validation only; no local Android build, emulator, device, launcher, or updater UI test
 
 ## Permanently black default icon
@@ -35,4 +35,4 @@ Variable fonts were instantiated locally with fontTools 4.69.1 using `updateFont
 
 `GitHubAppReleaseSource` in 2.0.12 selects the highest numeric official `music-X.Y.Z` release and rejects prereleases. It is therefore the supported baseline for the 2.0.12 → 2.0.13 in-app updater test. The 2.0.11 APK used first-compatible API order and could report no update when that entry was older; 2.0.13 cannot retroactively repair an installed 2.0.11. Upgrading from 2.0.11 requires one manual install of 2.0.12 or newer.
 
-Post-publication verification must confirm official `music-2.0.13`, `Tune-2.0.13.apk`, versionCode 27, the stable package/certificate, both checksums, and numeric updater selection despite GitHub API ordering and the abandoned 3.0.0 prerelease.
+Post-publication verification confirmed official `music-2.0.13`, `Tune-2.0.13.apk`, versionCode 27, the stable package/certificate, both checksums, and numeric updater selection despite GitHub API ordering and the abandoned 3.0.0 prerelease. Signed run `47768007847` also printed the black-resource/Material You gate. `Tune-2.0.13.apk` SHA-256 is `06fca024ea415588543f9da56d04e09eac35bcd452458dda62144b20bdb60b18`; unminified SHA-256 is `bcc73fbac48d6334d3ccbe667601b93f9fcb87daa63f982c5805e05bae4ba648`. Owner launcher, font, and actual in-app update acceptance remain separate.
