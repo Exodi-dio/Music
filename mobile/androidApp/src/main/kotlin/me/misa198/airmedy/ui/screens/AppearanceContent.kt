@@ -303,4 +303,12 @@ private val AdaptiveLyricsFont.labelRes: Int
         AdaptiveLyricsFont.SERIF -> R.string.adaptive_lyrics_font_serif
         AdaptiveLyricsFont.TYPEWRITER -> R.string.adaptive_lyrics_font_typewriter
         AdaptiveLyricsFont.BLACKLETTER -> R.string.adaptive_lyrics_font_blackletter
+        AdaptiveLyricsFont.INSTRUMENT_SERIF -> R.string.adaptive_lyrics_font_instrument_serif
+        AdaptiveLyricsFont.PLAYFAIR_DISPLAY -> R.string.adaptive_lyrics_font_playfair_display
+        AdaptiveLyricsFont.DM_SERIF_DISPLAY -> R.string.adaptive_lyrics_font_dm_serif_display
+        AdaptiveLyricsFont.CORMORANT_GARAMOND -> R.string.adaptive_lyrics_font_cormorant_garamond
+        AdaptiveLyricsFont.SPACE_GROTESK -> R.string.adaptive_lyrics_font_space_grotesk
+        AdaptiveLyricsFont.COMFORTAA -> R.string.adaptive_lyrics_font_comfortaa
+        AdaptiveLyricsFont.CAVEAT -> R.string.adaptive_lyrics_font_caveat
+        AdaptiveLyricsFont.DANCING_SCRIPT -> R.string.adaptive_lyrics_font_dancing_script
     }

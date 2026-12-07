@@ -13,7 +13,7 @@ enum class AppIcon(val iconRes: Int, val labelRes: Int, val previewRes: Int? = n
     companion object {
         fun current(context: Context): AppIcon = Default
 
-        /** Android's existing night-aware launcher resources select Default/Dark automatically. */
+        /** Default and night resources intentionally share the official black artwork. */
         fun apply(context: Context, icon: AppIcon) = Unit
     }
 }

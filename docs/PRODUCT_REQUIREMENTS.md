@@ -327,3 +327,17 @@ Tune 2.0.12 therefore includes a full Adaptive replacement rather than the earli
 - Keep the numeric official-release updater fix in this same 2.0.12 candidate. Build/test/package only in GitHub Actions after the overhaul; owner visual acceptance remains the final gate.
 
 **Owner acceptance:** On 2026-12-07, after installing 2.0.12, the owner approved the result: “Bro. Bro. Broo. I love you😭😭you made it PERFECTTTT.”
+
+## 17. Black launcher, expanded fonts, and updater acceptance — 2026-12-07
+
+After approving 2.0.12, the owner requested final touch-ups before sharing Tune:
+
+> Alright now it's just a few touch ups before I send the that girl I told you about. The update system and the app icon. Make the default app icon black, even if I'm installing on lightmode the app icon remains black. And add more fonts for the adaptive players, hope you got taste cuz I need esthetic fonts alright. Then release as a full release I wanna see if the currently installed app will pick up the new version because 2.0.11 didn't, I manually pressed updates too and it'd just say checking updates then quickly stop empty
+
+The active candidate is **Tune 2.0.13 (`versionCode 27`)**:
+
+- Use the existing official Figma Dark launcher/About artwork in both default and night resources. Light mode must no longer select the white Default artwork or white adaptive background. Preserve the separate Material You monochrome layer and all density fallbacks. The release workflow must reject mismatched default/night resources.
+- Expand Adaptive lyrics from four to twelve persisted fonts. Keep SF Pro default and the existing Serif/Typewriter/Blackletter choices; add Instrument Serif, Playfair Display, DM Serif Display, Cormorant Garamond, Space Grotesk, Comfortaa, Caveat, and Dancing Script. Use static Regular/Bold instances for reliable Android rendering, preserve Arabic-script fallback, and package each family's SIL OFL text.
+- Publish an official (`prerelease: false`) release and verify the live updater selects `music-2.0.13` / `Tune-2.0.13.apk`. Tune 2.0.12 contains the numeric official-release selection fix and is the supported in-place updater test baseline.
+- Tune 2.0.11 itself used the first API-compatible release, which could be older and made its manual check return no update. That old APK cannot repair itself; it requires one manual upgrade to 2.0.12 or newer. Do not claim that 2.0.13 fixes the already-installed 2.0.11 updater retroactively.
+- Preserve the owner-approved Joi player, stable package/certificate, cloud-only builds/tests, and separate owner visual/updater acceptance.

@@ -48,6 +48,14 @@ enum class AdaptiveLyricsFont {
     SERIF,
     TYPEWRITER,
     BLACKLETTER,
+    INSTRUMENT_SERIF,
+    PLAYFAIR_DISPLAY,
+    DM_SERIF_DISPLAY,
+    CORMORANT_GARAMOND,
+    SPACE_GROTESK,
+    COMFORTAA,
+    CAVEAT,
+    DANCING_SCRIPT,
 }
 
 /** The surface that was last open inside the expanded player. */

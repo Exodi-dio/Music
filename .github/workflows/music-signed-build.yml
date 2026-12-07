@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.12
+        default: 2.0.13
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.12
+        default: music-2.0.13
         type: string
 
 permissions:
@@ -101,6 +101,24 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('mobile/androidApp/src/main/res')
+          for qualifier in ('values', 'values-night'):
+              apple = (root / qualifier / 'apple_music.xml').read_text()
+              assert '@drawable/apple_music_dark' in apple
+              background = (root / qualifier / 'apple_music_launcher_background.xml').read_text()
+              assert '#FF000000' in background
+          for night in sorted(root.glob('mipmap-night-*')):
+              density = night.name.removeprefix('mipmap-night-')
+              for name in ('ic_launcher.png', 'ic_launcher_round.png'):
+                  assert night.joinpath(name).read_bytes() == (root / f'mipmap-{density}' / name).read_bytes(), (night, name)
+          for name in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+              ET.parse(root / 'mipmap-anydpi-v26' / name)
+              assert '<monochrome' in (root / 'mipmap-anydpi-v26' / name).read_text()
+          print('Black default/night launcher resources and Material You layers verified')
+          PY
           for variant in release debug; do
             APK=$(find mobile/androidApp/build -type f -path "*/apk/prod/$variant/*" -name '*.apk' -print -quit)
             test -n "$APK"
@@ -123,7 +141,7 @@ jobs:
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             grep -q "package: name='me.misa198.airmedy.app'" <<< "$BADGING"
             ! grep -qi "^testOnly=" <<< "$BADGING"
-            grep -q "versionCode='26'" <<< "$BADGING"
+            grep -q "versionCode='27'" <<< "$BADGING"
             grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             grep -q "application-label:'Tune'" <<< "$BADGING"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
@@ -158,11 +176,10 @@ jobs:
           generate_release_notes: true
           body: |
             ## What's new
-            - The in-app updater now selects the highest numeric official Tune release regardless of GitHub API order, and ignores prereleases so the abandoned 3.0.0 prerelease cannot be offered.
-            - Rebuilt Adaptive against the owner's Joi Tunes references: a unified five-action transport, times/quality above a thumbed progress bar, and Audio output/Lyrics/Queue/More footer shared by Main, Lyrics, and Queue.
-            - Restored Audio output through Tune's real offline-capable output sheet and added the reference Queue duration/position summary, Shuffle/Autoplay actions, Continue Playing heading, drag handles, and row menus.
-            - Added persisted Adaptive lyric font choices in Appearance: SF Pro, Serif, Typewriter, and Blackletter, while preserving regular lyric alignment, sync behavior, and Arabic-script fallback.
-            - Retained distinct background/foreground artwork colors, smooth full-bleed artwork, disabled unsupported Appearance options, stable package identity, and stable signing-certificate enforcement.
+            - The default launcher and About icon now stay black in both light and dark device modes. Material You monochrome icons remain supported.
+            - Adaptive lyrics now offer twelve persisted fonts: SF Pro, Serif, Typewriter, Blackletter, Instrument Serif, Playfair Display, DM Serif Display, Cormorant Garamond, Space Grotesk, Comfortaa, Caveat, and Dancing Script.
+            - The updater retains numeric official-release selection, allowing Tune 2.0.12 to discover and install 2.0.13 without depending on GitHub API order or offering prereleases.
+            - Preserved the owner-approved Joi Tunes player, offline Audio output, Queue behavior, artwork colors, stable package identity, and stable signing certificate.
 
             Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner visual/device acceptance remains separate.
 

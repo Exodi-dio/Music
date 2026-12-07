@@ -57,8 +57,17 @@ class AdaptivePlayerLayoutTest {
     @Test
     fun adaptiveLyricsFontDefaultsToSfAndOffersReferenceVariants() {
         assertEquals(AdaptiveLyricsFont.DEFAULT, AdaptiveLyricsFont.entries.first())
+        assertEquals(12, AdaptiveLyricsFont.entries.size)
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.TYPEWRITER))
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.BLACKLETTER))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.INSTRUMENT_SERIF))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.PLAYFAIR_DISPLAY))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.DM_SERIF_DISPLAY))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.CORMORANT_GARAMOND))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.SPACE_GROTESK))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.COMFORTAA))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.CAVEAT))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.DANCING_SCRIPT))
     }
 
     @Test

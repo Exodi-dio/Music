@@ -11,6 +11,7 @@ These reports are part of the project's context-compaction safety mechanism. Del
 | `TUNE_OLED_INSIGHTS_AUDIT.md` | OLED/shared Insights chart semantics, contrast, labels and responsive layout | Tune 2.0.7 source audit; fixes cloud-verified in CI `47537327235`, owner visual acceptance pending |
 | `TUNE_STARTUP_RELIABILITY_AUDIT.md` | BitChord initialization race and service-first process recreation | Tune 2.0.7 source audit; fixes applied, owner device verification pending |
 | `TUNE_SETTINGS_CONSOLIDATION.md` | Native settings routes, Appearance player controls, Theme layout and omitted nonfunctional options | Tune 2.0.8 source audit; fixes cloud-verified in CI `47578625969`, owner acceptance pending |
+| `TUNE_2_0_13_TOUCHUPS.md` | Permanently black launcher/About resources, twelve-font provenance and updater acceptance boundary | 2.0.13 implemented; cloud verification pending |
 | `JOI_TUNES_ADAPTIVE_REFERENCE.md` | Owner-supplied Joi Now Playing/Lyrics/Queue videos, exact layout/motion/font/output contracts and font provenance | Tune 2.0.12 owner-approved |
 | `TUNE_ADAPTIVE_PLAYER.md` | Adaptive reference layout, multi-color artwork palette, regular Lyrics integration and regression coverage | Tune 2.0.11 published; superseded by 2.0.12 Joi overhaul |
 | `TUNE_UPDATER_COMPATIBILITY.md` | Every-launch prompt, numeric official-release selection, downloads and stable-signature enforcement | Tune 2.0.12 published; live updater selection verified |

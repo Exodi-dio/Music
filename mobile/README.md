@@ -1,5 +1,7 @@
 # Tune Mobile
 
+> **Tune 2.0.13 note (2026-12-07):** the default launcher and About icon now use the official black Figma Dark artwork in light and dark modes, with Material You monochrome layers retained. Adaptive lyrics offer twelve persisted fonts, adding Instrument Serif, Playfair Display, DM Serif Display, Cormorant Garamond, Space Grotesk, Comfortaa, Caveat, and Dancing Script with packaged OFL texts. The official-release updater path supports 2.0.12 → 2.0.13; 2.0.11 requires one manual upgrade first.
+
 > **Tune 2.0.12 note (2026-12-07):** Adaptive is overhauled against the owner's Joi Tunes videos. Main/Lyrics/Queue share a five-action transport, times/quality above a thumbed bar, and output/Lyrics/Queue/More footer; output opens the real offline-capable sheet. Lyrics retain regular alignment and add persisted SF Pro/Serif/Typewriter/Blackletter choices in Appearance. Queue adds the reference summary/actions/Continue Playing rows. The updater also chooses the highest numeric official release regardless of GitHub API order and rejects prereleases.
 
 > **Tune 2.0.11 note (2026-12-07):** Adaptive Lyrics retain the regular player's typography, 30dp gutter/bleed behavior, 54dp/60dp header, status line, and control layout; the 2.0.10 lyric scale is removed. A distinct secondary artwork swatch now drives titles, lyrics, transport, bars, timestamps, and footer icons while the dominant swatch drives the background. Adaptive main omits its extra origin/output captions and duplicate footer More, leaving the reference's three footer actions.
