@@ -299,3 +299,29 @@ The owner then asked for a fresh statement of intent and explicitly said **Begin
 - Remove the Adaptive main screen's extra origin and output captions and duplicate footer More action. Keep the regular Star/More metadata controls and the reference's three-action Audio output/Lyrics/Queue footer. Keep main-player ordering and control sizes scoped to Adaptive; Default, Legacy, and Simple remain unchanged.
 - Preserve 2.0.10's removed lyric preview/volume slider, smooth full-bleed blend, disabled unsupported Appearance switches, updater behavior, package identity, and stable signing.
 - Run compilation/tests/package checks only in GitHub Actions and publish an official release after CI. Cloud success is not pixel-parity or owner device acceptance.
+
+## 15. Updater release-order hotfix — 2026-12-07
+
+Post-publication verification found GitHub's releases API returning `music-2.0.9` before `music-2.0.11`. `GitHubAppReleaseSource.latestAndroidTag` used the first compatible entry, so the updater could offer an older release. The abandoned `music-3.0.0` prerelease also remains in the repository and must never be selected.
+
+The follow-up candidate is **Tune 2.0.12 (`versionCode 26`)**, retaining all 2.0.11 Adaptive repairs. It selects the highest parseable numeric `music-X.Y.Z` version among published, non-draft, official (`prerelease: false`) releases with APK assets, independent of API order. Exact-tag downloads still prefer `Tune-X.Y.Z.apk` with Music compatibility fallback. Regression coverage must prove that API order 2.0.9 / prerelease 3.0.0 / official 2.0.11 selects 2.0.11 and that prereleases are rejected. Cloud verification and an official release remain mandatory.
+
+## 16. Joi Tunes Adaptive overhaul — 2026-12-07
+
+The owner identified the reference app as the iOS-exclusive **Joi Tunes**. No IPA was obtained; the owner instead supplied three screen recordings and current reference images. The new authoritative instruction is:
+
+> We have to build this 1:1 btw 🥲 I'm sorry the site couldn't let me install the api, and font variation is a feature, it uses the regular sf fonts our player has by default, honestly I think our adaptive theme option is supposed to get an insane overhaul. We have to clone this now Playing, lyric and queue ui 1:1 LITERALLY. EFFECTS AND ANIMATIONS AND ALL
+
+The owner then restored and expanded the output requirement:
+
+> And bring back the button I told you to remove before, yk the one I crossed in blue, sent the image again, bring them back but give them offline functionalities. It should be usable, that way it can be available on the adaptive theme were cloning just like the references have. And also the fonts, remember, are a feature, maybe in appearances where you pick the fonts you want for your player. Dude, let's clone the FUCK out of these references literally picture perfect. All now Playing screen, lyrics screen, queue screen together with layout, effects, animations. EVERYTHING. We HAVE to do this. Actually.
+
+Tune 2.0.12 therefore includes a full Adaptive replacement rather than the earlier incremental 2.0.11 deck adjustments:
+
+- Reproduce the supplied Joi Now Playing hierarchy: full-bleed/card artwork, left title/artist with Star and Tune More discs, one transport row containing Shuffle/Previous/Play-Pause/Next/Repeat, timestamps and truthful quality above a thumbed progress bar, and Audio output/Lyrics/Queue/More footer actions. Restore Audio output using Tune's working local output sheet; it must not be decorative or require a network service.
+- Preserve regular lyric alignment and word/line behavior while using Joi's compact artwork/title/Star-More header, font variation, blurred inactive lines, background treatment, and the same Adaptive transport/scrubber/footer deck. Main → Lyrics → Queue transitions must preserve that unique deck rather than swapping in regular-theme controls.
+- Reproduce the supplied Queue composition: compact header, duration/track-position summary, circular queue actions, Continue Playing/source context, draggable local rows and row menus, with the same transport/scrubber/footer deck and local queue editing/persistence.
+- Add a native Appearance font selector for Adaptive lyrics. SF Pro is the default; include real persisted alternatives corresponding to the references (including typewriter and blackletter), preserve Arabic-script fallback behavior, and update lyrics immediately.
+- Extract palette roles from artwork as in the references: background/wash and distinct foreground/secondary accents. Preserve contrast and readable status icons without forcing white controls on multicolor artwork.
+- Use the videos, not the earlier approximated layout, as the source of truth for dimensions, ordering, effects, transitions, selected states, and panel motion. Record measured evidence in `docs/research/`; do not claim picture-perfect/device parity from source inspection alone.
+- Keep the numeric official-release updater fix in this same 2.0.12 candidate. Build/test/package only in GitHub Actions after the overhaul; owner visual acceptance remains the final gate.

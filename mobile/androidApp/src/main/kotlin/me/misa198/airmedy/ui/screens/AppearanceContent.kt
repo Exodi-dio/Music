@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.components.ActionList
@@ -28,6 +29,7 @@ internal data class PlayerAppearanceState(
     val syncedLyricsEnabled: Boolean = true,
     val showTotalDuration: Boolean = false,
     val playerTheme: PlayerTheme = PlayerTheme.DEFAULT,
+    val adaptiveLyricsFont: AdaptiveLyricsFont = AdaptiveLyricsFont.DEFAULT,
     val animatedCoverArt: Boolean = true,
     val animatedCoverOverCellular: Boolean = false,
     val blurUnfocusedLyrics: Boolean = true,
@@ -47,6 +49,7 @@ internal data class PlayerAppearanceCallbacks(
     val onHideLyricsPreviewChanged: (Boolean) -> Unit = {},
     val onShowTotalDurationChanged: (Boolean) -> Unit = {},
     val onPlayerThemeSelected: (PlayerTheme) -> Unit = {},
+    val onAdaptiveLyricsFontSelected: (AdaptiveLyricsFont) -> Unit = {},
     val onAnimatedCoverArtChanged: (Boolean) -> Unit = {},
     val onAnimatedCoverOverCellularChanged: (Boolean) -> Unit = {},
     val onBlurUnfocusedLyricsChanged: (Boolean) -> Unit = {},
@@ -150,6 +153,18 @@ internal fun AppearanceContent(
                 onValueSelected = playerCallbacks.onPlayerThemeSelected,
                 hazeState = hazeState,
             )
+            if (adaptivePlayer) {
+                ActionListDivider(style = ActionListDividerStyle.FullWidth)
+                Selection(
+                    labelRes = R.string.adaptive_lyrics_font,
+                    options = AdaptiveLyricsFont.entries.map { font ->
+                        SelectionOption(value = font, labelRes = font.labelRes)
+                    },
+                    selectedValue = playerState.adaptiveLyricsFont,
+                    onValueSelected = playerCallbacks.onAdaptiveLyricsFontSelected,
+                    hazeState = hazeState,
+                )
+            }
             ActionListDivider(style = ActionListDividerStyle.FullWidth)
             ActionList(
                 items = buildList {
@@ -280,4 +295,12 @@ private val PlayerTheme.labelRes: Int
         PlayerTheme.LEGACY -> R.string.bitchord_android_player_theme_legacy
         PlayerTheme.SIMPLE -> R.string.bitchord_android_player_theme_simple
         PlayerTheme.ADAPTIVE -> R.string.bitchord_android_player_theme_adaptive
+    }
+
+private val AdaptiveLyricsFont.labelRes: Int
+    @StringRes get() = when (this) {
+        AdaptiveLyricsFont.DEFAULT -> R.string.adaptive_lyrics_font_default
+        AdaptiveLyricsFont.SERIF -> R.string.adaptive_lyrics_font_serif
+        AdaptiveLyricsFont.TYPEWRITER -> R.string.adaptive_lyrics_font_typewriter
+        AdaptiveLyricsFont.BLACKLETTER -> R.string.adaptive_lyrics_font_blackletter
     }

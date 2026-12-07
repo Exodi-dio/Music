@@ -36,6 +36,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -104,6 +105,8 @@ fun ThinSlider(
      * are — see [vibrantChrome]. The colours are then the dodge's ink.
      */
     vibrant: Boolean = false,
+    /** Adaptive/Joi's narrow vertical playhead; imported themes leave it off. */
+    showThumb: Boolean = false,
 ) {
     var dragging by remember { mutableStateOf(false) }
     val height by animateDpAsState(
@@ -256,6 +259,20 @@ fun ThinSlider(
                         size.height,
                     ),
                     cornerRadius = radius,
+                )
+            }
+        }
+        if (showThumb && fillFactor > 0.05f) {
+            Canvas(Modifier.align(Alignment.Center).fillMaxWidth().height(18.dp)) {
+                val thumbWidth = 6.dp.toPx()
+                val thumbHeight = 18.dp.toPx()
+                val center = (size.width * value.coerceIn(0f, 1f))
+                    .coerceIn(thumbWidth / 2f, size.width - thumbWidth / 2f)
+                drawRoundRect(
+                    color = activeColor,
+                    topLeft = Offset(center - thumbWidth / 2f, (size.height - thumbHeight) / 2f),
+                    size = Size(thumbWidth, thumbHeight),
+                    cornerRadius = CornerRadius(thumbWidth / 2f),
                 )
             }
         }

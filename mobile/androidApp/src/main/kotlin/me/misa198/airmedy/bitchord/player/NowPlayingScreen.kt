@@ -2058,6 +2058,7 @@ fun NowPlayingScreen(
     if (playerTheme == PlayerTheme.ADAPTIVE) {
         val adaptivePalette = rememberAdaptiveArtworkPalette(remoteArt, ART_PX)
         val adaptiveReduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+        val adaptiveLyricsFont by PlayerSettings.adaptiveLyricsFont.collectAsStateWithLifecycle()
         val adaptiveVersionAligning by PlayerSettings.versionAlignmentInProgress.collectAsStateWithLifecycle()
         val adaptiveTransitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()
         val adaptivePane = adaptivePlayerPane(lyricsOpen, queueOpen)
@@ -2068,7 +2069,10 @@ fun NowPlayingScreen(
             AdaptivePlayerPane.LYRICS -> lyricsControlsOpen && !lyricPicker.picking
             AdaptivePlayerPane.QUEUE -> queueControlsOpen && !queueSelection.active
         }
-        CompositionLocalProvider(LocalPlayerInk provides adaptivePalette.onBackground) {
+        CompositionLocalProvider(
+            LocalPlayerInk provides adaptivePalette.onBackground,
+            LocalAdaptiveLyricsFont provides adaptiveLyricsFont,
+        ) {
             FrostedPlayerFrame(
                 modifier = modifier,
                 chrome = false,
@@ -2087,8 +2091,6 @@ fun NowPlayingScreen(
                     title = song.title,
                     artist = song.artist,
                     favorite = likeStatus == LikeStatus.LIKE,
-                    shuffleEnabled = shuffleEnabled,
-                    repeatMode = repeatMode,
                     controlsVisible = adaptiveControlsVisible,
                     reduceMotion = adaptiveReduceMotion,
                     artworkScale = artScale,
@@ -2102,8 +2104,6 @@ fun NowPlayingScreen(
                     },
                     onToggleLyrics = toggleLyrics,
                     onToggleQueue = toggleQueue,
-                    onToggleShuffle = onToggleShuffle,
-                    onCycleRepeat = onCycleRepeat,
                     onOpenOutput = openAudioOutput,
                     artwork = { artworkModifier ->
                         AutoMixPlayerCover(art, autoMixFrames, artworkModifier)
@@ -2115,7 +2115,6 @@ fun NowPlayingScreen(
                             ),
                         )
                     },
-                    lyricPreview = null,
                     scrubber = {
                         PlayerScrubber(
                             shown = shown,
@@ -2127,6 +2126,7 @@ fun NowPlayingScreen(
                                 ?.let { it.start..it.end },
                             onScrub = onScrub,
                             onScrubFinished = onScrubFinished,
+                            labelsAbove = true,
                         ) {
                             PlaybackQualityLabel(
                                 song = song,
@@ -2145,9 +2145,31 @@ fun NowPlayingScreen(
                             onPlayPause = onPlayPause,
                             onNext = onNext,
                             animationsActive = adaptiveControlsVisible,
+                            leadingContent = {
+                                AdaptivePlainAction(
+                                    icon = BitChordIcons.Shuffle,
+                                    contentDescription = stringResource(
+                                        if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off,
+                                    ),
+                                    onClick = onToggleShuffle,
+                                    active = shuffleEnabled,
+                                )
+                            },
+                            trailingContent = {
+                                AdaptivePlainAction(
+                                    icon = BitChordIcons.Repeat,
+                                    contentDescription = when (repeatMode) {
+                                        RepeatModes.ONE -> stringResource(Res.string.repeat_one)
+                                        RepeatModes.ALL -> stringResource(Res.string.repeat_all)
+                                        else -> stringResource(Res.string.repeat_off)
+                                    },
+                                    onClick = onCycleRepeat,
+                                    active = repeatMode != RepeatModes.OFF,
+                                    trailingLabel = if (repeatMode == RepeatModes.ONE) "1" else null,
+                                )
+                            },
                         )
                     },
-                    volume = null,
                     lyricsPanel = { panelModifier ->
                         LyricsTranslationMotion(
                             trigger = lyricsTranslation.transition,
@@ -2204,27 +2226,13 @@ fun NowPlayingScreen(
                             collapsePlayerOnScroll = true,
                             onRevealPlayer = { if (!queueSelection.active) queueControlsOpen = true },
                             onHidePlayer = { queueControlsOpen = false },
+                            adaptive = true,
+                            shuffleEnabled = shuffleEnabled,
+                            onToggleShuffle = onToggleShuffle,
+                            onToggleAutoplay = onToggleAutoplay,
                             modifier = panelModifier,
                         )
                     },
-                    lyricsStatus = {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(lyricSlotHeight),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            LyricsStatusWithChange(
-                                status = lyricsTranslation.status,
-                                onStatusClick = { showLyricsProviders = true },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .offset(y = 6.dp)
-                                    .padding(vertical = 4.dp),
-                            )
-                        }
-                    },
-                    panelActions = playerActions,
                     panelAccessory = {
                         if (adaptivePane == AdaptivePlayerPane.LYRICS) {
                             if (lyricsControlsOpen && !lyricPicker.picking) {

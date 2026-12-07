@@ -42,6 +42,14 @@ enum class PlayerTheme {
     ADAPTIVE,
 }
 
+/** Display faces available to Adaptive lyrics; metadata and other player themes keep SF Pro. */
+enum class AdaptiveLyricsFont {
+    DEFAULT,
+    SERIF,
+    TYPEWRITER,
+    BLACKLETTER,
+}
+
 /** The surface that was last open inside the expanded player. */
 enum class LastPlayerScreen {
     MAIN,

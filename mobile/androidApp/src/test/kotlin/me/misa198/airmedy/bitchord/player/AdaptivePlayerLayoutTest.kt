@@ -1,6 +1,7 @@
 package me.misa198.airmedy.bitchord.player
 
 import me.misa198.airmedy.bitchord.graphics.Swatch
+import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.bitchord.theme.adaptiveArtworkUsesDark
 import me.misa198.airmedy.bitchord.theme.artworkColorDistance
@@ -51,5 +52,19 @@ class AdaptivePlayerLayoutTest {
         val grey = Swatch(0xFF888888.toInt(), population = 100)
 
         assertEquals(grey.rgb, selectAdaptiveAccent(charcoal, listOf(charcoal, grey)).rgb)
+    }
+
+    @Test
+    fun adaptiveLyricsFontDefaultsToSfAndOffersReferenceVariants() {
+        assertEquals(AdaptiveLyricsFont.DEFAULT, AdaptiveLyricsFont.entries.first())
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.TYPEWRITER))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.BLACKLETTER))
+    }
+
+    @Test
+    fun queueDurationUsesReferenceHourAndMinuteShape() {
+        assertEquals("1 hr, 35 min", adaptiveQueueDurationLabel(95L * 60_000L))
+        assertEquals("42 min", adaptiveQueueDurationLabel(42L * 60_000L))
+        assertEquals("0 min", adaptiveQueueDurationLabel(0L))
     }
 }

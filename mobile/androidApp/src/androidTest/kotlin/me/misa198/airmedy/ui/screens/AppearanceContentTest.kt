@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.theme.AirmedyTheme
@@ -108,6 +109,29 @@ class AppearanceContentTest {
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_player_theme_adaptive)).performClick()
 
         assertEquals(PlayerTheme.ADAPTIVE, selected)
+    }
+
+    @Test
+    fun adaptiveLyricsFontCanBeSelectedInAppearance() {
+        var selected: AdaptiveLyricsFont? = null
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
+                    playerCallbacks = PlayerAppearanceCallbacks(onAdaptiveLyricsFontSelected = { selected = it }),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font_typewriter)).performClick()
+
+        assertEquals(AdaptiveLyricsFont.TYPEWRITER, selected)
     }
 
     @Test

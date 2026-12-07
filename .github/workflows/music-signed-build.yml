@@ -6,12 +6,12 @@ on:
       version:
         description: Release version (must match mobile/androidApp/build.gradle.kts)
         required: true
-        default: 2.0.11
+        default: 2.0.12
         type: string
       tag:
         description: Release tag to create or update
         required: true
-        default: music-2.0.11
+        default: music-2.0.12
         type: string
 
 permissions:
@@ -123,7 +123,7 @@ jobs:
             BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK")
             grep -q "package: name='me.misa198.airmedy.app'" <<< "$BADGING"
             ! grep -qi "^testOnly=" <<< "$BADGING"
-            grep -q "versionCode='25'" <<< "$BADGING"
+            grep -q "versionCode='26'" <<< "$BADGING"
             grep -q "versionName='${{ inputs.version }}'" <<< "$BADGING"
             grep -q "application-label:'Tune'" <<< "$BADGING"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
@@ -158,10 +158,11 @@ jobs:
           generate_release_notes: true
           body: |
             ## What's new
-            - Adaptive Lyrics now retain the regular Now Playing typography, sizing, gutters, header metrics, status, and control order; only their artwork-driven colors change.
-            - Adaptive now selects a distinct secondary artwork color for titles, lyrics, transport, sliders, mode controls, and footer icons instead of forcing white or black chrome over a dominant-color background.
-            - Removed Adaptive main's extra origin/output captions and duplicate footer More action, retaining the reference's Audio output, Lyrics, and Queue footer and the regular Star/More metadata controls.
-            - Preserved the 2.0.10 updater, disabled Appearance options, smooth full-bleed artwork, stable package identity, and stable signing-certificate enforcement.
+            - The in-app updater now selects the highest numeric official Tune release regardless of GitHub API order, and ignores prereleases so the abandoned 3.0.0 prerelease cannot be offered.
+            - Rebuilt Adaptive against the owner's Joi Tunes references: a unified five-action transport, times/quality above a thumbed progress bar, and Audio output/Lyrics/Queue/More footer shared by Main, Lyrics, and Queue.
+            - Restored Audio output through Tune's real offline-capable output sheet and added the reference Queue duration/position summary, Shuffle/Autoplay actions, Continue Playing heading, drag handles, and row menus.
+            - Added persisted Adaptive lyric font choices in Appearance: SF Pro, Serif, Typewriter, and Blackletter, while preserving regular lyric alignment, sync behavior, and Arabic-script fallback.
+            - Retained distinct background/foreground artwork colors, smooth full-bleed artwork, disabled unsupported Appearance options, stable package identity, and stable signing-certificate enforcement.
 
             Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner visual/device acceptance remains separate.
 

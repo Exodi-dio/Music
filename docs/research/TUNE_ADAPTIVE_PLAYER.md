@@ -1,7 +1,7 @@
 # Tune Adaptive Player Audit
 
 **Date:** 2026-12-06
-**Status:** Tune 2.0.10 published; Tune 2.0.11 lyrics/palette/layout repairs implemented, cloud verification pending
+**Status:** Tune 2.0.11 cloud-verified and published; retained in 2.0.12 pending updater-hotfix CI
 **Verification boundary:** source/resource inspection only; no local build/test, emulator, or device was used
 
 ## Reference mapping

@@ -77,8 +77,10 @@ returns retain that check and pending dialog. The `dev` flavor does not start it
 Shared `CheckForAppUpdate` accepts the source's `android-vX.Y.Z` compatibility tag
 and owns numeric version comparison. Automatic checks include previously shown
 versions, so a newer release is offered on every launch until installed; Cancel
-still suppresses duplicate checks within that launch. The Android source maps the
-tag to `Exodi-dio/Music`'s `music-X.Y.Z` release/APK asset. The version is persisted
+still suppresses duplicate checks within that launch. The Android source selects
+the highest numeric official `music-X.Y.Z` release independently of GitHub API
+order, rejects drafts/prereleases, and maps the exact tag to its Tune APK asset
+with Music compatibility fallback. The version is persisted
 atomically before exposing dialog state; errors skip presentation, log through the
 Android host, and permit retry next session.
 
@@ -365,9 +367,11 @@ and the trailing fade in light and dark themes.
 
 ### Adaptive player style
 
-`PlayerTheme.ADAPTIVE` is a fourth persisted player style selected through Tune's native Appearance screen. `AdaptivePlayerLayout` owns only presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. The existing `PlayerArtwork`/AutoMix cover and pre-blurred background pipelines supply artwork. Full-screen cover art chooses a top full-bleed hero or square/card cover. The metadata row uses the regular `CircleGlyph` Star and More buttons; transport, a separate Shuffle/Repeat row, scrubber, and the three-action Audio output/Lyrics/Queue footer reuse shared controls. Adaptive never mounts a lyric preview or volume slider. Main omits origin/output captions and the duplicate footer More. Full-bleed artwork uses an offscreen `DstIn` alpha feather into the palette.
+`PlayerTheme.ADAPTIVE` is Tune's Joi Tunes-referenced fourth player style. `AdaptivePlayerLayout` owns presentation; `NowPlayingScreen` retains playback, lyrics, queue, output, menu, sheet, and back-callback ownership. Main, Lyrics, and Queue share one deck: Shuffle/Previous/Play-Pause/Next/Repeat in a single `TransportRow`, elapsed/remaining/quality above a thumbed `ThinSlider`, and Audio output/Lyrics/Queue/More in the footer. Output opens Tune's real local output sheet. Main offers full-bleed or square/card artwork and never mounts lyric preview or volume.
 
-Adaptive Lyrics use the regular 34sp/41sp synced and 30sp/38sp plain typography, a 30dp parent gutter for the panel's deliberate horizontal bleed, 54dp artwork in a 60dp header, compact metadata, the regular status slot, no-volume transport spacing, and `playerActions`. Only the palette changes. `rememberAdaptiveArtworkPalette` derives light/dark conversion from cover luminance and selects a chromatic swatch visibly distinct from the dominant background; its lightness-corrected hue supplies `LocalPlayerInk` for every shared control and lyric/queue row. Default/Legacy/Simple retain white chrome. Full-bleed status icons use the existing top-band luminance sample. `ActionListItem.enabled` controls click behavior, disabled semantics, and label opacity: under Adaptive, only Full-screen cover art remains interactive among player-specific Appearance switches. Host tests cover accent separation and palette/pane decisions; Compose test source covers card/full-bleed structure, menu, regular Lyrics status/actions, and panel semantics. Device visual acceptance remains separate.
+Lyrics retain the regular 34sp/41sp synced and 30sp/38sp plain typography and the 30dp parent gutter required by the panel's deliberate bleed. `LocalAdaptiveLyricsFont` changes only lyric faces: SF Pro by default, with Serif, Courier Prime Typewriter, and UnifrakturCook Blackletter alternatives persisted through `MusicPlayerSettings` and exposed in native Appearance. Arabic-script lines retain Vazirmatn. Queue adds a real duration/current-position summary, Shuffle/Autoplay actions, Continue Playing heading, leading drag handles, and trailing row menus while reusing existing local editing behavior.
+
+`rememberAdaptiveArtworkPalette` selects a chromatic swatch visibly distinct from the dominant background and supplies its lightness-corrected hue through `LocalPlayerInk`; other player themes retain white chrome. Full-bleed artwork uses an offscreen `DstIn` feather, and full-bleed status icons use top-band luminance. `ActionListItem.enabled` continues to disable unsupported player-specific switches under Adaptive. Host tests cover accent selection, font identity, queue duration, and numeric official updater selection; Compose source covers the shared deck/output, menu, panel mounting, and Appearance font selection. Video-verified motion and owner visual acceptance remain separate.
 
 ### Fullscreen artwork background
 

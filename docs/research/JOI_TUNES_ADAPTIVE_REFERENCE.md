@@ -1,0 +1,57 @@
+# Joi Tunes Adaptive Reference Audit
+
+**Date:** 2026-12-07
+**Status:** Reference-mapped implementation present; cloud verification pending
+**Evidence boundary:** owner-supplied screenshots and three MP4 recordings. No IPA was obtained. No emulator, device, or local Android build is used.
+
+## Source material
+
+Owner-uploaded recordings (kept outside source control):
+
+- `/tmp/opencode/uploads/6eb6de8a-3bea-4103-9249-79f80d210091/1000495631.mp4`
+- `/tmp/opencode/uploads/947fec29-5dfd-4eff-877c-b3a74a677070/1000495632.mp4`
+- `/tmp/opencode/uploads/7f7cbe70-db00-45af-9647-1c109e9ef2e2/1000495633.mp4`
+
+The owner also supplied Joi Now Playing/Lyrics/Queue images and a Queue promotional screenshot. These are the authoritative references for 2.0.12, superseding the earlier approximated Adaptive deck and the temporary request to remove Audio output.
+
+## Confirmed visual contracts from supplied images
+
+### Main player
+
+- Full-bleed artwork occupies the upper region and dissolves into a cover-derived lower background; square/card artwork remains a persisted alternative.
+- Left title/artist with two circular actions at the trailing edge. Tune maps these to Star and its real More menu.
+- One transport row, left to right: Shuffle, Previous, Play/Pause, Next, Repeat. There is no separate Shuffle/Repeat row.
+- Elapsed and remaining time sit above the progress bar, with truthful format/quality information centered in the same row. The progress bar has a narrow vertical thumb.
+- Footer: Audio output at the leading edge; Lyrics, Queue, and More in the trailing group. Audio output must invoke Tune's real local output sheet.
+
+### Lyrics
+
+- Compact square artwork at the upper leading edge, title/artist beside it, Star/More discs trailing.
+- Large left-aligned lyrics with active-line emphasis and inactive blur/fade. The corrected regular `LyricsPanel` content/gutter behavior is retained; the surrounding deck must remain Adaptive.
+- The same single transport row, times/quality/thumbed progress, and four-action footer remain present. No regular-theme output capsule or substituted action deck.
+- Font variation is visible in the references: default SF-style text, a typewriter face, and a blackletter face. SF Pro remains default. Selection belongs in native Appearance and must persist.
+
+### Queue
+
+- Compact header and Star/More discs match Lyrics.
+- Summary includes total queue duration and current/total track position. Circular actions sit at the summary row's trailing edge.
+- A Continue Playing/source section precedes local queue rows. Rows have leading drag handles, square artwork, title/artist, and trailing row menus.
+- The same transport/progress/footer deck remains mounted. Local jump/reorder/remove/clear/select behavior must remain connected.
+
+### Color and motion
+
+- The background and controls use separate cover-derived color roles. Supplied examples include blue/cyan, brown/peach, and olive/pink pairings; monochrome white chrome is not an acceptable substitute on multicolor covers.
+- Main → Lyrics → Queue keeps the same Adaptive deck. Video timing, easing, artwork collapse, lyric focus, blur, queue-row movement, selected states, and reduced-motion behavior require frame analysis before implementation claims.
+
+## Font provenance
+
+The default remains Tune's bundled SF Pro Display. For the two visibly distinct variants, the implementation acquired redistributable Google Fonts sources directly:
+
+- UnifrakturCook Bold: `google/fonts/ofl/unifrakturcook/UnifrakturCook-Bold.ttf`, SHA-256 `ea002fa9c65f1a612af100e00d87ab65f16381f450020ec3d021f3dbf79a6dcd`; SIL OFL 1.1.
+- Courier Prime Regular/Bold: `google/fonts/ofl/courierprime/`, regular SHA-256 `72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af`, bold SHA-256 `ff1f38786c849d1c41fa8e447960abdb2bd75fdfb0cfcdeb524fad65a5af3638`; SIL OFL 1.1.
+
+Arabic-script lyrics retain the existing Vazirmatn fallback rather than being forced into a Latin display face.
+
+## Implementation and verification status
+
+The 2.0.12 source now implements the unified five-action transport, thumbed progress bar, four-action footer with real output/menu callbacks, shared Main/Lyrics/Queue deck, Queue summary/actions/rows, persisted lyric font selection, and numeric official-release updater selection. Static diff/resource/import checks pass. CI has not yet compiled this tree. Video-motion tuning and picture-perfect/device parity can only be accepted by the owner after cloud-built APK testing.

@@ -32,6 +32,7 @@ internal fun TuneAppearanceSettings(
     val syncedLyricsEnabled by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
     val showTotalDuration by AppSettings.showTotalDuration.collectAsStateWithLifecycle()
     val playerTheme by AppSettings.playerTheme.collectAsStateWithLifecycle()
+    val adaptiveLyricsFont by AppSettings.adaptiveLyricsFont.collectAsStateWithLifecycle()
     val animatedCoverArt by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
     val animatedCoverOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val blurUnfocusedLyrics by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
@@ -57,6 +58,7 @@ internal fun TuneAppearanceSettings(
             syncedLyricsEnabled = syncedLyricsEnabled,
             showTotalDuration = showTotalDuration,
             playerTheme = playerTheme,
+            adaptiveLyricsFont = adaptiveLyricsFont,
             animatedCoverArt = animatedCoverArt,
             animatedCoverOverCellular = animatedCoverOverCellular,
             blurUnfocusedLyrics = blurUnfocusedLyrics,
@@ -75,6 +77,7 @@ internal fun TuneAppearanceSettings(
             onHideLyricsPreviewChanged = AppSettings::setHideLyricsPreview,
             onShowTotalDurationChanged = AppSettings::setShowTotalDuration,
             onPlayerThemeSelected = AppSettings::setPlayerTheme,
+            onAdaptiveLyricsFontSelected = AppSettings::setAdaptiveLyricsFont,
             onAnimatedCoverArtChanged = AppSettings::setAnimatedCanvas,
             onAnimatedCoverOverCellularChanged = AppSettings::setCanvasOverCellular,
             onBlurUnfocusedLyricsChanged = AppSettings::setLyricsBlur,

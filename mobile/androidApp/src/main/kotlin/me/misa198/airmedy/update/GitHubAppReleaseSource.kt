@@ -17,7 +17,9 @@ internal class GitHubAppReleaseSource(
 
     override suspend fun latestAndroidTag(): String {
         val releases = json.decodeFromString<List<GitHubRelease>>(fetch("$ReleasesUrl?per_page=20"))
-        val release = releases.firstOrNull { it.isUsableMusicRelease() }
+        val release = releases
+            .filter { it.isUsableMusicRelease() && AppVersion.parse(it.musicVersion()) != null }
+            .maxByOrNull { AppVersion.parse(it.musicVersion())!! }
             ?: throw IllegalStateException("No Tune release is available")
         return "android-v" + release.musicVersion()
     }
@@ -32,7 +34,8 @@ internal class GitHubAppReleaseSource(
     }
 
     private fun GitHubRelease.isUsableMusicRelease(): Boolean =
-        tag.startsWith("music-") && !draft && !publishedAt.isNullOrBlank() && assets.any { it.name.endsWith(".apk") }
+        tag.startsWith("music-") && !draft && !prerelease && !publishedAt.isNullOrBlank() &&
+            assets.any { it.name.endsWith(".apk") }
 
     private fun GitHubRelease.musicVersion(): String = tag.removePrefix("music-")
 
@@ -50,6 +53,7 @@ internal class GitHubAppReleaseSource(
 private data class GitHubRelease(
     @SerialName("tag_name") val tag: String,
     val draft: Boolean = false,
+    val prerelease: Boolean = false,
     @SerialName("published_at") val publishedAt: String? = null,
     val body: String? = null,
     val assets: List<ReleaseAsset> = emptyList(),

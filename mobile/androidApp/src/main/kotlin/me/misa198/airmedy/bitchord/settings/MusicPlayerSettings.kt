@@ -43,6 +43,7 @@ internal class MusicPlayerSettings(
     override val hideStatusBar = persistedBoolean("hideStatusBarInPlayer", false)
     override val lastPlayerScreen = persistedEnum("lastPlayerScreen", LastPlayerScreen.MAIN)
     override val playerTheme = persistedEnum("playerTheme", PlayerTheme.DEFAULT)
+    override val adaptiveLyricsFont = persistedEnum("adaptiveLyricsFont", AdaptiveLyricsFont.DEFAULT)
     override val lyricsBlur = persistedBoolean("lyricsBlur", true)
     override val lyricsOffsetMs = persistedInt("lyricsOffsetMs", 0)
     override val lyricsSourceOrder = MutableStateFlow(LyricsSource.offered)

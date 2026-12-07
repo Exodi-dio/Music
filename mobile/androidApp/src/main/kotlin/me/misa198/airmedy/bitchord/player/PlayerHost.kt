@@ -12,6 +12,7 @@ import me.misa198.airmedy.bitchord.lyrics.LyricsSource
 import me.misa198.airmedy.bitchord.model.Song
 import me.misa198.airmedy.bitchord.settings.AudioQuality
 import me.misa198.airmedy.bitchord.settings.LastPlayerScreen
+import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.bitchord.settings.SmartAnalysis
 import me.misa198.airmedy.bitchord.settings.MixBlend
@@ -277,6 +278,7 @@ interface PlayerSettingsSource {
     val hideStatusBar: StateFlow<Boolean>
     val lastPlayerScreen: StateFlow<LastPlayerScreen>
     val playerTheme: StateFlow<PlayerTheme>
+    val adaptiveLyricsFont: StateFlow<AdaptiveLyricsFont>
     val lyricsBlur: StateFlow<Boolean>
     val lyricsOffsetMs: StateFlow<Int>
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>

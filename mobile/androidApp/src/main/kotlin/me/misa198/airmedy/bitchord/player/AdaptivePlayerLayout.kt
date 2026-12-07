@@ -68,10 +68,7 @@ internal fun adaptivePlayerPane(lyricsOpen: Boolean, queueOpen: Boolean): Adapti
     else -> AdaptivePlayerPane.MAIN
 }
 
-/**
- * The reference player's composition. Playback and panel behavior stay in NowPlayingScreen;
- * this layout only places the shared controls and supplies Adaptive's visual hierarchy.
- */
+/** Joi Tunes presentation over Tune's existing playback, lyrics, queue, output, and menu ownership. */
 @Composable
 internal fun AdaptivePlayerLayout(
     palette: ArtworkPalette,
@@ -82,8 +79,6 @@ internal fun AdaptivePlayerLayout(
     title: String,
     artist: String,
     favorite: Boolean,
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
     controlsVisible: Boolean,
     reduceMotion: Boolean,
     artworkScale: Float,
@@ -94,19 +89,13 @@ internal fun AdaptivePlayerLayout(
     onShowMain: () -> Unit,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
     onOpenOutput: () -> Unit,
     artwork: @Composable (Modifier) -> Unit,
     background: @Composable (Modifier) -> Unit,
-    lyricPreview: (@Composable () -> Unit)?,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
-    volume: (@Composable () -> Unit)?,
     lyricsPanel: @Composable (Modifier) -> Unit,
     queuePanel: @Composable (Modifier) -> Unit,
-    lyricsStatus: @Composable () -> Unit,
-    panelActions: @Composable () -> Unit,
     panelAccessory: @Composable BoxScope.() -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -118,111 +107,97 @@ internal fun AdaptivePlayerLayout(
     }
     StatusBarIcons(dark = darkStatusIcons)
     CompositionLocalProvider(LocalAdaptiveAccent provides palette.accent) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(palette.background)
-            .testTag("adaptive_player"),
-    ) {
-        if (fullBleedMain) {
-            if (hasArtwork) {
-                Box(Modifier.fillMaxWidth().fillMaxHeight(0.68f).align(Alignment.TopCenter)) {
-                    artwork(Modifier.fillMaxSize().adaptiveHeroFade())
-                }
-            }
-            Box(Modifier.matchParentSize().background(palette.background.copy(alpha = 0.12f)))
-        } else {
-            background(Modifier.fillMaxSize())
-        }
-        val scrim = if (fullBleedMain) {
-            Brush.verticalGradient(
-                0f to palette.wash.copy(alpha = 0.08f),
-                0.38f to palette.wash.copy(alpha = 0.18f),
-                0.64f to palette.background.copy(alpha = 0.72f),
-                1f to palette.background,
-            )
-        } else {
-            Brush.verticalGradient(
-                0f to palette.wash.copy(alpha = 0.64f),
-                0.52f to palette.background.copy(alpha = 0.84f),
-                1f to palette.background.copy(alpha = 0.97f),
-            )
-        }
-        Box(Modifier.matchParentSize().background(scrim))
-
-        Column(
-            modifier = Modifier
+        Box(
+            modifier = modifier
                 .fillMaxSize()
-                .windowInsetsPadding(stableStatusBarInsets())
-                .navigationBarsPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .background(palette.background)
+                .testTag("adaptive_player"),
         ) {
-            AdaptiveDismissHandle()
-            Crossfade(
-                targetState = pane,
-                animationSpec = if (reduceMotion) snap() else tween(260),
-                label = "adaptivePlayerPane",
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            ) { currentPane ->
-                when (currentPane) {
-                    AdaptivePlayerPane.MAIN -> AdaptiveMainPlayer(
-                        palette = palette,
-                        fullBleedArtwork = fullBleedArtwork,
-                        hasArtwork = hasArtwork,
-                        title = title,
-                        artist = artist,
-                        favorite = favorite,
-                        shuffleEnabled = shuffleEnabled,
-                        repeatMode = repeatMode,
-                        artworkScale = artworkScale,
-                        onToggleFavorite = onToggleFavorite,
-                        onOpenMenu = onOpenMenu,
-                        onOpenAlbum = onOpenAlbum,
-                        onOpenArtist = onOpenArtist,
-                        onToggleLyrics = onToggleLyrics,
-                        onToggleQueue = onToggleQueue,
-                        onToggleShuffle = onToggleShuffle,
-                        onCycleRepeat = onCycleRepeat,
-                        onOpenOutput = onOpenOutput,
-                        artwork = artwork,
-                        lyricPreview = lyricPreview,
-                        scrubber = scrubber,
-                        transport = transport,
-                        volume = volume,
-                    )
-                    else -> AdaptivePanelPlayer(
-                        pane = currentPane,
-                        palette = palette,
-                        title = title,
-                        artist = artist,
-                        favorite = favorite,
-                        hasArtwork = hasArtwork,
-                        shuffleEnabled = shuffleEnabled,
-                        repeatMode = repeatMode,
-                        controlsVisible = controlsVisible,
-                        onToggleFavorite = onToggleFavorite,
-                        onOpenMenu = onOpenMenu,
-                        onShowMain = onShowMain,
-                        onToggleLyrics = onToggleLyrics,
-                        onToggleQueue = onToggleQueue,
-                        onToggleShuffle = onToggleShuffle,
-                        onCycleRepeat = onCycleRepeat,
-                        onOpenOutput = onOpenOutput,
-                        artwork = artwork,
-                        lyricPreview = lyricPreview,
-                        scrubber = scrubber,
-                        transport = transport,
-                        volume = volume,
-                        lyricsPanel = lyricsPanel,
-                        queuePanel = queuePanel,
-                        lyricsStatus = lyricsStatus,
-                        panelActions = panelActions,
-                        panelAccessory = panelAccessory,
-                    )
+            if (fullBleedMain) {
+                if (hasArtwork) {
+                    Box(Modifier.fillMaxWidth().fillMaxHeight(0.68f).align(Alignment.TopCenter)) {
+                        artwork(Modifier.fillMaxSize().adaptiveHeroFade())
+                    }
+                }
+                Box(Modifier.matchParentSize().background(palette.background.copy(alpha = 0.12f)))
+            } else {
+                background(Modifier.fillMaxSize())
+            }
+            val scrim = if (fullBleedMain) {
+                Brush.verticalGradient(
+                    0f to palette.wash.copy(alpha = 0.08f),
+                    0.38f to palette.wash.copy(alpha = 0.18f),
+                    0.64f to palette.background.copy(alpha = 0.72f),
+                    1f to palette.background,
+                )
+            } else {
+                Brush.verticalGradient(
+                    0f to palette.wash.copy(alpha = 0.64f),
+                    0.52f to palette.background.copy(alpha = 0.84f),
+                    1f to palette.background.copy(alpha = 0.97f),
+                )
+            }
+            Box(Modifier.matchParentSize().background(scrim))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(stableStatusBarInsets())
+                    .navigationBarsPadding(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                AdaptiveDismissHandle()
+                Crossfade(
+                    targetState = pane,
+                    animationSpec = if (reduceMotion) snap() else tween(260),
+                    label = "adaptivePlayerPane",
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                ) { currentPane ->
+                    when (currentPane) {
+                        AdaptivePlayerPane.MAIN -> AdaptiveMainPlayer(
+                            palette = palette,
+                            fullBleedArtwork = fullBleedArtwork,
+                            hasArtwork = hasArtwork,
+                            title = title,
+                            artist = artist,
+                            favorite = favorite,
+                            artworkScale = artworkScale,
+                            onToggleFavorite = onToggleFavorite,
+                            onOpenMenu = onOpenMenu,
+                            onOpenAlbum = onOpenAlbum,
+                            onOpenArtist = onOpenArtist,
+                            onToggleLyrics = onToggleLyrics,
+                            onToggleQueue = onToggleQueue,
+                            onOpenOutput = onOpenOutput,
+                            artwork = artwork,
+                            scrubber = scrubber,
+                            transport = transport,
+                        )
+                        else -> AdaptivePanelPlayer(
+                            pane = currentPane,
+                            palette = palette,
+                            title = title,
+                            artist = artist,
+                            favorite = favorite,
+                            hasArtwork = hasArtwork,
+                            controlsVisible = controlsVisible,
+                            onToggleFavorite = onToggleFavorite,
+                            onOpenMenu = onOpenMenu,
+                            onShowMain = onShowMain,
+                            onToggleLyrics = onToggleLyrics,
+                            onToggleQueue = onToggleQueue,
+                            onOpenOutput = onOpenOutput,
+                            artwork = artwork,
+                            scrubber = scrubber,
+                            transport = transport,
+                            lyricsPanel = lyricsPanel,
+                            queuePanel = queuePanel,
+                            panelAccessory = panelAccessory,
+                        )
+                    }
                 }
             }
         }
-    }
     }
 }
 
@@ -234,8 +209,6 @@ private fun AdaptiveMainPlayer(
     title: String,
     artist: String,
     favorite: Boolean,
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
     artworkScale: Float,
     onToggleFavorite: () -> Unit,
     onOpenMenu: () -> Unit,
@@ -243,14 +216,10 @@ private fun AdaptiveMainPlayer(
     onOpenArtist: (() -> Unit)?,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
     onOpenOutput: () -> Unit,
     artwork: @Composable (Modifier) -> Unit,
-    lyricPreview: (@Composable () -> Unit)?,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
-    volume: (@Composable () -> Unit)?,
 ) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         BoxWithConstraints(
@@ -276,11 +245,7 @@ private fun AdaptiveMainPlayer(
                         .testTag("adaptive_card_artwork"),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (hasArtwork) {
-                        artwork(Modifier.fillMaxSize())
-                    } else {
-                        AdaptiveArtworkFallback(palette)
-                    }
+                    if (hasArtwork) artwork(Modifier.fillMaxSize()) else AdaptiveArtworkFallback(palette)
                 }
             }
         }
@@ -289,21 +254,15 @@ private fun AdaptiveMainPlayer(
             title = title,
             artist = artist,
             favorite = favorite,
-            shuffleEnabled = shuffleEnabled,
-            repeatMode = repeatMode,
             onToggleFavorite = onToggleFavorite,
             onOpenMenu = onOpenMenu,
             onOpenAlbum = onOpenAlbum,
             onOpenArtist = onOpenArtist,
             onToggleLyrics = onToggleLyrics,
             onToggleQueue = onToggleQueue,
-            onToggleShuffle = onToggleShuffle,
-            onCycleRepeat = onCycleRepeat,
             onOpenOutput = onOpenOutput,
-            lyricPreview = lyricPreview,
             scrubber = scrubber,
             transport = transport,
-            volume = volume,
             lyricsOpen = false,
             queueOpen = false,
             modifier = Modifier.padding(bottom = 10.dp),
@@ -319,26 +278,18 @@ private fun AdaptivePanelPlayer(
     artist: String,
     favorite: Boolean,
     hasArtwork: Boolean,
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
     controlsVisible: Boolean,
     onToggleFavorite: () -> Unit,
     onOpenMenu: () -> Unit,
     onShowMain: () -> Unit,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
     onOpenOutput: () -> Unit,
     artwork: @Composable (Modifier) -> Unit,
-    lyricPreview: (@Composable () -> Unit)?,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
-    volume: (@Composable () -> Unit)?,
     lyricsPanel: @Composable (Modifier) -> Unit,
     queuePanel: @Composable (Modifier) -> Unit,
-    lyricsStatus: @Composable () -> Unit,
-    panelActions: @Composable () -> Unit,
     panelAccessory: @Composable BoxScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
@@ -393,58 +344,30 @@ private fun AdaptivePanelPlayer(
                 .padding(horizontal = 30.dp)
                 .testTag(if (pane == AdaptivePlayerPane.LYRICS) "adaptive_lyrics_panel" else "adaptive_queue_panel"),
         ) {
-            if (pane == AdaptivePlayerPane.LYRICS) {
-                lyricsPanel(Modifier.fillMaxSize())
-            } else {
-                queuePanel(Modifier.fillMaxSize())
-            }
+            if (pane == AdaptivePlayerPane.LYRICS) lyricsPanel(Modifier.fillMaxSize())
+            else queuePanel(Modifier.fillMaxSize())
             panelAccessory()
         }
         if (controlsVisible) {
-            if (pane == AdaptivePlayerPane.LYRICS) {
-                Column(
-                    modifier = Modifier
-                        .widthIn(max = 560.dp)
-                        .fillMaxWidth()
-                        .padding(horizontal = 30.dp)
-                        .padding(bottom = 18.dp)
-                        .testTag("adaptive_controls"),
-                ) {
-                    lyricsStatus()
-                    scrubber()
-                    Spacer(Modifier.height(24.5.dp))
-                    transport()
-                    Spacer(Modifier.height(33.5.dp))
-                    panelActions()
-                    Spacer(Modifier.height(18.dp))
-                }
-            } else {
-                AdaptiveControlDeck(
-                    palette = palette,
-                    title = title,
-                    artist = artist,
-                    favorite = favorite,
-                    shuffleEnabled = shuffleEnabled,
-                    repeatMode = repeatMode,
-                    onToggleFavorite = onToggleFavorite,
-                    onOpenMenu = onOpenMenu,
-                    onOpenAlbum = null,
-                    onOpenArtist = null,
-                    onToggleLyrics = onToggleLyrics,
-                    onToggleQueue = onToggleQueue,
-                    onToggleShuffle = onToggleShuffle,
-                    onCycleRepeat = onCycleRepeat,
-                    onOpenOutput = onOpenOutput,
-                    lyricPreview = lyricPreview,
-                    scrubber = scrubber,
-                    transport = transport,
-                    volume = volume,
-                    lyricsOpen = false,
-                    queueOpen = true,
-                    showMetadata = false,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
-            }
+            AdaptiveControlDeck(
+                palette = palette,
+                title = title,
+                artist = artist,
+                favorite = favorite,
+                onToggleFavorite = onToggleFavorite,
+                onOpenMenu = onOpenMenu,
+                onOpenAlbum = null,
+                onOpenArtist = null,
+                onToggleLyrics = onToggleLyrics,
+                onToggleQueue = onToggleQueue,
+                onOpenOutput = onOpenOutput,
+                scrubber = scrubber,
+                transport = transport,
+                lyricsOpen = pane == AdaptivePlayerPane.LYRICS,
+                queueOpen = pane == AdaptivePlayerPane.QUEUE,
+                showMetadata = false,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
         }
     }
 }
@@ -455,21 +378,15 @@ private fun AdaptiveControlDeck(
     title: String,
     artist: String,
     favorite: Boolean,
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
     onToggleFavorite: () -> Unit,
     onOpenMenu: () -> Unit,
     onOpenAlbum: (() -> Unit)?,
     onOpenArtist: (() -> Unit)?,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
     onOpenOutput: () -> Unit,
-    lyricPreview: (@Composable () -> Unit)?,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
-    volume: (@Composable () -> Unit)?,
     lyricsOpen: Boolean,
     queueOpen: Boolean,
     showMetadata: Boolean = true,
@@ -479,7 +396,7 @@ private fun AdaptiveControlDeck(
         modifier = modifier
             .widthIn(max = 560.dp)
             .fillMaxWidth()
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = 20.dp)
             .testTag("adaptive_controls"),
     ) {
         if (showMetadata) {
@@ -509,23 +426,9 @@ private fun AdaptiveControlDeck(
                 )
             }
         }
-        lyricPreview?.let {
-            Spacer(Modifier.height(8.dp))
-            Box(Modifier.fillMaxWidth().height(30.dp), contentAlignment = Alignment.CenterStart) { it() }
-        }
         Spacer(Modifier.height(4.dp))
         transport()
-        AdaptiveModeRow(
-            shuffleEnabled = shuffleEnabled,
-            repeatMode = repeatMode,
-            onToggleShuffle = onToggleShuffle,
-            onCycleRepeat = onCycleRepeat,
-        )
         scrubber()
-        volume?.let {
-            Spacer(Modifier.height(6.dp))
-            it()
-        }
         Spacer(Modifier.height(8.dp))
         AdaptiveFooter(
             lyricsOpen = lyricsOpen,
@@ -533,6 +436,7 @@ private fun AdaptiveControlDeck(
             onToggleLyrics = onToggleLyrics,
             onToggleQueue = onToggleQueue,
             onOpenOutput = onOpenOutput,
+            onOpenMenu = onOpenMenu,
         )
     }
 }
@@ -578,44 +482,13 @@ private fun AdaptiveMetadata(
 }
 
 @Composable
-private fun AdaptiveModeRow(
-    shuffleEnabled: Boolean,
-    repeatMode: Int,
-    onToggleShuffle: () -> Unit,
-    onCycleRepeat: () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        AdaptivePlainAction(
-            icon = BitChordIcons.Shuffle,
-            contentDescription = stringResource(if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off),
-            onClick = onToggleShuffle,
-            active = shuffleEnabled,
-        )
-        AdaptivePlainAction(
-            icon = BitChordIcons.Repeat,
-            contentDescription = when (repeatMode) {
-                RepeatModes.ONE -> stringResource(Res.string.repeat_one)
-                RepeatModes.ALL -> stringResource(Res.string.repeat_all)
-                else -> stringResource(Res.string.repeat_off)
-            },
-            onClick = onCycleRepeat,
-            active = repeatMode != RepeatModes.OFF,
-            trailingLabel = if (repeatMode == RepeatModes.ONE) "1" else null,
-        )
-    }
-}
-
-@Composable
 private fun AdaptiveFooter(
     lyricsOpen: Boolean,
     queueOpen: Boolean,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
     onOpenOutput: () -> Unit,
+    onOpenMenu: () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -626,24 +499,33 @@ private fun AdaptiveFooter(
             icon = BitChordIcons.AirPlay,
             contentDescription = stringResource(Res.string.audio_output),
             onClick = onOpenOutput,
+            modifier = Modifier.testTag("adaptive_output"),
         )
-        AdaptivePlainAction(
-            icon = BitChordIcons.LyricsQuote,
-            contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
-            onClick = onToggleLyrics,
-            active = lyricsOpen,
-        )
-        AdaptivePlainAction(
-            icon = BitChordIcons.Queue,
-            contentDescription = stringResource(Res.string.queue),
-            onClick = onToggleQueue,
-            active = queueOpen,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AdaptivePlainAction(
+                icon = BitChordIcons.LyricsQuote,
+                contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
+                onClick = onToggleLyrics,
+                active = lyricsOpen,
+            )
+            AdaptivePlainAction(
+                icon = BitChordIcons.Queue,
+                contentDescription = stringResource(Res.string.queue),
+                onClick = onToggleQueue,
+                active = queueOpen,
+            )
+            AdaptivePlainAction(
+                icon = Icons.Rounded.MoreHoriz,
+                contentDescription = stringResource(Res.string.more),
+                onClick = onOpenMenu,
+                modifier = Modifier.menuAnchor(),
+            )
+        }
     }
 }
 
 @Composable
-private fun AdaptivePlainAction(
+internal fun AdaptivePlainAction(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     contentDescription: String,
     onClick: () -> Unit,
@@ -656,6 +538,7 @@ private fun AdaptivePlainAction(
         modifier = modifier
             .size(52.dp)
             .clip(CircleShape)
+            .background(if (active) LocalAdaptiveAccent.current.copy(alpha = 0.24f) else Color.Transparent)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -670,7 +553,7 @@ private fun AdaptivePlainAction(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = if (active) LocalAdaptiveAccent.current else playerInk(alpha = 0.78f),
+            tint = if (active) LocalAdaptiveAccent.current else playerInk(alpha = 0.86f),
             modifier = Modifier.size(25.dp),
         )
         trailingLabel?.let {
@@ -723,5 +606,4 @@ private fun AdaptiveArtworkFallback(palette: ArtworkPalette) {
     )
 }
 
-/** Set by AdaptivePlayerLayout's caller so plain actions can use the same accent without another parameter. */
 internal val LocalAdaptiveAccent = androidx.compose.runtime.compositionLocalOf { Color.White }

@@ -227,6 +227,8 @@ internal fun PlayerScrubber(
     transitionWindow: ClosedFloatingPointRange<Float>?,
     onScrub: (Float) -> Unit,
     onScrubFinished: () -> Unit,
+    /** Joi places time/quality above a thumbed bar; imported themes keep labels below and no thumb. */
+    labelsAbove: Boolean = false,
     centerLabel: @Composable BoxScope.() -> Unit = {},
 ) {
     val shown = shown()
@@ -242,6 +244,49 @@ internal fun PlayerScrubber(
     val mixPulse = rememberMixPulse({ mixBlend.value }, enabled = !reduceAnimation)
     Column(Modifier.fillMaxWidth()) {
         val ink = sliderInk()
+        val labels: @Composable () -> Unit = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .offset(y = if (labelsAbove) 0.dp else -SCRUBBER_LABEL_LIFT),
+            ) {
+                // Dodged like the bottom row's glyphs — see [SCRUBBER_LABELS_DODGED].
+                val chrome = LocalPlayerChrome.current
+                val dodged = chrome && SCRUBBER_LABELS_DODGED
+                val timeColor = if (dodged) brightRowInk() else chromeWhite(0.55f)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (dodged) Modifier.brightRowChrome(true) else Modifier.additiveChrome(chrome)),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = formatTime((shown * durationMs).toLong()),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = timeColor,
+                    )
+                    Text(
+                        text = if (showTotalDuration && totalDuration != null) {
+                            formatTime(totalDuration)
+                        } else {
+                            "-" + formatTime(durationMs - (shown * durationMs).toLong())
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = timeColor,
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .graphicsLayer { alpha = 1f - mixPulse.cover },
+                ) {
+                    centerLabel()
+                }
+                val mixingShown by remember { derivedStateOf { mixPulse.cover > 0f } }
+                if (mixingShown) MixingLabel(mixPulse, Modifier.align(Alignment.Center))
+            }
+        }
+        if (labelsAbove) labels()
         ThinSlider(
             value = shown,
             onValueChange = onScrub,
@@ -254,55 +299,9 @@ internal fun PlayerScrubber(
             activeColor = ink?.active ?: playerInk(alpha = 0.92f),
             inactiveColor = ink?.inactive ?: playerInk(alpha = 0.26f),
             markerColor = ink?.marker ?: playerInk(alpha = 0.5f),
+            showThumb = labelsAbove,
         )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                // The slider's touch target extends well past the drawn bar,
-                // so pull the labels back up under it.
-                .offset(y = -SCRUBBER_LABEL_LIFT),
-        ) {
-            // Dodged like the bottom row's glyphs — see [SCRUBBER_LABELS_DODGED].
-            val chrome = LocalPlayerChrome.current
-            val dodged = chrome && SCRUBBER_LABELS_DODGED
-            val timeColor = if (dodged) brightRowInk() else chromeWhite(0.55f)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .then(if (dodged) Modifier.brightRowChrome(true) else Modifier.additiveChrome(chrome)),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = formatTime((shown * durationMs).toLong()),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = timeColor,
-                )
-                Text(
-                    text = if (showTotalDuration && totalDuration != null) {
-                        formatTime(totalDuration)
-                    } else {
-                        "-" + formatTime(durationMs - (shown * durationMs).toLong())
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = timeColor,
-                )
-            }
-            // Pinned to the box's own centre rather than squeezed into the gap
-            // between the two timestamps: that gap's width changes by a digit's
-            // worth every time a minute rolls over. Cross-faded with "Mixing"
-            // for as long as a blend holds the bar.
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .graphicsLayer { alpha = 1f - mixPulse.cover },
-            ) {
-                centerLabel()
-            }
-            val mixingShown by remember { derivedStateOf { mixPulse.cover > 0f } }
-            if (mixingShown) {
-                MixingLabel(mixPulse, Modifier.align(Alignment.Center))
-            }
-        }
+        if (!labelsAbove) labels()
     }
 }
 
@@ -647,6 +646,8 @@ internal fun TransportRow(
     onNext: () -> Unit,
     compact: Boolean = false,
     animationsActive: Boolean = true,
+    leadingContent: (@Composable () -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val playSize = if (compact) 58.dp else 74.dp
     val playTouch = if (compact) 76.dp else 92.dp
@@ -663,11 +664,16 @@ internal fun TransportRow(
     )
     Row(
         modifier = Modifier.fillMaxWidth(),
-        // SpaceAround, not SpaceEvenly: the outer margins take half a gap, so
-        // the three buttons spread a little further apart from each other.
-        horizontalArrangement = Arrangement.SpaceAround,
+        // The imported three-button row keeps its original spacing. Adaptive's
+        // five-action Joi row uses the full width with Shuffle/Repeat at the ends.
+        horizontalArrangement = if (leadingContent == null && trailingContent == null) {
+            Arrangement.SpaceAround
+        } else {
+            Arrangement.SpaceBetween
+        },
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        leadingContent?.invoke()
         TransportGlyph(
             icon = Res.drawable.ic_player_previous,
             contentDescription = stringResource(Res.string.widget_previous),
@@ -712,6 +718,7 @@ internal fun TransportRow(
             haptic = Haptic.SkipNext,
             skipMotion = nextMotion,
         )
+        trailingContent?.invoke()
     }
 }
 

@@ -48,8 +48,9 @@ class AdaptivePlayerLayoutTest {
         compose.onNodeWithTag("adaptive_lyrics_panel").assertIsDisplayed()
         compose.onNodeWithText("Lyrics panel").assertIsDisplayed()
         compose.onNodeWithTag("adaptive_controls").assertIsDisplayed()
-        compose.onNodeWithText("Lyrics status").assertIsDisplayed()
-        compose.onNodeWithText("Panel actions").assertIsDisplayed()
+        compose.onNodeWithText("Scrubber").assertIsDisplayed()
+        compose.onNodeWithText("Transport").assertIsDisplayed()
+        compose.onNodeWithTag("adaptive_output").assertIsDisplayed()
     }
 
     @Composable
@@ -77,8 +78,6 @@ class AdaptivePlayerLayoutTest {
                     title = "Local song",
                     artist = "Local artist",
                     favorite = false,
-                    shuffleEnabled = false,
-                    repeatMode = RepeatModes.OFF,
                     controlsVisible = true,
                     reduceMotion = true,
                     artworkScale = 1f,
@@ -89,19 +88,13 @@ class AdaptivePlayerLayoutTest {
                     onShowMain = {},
                     onToggleLyrics = {},
                     onToggleQueue = {},
-                    onToggleShuffle = {},
-                    onCycleRepeat = {},
                     onOpenOutput = {},
                     artwork = { Box(it) },
                     background = { Box(it) },
-                    lyricPreview = null,
                     scrubber = { Text("Scrubber") },
                     transport = { Text("Transport") },
-                    volume = null,
                     lyricsPanel = { Text("Lyrics panel", modifier = it) },
                     queuePanel = { Text("Queue panel", modifier = it) },
-                    lyricsStatus = { Text("Lyrics status") },
-                    panelActions = { Text("Panel actions") },
                 )
             }
         }

@@ -1,7 +1,7 @@
 # Tune Updater and Compatibility Audit
 
 **Date:** 2026-12-07
-**Status:** Tune 2.0.10 cloud-verified in Mobile CI `47667306650` and signed run `47670012641`; published as official release `music-2.0.10`
+**Status:** Tune 2.0.11 published with checksum-verified assets; 2.0.12 numeric official-release selection fix pending CI
 **Verification boundary:** source/resource and published-workflow inspection only; no local build, emulator, or device install was used
 
 ## Owner-visible failures mapped
@@ -22,6 +22,10 @@ Published 2.0.7, 2.0.8, and 2.0.9 assets used that certificate. Their version co
 The previous workflow could generate and retain a new signing key if secrets were missing. That fallback is removed. Tune 2.0.10 requires all four stable signing secrets, verifies v1+v2 signatures, asserts the exact certificate digest and production package name on both minified and unminified APKs, and fails before publication if any identity check fails.
 
 Android does not permit an APK signed with certificate B to update an installation signed with certificate A. If an older installation came from an ephemeral/different-key or different-application-ID build, the only platform-supported migration is a one-time uninstall/reinstall (or restoring that original signing key). No new APK or updater can bypass that check. The hard workflow gate prevents new incompatible releases; it does not claim to make differently signed historical packages interchangeable.
+
+## 2.0.12 release-order correction
+
+The 2.0.11 release API check exposed a live ordering failure: the list began with 2.0.9, then 2.0.11 and 2.0.10. `latestAndroidTag` previously used `firstOrNull`, so it could select 2.0.9 despite newer official releases. It now filters malformed versions and selects the highest `AppVersion`. Because the repository also contains the abandoned 3.0.0 prerelease, official-only filtering is required; `prerelease` is deserialized and rejected along with drafts/unpublished entries. Host coverage checks out-of-order 2.0.9 / prerelease 3.0.0 / official 2.0.11 input and prerelease rejection.
 
 ## Cloud acceptance boundary
 

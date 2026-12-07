@@ -44,6 +44,7 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -106,8 +107,10 @@ import me.misa198.airmedy.bitchord.icons.BitChordIcons
 import me.misa198.airmedy.bitchord.model.QueueEntryIdentity
 import me.misa198.airmedy.bitchord.model.QueueTier
 import me.misa198.airmedy.bitchord.model.Song
+import me.misa198.airmedy.bitchord.model.durationMillis
 import me.misa198.airmedy.bitchord.playback.autoplaySectionStart
 import me.misa198.airmedy.bitchord.AppUi
+import me.misa198.airmedy.R
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlin.math.abs
@@ -336,6 +339,63 @@ private fun upcomingStartIndex(tracks: QueueTracks): Int {
     return contextHeading + 1
 }
 
+internal fun adaptiveQueueDurationLabel(durationMs: Long): String {
+    val totalMinutes = (durationMs / 60_000L).coerceAtLeast(0L)
+    val hours = totalMinutes / 60L
+    val minutes = totalMinutes % 60L
+    return if (hours > 0L) "$hours hr, $minutes min" else "$minutes min"
+}
+
+@Composable
+private fun AdaptiveQueueSummary(
+    queue: List<Song>,
+    currentIndex: Int,
+    shuffleEnabled: Boolean,
+    autoplayEnabled: Boolean,
+    onToggleShuffle: () -> Unit,
+    onToggleAutoplay: () -> Unit,
+) {
+    val durationMs = remember(queue) { queue.sumOf { it.durationMillis() } }
+    val duration = if (durationMs > 0L) adaptiveQueueDurationLabel(durationMs) else "—"
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = BitChordIcons.Clock,
+            contentDescription = null,
+            tint = playerInk(alpha = 0.65f),
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = stringResource(
+                R.string.adaptive_queue_track_summary,
+                duration,
+                (currentIndex + 1).coerceIn(0, queue.size),
+                queue.size,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = playerInk(alpha = 0.72f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        AdaptivePlainAction(
+            icon = BitChordIcons.Shuffle,
+            contentDescription = stringResource(if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off),
+            onClick = onToggleShuffle,
+            active = shuffleEnabled,
+        )
+        AdaptivePlainAction(
+            icon = BitChordIcons.Infinity,
+            contentDescription = stringResource(if (autoplayEnabled) Res.string.autoplay_on else Res.string.autoplay_off),
+            onClick = onToggleAutoplay,
+            active = autoplayEnabled,
+        )
+    }
+}
+
 /** The live queue, in the player itself. */
 @Composable
 internal fun InlineQueue(
@@ -372,6 +432,10 @@ internal fun InlineQueue(
     collapsePlayerOnScroll: Boolean = false,
     onRevealPlayer: () -> Unit = {},
     onHidePlayer: () -> Unit = {},
+    adaptive: Boolean = false,
+    shuffleEnabled: Boolean = false,
+    onToggleShuffle: () -> Unit = {},
+    onToggleAutoplay: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -504,6 +568,16 @@ internal fun InlineQueue(
     }
 
     Column(modifier.fillMaxWidth()) {
+        if (adaptive) {
+            AdaptiveQueueSummary(
+                queue = queue,
+                currentIndex = currentIndex,
+                shuffleEnabled = shuffleEnabled,
+                autoplayEnabled = autoplayEnabled,
+                onToggleShuffle = onToggleShuffle,
+                onToggleAutoplay = onToggleAutoplay,
+            )
+        } else {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -537,6 +611,7 @@ internal fun InlineQueue(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
+        }
         }
         Spacer(Modifier.height(4.dp))
         Box(
@@ -587,6 +662,7 @@ internal fun InlineQueue(
                             canCommitSwipe = canCommitSwipe,
                             commitSwipe = commitSwipe,
                             modifier = queueMotion(reduceAnimation),
+                            adaptive = adaptive,
                         )
                     }
                 }
@@ -595,7 +671,11 @@ internal fun InlineQueue(
                     hasPreviousSection = tracks.history.isNotEmpty(),
                 ) {
                     QueueHeading(
-                        title = stringResource(Res.string.next_in_queue),
+                        title = if (adaptive) {
+                            stringResource(R.string.adaptive_continue_playing)
+                        } else {
+                            stringResource(Res.string.next_in_queue)
+                        },
                         modifier = Modifier.padding(top = 16.dp, bottom = 6.dp),
                         hasClearAction = true,
                     ) {
@@ -612,7 +692,7 @@ internal fun InlineQueue(
                 }
                 if (tracks.user.isNotEmpty()) {
                     queueSection(tracks.user, QueueSection.USER, drag, controlsLocked, jumpTo, onSongMenu,
-                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState)
+                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState, adaptive)
                 }
                 queueHeadingItem(
                     "header-context", tracks.context.isNotEmpty(), reduceAnimation,
@@ -631,7 +711,7 @@ internal fun InlineQueue(
                 }
                 if (tracks.context.isNotEmpty()) {
                     queueSection(tracks.context, QueueSection.CONTEXT, drag, controlsLocked, jumpTo, onSongMenu,
-                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState)
+                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState, adaptive)
                 }
                 queueHeadingItem(
                     "autoplay-heading", autoplayEnabled || tracks.autoplay.isNotEmpty(), reduceAnimation,
@@ -645,7 +725,7 @@ internal fun InlineQueue(
                 }
                 if (autoplayEnabled || tracks.autoplay.isNotEmpty()) {
                     queueSection(tracks.autoplay, QueueSection.AUTOPLAY, drag, controlsLocked, jumpTo, onSongMenu,
-                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState)
+                        swipesEnabled, reduceAnimation, canCommitSwipe, commitSwipe, selectionState, adaptive)
                 }
             }
             // The held row, drawn over the list where the finger is. Positioned
@@ -658,6 +738,7 @@ internal fun InlineQueue(
                         onClick = {},
                         draggable = true,
                         lifted = true,
+                        adaptive = adaptive,
                         modifier = Modifier.offset { IntOffset(0, drag.heldTop.roundToInt()) },
                     )
                 }
@@ -704,6 +785,7 @@ private fun LazyListScope.queueSection(
     canCommitSwipe: (QueueTrack, QueueSwipeAction) -> Boolean,
     commitSwipe: suspend (QueueTrack, QueueSwipeAction) -> Boolean,
     selection: QueueSelectionState,
+    adaptive: Boolean,
 ) {
     items(rows, key = { it.key }) { track ->
         val held = drag.held?.key == track.key
@@ -727,6 +809,7 @@ private fun LazyListScope.queueSection(
             canCommitSwipe = canCommitSwipe,
             commitSwipe = commitSwipe,
             modifier = if (held) Modifier.alpha(0f) else queueMotion(reduceAnimation),
+            adaptive = adaptive,
         )
     }
 }
@@ -748,6 +831,7 @@ private fun SwipeableQueueRow(
     onDragStart: () -> Unit = {},
     onDrag: (Float) -> Unit = {},
     onDragEnd: () -> Unit = {},
+    adaptive: Boolean = false,
 ) {
     if (selection?.active == true) {
         InlineQueueRow(
@@ -790,6 +874,7 @@ private fun SwipeableQueueRow(
                 if (handleDragging) currentDragEnd()
                 handleDragging = false
             },
+            adaptive = adaptive,
         )
     }
 }
@@ -1163,6 +1248,7 @@ private fun InlineQueueRow(
     onDragStart: () -> Unit = {},
     onDrag: (Float) -> Unit = {},
     onDragEnd: () -> Unit = {},
+    adaptive: Boolean = false,
 ) {
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
 
@@ -1216,7 +1302,7 @@ private fun InlineQueueRow(
                 enabled = !locked,
                 modifier = Modifier.size(32.dp),
             )
-        } else if (!preview && !ltr) {
+        } else if (!preview && (!ltr || adaptive)) {
             handle()
         }
         AsyncImage(
@@ -1246,6 +1332,14 @@ private fun InlineQueueRow(
         }
         when {
             selectionChecked != null -> Spacer(Modifier.width(24.dp))
+            adaptive -> Icon(
+                imageVector = Icons.Rounded.MoreVert,
+                contentDescription = stringResource(Res.string.more),
+                tint = playerInk(alpha = 0.65f),
+                modifier = Modifier
+                    .size(24.dp)
+                    .clickable(enabled = onLongPress != null) { onLongPress?.invoke() },
+            )
             !preview -> handle()
         }
     }
