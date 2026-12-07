@@ -1,7 +1,7 @@
 # Joi Tunes Adaptive Reference Audit
 
 **Date:** 2026-12-07
-**Status:** Tune 2.0.12 published; owner visual/device acceptance pending
+**Status:** Tune 2.0.12 owner-approved on 2026-12-07 (“you made it PERFECTTTT”)
 **Evidence boundary:** owner-supplied screenshots and three MP4 recordings. No IPA was obtained. No emulator, device, or local Android build is used.
 
 ## Source material

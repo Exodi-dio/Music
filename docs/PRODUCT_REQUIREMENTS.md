@@ -325,3 +325,5 @@ Tune 2.0.12 therefore includes a full Adaptive replacement rather than the earli
 - Extract palette roles from artwork as in the references: background/wash and distinct foreground/secondary accents. Preserve contrast and readable status icons without forcing white controls on multicolor artwork.
 - Use the videos, not the earlier approximated layout, as the source of truth for dimensions, ordering, effects, transitions, selected states, and panel motion. Record measured evidence in `docs/research/`; do not claim picture-perfect/device parity from source inspection alone.
 - Keep the numeric official-release updater fix in this same 2.0.12 candidate. Build/test/package only in GitHub Actions after the overhaul; owner visual acceptance remains the final gate.
+
+**Owner acceptance:** On 2026-12-07, after installing 2.0.12, the owner approved the result: “Bro. Bro. Broo. I love you😭😭you made it PERFECTTTT.”

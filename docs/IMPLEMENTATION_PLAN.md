@@ -1,6 +1,6 @@
 # Tune — Living Implementation Plan and Session Handoff
 
-**Status:** Tune 2.0.12 published as an official release; owner Joi visual/device acceptance pending
+**Status:** Tune 2.0.12 owner-approved (“you made it PERFECTTTT”)
 **Owner:** GitHub user `Exodi-dio`
 **Updated:** 2026-12-07
 **Requirements:** [`PRODUCT_REQUIREMENTS.md`](PRODUCT_REQUIREMENTS.md)
@@ -299,7 +299,7 @@ New delegates must receive the relevant requirements, current plan section, exac
 
 1. **Cloud verification complete:** `ea5cf96bf77a752bf86118d97410361d84669d84` passed Mobile CI `47732205567` and signed run `47733519860`, including shared/Android host tests, production assembly, versionCode 26, Tune package/label, stable v1+v2 certificate, ARM64 and 16 KB checks.
 2. **Tune 2.0.12 published as an official release:** https://github.com/Exodi-dio/Music/releases/tag/music-2.0.12 . Both downloaded assets passed `SHA256SUMS`: minified `889f06dba193737fa7779ab40f0525b37c73c4ef940d46ce5cfdbead781e46e0`; unminified `2f4f82e2517cc69c566c67949921f5d6303f10475f5485114a6093991bb7cb5f`. Live updater selection resolves `music-2.0.12` / `Tune-2.0.12.apk`, ignoring older releases and the abandoned prerelease.
-3. Owner compares Main/Lyrics/Queue against the supplied Joi videos: five-action transport, thumbed progress, output/Lyrics/Queue/More, font variation, Queue summary/rows, palette, transitions, and all local playback/editing behavior. Cloud success is not visual/device acceptance.
+3. **Owner-approved:** after installing 2.0.12, the owner confirmed “you made it PERFECTTTT.” Main/Lyrics/Queue and the Joi overhaul require no further changes from this feedback.
 4. **2.0.11 verification/fallback:** commit `29a42b6951711f8dcec92eedbdbdbdbc19cd0e6e` passed Mobile CI `47693813508` and signed run `47695582478`; official release https://github.com/Exodi-dio/Music/releases/tag/music-2.0.11 . Both downloaded assets passed `SHA256SUMS`: `Tune-2.0.11.apk` SHA-256 `be209f3f5ab902e9614cd829608b1ba4b403989105454f2c9dfed7ee2e0bdc19`; unminified `3db44fa928dabe85a765f6e1f633b95061d34bb857cdba8cb97b33e89b4b3bc0`. Its updater source can trust API order, so 2.0.12 supersedes it.
 5. **Earlier fallback:** Tune 2.0.10 commit `de4f819b4b42537bc932e014d1ad569704251f47` passed Mobile CI `47667306650` and signed run `47670012641`, including `versionCode 24`, stable v1+v2 certificate `460ec913ae7c98355c3faffc399d9b6ab50d269bdc12b6956e86baab587ca985`, ARM64 and 16 KB checks. Official release: https://github.com/Exodi-dio/Music/releases/tag/music-2.0.10 . Release assets are `Tune-2.0.10.apk` (31,910,562 bytes), `Tune-2.0.10-unminified.apk` (182,541,861 bytes), and `SHA256SUMS`; the final downloaded-asset checksum command timed out and is not claimed.
 6. **Earlier fallback:** Tune 2.0.9 commit `817a865` passed Mobile CI `47603706626` and signed run `47605115994`; official release https://github.com/Exodi-dio/Music/releases/tag/music-2.0.9 . `Tune-2.0.9.apk` SHA-256 `05277642f1668f18dd338b10c4310ee1f15ef9e3755f026158c8c245c5588ba3`; both assets passed checksum/alignment checks and updater resolution.
