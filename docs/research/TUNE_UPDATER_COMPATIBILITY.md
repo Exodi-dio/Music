@@ -1,7 +1,7 @@
 # Tune Updater and Compatibility Audit
 
 **Date:** 2026-12-07
-**Status:** Tune 2.0.11 published with checksum-verified assets; 2.0.12 numeric official-release selection fix pending CI
+**Status:** Tune 2.0.12 published; live API selection verified as `music-2.0.12` / `Tune-2.0.12.apk`
 **Verification boundary:** source/resource and published-workflow inspection only; no local build, emulator, or device install was used
 
 ## Owner-visible failures mapped

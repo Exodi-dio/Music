@@ -1,7 +1,7 @@
 # Joi Tunes Adaptive Reference Audit
 
 **Date:** 2026-12-07
-**Status:** Reference-mapped implementation present; cloud verification pending
+**Status:** Tune 2.0.12 published; owner visual/device acceptance pending
 **Evidence boundary:** owner-supplied screenshots and three MP4 recordings. No IPA was obtained. No emulator, device, or local Android build is used.
 
 ## Source material
@@ -54,4 +54,4 @@ Arabic-script lyrics retain the existing Vazirmatn fallback rather than being fo
 
 ## Implementation and verification status
 
-The 2.0.12 source now implements the unified five-action transport, thumbed progress bar, four-action footer with real output/menu callbacks, shared Main/Lyrics/Queue deck, Queue summary/actions/rows, persisted lyric font selection, and numeric official-release updater selection. Static diff/resource/import checks pass. CI has not yet compiled this tree. Video-motion tuning and picture-perfect/device parity can only be accepted by the owner after cloud-built APK testing.
+The 2.0.12 source now implements the unified five-action transport, thumbed progress bar, four-action footer with real output/menu callbacks, shared Main/Lyrics/Queue deck, Queue summary/actions/rows, persisted lyric font selection, and numeric official-release updater selection. Static diff/resource/import checks pass. Mobile CI `47732205567` and signed run `47733519860` passed. Official release `music-2.0.12` is published; both downloaded assets passed `SHA256SUMS` (`Tune-2.0.12.apk`: `889f06dba193737fa7779ab40f0525b37c73c4ef940d46ce5cfdbead781e46e0`). Video-motion tuning and picture-perfect/device parity can only be accepted by the owner after cloud-built APK testing.
