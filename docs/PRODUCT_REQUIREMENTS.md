@@ -4,7 +4,7 @@
 **Project:** Tune, an unofficial standalone Android local music player formerly named Music
 **Upstream base:** [Airmedy](https://github.com/misa198/airmedy)  
 **UI references:** [BitChord](https://github.com/kushagrasinghx/BitChord), [Retro Music](https://github.com/RetroMusicPlayer/RetroMusicPlayer)  
-**Repository:** https://github.com/Exodi-dio/Music (public, created with owner confirmation)
+**Repository:** https://github.com/Exodi-dio/Tune (renamed from Music for repository polish)
 **Last updated:** 2026-12-07
 
 This document preserves the owner's request and expands it into an implementation brief. It does not indicate that a requirement has already been implemented. Completion is recorded in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
@@ -341,3 +341,19 @@ The active candidate is **Tune 2.0.13 (`versionCode 27`)**:
 - Publish an official (`prerelease: false`) release and verify the live updater selects `music-2.0.13` / `Tune-2.0.13.apk`. Tune 2.0.12 contains the numeric official-release selection fix and is the supported in-place updater test baseline.
 - Tune 2.0.11 itself used the first API-compatible release, which could be older and made its manual check return no update. That old APK cannot repair itself; it requires one manual upgrade to 2.0.12 or newer. Do not claim that 2.0.13 fixes the already-installed 2.0.11 updater retroactively.
 - Preserve the owner-approved Joi player, stable package/certificate, cloud-only builds/tests, and separate owner visual/updater acceptance.
+
+## 18. Personal repository presentation and owner-authored releases — 2026-12-07
+
+The owner requested a final public-repository cleanup:
+
+> Alright polish the repository and put the dark icons branding. Name it to tune. And on release only write what's new and bug fixes only, and release only the normal apk and not the unminified, is it really necessary, and humanize everything, no LLM traces. Especially the description please humanize it, and the repository icon should be the dark icon branding. Quick, and publish releases using my profile and not a bot.
+
+The owner then clarified that the repository does not need upstream source links or a build breakdown because it is for personal use by the owner and one other person.
+
+- Repository renamed from `Exodi-dio/Music` to **`Exodi-dio/Tune`**. Its description is now natural and download-focused: “Tune is a local music player for Android, with adaptive artwork themes, synced lyrics, custom fonts, and offline playback.”
+- The README contains only the dark Tune banner, a concise product description, feature highlights, and download/install guidance. It does not list upstream sources, build internals, or development history. Existing LICENSE/NOTICES files remain intact for compliance without cluttering the landing page.
+- `.github/social-preview.png` supplies the dark Tune branding at 1280×640 and is used by the README. GitHub's actual repository social-preview upload is available only through repository web settings, not a supported public API; do not claim that web setting changed unless it is separately verified.
+- `Tune Signed APK` builds, verifies, and uploads only the normal `Tune-X.Y.Z.apk` and its single-entry `SHA256SUMS`. It no longer builds or publishes an unminified APK, and it no longer publishes releases through the Actions bot.
+- Releases are created through the authenticated **Exodi-dio** GitHub profile. Notes contain only **What's new** and **Bug fixes**, written naturally without build metadata, automated changelog text, or assistant attribution.
+- The `music-X.Y.Z` tag protocol remains for updater compatibility. The legacy `Exodi-dio/Music` releases API was verified to redirect successfully to the renamed repository, so already-installed versions can continue resolving releases.
+- Compilation, tests, and APK packaging remain cloud-only. Owner-profile release publication is a separate explicit exception to the former all-publication-in-Actions rule and supersedes it.

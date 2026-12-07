@@ -73,7 +73,7 @@ the chosen variant with its explicit format and credit.
 Update notices use the shared `AppReleaseSource` and `UpdateNoticeStore` ports
 and `CheckForAppUpdate` use case. Android owns GitHub HTTP access, DataStore
 history and presentation; do not move those effects into common logic. Music
-reads `Exodi-dio/Music` `music-X.Y.Z` releases directly, downloads the signed APK
+reads `Exodi-dio/Tune` `music-X.Y.Z` releases directly, downloads the signed APK
 with progress, and installs through its update `FileProvider`. Automatic notices
 remain at-most-once; About's manual `checkNow` may include an already dismissed
 release. Profile crop is interactive before private WebP persistence, and the
@@ -192,4 +192,4 @@ intent using native Android Compose.
 - iOS implementation, Xcode project changes, and iOS test/build commands.
 - Shared UI code or a cross-platform design system.
 - Desktop backend, database, remote-control protocol, and Wails bindings.
-- Production signing, publishing, CI, and release automation are owner-requested exceptions; use cloud-only `Music Signed APK` / `Mobile Release`, never commit keys.
+- Production signing, publishing, CI, and release automation are owner-requested exceptions; use cloud-only `Tune Signed APK` / `Mobile Release`, never commit keys. Releases are published by the owner's GitHub profile with only the normal APK, not by the Actions bot.

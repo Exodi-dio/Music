@@ -246,7 +246,7 @@ tags.
 
 ### Android update notices
 
-The `prod` flavor checks `Exodi-dio/Music` GitHub releases at startup. A newer
+The `prod` flavor checks `Exodi-dio/Tune` GitHub releases at startup. A newer
 `music-X.Y.Z` release with an uploaded `Music-X.Y.Z.apk` opens a dismissible dialog
 with rendered Markdown release notes. Update streams that APK into app-private
 cache with byte progress and opens Android's package installer through the

@@ -1,4 +1,4 @@
-# Music — Agent Continuity and Engineering Rules
+# Tune — Agent Continuity and Engineering Rules
 
 ## Start every session here
 
@@ -15,7 +15,7 @@
 - Faithfully port the requested BitChord screens/assets/motion and adapt Retro Music Home/profile/banner as documented.
 - Monochrome accents, light/dark/AMOLED, adaptive and Material You themed icons, live appearance updates.
 - Local folders with automatic live synchronization, metadata/art/lyrics/word karaoke, navigation settings, tag editing, custom artist images, deletion, and useful offline-player options.
-- All compilation, tests, packaging, and releases run on GitHub-hosted cloud infrastructure. Never use a local emulator or physical device. The owner tests published APKs.
+- All compilation, tests, and APK packaging run on GitHub-hosted cloud infrastructure. Never use a local emulator or physical device. The owner tests published APKs. Releases are published through the owner's GitHub profile with only the normal APK; do not use the Actions bot or publish an unminified build.
 - Keep the requirements and living plan in GitHub. Update the plan after meaningful decisions/work so a compacted session can resume without chat history.
 - Use Kimi K3.1 Pro subagents with the `max` variant and maximum available context for delegated work.
 

@@ -1,4 +1,4 @@
-name: Music Signed APK
+name: Tune Signed APK
 
 on:
   workflow_dispatch:
@@ -94,7 +94,7 @@ jobs:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
         working-directory: mobile
-        run: ./gradlew :androidApp:assembleProdRelease :androidApp:assembleProdDebug -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
+        run: ./gradlew :androidApp:assembleProdRelease -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
 
       - name: Verify APK signatures, manifests, and ARM64 contents
         shell: bash
@@ -119,7 +119,7 @@ jobs:
               assert '<monochrome' in (root / 'mipmap-anydpi-v26' / name).read_text()
           print('Black default/night launcher resources and Material You layers verified')
           PY
-          for variant in release debug; do
+          for variant in release; do
             APK=$(find mobile/androidApp/build -type f -path "*/apk/prod/$variant/*" -name '*.apk' -print -quit)
             test -n "$APK"
             SIGNED="$RUNNER_TEMP/music-$variant-signed.apk"
@@ -147,11 +147,7 @@ jobs:
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
             unzip -l "$APK" | grep -q 'lib/arm64-v8a/libavcodec.so'
             ! unzip -l "$APK" | grep -q 'lib/x86_64/'
-            if [[ "$variant" == release ]]; then
-              cp "$APK" "dist/Tune-${{ inputs.version }}.apk"
-            else
-              cp "$APK" "dist/Tune-${{ inputs.version }}-unminified.apk"
-            fi
+            cp "$APK" "dist/Tune-${{ inputs.version }}.apk"
           done
           (cd dist && shasum -a 256 -- *.apk > SHA256SUMS && shasum -a 256 -c SHA256SUMS)
 
@@ -161,31 +157,6 @@ jobs:
           name: Tune-signed-arm64-v8a-${{ inputs.version }}
           path: |
             dist/Tune-${{ inputs.version }}.apk
-            dist/Tune-${{ inputs.version }}-unminified.apk
             dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 14
-
-      - name: Publish installable release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag }}
-          name: Tune ${{ inputs.version }}
-          target_commitish: ${{ github.sha }}
-          prerelease: false
-          generate_release_notes: true
-          body: |
-            ## What's new
-            - The default launcher and About icon now stay black in both light and dark device modes. Material You monochrome icons remain supported.
-            - Adaptive lyrics now offer twelve persisted fonts: SF Pro, Serif, Typewriter, Blackletter, Instrument Serif, Playfair Display, DM Serif Display, Cormorant Garamond, Space Grotesk, Comfortaa, Caveat, and Dancing Script.
-            - The updater retains numeric official-release selection, allowing Tune 2.0.12 to discover and install 2.0.13 without depending on GitHub API order or offering prereleases.
-            - Preserved the owner-approved Joi Tunes player, offline Audio output, Queue behavior, artwork colors, stable package identity, and stable signing certificate.
-
-            Cloud checks cover shared/Android host tests, APK assembly, stable v1+v2 signing, exact certificate/package identity, manifest branding/version, ARM64 contents, and 16 KB alignment. Owner visual/device acceptance remains separate.
-
-            Commit: `${{ github.sha }}`
-            Build: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          files: |
-            dist/Tune-${{ inputs.version }}.apk
-            dist/Tune-${{ inputs.version }}-unminified.apk
-            dist/SHA256SUMS
