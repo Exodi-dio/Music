@@ -403,3 +403,17 @@ The next candidate is **Tune 2.0.16 (`versionCode 30`)**, still prerelease only:
 - Scope that crop and top alignment to a new `heroArtwork` slot only. Adaptive's Lyrics/Queue thumbnails and wide card retain their original centered cover rendering; all other themes and mini players remain unchanged.
 - Draw a real 24dp blurred copy of the exact same hero crop beneath the sharp cover. Reveal the blur from 56% to 96% of the hero while the sharp cover remains opaque through 72% and fades out by 96%. The upper art remains untinted, and the lower transition comes from identical pixels rather than a separately scaled flat backdrop.
 - Keep the primary wash behind both layers, the 2.0.15 disabled/on Adaptive cover switch, and every other approved improvement. Build/test/package in GitHub Actions and publish only the normal APK/checksum as an Exodi-dio-authored prerelease. Do not mark Latest without the owner's explicit heads-up.
+
+## 22. Exact artwork background and seamless settle — 2026-12-08
+
+After testing 2.0.16, the owner reported that its background color looked off and its blend still showed an abrupt band. The clarified vision is:
+
+> Tested the apk, we're ALMOST there the colors are just off again and the blend isn't seemless, it's like an abrupt fade as you can see, fix that and the color too cuz it looks "off" especially the background color, or let's do this, the background color should be the EXACT color of the album art, the ui is the one that adapts. I think that's how it's supposed to be? Do you see my vision
+
+The next candidate is **Tune 2.0.17 (`versionCode 31`)**, still prerelease only:
+
+- Use the artwork's sampled lower-edge RGB value directly for Adaptive's background/wash. Do not shift its HSL lightness/saturation or lay an independently scaled/tinted full-screen backdrop over it. Only the secondary UI ink and control surfaces may receive contrast adjustments.
+- On Main, remove the separate full-screen blurred/tinted backdrop. The exact lower-edge background remains behind the hero; Lyrics/Queue retain their shared blur treatment.
+- Replace linear alpha ramps with smoothstep transitions. The sharp layer remains opaque through 72%, then eases out by 96%. The same-image blur eases in from 48–88%, then eases out from 96–100% into the exact background RGB. This prevents both an abrupt band and a hard edge at the viewport boundary.
+- Keep the 2.0.16 crop, real 24dp same-image blur, disabled/on Adaptive cover switch, and every other approved improvement. Default, Legacy, Simple, mini players, and non-Adaptive palettes remain unchanged.
+- Build/test/package in GitHub Actions and publish only the normal APK/checksum through Exodi-dio as the next prerelease. Do not mark Latest without the owner's explicit approval.

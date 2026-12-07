@@ -132,19 +132,13 @@ internal fun AdaptivePlayerLayout(
                 .background(palette.background)
                 .testTag("adaptive_player"),
         ) {
-            // One blurred backdrop stays mounted across all three panes. The hero
-            // dissolves over it instead of replacing the whole background.
-            background(Modifier.fillMaxSize())
+            // Lyrics/Queue keep the shared blur. Main uses the cover's exact
+            // lower-edge colour so the hero can finish in the same RGB value.
+            if (!fullBleedMain) background(Modifier.fillMaxSize())
             val heroAlpha by animateFloatAsState(
                 targetValue = if (fullBleedMain && hasArtwork) 1f else 0f,
                 animationSpec = if (reduceMotion) tween(0) else tween(280, easing = FastOutSlowInEasing),
                 label = "adaptiveHeroVisibility",
-            )
-            val fullBleedScrim = Brush.verticalGradient(
-                0f to palette.wash.copy(alpha = 0.04f),
-                0.38f to palette.wash.copy(alpha = 0.10f),
-                0.64f to palette.background.copy(alpha = 0.42f),
-                1f to palette.background.copy(alpha = 0.90f),
             )
             val cardScrim = Brush.verticalGradient(
                 0f to palette.wash.copy(alpha = 0.38f),
@@ -152,9 +146,6 @@ internal fun AdaptivePlayerLayout(
                 1f to palette.background.copy(alpha = 0.86f),
             )
             Box(Modifier.matchParentSize().background(cardScrim).graphicsLayer { alpha = 1f - heroAlpha })
-            // The primary wash stays behind the artwork. Only the hero's short
-            // bottom alpha fade reveals it, so no gradient tints the clear art.
-            Box(Modifier.matchParentSize().background(fullBleedScrim).graphicsLayer { alpha = heroAlpha })
             if (heroAlpha > 0f) {
                 Box(
                     Modifier
@@ -597,8 +588,21 @@ private fun AdaptiveHeroArtwork(artwork: @Composable (Modifier) -> Unit) {
 }
 
 internal const val ADAPTIVE_HERO_OPAQUE_FRACTION = 0.72f
-internal const val ADAPTIVE_HERO_BLUR_START_FRACTION = 0.56f
+internal const val ADAPTIVE_HERO_BLUR_START_FRACTION = 0.48f
+internal const val ADAPTIVE_HERO_BLUR_VISIBLE_FRACTION = 0.88f
 internal const val ADAPTIVE_HERO_TRANSITION_END_FRACTION = 0.96f
+
+internal fun adaptiveSmoothstep(start: Float, end: Float, position: Float): Float {
+    val progress = ((position - start) / (end - start)).coerceIn(0f, 1f)
+    return progress * progress * (3f - 2f * progress)
+}
+
+internal fun adaptiveHeroBlurAlpha(position: Float): Float =
+    adaptiveSmoothstep(ADAPTIVE_HERO_BLUR_START_FRACTION, ADAPTIVE_HERO_BLUR_VISIBLE_FRACTION, position) *
+        (1f - adaptiveSmoothstep(ADAPTIVE_HERO_TRANSITION_END_FRACTION, 1f, position))
+
+internal fun adaptiveHeroSharpAlpha(position: Float): Float =
+    1f - adaptiveSmoothstep(ADAPTIVE_HERO_OPAQUE_FRACTION, ADAPTIVE_HERO_TRANSITION_END_FRACTION, position)
 
 private fun Modifier.adaptiveHeroBlurReveal(): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
@@ -606,10 +610,10 @@ private fun Modifier.adaptiveHeroBlurReveal(): Modifier = this
         drawContent()
         drawRect(
             brush = Brush.verticalGradient(
-                0f to Color.Transparent,
-                ADAPTIVE_HERO_BLUR_START_FRACTION to Color.Transparent,
-                ADAPTIVE_HERO_TRANSITION_END_FRACTION to Color.Black,
-                1f to Color.Black,
+                colorStops = List(17) { step ->
+                    val position = step / 16f
+                    position to Color.Black.copy(alpha = adaptiveHeroBlurAlpha(position))
+                }.toTypedArray(),
                 startY = 0f,
                 endY = size.height,
             ),
@@ -624,10 +628,10 @@ private fun Modifier.adaptiveHeroFade(): Modifier = this
         drawContent()
         drawRect(
             brush = Brush.verticalGradient(
-                0f to Color.Black,
-                ADAPTIVE_HERO_OPAQUE_FRACTION to Color.Black,
-                ADAPTIVE_HERO_TRANSITION_END_FRACTION to Color.Transparent,
-                1f to Color.Transparent,
+                colorStops = List(17) { step ->
+                    val position = step / 16f
+                    position to Color.Black.copy(alpha = adaptiveHeroSharpAlpha(position))
+                }.toTypedArray(),
                 startY = 0f,
                 endY = size.height,
             ),

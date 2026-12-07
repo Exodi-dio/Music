@@ -81,3 +81,11 @@ Owner device testing showed that 2.0.15's `FillWidth` approach could finish the 
 Tune 2.0.16 therefore restores `ContentScale.Crop` for a dedicated `heroArtwork` slot, aligned to the top inside the shorter 58% viewport. This fills the entire fade region with less enlargement than the original 68% crop. The ordinary `artwork` slot remains Crop/Center for Adaptive thumbnails and wide cards; non-Adaptive call sites are unchanged.
 
 `AdaptiveHeroArtwork` now renders two copies of the same crop: a 24dp `Modifier.blur` copy revealed from 56% to 96%, and the sharp copy opaque through 72% and transparent by 96%. Both use offscreen `DstIn` masks, and the primary wash stays behind them. Thus the bottom transition is a true same-image blur rather than a transparent fade into an independently scaled backdrop. The existing 1200px request is retained. Host tests cover the opaque/blur/fade ordering and short transition contract; cloud and owner visual verification remain separate.
+
+## 2.0.17 exact background and smoothstep settle
+
+Owner testing showed that recoloring the dominant swatch still produced an “off” background, and linear alpha ramps exposed a band. Adaptive's background and wash now use the existing bottom-18% artwork mean (`Seed.edge`) directly, with no HSL saturation/lightness transformation. `adaptiveBackgroundColor` is an identity function covered by a host test so future palette work cannot silently recolor it. Secondary UI ink is still contrast-corrected independently.
+
+Main no longer mounts the independently scaled `FullArtworkBlurBackdrop`; the root's exact lower-edge RGB is the only background behind the hero. Lyrics/Queue retain that shared blur path. Other themes' palettes and backdrop behavior are unchanged.
+
+The hero masks now use 17 sampled smoothstep stops rather than linear ramps. Sharp alpha is 1 through 72% and eases to 0 at 96%. Blur alpha eases from 0 at 48% to 1 at 88%, then eases back to 0 from 96–100%, ending on the exact root background rather than another bitmap or tint. This makes the sharp → blurred → exact-color settle continuous at both ends. Host tests assert exact color identity, smoothstep midpoint, mask ordering, and zero alpha at the final boundary. Cloud and owner visual verification remain separate.

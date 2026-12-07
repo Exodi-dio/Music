@@ -3,9 +3,10 @@ package me.misa198.airmedy.bitchord.player
 import me.misa198.airmedy.bitchord.graphics.Swatch
 import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import me.misa198.airmedy.bitchord.theme.adaptiveArtworkUsesDark
-import me.misa198.airmedy.bitchord.theme.adaptiveBackgroundLightness
+import me.misa198.airmedy.bitchord.theme.adaptiveBackgroundColor
 import me.misa198.airmedy.bitchord.theme.artworkColorDistance
 import me.misa198.airmedy.bitchord.theme.selectAdaptiveAccent
 import org.junit.Assert.assertEquals
@@ -58,11 +59,9 @@ class AdaptivePlayerLayoutTest {
     }
 
     @Test
-    fun adaptiveBackgroundStaysInABrighterArtworkWashRange() {
-        assertEquals(0.36f, adaptiveBackgroundLightness(0.08f, darkArtwork = true), 0f)
-        assertEquals(0.54f, adaptiveBackgroundLightness(0.90f, darkArtwork = true), 0f)
-        assertEquals(0.58f, adaptiveBackgroundLightness(0.20f, darkArtwork = false), 0f)
-        assertEquals(0.74f, adaptiveBackgroundLightness(0.95f, darkArtwork = false), 0f)
+    fun adaptiveBackgroundUsesTheExactLowerEdgeArtworkColor() {
+        val edge = Color(0xFF2AA98B)
+        assertEquals(edge, adaptiveBackgroundColor(edge))
     }
 
     @Test
@@ -92,7 +91,12 @@ class AdaptivePlayerLayoutTest {
         assertTrue(ADAPTIVE_HERO_OPAQUE_FRACTION >= 0.70f)
         assertTrue(ADAPTIVE_HERO_BLUR_START_FRACTION < ADAPTIVE_HERO_OPAQUE_FRACTION)
         assertTrue(ADAPTIVE_HERO_TRANSITION_END_FRACTION > ADAPTIVE_HERO_OPAQUE_FRACTION)
-        assertTrue(ADAPTIVE_HERO_TRANSITION_END_FRACTION - ADAPTIVE_HERO_BLUR_START_FRACTION <= 0.40f)
+        assertTrue(ADAPTIVE_HERO_BLUR_VISIBLE_FRACTION - ADAPTIVE_HERO_BLUR_START_FRACTION <= 0.40f)
+        assertEquals(0f, adaptiveHeroBlurAlpha(0f), 0f)
+        assertEquals(0f, adaptiveHeroBlurAlpha(1f), 0f)
+        assertEquals(1f, adaptiveHeroSharpAlpha(ADAPTIVE_HERO_OPAQUE_FRACTION), 0f)
+        assertEquals(0f, adaptiveHeroSharpAlpha(ADAPTIVE_HERO_TRANSITION_END_FRACTION), 0f)
+        assertEquals(0.5f, adaptiveSmoothstep(0f, 1f, 0.5f), 0f)
     }
 
     @Test

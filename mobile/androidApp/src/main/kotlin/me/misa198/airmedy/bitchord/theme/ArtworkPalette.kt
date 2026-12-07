@@ -415,25 +415,15 @@ private const val PLAYER_STATUS_SCRIM_MIN_ALPHA = 0.16f
 private const val PLAYER_STATUS_SCRIM_MAX_ALPHA = 0.65f
 
 private fun Seed.toAdaptivePalette(dark: Boolean): ArtworkPalette {
-    // Adaptive is a lit artwork wash, not the near-black/pale detail-page tint.
-    // The dominant swatch owns this primary surface; a separate artwork swatch
-    // below owns every control, so the two roles cannot collapse into one tone.
-    val background = dominant.withHsl(
-        saturation = { adaptedArtworkSaturation(it, minimum = 0.26f, maximum = 0.76f) },
-        lightness = { adaptiveBackgroundLightness(it, dark) },
-    )
-    val wash = edge.withHsl(
-        saturation = { adaptedArtworkSaturation(it, minimum = 0.24f, maximum = 0.72f) },
-        lightness = {
-            if (dark) it.coerceIn(0.44f, 0.64f) else it.coerceIn(0.66f, 0.84f)
-        },
-    )
+    // The player background is the actual colour at the cover's lower edge.
+    // Adaptive changes the UI ink, not the artwork's primary RGB values.
+    val background = adaptiveBackgroundColor(edge)
     val controls = adaptiveAccent.withHsl(
         saturation = { adaptedArtworkSaturation(it, minimum = 0.44f, maximum = 1f) },
     ).legibleOn(background)
     return ArtworkPalette(
         background = background,
-        wash = wash,
+        wash = edge,
         elevated = background.withHsl(
             lightness = { (it + if (dark) 0.08f else -0.08f).coerceIn(0.12f, 0.88f) },
         ),
@@ -444,8 +434,7 @@ private fun Seed.toAdaptivePalette(dark: Boolean): ArtworkPalette {
     )
 }
 
-internal fun adaptiveBackgroundLightness(source: Float, darkArtwork: Boolean): Float =
-    if (darkArtwork) source.coerceIn(0.36f, 0.54f) else source.coerceIn(0.58f, 0.74f)
+internal fun adaptiveBackgroundColor(bottomEdge: Color): Color = bottomEdge
 
 /** Preserve the secondary hue and move its lightness in the direction that reads best. */
 private fun Color.legibleOn(background: Color): Color {
