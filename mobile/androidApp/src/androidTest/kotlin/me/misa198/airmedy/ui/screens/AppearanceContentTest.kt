@@ -90,6 +90,33 @@ class AppearanceContentTest {
     }
 
     @Test
+    fun detailCoverCanBeToggledIndependentlyOfAdaptivePlayer() {
+        var enabled = false
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerState = PlayerAppearanceState(
+                        playerTheme = PlayerTheme.ADAPTIVE,
+                        fullScreenDetailCover = enabled,
+                    ),
+                    playerCallbacks = PlayerAppearanceCallbacks(
+                        onFullScreenDetailCoverChanged = { enabled = it },
+                    ),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_detail_cover)).performClick()
+
+        assertTrue(enabled)
+    }
+
+    @Test
     fun adaptivePlayerStyleIsAvailableInFullScreenPlayerSettings() {
         var selected: PlayerTheme? = null
         composeTestRule.setContent {

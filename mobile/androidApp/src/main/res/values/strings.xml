@@ -117,6 +117,12 @@
     <string name="local_library_remove_folder">Remove music folder</string>
     <string name="local_library_reconcile">Reconcile now</string>
     <string name="local_library_live_description">Tune updates automatically when folder contents change. Reconcile now is only needed to recover from a document provider issue.</string>
+    <string name="local_library_artist_separators">Artist separators</string>
+    <string name="local_library_separator_default">Default</string>
+    <string name="local_library_remove_separator">Remove %1$s</string>
+    <string name="local_library_add_separator_hint">Add a separator</string>
+    <string name="local_library_add_separator">Add artist separator</string>
+    <string name="local_library_separator_description">Artist names are split at these delimiters. Song credits stay unchanged.</string>
     <string name="sync_title">Sync</string>
     <string name="sync_scan_title">Scan desktop code</string>
     <string name="sync_add_device">Add device</string>

@@ -25,6 +25,7 @@ import me.misa198.airmedy.ui.components.SelectionOption
 internal data class PlayerAppearanceState(
     val fullScreenCoverArtAvailable: Boolean = true,
     val fullScreenCoverArt: Boolean = true,
+    val fullScreenDetailCover: Boolean = false,
     val lyricsPreviewHidden: Boolean = false,
     val syncedLyricsEnabled: Boolean = true,
     val showTotalDuration: Boolean = false,
@@ -46,6 +47,7 @@ internal data class PlayerAppearanceState(
 
 internal data class PlayerAppearanceCallbacks(
     val onFullScreenCoverArtChanged: (Boolean) -> Unit = {},
+    val onFullScreenDetailCoverChanged: (Boolean) -> Unit = {},
     val onHideLyricsPreviewChanged: (Boolean) -> Unit = {},
     val onShowTotalDurationChanged: (Boolean) -> Unit = {},
     val onPlayerThemeSelected: (PlayerTheme) -> Unit = {},
@@ -109,6 +111,13 @@ internal fun AppearanceContent(
                             ),
                         )
                     }
+                    add(
+                        switchItem(
+                            R.string.bitchord_android_full_screen_detail_cover,
+                            playerState.fullScreenDetailCover,
+                            playerCallbacks.onFullScreenDetailCoverChanged,
+                        ),
+                    )
                     add(
                         switchItem(
                             R.string.appearance_hide_lyrics_preview,

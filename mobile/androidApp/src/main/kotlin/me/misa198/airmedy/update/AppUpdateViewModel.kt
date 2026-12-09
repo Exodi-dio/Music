@@ -24,16 +24,13 @@ internal class AppUpdateViewModel(
     private val checker: CheckForAppUpdate,
     private val installedVersion: String,
     private val context: Context? = null,
-    private val downloader: AppUpdateDownloader? = context?.let(::AppUpdateDownloader),
     private val logFailure: (Exception) -> Unit,
 ) : ViewModel() {
     private var started = false
     private var checkJob: Job? = null
-    private var downloadJob: Job? = null
     private val pending = MutableStateFlow<AppUpdate?>(null)
     val update = pending.asStateFlow()
-    private val download = MutableStateFlow<AppUpdateDownloadState>(AppUpdateDownloadState.Idle)
-    val downloadState = download.asStateFlow()
+    val downloadState = AppUpdateDownloadCoordinator.downloadState
     private val checkStatus = MutableStateFlow(AppUpdateCheckStatus.Idle)
     val checkState = checkStatus.asStateFlow()
 
@@ -74,42 +71,25 @@ internal class AppUpdateViewModel(
 
     fun startDownload() {
         val release = pending.value ?: return
-        val updateDownloader = downloader ?: run {
-            download.value = AppUpdateDownloadState.Failed("Updates are unavailable on this build")
+        val appContext = context ?: run {
+            AppUpdateDownloadCoordinator.publishFailure("Updates are unavailable on this build")
             return
         }
-        if (downloadJob?.isActive == true) return
-        download.value = AppUpdateDownloadState.Downloading(0L, 0L)
-        downloadJob = viewModelScope.launch {
-            try {
-                val file = updateDownloader.download(release) { downloaded, total ->
-                    download.value = AppUpdateDownloadState.Downloading(downloaded, total)
-                }
-                download.value = AppUpdateDownloadState.Downloaded(file)
-                installDownloaded()
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                download.value = AppUpdateDownloadState.Failed(error.message ?: "Download failed")
-            }
-        }
+        AppUpdateDownloadCoordinator.start(appContext, release)
     }
 
     fun installDownloaded() {
-        val file = (download.value as? AppUpdateDownloadState.Downloaded)?.file ?: return
         val appContext = context ?: run {
-            download.value = AppUpdateDownloadState.Failed("Updates are unavailable on this build")
+            AppUpdateDownloadCoordinator.publishFailure("Updates are unavailable on this build")
             return
         }
-        runCatching { installDownloadedUpdate(appContext, file) }.onFailure { error ->
-            download.value = AppUpdateDownloadState.Failed(error.message ?: "Unable to open the installer")
+        runCatching { AppUpdateDownloadCoordinator.install(appContext) }.onFailure { error ->
+            AppUpdateDownloadCoordinator.publishFailure(error.message ?: "Unable to open the installer")
         }
     }
 
+    /** Hides the dialog without cancelling the background download. */
     fun dismiss() {
-        downloadJob?.cancel()
-        downloadJob = null
-        download.value = AppUpdateDownloadState.Idle
         pending.value = null
     }
 

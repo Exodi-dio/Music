@@ -11,8 +11,14 @@ import org.junit.Assert.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppUpdateViewModelTest {
-    @Before fun setUp() { Dispatchers.setMain(StandardTestDispatcher()) }
-    @After fun tearDown() { Dispatchers.resetMain() }
+    @Before fun setUp() {
+        AppUpdateDownloadCoordinator.publishFailure("reset")
+        Dispatchers.setMain(StandardTestDispatcher())
+    }
+    @After fun tearDown() {
+        AppUpdateDownloadCoordinator.publishFailure("reset")
+        Dispatchers.resetMain()
+    }
 
     @Test fun checksOncePerLaunchAndOffersDismissedUpdateAgainNextLaunch() = runTest {
         val store = Notices()
@@ -33,6 +39,21 @@ class AppUpdateViewModelTest {
         advanceUntilIdle()
         assertEquals("2.0.0", reopened.update.value?.version)
         assertEquals(2, requests)
+    }
+
+    @Test fun dismissHidesDialogWithoutCancellingBackgroundDownload() = runTest {
+        val store = Notices()
+        val model = AppUpdateViewModel(checker(store), "1.0.0") { throw AssertionError(it) }
+        model.checkOnce()
+        advanceUntilIdle()
+        AppUpdateDownloadCoordinator.publishProgress(128L, 512L)
+
+        model.dismiss()
+
+        assertNull(model.update.value)
+        val state = AppUpdateDownloadCoordinator.downloadState.value
+        assertTrue(state is AppUpdateDownloadState.Downloading)
+        assertEquals(128L, (state as AppUpdateDownloadState.Downloading).downloadedBytes)
     }
 
     @Test fun errorsDoNotShowDialogAndNextLaunchCanRetry() = runTest {

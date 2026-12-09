@@ -26,6 +26,7 @@ internal data class LocalLibraryUiState(
     val indexing: Boolean = false,
     val trackCount: Int = 0,
     val lastCompletedAtMs: Long? = null,
+    val artistSeparators: List<String> = DefaultArtistSeparators,
     val error: String? = null,
 )
 
@@ -50,6 +51,7 @@ internal object LocalLibraryRuntime {
             scanner = LocalAudioTreeScanner(appContext.contentResolver),
             extractor = PlatformLocalMetadataExtractor(appContext, LocalArtworkCache(appContext.filesDir)),
             store = AndroidSyncRuntime.syncStore(),
+            artistSeparators = { preferences.artistSeparators.first() },
         )
     }
 
@@ -64,6 +66,12 @@ internal object LocalLibraryRuntime {
             preferences.folders.collect { folders ->
                 _uiState.value = _uiState.value.copy(folders = folders)
                 registerObservers(folders)
+                scheduleIndex()
+            }
+        }
+        runtimeScope.launch {
+            preferences.artistSeparators.collect { separators ->
+                _uiState.value = _uiState.value.copy(artistSeparators = separators)
                 scheduleIndex()
             }
         }
@@ -88,6 +96,10 @@ internal object LocalLibraryRuntime {
     suspend fun addFolder(treeUri: String) = preferences.addFolder(treeUri)
 
     suspend fun removeFolder(treeUri: String) = preferences.removeFolder(treeUri)
+
+    suspend fun addArtistSeparator(value: String) = preferences.addArtistSeparator(value)
+
+    suspend fun removeArtistSeparator(value: String) = preferences.removeArtistSeparator(value)
 
     suspend fun deleteTracks(trackIds: Collection<String>): LocalTrackDeletionResult {
         if (trackIds.isEmpty()) return LocalTrackDeletionResult(0, 0)

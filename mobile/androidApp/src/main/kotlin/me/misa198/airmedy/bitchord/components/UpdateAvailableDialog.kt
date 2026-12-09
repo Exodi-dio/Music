@@ -243,7 +243,7 @@ fun UpdateAvailableDialog(
             AlertRule()
             when (downloadState) {
                 is AppUpdateDownloadState.Downloading -> {
-                    AlertAction(label = stringResource(R.string.bitchord_android_cancel), emphasised = false, onClick = onCancelDownload)
+                    AlertAction(label = stringResource(R.string.bitchord_android_later), emphasised = false, onClick = onDismiss)
                 }
                 is AppUpdateDownloadState.Downloaded -> {
                     AlertAction(label = stringResource(R.string.bitchord_android_install_now), emphasised = true, onClick = onInstall)

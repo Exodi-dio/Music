@@ -32,6 +32,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.lazy.LazyListState
@@ -57,6 +58,11 @@ import me.misa198.airmedy.ui.screens.SettingsContent
 import me.misa198.airmedy.ui.screens.IntegrationContent
 import me.misa198.airmedy.ui.screens.LastFmContent
 import me.misa198.airmedy.bitchord.adapter.TuneAppearanceSettings
+import me.misa198.airmedy.bitchord.adapter.BitChordDetailContent
+import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
+import me.misa198.airmedy.bitchord.adapter.albumDetailPage
+import me.misa198.airmedy.bitchord.adapter.artistDetailPage
+import me.misa198.airmedy.bitchord.adapter.playlistDetailPage
 import me.misa198.airmedy.ui.screens.LyricsContent
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
@@ -84,6 +90,7 @@ import me.misa198.airmedy.ui.screens.LibraryPlaylistsUiState
 import me.misa198.airmedy.ui.screens.PlaylistDetailsContent
 import me.misa198.airmedy.ui.screens.PlaylistDetailsUiState
 import me.misa198.airmedy.ui.screens.playlistDetailsUiStateFor
+import me.misa198.airmedy.ui.screens.FavoritesPlaylistId
 import me.misa198.airmedy.ui.screens.AlbumDetailsContent
 import me.misa198.airmedy.ui.screens.AlbumDetailsUiState
 import me.misa198.airmedy.ui.screens.albumDetailsUiStateFor
@@ -97,6 +104,7 @@ import me.misa198.airmedy.ui.screens.ComposerDetailsContent
 import me.misa198.airmedy.ui.screens.ComposerDetailsUiState
 import me.misa198.airmedy.ui.screens.composerDetailsUiStateFor
 import me.misa198.airmedy.sync.LibraryGenre
+import me.misa198.airmedy.sync.LibraryTrack
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -147,6 +155,11 @@ internal fun AppDestinationContent(
     onIntent: (AppIntent) -> Unit,
     destinations: AppDestinationModels,
     playbackQueue: PlaybackQueueSnapshot,
+    currentPlaybackTrack: LibraryTrack? = null,
+    playbackPlaying: Boolean = false,
+    favoriteTrackIds: Set<String> = emptySet(),
+    onPlayTracksAt: (List<String>, Int) -> Unit = { _, _ -> },
+    onShuffleTracks: (List<String>) -> Unit = {},
     onTrackPlayNext: (String) -> Unit,
     onTrackAddToQueue: (String) -> Unit,
     onTrackFavoriteToggle: (String, Boolean) -> Unit,
@@ -186,6 +199,17 @@ internal fun AppDestinationContent(
     val selectedComposerDetails = remember(composerDetailsUiState, selectedComposerId) {
         selectedComposerId?.let { composerDetailsUiStateFor(composerDetailsUiState, it) } ?: ComposerDetailsUiState()
     }
+    val context = LocalContext.current
+    val detailSongAdapter = remember(context) { MusicSongAdapter(context.filesDir) }
+    val artistPage = remember(selectedArtistDetails, detailSongAdapter) {
+        selectedArtistDetails.artist?.let { artistDetailPage(selectedArtistDetails, detailSongAdapter) }
+    }
+    val albumPage = remember(selectedAlbumDetails, detailSongAdapter) {
+        selectedAlbumDetails.album?.let { albumDetailPage(selectedAlbumDetails, detailSongAdapter) }
+    }
+    val playlistPage = remember(selectedPlaylistDetails, detailSongAdapter) {
+        selectedPlaylistDetails.playlist?.let { playlistDetailPage(selectedPlaylistDetails, detailSongAdapter) }
+    }
     val settings = destinations.settings
     val onHomeTrackClick = destinations.home.onTrackClick
     val onInsightLibraryPeriodSelected = destinations.insight.onLibraryPeriodSelected
@@ -211,6 +235,7 @@ internal fun AppDestinationContent(
     val onPlaylistTrackPlay = library.playlists.onTrackPlay
     val onPlaylistTrackRemove = library.playlists.onTrackRemove
     val onPlaylistTrackMove = library.playlists.onTrackMove
+    val onSetPlaylistTrackOrder = library.playlists.onSetTrackOrder
     val onPlaylistPlayNext = library.playlists.onPlayNext
     val onPlaylistAddToQueue = library.playlists.onAddToQueue
     val onPlaylistUpdate = library.playlists.onUpdate
@@ -410,6 +435,8 @@ internal fun AppDestinationContent(
                                 onAddFolder = settings.onAddAudioFolder,
                                 onRemoveFolder = settings.onRemoveAudioFolder,
                                 onReconcile = settings.onReconcileLocalLibrary,
+                                onAddArtistSeparator = settings.onAddArtistSeparator,
+                                onRemoveArtistSeparator = settings.onRemoveArtistSeparator,
                                 modifier = settingsPageModifier,
                             )
                             AppStackPage.SettingsSongTransition -> SongTransitionContent(
@@ -438,6 +465,8 @@ internal fun AppDestinationContent(
                                 onAddFolder = settings.onAddAudioFolder,
                                 onRemoveFolder = settings.onRemoveAudioFolder,
                                 onReconcile = settings.onReconcileLocalLibrary,
+                                onAddArtistSeparator = settings.onAddArtistSeparator,
+                                onRemoveArtistSeparator = settings.onRemoveArtistSeparator,
                                 modifier = settingsPageModifier,
                             )
                             AppStackPage.SettingsIntegration -> IntegrationContent(
@@ -519,21 +548,30 @@ internal fun AppDestinationContent(
                                 hazeState = hazeState,
                                 playbackQueue = playbackQueue,
                             )
-                            AppStackPage.ArtistDetails -> ArtistDetailsContent(
-                                uiState = selectedArtistDetails,
-                                listState = artistDetailsListState,
-                                contentPadding = contentPadding,
-                                modifier = Modifier.fillMaxSize(),
-                                hazeState = hazeState,
-                                onHeroColorChanged = onAlbumHeroColorChanged,
-                                onPlay = { selectedArtistId?.let { onArtistPlay(it, false) } },
-                                onShuffle = { selectedArtistId?.let { onArtistPlay(it, true) } },
-                                onPlayNext = onArtistPlayNext,
-                                onAddToQueue = onArtistAddToQueue,
-                                onTrackContextBottomSheet = onArtistTrackContextBottomSheet,
-                                onAlbumClick = { album -> onIntent(AppIntent.OpenAlbumDetails(album.id)) },
-                                playbackQueue = playbackQueue,
-                            )
+                            AppStackPage.ArtistDetails -> artistPage?.let { page ->
+                                BitChordDetailContent(
+                                    page = page,
+                                    currentTrack = currentPlaybackTrack,
+                                    isPlaying = playbackPlaying,
+                                    favoriteTrackIds = favoriteTrackIds,
+                                    availablePlaylists = library.playlists.availablePlaylists,
+                                    onPlayTracksAt = onPlayTracksAt,
+                                    onShuffleTracks = onShuffleTracks,
+                                    onPlayNext = onTrackPlayNext,
+                                    onAddToQueue = onTrackAddToQueue,
+                                    onFavoriteToggle = onTrackFavoriteToggle,
+                                    onOpenAlbum = { onIntent(AppIntent.OpenAlbumDetails(it)) },
+                                    onOpenArtist = { onIntent(AppIntent.OpenArtistDetails(it)) },
+                                    onOpenPlaylist = { onIntent(AppIntent.OpenPlaylistDetails(it)) },
+                                    onMembershipChange = library.playlists.onMembershipChange,
+                                    onCreatePlaylist = { name, ids -> library.playlists.onCreateWithTracks(name, null, ids) },
+                                    onDeleteTrack = library.tracks.onDeleteTrack,
+                                    contentPadding = contentPadding,
+                                    hazeState = hazeState,
+                                    listState = artistDetailsListState,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
                             AppStackPage.GenreDetails -> GenreDetailsContent(
                                 uiState = selectedGenreDetails,
                                 listState = genreDetailsListState,
@@ -580,25 +618,29 @@ internal fun AppDestinationContent(
                                 onTrackContextBottomSheet = onTrackContextBottomSheet,
                                 onFilterQueryChange = onAlbumsFilterQueryChange,
                             )
-                            AppStackPage.AlbumDetails -> AlbumDetailsContent(
-                                uiState = selectedAlbumDetails,
-                                contentPadding = contentPadding,
-                                modifier = Modifier.fillMaxSize(),
-                                hazeState = hazeState,
-                                onHeroColorChanged = onAlbumHeroColorChanged,
-                                onPlay = { selectedAlbumId?.let { onAlbumPlay(it, false) } },
-                                onShuffle = { selectedAlbumId?.let { onAlbumPlay(it, true) } },
-                                onTrackClick = { trackId -> selectedAlbumId?.let { onAlbumTrackPlay(it, trackId) } },
-                                playbackQueue = playbackQueue,
-                                onTrackPlayNext = onTrackPlayNext,
-                                onTrackAddToQueue = onTrackAddToQueue,
-                                onTrackFavoriteToggle = onTrackFavoriteToggle,
-                                onTrackArtistClick = { artist -> onIntent(AppIntent.OpenArtistDetails(artist.id)) },
-                                onAlbumPlayNext = onAlbumPlayNext,
-                                onAlbumAddToQueue = onAlbumAddToQueue,
-                                onAlbumAddToFavorites = onAlbumAddToFavorites,
-                                onTrackContextBottomSheet = onTrackContextBottomSheet,
-                            )
+                            AppStackPage.AlbumDetails -> albumPage?.let { page ->
+                                BitChordDetailContent(
+                                    page = page,
+                                    currentTrack = currentPlaybackTrack,
+                                    isPlaying = playbackPlaying,
+                                    favoriteTrackIds = favoriteTrackIds,
+                                    availablePlaylists = library.playlists.availablePlaylists,
+                                    onPlayTracksAt = onPlayTracksAt,
+                                    onShuffleTracks = onShuffleTracks,
+                                    onPlayNext = onTrackPlayNext,
+                                    onAddToQueue = onTrackAddToQueue,
+                                    onFavoriteToggle = onTrackFavoriteToggle,
+                                    onOpenAlbum = { onIntent(AppIntent.OpenAlbumDetails(it)) },
+                                    onOpenArtist = { onIntent(AppIntent.OpenArtistDetails(it)) },
+                                    onOpenPlaylist = { onIntent(AppIntent.OpenPlaylistDetails(it)) },
+                                    onMembershipChange = library.playlists.onMembershipChange,
+                                    onCreatePlaylist = { name, ids -> library.playlists.onCreateWithTracks(name, null, ids) },
+                                    onDeleteTrack = library.tracks.onDeleteTrack,
+                                    contentPadding = contentPadding,
+                                    hazeState = hazeState,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
                             AppStackPage.LibraryGenres -> LibraryGenresContent(
                                 uiState = genresUiState,
                                 listState = genresListState,
@@ -638,31 +680,39 @@ internal fun AppDestinationContent(
                                 onPlaylistUpdate = onPlaylistUpdate,
                                 onPlaylistDelete = onPlaylistDelete,
                             )
-                            AppStackPage.PlaylistDetails -> PlaylistDetailsContent(
-                                uiState = selectedPlaylistDetails,
-                                contentPadding = contentPadding,
-                                modifier = Modifier.fillMaxSize(),
-                                hazeState = hazeState,
-                                onHeroColorChanged = onAlbumHeroColorChanged,
-                                onPlay = { selectedPlaylistId?.let { onPlaylistPlay(it, false) } },
-                                onShuffle = { selectedPlaylistId?.let { onPlaylistPlay(it, true) } },
-                                onTrackClick = { trackId -> selectedPlaylistId?.let { onPlaylistTrackPlay(it, trackId) } },
-                                playbackQueue = playbackQueue,
-                                onTrackPlayNext = onTrackPlayNext,
-                                onTrackAddToQueue = onTrackAddToQueue,
-                                onTrackFavoriteToggle = onTrackFavoriteToggle,
-                                onTrackArtistClick = { artist -> onIntent(AppIntent.OpenArtistDetails(artist.id)) },
-                                onTrackRemoveFromPlaylist = { trackId -> selectedPlaylistId?.let { onPlaylistTrackRemove(it, trackId) } },
-                                onTrackMove = { trackId, previousTrackId, nextTrackId -> selectedPlaylistId?.let { onPlaylistTrackMove(it, trackId, previousTrackId, nextTrackId) } },
-                                onTrackContextBottomSheet = onTrackContextBottomSheet,
-                                onPlaylistPlayNext = onPlaylistPlayNext,
-                                onPlaylistAddToQueue = onPlaylistAddToQueue,
-                                onPlaylistUpdate = onPlaylistUpdate,
-                                onPlaylistDelete = { playlistId ->
-                                    onPlaylistDelete(playlistId)
-                                    onIntent(AppIntent.NavigateBack)
-                                },
-                            )
+                            AppStackPage.PlaylistDetails -> playlistPage?.let { page ->
+                                BitChordDetailContent(
+                                    page = page,
+                                    currentTrack = currentPlaybackTrack,
+                                    isPlaying = playbackPlaying,
+                                    favoriteTrackIds = favoriteTrackIds,
+                                    availablePlaylists = library.playlists.availablePlaylists,
+                                    onPlayTracksAt = onPlayTracksAt,
+                                    onShuffleTracks = onShuffleTracks,
+                                    onPlayNext = onTrackPlayNext,
+                                    onAddToQueue = onTrackAddToQueue,
+                                    onFavoriteToggle = onTrackFavoriteToggle,
+                                    onOpenAlbum = { onIntent(AppIntent.OpenAlbumDetails(it)) },
+                                    onOpenArtist = { onIntent(AppIntent.OpenArtistDetails(it)) },
+                                    onOpenPlaylist = { onIntent(AppIntent.OpenPlaylistDetails(it)) },
+                                    onMembershipChange = library.playlists.onMembershipChange,
+                                    onCreatePlaylist = { name, ids -> library.playlists.onCreateWithTracks(name, null, ids) },
+                                    onSavePlaylistOrder = if (selectedPlaylistId != FavoritesPlaylistId) {
+                                        { ids -> selectedPlaylistId?.let { onSetPlaylistTrackOrder(it, ids) } }
+                                    } else {
+                                        null
+                                    },
+                                    onRemoveFromPlaylist = if (selectedPlaylistId != FavoritesPlaylistId) {
+                                        { id -> selectedPlaylistId?.let { onPlaylistTrackRemove(it, id) } }
+                                    } else {
+                                        null
+                                    },
+                                    onDeleteTrack = library.tracks.onDeleteTrack,
+                                    contentPadding = contentPadding,
+                                    hazeState = hazeState,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
                             AppStackPage.LibraryTracks -> LibraryTracksContent(
                                 uiState = tracksUiState,
                                 onSortOptionSelected = onSortOptionSelected,

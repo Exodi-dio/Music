@@ -11,6 +11,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -18,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.misa198.airmedy.R
 import me.misa198.airmedy.local.LocalLibraryUiState
+import me.misa198.airmedy.local.DefaultArtistSeparators
 import me.misa198.airmedy.local.localFolderLabel
 import me.misa198.airmedy.ui.components.ActionList
 import me.misa198.airmedy.ui.components.ActionListContainerStyle
@@ -25,6 +30,7 @@ import me.misa198.airmedy.ui.components.ActionListItem
 import me.misa198.airmedy.ui.components.AirmedyIconButton
 import me.misa198.airmedy.ui.components.AirmedyPillButton
 import me.misa198.airmedy.ui.components.AirmedyPillButtonVariant
+import me.misa198.airmedy.ui.components.AirmedyTextField
 import me.misa198.airmedy.ui.components.HeroCard
 import me.misa198.airmedy.ui.components.LabeledCard
 import me.misa198.airmedy.ui.components.MaterialSymbol
@@ -38,6 +44,8 @@ internal fun LocalLibraryContent(
     onAddFolder: () -> Unit,
     onRemoveFolder: (String) -> Unit,
     onReconcile: () -> Unit,
+    onAddArtistSeparator: (String) -> Unit = {},
+    onRemoveArtistSeparator: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalAirmedyColors.current
@@ -101,6 +109,62 @@ internal fun LocalLibraryContent(
                     )
                 }
             }
+        }
+        LabeledCard(label = stringResource(R.string.local_library_artist_separators)) {
+            state.artistSeparators.forEach { separator ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = separator,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textMain,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (separator in DefaultArtistSeparators) {
+                        Text(
+                            text = stringResource(R.string.local_library_separator_default),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textMuted,
+                        )
+                    } else {
+                        AirmedyIconButton(
+                            symbol = MaterialSymbols.Delete,
+                            label = stringResource(R.string.local_library_remove_separator, separator),
+                            onClick = { onRemoveArtistSeparator(separator) },
+                        )
+                    }
+                }
+            }
+            var newSeparator by remember { mutableStateOf("") }
+            fun addSeparator() {
+                val value = newSeparator.trim()
+                if (value.isNotEmpty()) {
+                    onAddArtistSeparator(value)
+                    newSeparator = ""
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AirmedyTextField(
+                    value = newSeparator,
+                    onValueChange = { newSeparator = it },
+                    placeholder = stringResource(R.string.local_library_add_separator_hint),
+                    modifier = Modifier.weight(1f),
+                    showClearButton = false,
+                    onDone = ::addSeparator,
+                )
+                AirmedyIconButton(
+                    symbol = MaterialSymbols.Add,
+                    label = stringResource(R.string.local_library_add_separator),
+                    onClick = ::addSeparator,
+                    enabled = newSeparator.isNotBlank(),
+                )
+            }
+            TextHelper(stringResource(R.string.local_library_separator_description))
         }
         ActionList(
             items = listOf(

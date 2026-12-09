@@ -81,12 +81,15 @@ internal class AppUpdateDownloader(private val context: Context) {
     }
 }
 
-/** Hands the completed APK to Android's package installer with a readable grant. */
-internal fun installDownloadedUpdate(context: Context, file: File) {
+internal fun downloadedUpdateIntent(context: Context, file: File): Intent {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.updates", file)
-    val intent = Intent(Intent.ACTION_VIEW).apply {
+    return Intent(Intent.ACTION_VIEW).apply {
         setDataAndType(uri, "application/vnd.android.package-archive")
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
     }
-    context.startActivity(intent)
+}
+
+/** Hands the completed APK to Android's package installer with a readable grant. */
+internal fun installDownloadedUpdate(context: Context, file: File) {
+    context.startActivity(downloadedUpdateIntent(context, file))
 }

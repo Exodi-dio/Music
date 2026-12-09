@@ -86,17 +86,28 @@ internal class PlaylistDetailsViewModel(
 
     fun moveTrack(playlistId: String, trackId: String, previousTrackId: String?, nextTrackId: String?) {
         if (playlistId == FavoritesPlaylistId || trackId.isBlank()) return
+        viewModelScope.launch { queueMove(playlistId, trackId, previousTrackId, nextTrackId) }
+    }
+
+    fun setTrackOrder(playlistId: String, trackIds: List<String>) {
+        if (playlistId == FavoritesPlaylistId) return
         viewModelScope.launch {
-            syncStore.queuePlaylistMutation(
-                PlaylistMutation(
-                    mutationId = UUID.randomUUID().toString(),
-                    playlistId = playlistId,
-                    operation = PlaylistMutationOperation.MOVE_TRACK,
-                    updatedAt = System.currentTimeMillis(),
-                    payload = PlaylistMutationPayload(trackId = trackId, previousTrackId = previousTrackId, nextTrackId = nextTrackId),
-                ),
-            )
+            trackIds.forEachIndexed { index, trackId ->
+                queueMove(playlistId, trackId, trackIds.getOrNull(index - 1), trackIds.getOrNull(index + 1))
+            }
         }
+    }
+
+    private suspend fun queueMove(playlistId: String, trackId: String, previousTrackId: String?, nextTrackId: String?) {
+        syncStore.queuePlaylistMutation(
+            PlaylistMutation(
+                mutationId = UUID.randomUUID().toString(),
+                playlistId = playlistId,
+                operation = PlaylistMutationOperation.MOVE_TRACK,
+                updatedAt = System.currentTimeMillis(),
+                payload = PlaylistMutationPayload(trackId = trackId, previousTrackId = previousTrackId, nextTrackId = nextTrackId),
+            ),
+        )
     }
 }
 

@@ -38,8 +38,6 @@ database, Wails bindings, or Remote API.
 - iOS is intentionally frozen. Do not modify `iosApp` or iOS targets unless a
   task explicitly enables iOS work.
 
-See [AGENTS.md](AGENTS.md) for the mandatory engineering rules and cleanup
-sequence.
 
 Android Compose UI architecture and reusable components are documented in the
 [mobile UI catalog](catalog/ui/README.md).

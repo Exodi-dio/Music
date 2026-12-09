@@ -13,10 +13,14 @@ internal data class LocalTrackProjection(
     val assets: List<LocalAssetImport>,
 )
 
-internal fun localTrackProjection(document: LocalAudioDocument, metadata: LocalMetadata): LocalTrackProjection {
+internal fun localTrackProjection(
+    document: LocalAudioDocument,
+    metadata: LocalMetadata,
+    separators: List<String> = DefaultArtistSeparators,
+): LocalTrackProjection {
     val trackId = stableLocalId("track", document.uri)
-    val artists = metadata.artists.ifEmpty { listOf("Unknown artist") }
-    val albumArtists = metadata.albumArtists.ifEmpty { artists }
+    val artists = metadata.artists.flatMap { splitArtistNames(it, separators) }.ifEmpty { listOf("Unknown artist") }
+    val albumArtists = metadata.albumArtists.flatMap { splitArtistNames(it, separators) }.ifEmpty { artists }
     val albumArtistIdentity = albumArtists.joinToString(";").ifBlank { "Unknown artist" }
     val albumId = stableLocalId("album", albumArtistIdentity, metadata.album)
     val artworkKey = metadata.artwork?.key

@@ -9,11 +9,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import me.misa198.airmedy.player.DailyTrackListeningStat
 import me.misa198.airmedy.player.PlaybackController
 import me.misa198.airmedy.player.PlaybackRequest
 import me.misa198.airmedy.sync.AndroidLibrarySyncStore
 import me.misa198.airmedy.sync.LibraryAlbum
 import me.misa198.airmedy.sync.LibraryArtist
+import me.misa198.airmedy.sync.LibraryPlaylist
 import me.misa198.airmedy.sync.LibraryTrack
 import me.misa198.airmedy.sync.metadataObject
 import me.misa198.airmedy.ui.libraryAlphabeticalComparator
@@ -22,6 +24,8 @@ data class ArtistDetailsUiState(
     val artist: LibraryArtist? = null,
     val albums: List<LibraryAlbum> = emptyList(),
     val tracks: List<LibraryTrack> = emptyList(),
+    val listening: List<DailyTrackListeningStat> = emptyList(),
+    val playlists: List<LibraryPlaylist> = emptyList(),
     internal val allArtists: List<LibraryArtist> = emptyList(),
     internal val allAlbums: List<LibraryAlbum> = emptyList(),
 )
@@ -43,9 +47,13 @@ internal class ArtistDetailsViewModel(
         syncStore.artists,
         syncStore.albums,
         syncStore.tracks,
-    ) { artists, albums, tracks ->
+        syncStore.dailyTrackListeningStats,
+        syncStore.playlists,
+    ) { artists, albums, tracks, listening, playlists ->
         ArtistDetailsUiState(
             tracks = tracks,
+            listening = listening,
+            playlists = playlists,
             allArtists = artists,
             allAlbums = albums,
         )
@@ -80,7 +88,13 @@ internal fun artistDetailsUiStateFor(
     val tracks = albums.flatMap { album ->
         tracksByAlbumId[album.id].orEmpty().sortedWith(albumTrackComparator)
     }
-    return ArtistDetailsUiState(artist = artist, albums = albums, tracks = tracks)
+    return ArtistDetailsUiState(
+        artist = artist,
+        albums = albums,
+        tracks = tracks,
+        listening = state.listening,
+        playlists = state.playlists,
+    )
 }
 
 private val albumTrackComparator = compareBy<LibraryTrack> {

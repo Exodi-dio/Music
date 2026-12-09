@@ -1,6 +1,6 @@
 # Airmedy Android Architecture and Local-First Migration Audit
 
-**Status:** Parent-completed source audit after two delegated model-service timeouts
+**Status:** Source audit
 **Source:** `misa198/airmedy` commit `d828bcf0c4d58f35d319e566c917a2c3d51a3092`
 **Working source:** `/root/Music/mobile`
 **Updated:** 2026-11-30
@@ -19,7 +19,7 @@ Airmedy Android uses:
 
 The immutable imported baseline passed GitHub Actions run `46278052852`, including native dependency compilation, shared host tests, targeted Android update tests, and `assembleDevDebug`. This validates the source subset but not local-device runtime behavior.
 
-Mandatory inherited rules are in `mobile/AGENTS.md`; UI contracts are in `mobile/catalog/ui/README.md`; playback details are in `mobile/catalog/player/README.md`. Music changes must update those documents when their contracts change.
+UI contracts are in `mobile/catalog/ui/README.md`; playback details are in `mobile/catalog/player/README.md`. Music changes must update those documents when their contracts change.
 
 ## 2. Application composition and current desktop dependency
 

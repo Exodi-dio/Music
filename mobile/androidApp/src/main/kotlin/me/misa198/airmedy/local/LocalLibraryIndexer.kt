@@ -16,8 +16,10 @@ internal class LocalLibraryIndexer(
     private val scanner: LocalAudioTreeScanner,
     private val extractor: LocalMetadataExtractor,
     private val store: AndroidLibrarySyncStore,
+    private val artistSeparators: suspend () -> List<String> = { DefaultArtistSeparators },
 ) {
     suspend fun index(folders: List<LocalAudioFolder>): LocalIndexResult {
+        val separators = artistSeparators()
         val scan = scanner.scan(folders)
         if (!scan.canReplaceLibrary) {
             return LocalIndexResult(0, emptyList(), scan.unavailableRoots, scan.failures)
@@ -32,7 +34,7 @@ internal class LocalLibraryIndexer(
                 metadataFailures += document.uri
                 fallbackLocalMetadata(document)
             }
-            projections += localTrackProjection(document, metadata)
+            projections += localTrackProjection(document, metadata, separators)
         }
         store.replaceLocalLibrary(
             revision = UUID.randomUUID().toString(),

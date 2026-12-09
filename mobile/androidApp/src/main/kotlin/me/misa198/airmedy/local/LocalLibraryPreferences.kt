@@ -19,6 +19,30 @@ internal class LocalLibraryPreferences(private val context: Context) {
         }
         .distinctUntilChanged()
 
+    val artistSeparators: Flow<List<String>> = context.localLibraryDataStore.data
+        .map { preferences ->
+            (preferences[ArtistSeparatorsKey] ?: DefaultArtistSeparators.toSet())
+                .sortedByDescending(String::length)
+        }
+        .distinctUntilChanged()
+
+    suspend fun addArtistSeparator(value: String) {
+        val separator = value.trim().take(12)
+        require(separator.isNotEmpty()) { "Artist separator is blank" }
+        context.localLibraryDataStore.edit { preferences ->
+            val current = preferences[ArtistSeparatorsKey] ?: DefaultArtistSeparators.toSet()
+            preferences[ArtistSeparatorsKey] = current + separator
+        }
+    }
+
+    suspend fun removeArtistSeparator(value: String) {
+        if (value in DefaultArtistSeparators) return
+        context.localLibraryDataStore.edit { preferences ->
+            val current = preferences[ArtistSeparatorsKey] ?: DefaultArtistSeparators.toSet()
+            preferences[ArtistSeparatorsKey] = current - value.trim()
+        }
+    }
+
     suspend fun addFolder(treeUri: String) {
         require(treeUri.isNotBlank()) { "Folder URI is blank" }
         context.localLibraryDataStore.edit { preferences ->
@@ -34,5 +58,6 @@ internal class LocalLibraryPreferences(private val context: Context) {
 
     private companion object {
         val FolderTreesKey = stringSetPreferencesKey("audio_folder_trees")
+        val ArtistSeparatorsKey = stringSetPreferencesKey("artist_separators")
     }
 }

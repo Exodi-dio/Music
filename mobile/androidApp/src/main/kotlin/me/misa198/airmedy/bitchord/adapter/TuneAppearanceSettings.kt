@@ -31,6 +31,7 @@ internal fun TuneAppearanceSettings(
     hazeState: HazeState? = null,
 ) {
     val fullScreenCoverArt by AppSettings.fullBleedArtwork.collectAsStateWithLifecycle()
+    val fullScreenDetailCover by AppSettings.fullBleedDetailArtwork.collectAsStateWithLifecycle()
     val lyricsPreviewHidden by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val syncedLyricsEnabled by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
     val showTotalDuration by AppSettings.showTotalDuration.collectAsStateWithLifecycle()
@@ -59,6 +60,7 @@ internal fun TuneAppearanceSettings(
         playerState = PlayerAppearanceState(
             fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
             fullScreenCoverArt = if (playerTheme == PlayerTheme.ADAPTIVE) true else fullScreenCoverArt,
+            fullScreenDetailCover = fullScreenDetailCover,
             lyricsPreviewHidden = lyricsPreviewHidden,
             syncedLyricsEnabled = syncedLyricsEnabled,
             showTotalDuration = showTotalDuration,
@@ -79,6 +81,7 @@ internal fun TuneAppearanceSettings(
         ),
         playerCallbacks = PlayerAppearanceCallbacks(
             onFullScreenCoverArtChanged = AppSettings::setFullBleedArtwork,
+            onFullScreenDetailCoverChanged = AppSettings::setFullBleedDetailArtwork,
             onHideLyricsPreviewChanged = AppSettings::setHideLyricsPreview,
             onShowTotalDurationChanged = AppSettings::setShowTotalDuration,
             onPlayerThemeSelected = AppSettings::setPlayerTheme,

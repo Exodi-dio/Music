@@ -194,10 +194,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        me.misa198.airmedy.update.AppUpdateDownloadCoordinator.setAppForeground(true)
         me.misa198.airmedy.local.LocalLibraryRuntime.start(applicationContext)
     }
 
     override fun onStop() {
+        me.misa198.airmedy.update.AppUpdateDownloadCoordinator.setAppForeground(false)
         me.misa198.airmedy.local.LocalLibraryRuntime.stop()
         super.onStop()
     }
@@ -543,6 +545,7 @@ class MainActivity : ComponentActivity() {
                         onTrackPlay = playlistDetailsViewModel::playTrack,
                         onTrackRemove = playlistDetailsViewModel::removeTrack,
                         onTrackMove = playlistDetailsViewModel::moveTrack,
+                        onSetTrackOrder = playlistDetailsViewModel::setTrackOrder,
                         onPlayNext = playbackController::playNext,
                         onAddToQueue = playbackController::append,
                         onUpdate = playlistsViewModel::updatePlaylist,
@@ -583,6 +586,12 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     onReconcileLocalLibrary = me.misa198.airmedy.local.LocalLibraryRuntime::reconcile,
+                    onAddArtistSeparator = { separator ->
+                        preferenceScope.launch { me.misa198.airmedy.local.LocalLibraryRuntime.addArtistSeparator(separator) }
+                    },
+                    onRemoveArtistSeparator = { separator ->
+                        preferenceScope.launch { me.misa198.airmedy.local.LocalLibraryRuntime.removeArtistSeparator(separator) }
+                    },
                     lastFmStatus = lastFmStatus,
                     onLastFmConnect = {
                         lastFm.authorizationUrl()?.let { url -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -653,6 +662,9 @@ class MainActivity : ComponentActivity() {
                 onQueueTrackSelected = playbackController::selectQueueTrack,
                 onPlayTracks = { trackIds ->
                     if (trackIds.isNotEmpty()) playbackController.play(PlaybackRequest(trackIds))
+                },
+                onPlayTracksAt = { trackIds, index ->
+                    if (trackIds.isNotEmpty()) playbackController.play(PlaybackRequest(trackIds, index.coerceIn(trackIds.indices)))
                 },
                 onShuffleTracks = { trackIds ->
                     if (trackIds.isNotEmpty()) playbackController.shuffle(PlaybackRequest(trackIds))
