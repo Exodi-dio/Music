@@ -78,7 +78,7 @@ import me.misa198.airmedy.player.PlaybackItem
 import me.misa198.airmedy.player.PlaybackQueueSnapshot
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.sync.LibraryTrack
-import me.misa198.airmedy.ui.components.liquidGlassBackground
+import me.misa198.airmedy.ui.components.resolvedGlassBackground
 import me.misa198.airmedy.ui.components.rememberArtworkThumbnail
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import kotlin.math.absoluteValue
@@ -331,7 +331,7 @@ internal fun MiniPlayer(
                     .requiredWidth(stableGlassWidth)
                     .fillMaxHeight()
             }
-                .liquidGlassBackground(hazeState, colors),
+                .resolvedGlassBackground(hazeState = hazeState, colors = colors, shape = shape),
         )
         Row(
             modifier = Modifier

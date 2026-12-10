@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
@@ -51,6 +52,7 @@ fun AirmedyDialog(
 ) {
     val colors = LocalAirmedyColors.current
     val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         progress.animateTo(
@@ -65,7 +67,7 @@ fun AirmedyDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
     ) {
-        GlassDialogWindowEffect()
+        GlassDialogWindowEffect(enabled = LocalLiquidGlassEnabled.current && !reduceDynamicBlur)
         Column(
             modifier = Modifier
                 .widthIn(max = 420.dp)
@@ -80,6 +82,7 @@ fun AirmedyDialog(
                     hazeState = null,
                     colors = colors,
                     shape = RoundedCornerShape(GlassWindowCorner),
+                    allowRefraction = false,
                 ),
         ) {
             Column(

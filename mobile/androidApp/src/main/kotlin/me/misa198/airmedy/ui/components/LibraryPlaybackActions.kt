@@ -70,7 +70,7 @@ private fun LibraryPlaybackAction(
             .defaultMinSize(minHeight = 48.dp)
             .clip(shape)
             .border(1.dp, colors.borderGlass, shape)
-            .liquidGlassBackground(hazeState, colors)
+            .resolvedGlassBackground(hazeState = hazeState, colors = colors, shape = shape)
             .semantics { contentDescription = label }
             .clickable(
                 role = Role.Button,

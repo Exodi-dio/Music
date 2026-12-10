@@ -302,7 +302,7 @@ object AppSettings {
     private class Store(context: Context) {
         private val app = context.applicationContext
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        val liquidGlass = persisted("liquidGlass", false)
+        val liquidGlass = persisted("liquidGlass", true)
         val glassPerformance = persisted("glassPerformance", false)
         val progressiveBlur = persisted("progressiveBlur", false)
         val sleepTimerFadeOut = persisted("sleepTimerFadeOut", true)

@@ -3,42 +3,65 @@ package me.misa198.airmedy.ui.components
 import android.os.Build
 import android.view.WindowManager
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.ui.theme.AirmedyColors
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.isGlassSupported
+import me.misa198.airmedy.bitchord.components.liquidGlass
 
 val GlassWindowCorner = 28.dp
 val GlassWindowBorderWidth = 0.5.dp
 
 /** Shared material for floating menus and window surfaces, not persistent page chrome. */
+@Composable
 fun Modifier.glassWindowBackground(
     hazeState: HazeState?,
     colors: AirmedyColors,
-    shape: Shape,
-): Modifier = this
-    .clip(shape)
-    .liquidGlassBackground(
-        hazeState = hazeState,
-        colors = colors,
-        hazeBlurRadius = 24.dp,
-    )
-    .border(GlassWindowBorderWidth, colors.borderGlass, shape)
+    shape: CornerBasedShape,
+    allowRefraction: Boolean = true,
+): Modifier {
+    val surface = if (allowRefraction && LocalLiquidGlassEnabled.current && isGlassSupported()) {
+        liquidGlass(
+            shape = shape,
+            surfaceTint = colors.glass,
+            fallbackColor = colors.glassOpaque,
+            blurRadius = 24f,
+        )
+    } else {
+        clip(shape).liquidGlassBackground(
+            hazeState = hazeState,
+            colors = colors,
+            hazeBlurRadius = 24.dp,
+        )
+    }
+    return surface.border(GlassWindowBorderWidth, colors.borderGlass, shape)
+}
 
 @Composable
-fun GlassDialogWindowEffect(dimAmount: Float = 0.18f) {
+fun GlassDialogWindowEffect(dimAmount: Float = 0.18f, enabled: Boolean = true) {
     val window = (LocalView.current.parent as? DialogWindowProvider)?.window ?: return
-    SideEffect {
+    DisposableEffect(window, enabled) {
         window.setDimAmount(dimAmount)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
             window.attributes = window.attributes.apply { blurBehindRadius = 48 }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+            window.attributes = window.attributes.apply { blurBehindRadius = 0 }
+        }
+        onDispose {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                window.attributes = window.attributes.apply { blurBehindRadius = 0 }
+            }
         }
     }
 }

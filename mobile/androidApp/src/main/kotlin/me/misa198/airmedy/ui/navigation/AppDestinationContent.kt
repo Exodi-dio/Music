@@ -58,12 +58,16 @@ import me.misa198.airmedy.ui.screens.SettingsContent
 import me.misa198.airmedy.ui.screens.IntegrationContent
 import me.misa198.airmedy.ui.screens.LastFmContent
 import me.misa198.airmedy.bitchord.adapter.TuneAppearanceSettings
+import me.misa198.airmedy.bitchord.adapter.rememberPlayerAppearanceSettings
+import me.misa198.airmedy.ui.screens.NowPlayingSettingsContent
+import me.misa198.airmedy.ui.screens.LyricsCategoryContent
+import me.misa198.airmedy.ui.screens.QueueSettingsContent
+import me.misa198.airmedy.ui.screens.AudioSettingsContent
 import me.misa198.airmedy.bitchord.adapter.BitChordDetailContent
 import me.misa198.airmedy.bitchord.adapter.MusicSongAdapter
 import me.misa198.airmedy.bitchord.adapter.albumDetailPage
 import me.misa198.airmedy.bitchord.adapter.artistDetailPage
 import me.misa198.airmedy.bitchord.adapter.playlistDetailPage
-import me.misa198.airmedy.ui.screens.LyricsContent
 import me.misa198.airmedy.ui.screens.VolumeNormalizationContent
 import me.misa198.airmedy.ui.screens.SongTransitionContent
 import me.misa198.airmedy.ui.screens.EqualizerContent
@@ -405,6 +409,41 @@ internal fun AppDestinationContent(
                                 )
                                 .testTag("settings-page-scroll")
                             when (currentPage.page) {
+                            AppStackPage.SettingsNowPlaying -> {
+                                val playerSettings = rememberPlayerAppearanceSettings()
+                                NowPlayingSettingsContent(
+                                    playerState = playerSettings.state,
+                                    playerCallbacks = playerSettings.callbacks,
+                                    modifier = settingsPageModifier,
+                                    hazeState = hazeState,
+                                )
+                            }
+                            AppStackPage.SettingsQueue -> {
+                                val playerSettings = rememberPlayerAppearanceSettings()
+                                QueueSettingsContent(
+                                    playerState = playerSettings.state,
+                                    playerCallbacks = playerSettings.callbacks,
+                                    modifier = settingsPageModifier,
+                                )
+                            }
+                            AppStackPage.SettingsAudio -> {
+                                val playerSettings = rememberPlayerAppearanceSettings()
+                                AudioSettingsContent(
+                                    playerState = playerSettings.state,
+                                    playerCallbacks = playerSettings.callbacks.copy(
+                                        onSongTransitionSelected = {
+                                            onIntent(AppIntent.OpenPage(AppStackPage.SettingsSongTransition))
+                                        },
+                                        onVolumeNormalizationSelected = {
+                                            onIntent(AppIntent.OpenPage(AppStackPage.SettingsVolumeNormalization))
+                                        },
+                                        onEqualizerSelected = {
+                                            onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer))
+                                        },
+                                    ),
+                                    modifier = settingsPageModifier,
+                                )
+                            }
                             AppStackPage.SettingsAppearance, AppStackPage.SettingsPlayback -> TuneAppearanceSettings(
                                 modifier = settingsPageModifier,
                                 themeMode = themeMode,
@@ -418,15 +457,6 @@ internal fun AppDestinationContent(
                                 showInsights = showInsights,
                                 onShowInsightsChanged = { visible ->
                                     onIntent(AppIntent.SetShowInsights(visible))
-                                },
-                                onSongTransitionSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsSongTransition))
-                                },
-                                onVolumeNormalizationSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsVolumeNormalization))
-                                },
-                                onEqualizerSelected = {
-                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsEqualizer))
                                 },
                                 hazeState = hazeState,
                             )
@@ -480,14 +510,20 @@ internal fun AppDestinationContent(
                                 onDisconnect = onLastFmDisconnect,
                                 modifier = settingsPageModifier,
                             )
-                            AppStackPage.SettingsLyrics -> LyricsContent(
-                                preferredSource = lyricsSettings.preferredSource,
-                                onSourceChanged = onLyricsSourceChanged,
-                                modifier = settingsPageModifier,
-                                plugins = settings.lyricsPluginSettings,
-                                onPluginAction = settings.onLyricsPluginAction,
-                                onInstallPlugin = settings.onInstallLyricsPlugin,
-                            )
+                            AppStackPage.SettingsLyrics -> {
+                                val playerSettings = rememberPlayerAppearanceSettings()
+                                LyricsCategoryContent(
+                                    playerState = playerSettings.state,
+                                    playerCallbacks = playerSettings.callbacks,
+                                    preferredSource = lyricsSettings.preferredSource,
+                                    onSourceChanged = onLyricsSourceChanged,
+                                    modifier = settingsPageModifier,
+                                    hazeState = hazeState,
+                                    plugins = settings.lyricsPluginSettings,
+                                    onPluginAction = settings.onLyricsPluginAction,
+                                    onInstallPlugin = settings.onInstallLyricsPlugin,
+                                )
+                            }
                             AppStackPage.SettingsAbout -> AboutContent(
                                 modifier = settingsPageModifier,
                                 updateCheckState = settings.appUpdateCheckState,
@@ -498,6 +534,18 @@ internal fun AppDestinationContent(
                             )
                             else -> SettingsContent(
                                 modifier = settingsPageModifier,
+                                onNowPlayingSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsNowPlaying))
+                                },
+                                onLyricsSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsLyrics))
+                                },
+                                onQueueSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsQueue))
+                                },
+                                onAudioSelected = {
+                                    onIntent(AppIntent.OpenPage(AppStackPage.SettingsAudio))
+                                },
                                 onAppearanceSelected = {
                                     onIntent(AppIntent.OpenPage(AppStackPage.SettingsAppearance))
                                 },

@@ -44,6 +44,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
 import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
@@ -71,6 +72,7 @@ fun AirmedyBottomSheet(
 ) {
     val colors = LocalAirmedyColors.current
     val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val motionDuration = if (reduceMotion) 100 else 220
     val dismissLabel = stringResource(R.string.bottom_sheet_dismiss)
     val backdropInteraction = remember { MutableInteractionSource() }
@@ -118,7 +120,7 @@ fun AirmedyBottomSheet(
             decorFitsSystemWindows = false,
         ),
     ) {
-        GlassDialogWindowEffect(dimAmount = 0f)
+        GlassDialogWindowEffect(dimAmount = 0f, enabled = LocalLiquidGlassEnabled.current && !reduceDynamicBlur)
         Box(Modifier.fillMaxSize()) {
             Box(
                 Modifier.fillMaxSize()
@@ -141,6 +143,7 @@ fun AirmedyBottomSheet(
                         hazeState = null,
                         colors = colors,
                         shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
+                        allowRefraction = false,
                     )
                     .navigationBarsPadding()
                     .imePadding(),

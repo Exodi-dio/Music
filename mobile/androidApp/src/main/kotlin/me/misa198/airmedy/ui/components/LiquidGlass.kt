@@ -1,7 +1,11 @@
 package me.misa198.airmedy.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -10,23 +14,58 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.blurEffect
 import dev.chrisbanes.haze.hazeEffect
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.isGlassSupported
+import me.misa198.airmedy.bitchord.components.liquidGlass
 import me.misa198.airmedy.ui.theme.AirmedyColors
 
-/** The shared backdrop treatment for the persistent navigation and page header. */
+/** Original Haze material. Kept non-composable for shared layout code and host tests. */
 fun Modifier.liquidGlassBackground(
     hazeState: HazeState?,
     colors: AirmedyColors,
     hazeBlurRadius: Dp = 16.dp,
     glassTint: Color? = null,
+    progressive: Boolean = false,
 ): Modifier = if (hazeState == null) {
-    background(colors.glassOpaque)
+    background(glassTint ?: colors.glassOpaque)
 } else {
     hazeEffect(hazeState) {
-        // Downsampling makes small glass surfaces look pixelated after upscaling.
-        inputScale = HazeInputScale.None
+        inputScale = if (progressive) HazeInputScale.Fixed(0.33f) else HazeInputScale.None
+        if (progressive) {
+            mask = Brush.verticalGradient(0f to Color.Black, 1f to Color.Transparent)
+        }
         blurEffect {
             blurRadius = hazeBlurRadius
             colorEffects = listOf(HazeColorEffect.tint(glassTint ?: colors.glass))
         }
     }.background(glassTint ?: colors.glass)
 }
+
+/** Resolves real refraction only when an actual shape and live app backdrop are available. */
+@Composable
+fun Modifier.resolvedGlassBackground(
+    hazeState: HazeState?,
+    colors: AirmedyColors,
+    shape: CornerBasedShape,
+    hazeBlurRadius: Dp = 16.dp,
+    glassTint: Color? = null,
+    progressive: Boolean = false,
+): Modifier {
+    if (!progressive && LocalLiquidGlassEnabled.current && isGlassSupported()) {
+        return liquidGlass(
+            shape = shape,
+            surfaceTint = glassTint ?: colors.glass,
+            fallbackColor = colors.glassOpaque,
+            blurRadiusDp = hazeBlurRadius.value,
+        )
+    }
+    return liquidGlassBackground(
+        hazeState = hazeState,
+        colors = colors,
+        hazeBlurRadius = hazeBlurRadius,
+        glassTint = glassTint,
+        progressive = progressive,
+    )
+}
+
+internal val RectangularGlassShape = RoundedCornerShape(0.dp)

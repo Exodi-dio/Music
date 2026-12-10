@@ -62,6 +62,8 @@ import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.R
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private val PageHorizontalPadding = 24.dp
 private val HeaderTopPadding = 6.dp
@@ -72,12 +74,20 @@ private val HeaderControlGap = 12.dp
 internal const val StackPageTitleTag = "stack-page-title"
 
 /** The exact glass surface shared by a scrolling page header and its sticky controls. */
+@Composable
 internal fun Modifier.headerGlassSurface(
     hazeState: HazeState?,
     colors: me.misa198.airmedy.ui.theme.AirmedyColors,
-): Modifier = clip(RectangleShape)
-    .liquidGlassBackground(hazeState, colors)
-    .drawBehind {
+): Modifier {
+    val progressive by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
+    return clip(RectangleShape)
+        .resolvedGlassBackground(
+            hazeState = hazeState,
+            colors = colors,
+            shape = RectangularGlassShape,
+            progressive = progressive,
+        )
+        .drawBehind {
         val strokeWidth = 1.dp.toPx()
         val y = size.height - strokeWidth / 2
         drawLine(
@@ -87,6 +97,7 @@ internal fun Modifier.headerGlassSurface(
             strokeWidth = strokeWidth,
         )
     }
+}
 
 private data class HeaderTitle(
     val stackKey: String,
@@ -327,7 +338,13 @@ fun AirmedyGlassIconButton(
             .size(HeaderHeight)
             .clip(CircleShape)
             .then(
-                if (surfaceColor == null) Modifier.liquidGlassBackground(hazeState, colors, 30.dp, glassTint)
+                if (surfaceColor == null) Modifier.resolvedGlassBackground(
+                    hazeState = hazeState,
+                    colors = colors,
+                    shape = CircleShape,
+                    hazeBlurRadius = 30.dp,
+                    glassTint = glassTint,
+                )
                 else Modifier.background(surfaceColor),
             )
             .border(1.dp, borderColor ?: colors.borderGlass, CircleShape)

@@ -44,7 +44,8 @@ import me.misa198.airmedy.ui.components.PlaylistContextMenu
 import me.misa198.airmedy.ui.components.AirmedyDialog
 import me.misa198.airmedy.ui.components.AirmedyPillButtonVariant
 import me.misa198.airmedy.ui.components.trackInfoArtworkSize
-import me.misa198.airmedy.ui.components.liquidGlassBackground
+import me.misa198.airmedy.ui.components.resolvedGlassBackground
+import me.misa198.airmedy.ui.components.RectangularGlassShape
 import me.misa198.airmedy.player.PlaybackQueueSnapshot
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import sh.calvin.reorderable.ReorderableItem
@@ -178,8 +179,12 @@ internal fun PlaylistDetailsContent(
                         artist = track.artists,
                         artworkPath = track.artworkPath,
                         modifier = Modifier.fillMaxWidth().then(
-                            if (isDragging) Modifier.liquidGlassBackground(
-                                hazeState, colors, hazeBlurRadius = 30.dp, glassTint = colors.glassElevated,
+                            if (isDragging) Modifier.resolvedGlassBackground(
+                                hazeState = hazeState,
+                                colors = colors,
+                                shape = RectangularGlassShape,
+                                hazeBlurRadius = 30.dp,
+                                glassTint = colors.glassElevated,
                             ).border(1.dp, colors.borderGlass) else Modifier,
                         ),
                         trailingContent = {

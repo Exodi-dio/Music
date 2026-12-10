@@ -33,7 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
@@ -58,7 +58,7 @@ private data class AnchoredPopupMenuRequest(
     val anchorBottomPx: Float,
     val offset: DpOffset,
     val width: Dp,
-    val shape: Shape,
+    val shape: CornerBasedShape,
     val hazeState: HazeState?,
     val onDismissRequest: () -> Unit,
     val menu: @Composable () -> Unit,
@@ -229,7 +229,7 @@ fun AnchoredPopupMenu(
     offset: DpOffset = DpOffset.Zero,
     width: Dp,
     hazeState: HazeState? = null,
-    shape: Shape = RoundedCornerShape(28.dp),
+    shape: CornerBasedShape = RoundedCornerShape(28.dp),
     anchor: @Composable () -> Unit,
     menu: @Composable () -> Unit,
 ) {
@@ -292,7 +292,7 @@ fun WindowAnchoredPopupMenu(
     offset: DpOffset = DpOffset.Zero,
     width: Dp,
     hazeState: HazeState? = null,
-    shape: Shape = RoundedCornerShape(28.dp),
+    shape: CornerBasedShape = RoundedCornerShape(28.dp),
     menu: @Composable () -> Unit,
 ) {
     val host = LocalAnchoredPopupMenuHost.current

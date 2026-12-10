@@ -53,7 +53,11 @@ fun AirmedyIconButton(
                             .then(if (showGlassBorder) Modifier.border(1.dp, colors.borderGlass, CircleShape) else Modifier)
                             .then(
                                 if (glassColor != null) Modifier.background(glassColor)
-                                else Modifier.liquidGlassBackground(hazeState, colors)
+                                else Modifier.resolvedGlassBackground(
+                                    hazeState = hazeState,
+                                    colors = colors,
+                                    shape = CircleShape,
+                                )
                             )
                     } else {
                         Modifier

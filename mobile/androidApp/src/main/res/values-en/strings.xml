@@ -484,4 +484,9 @@
     <string name="sync_local_network_description">Allow local network access to find, pair with, and sync your desktop. Offline playback remains available.</string>
     <string name="sync_local_network_allow">Allow access</string>
     <string name="sync_local_network_settings">Open app settings</string>
+    <string name="settings_now_playing">Now Playing</string>
+    <string name="settings_queue">Queue</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_now_playing_controls">Controls and metadata</string>
+    <string name="settings_lyrics_presentation">Lyrics presentation</string>
 </resources>

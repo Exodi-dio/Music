@@ -14,21 +14,13 @@ import me.misa198.airmedy.ui.screens.AppearanceContent
 import me.misa198.airmedy.ui.screens.PlayerAppearanceCallbacks
 import me.misa198.airmedy.ui.screens.PlayerAppearanceState
 
-/** Supplies BitChord's persisted player preferences to Tune's native Appearance screen. */
+internal data class PlayerSettingsSnapshot(
+    val state: PlayerAppearanceState,
+    val callbacks: PlayerAppearanceCallbacks,
+)
+
 @Composable
-internal fun TuneAppearanceSettings(
-    themeMode: ThemeMode,
-    onThemeModeSelected: (ThemeMode) -> Unit,
-    reduceTransparency: Boolean,
-    onReduceTransparencyChanged: (Boolean) -> Unit,
-    showInsights: Boolean = true,
-    onShowInsightsChanged: (Boolean) -> Unit = {},
-    onSongTransitionSelected: () -> Unit,
-    onVolumeNormalizationSelected: () -> Unit,
-    onEqualizerSelected: () -> Unit,
-    modifier: Modifier = Modifier,
-    hazeState: HazeState? = null,
-) {
+internal fun rememberPlayerAppearanceSettings(): PlayerSettingsSnapshot {
     val fullScreenCoverArt by AppSettings.fullBleedArtwork.collectAsStateWithLifecycle()
     val fullScreenDetailCover by AppSettings.fullBleedDetailArtwork.collectAsStateWithLifecycle()
     val lyricsPreviewHidden by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
@@ -53,15 +45,13 @@ internal fun TuneAppearanceSettings(
     val swipeToPlayNext by AppSettings.swipeToPlayNext.collectAsStateWithLifecycle()
     val stopOnTaskRemoved by AppSettings.stopOnTaskRemoved.collectAsStateWithLifecycle()
     val sleepTimerFadeOut by AppSettings.sleepTimerFadeOut.collectAsStateWithLifecycle()
+    val liquidGlass by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+    val glassPerformance by AppSettings.glassPerformance.collectAsStateWithLifecycle()
+    val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
+    val dontRepeatSuggestions by AppSettings.dontRepeatSuggestions.collectAsStateWithLifecycle()
 
-    AppearanceContent(
-        themeMode = themeMode,
-        onThemeModeSelected = onThemeModeSelected,
-        reduceTransparency = reduceTransparency,
-        onReduceTransparencyChanged = onReduceTransparencyChanged,
-        showInsights = showInsights,
-        onShowInsightsChanged = onShowInsightsChanged,
-        playerState = PlayerAppearanceState(
+    return PlayerSettingsSnapshot(
+        state = PlayerAppearanceState(
             fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
             fullScreenCoverArt = fullScreenCoverArt,
             fullScreenDetailCover = fullScreenDetailCover,
@@ -87,8 +77,12 @@ internal fun TuneAppearanceSettings(
             swipeToPlayNext = swipeToPlayNext,
             stopOnTaskRemoved = stopOnTaskRemoved,
             sleepTimerFadeOut = sleepTimerFadeOut,
+            liquidGlass = liquidGlass,
+            glassPerformance = glassPerformance,
+            progressiveBlur = progressiveBlur,
+            dontRepeatSuggestions = dontRepeatSuggestions,
         ),
-        playerCallbacks = PlayerAppearanceCallbacks(
+        callbacks = PlayerAppearanceCallbacks(
             onFullScreenCoverArtChanged = AppSettings::setFullBleedArtwork,
             onFullScreenDetailCoverChanged = AppSettings::setFullBleedDetailArtwork,
             onHideLyricsPreviewChanged = AppSettings::setHideLyricsPreview,
@@ -112,10 +106,36 @@ internal fun TuneAppearanceSettings(
             onSwipeToPlayNextChanged = AppSettings::setSwipeToPlayNext,
             onStopOnTaskRemovedChanged = AppSettings::setStopOnTaskRemoved,
             onSleepTimerFadeOutChanged = AppSettings::setSleepTimerFadeOut,
-            onSongTransitionSelected = onSongTransitionSelected,
-            onVolumeNormalizationSelected = onVolumeNormalizationSelected,
-            onEqualizerSelected = onEqualizerSelected,
+            onLiquidGlassChanged = AppSettings::setLiquidGlass,
+            onGlassPerformanceChanged = AppSettings::setGlassPerformance,
+            onProgressiveBlurChanged = AppSettings::setProgressiveBlur,
+            onDontRepeatSuggestionsChanged = AppSettings::setDontRepeatSuggestions,
+            onSyncedLyricsChanged = AppSettings::setSyncedLyrics,
         ),
+    )
+}
+
+@Composable
+internal fun TuneAppearanceSettings(
+    themeMode: ThemeMode,
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    reduceTransparency: Boolean,
+    onReduceTransparencyChanged: (Boolean) -> Unit,
+    showInsights: Boolean = true,
+    onShowInsightsChanged: (Boolean) -> Unit = {},
+    modifier: Modifier = Modifier,
+    hazeState: HazeState? = null,
+) {
+    val playerSettings = rememberPlayerAppearanceSettings()
+    AppearanceContent(
+        themeMode = themeMode,
+        onThemeModeSelected = onThemeModeSelected,
+        reduceTransparency = reduceTransparency,
+        onReduceTransparencyChanged = onReduceTransparencyChanged,
+        showInsights = showInsights,
+        onShowInsightsChanged = onShowInsightsChanged,
+        playerState = playerSettings.state,
+        playerCallbacks = playerSettings.callbacks,
         modifier = modifier,
         hazeState = hazeState,
     )

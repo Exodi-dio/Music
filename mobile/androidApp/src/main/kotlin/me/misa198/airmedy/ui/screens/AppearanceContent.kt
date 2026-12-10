@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.components.isGlassSupported
 import me.misa198.airmedy.bitchord.settings.AdaptiveBackgroundStyle
 import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
@@ -49,6 +50,10 @@ internal data class PlayerAppearanceState(
     val swipeToPlayNext: Boolean = false,
     val stopOnTaskRemoved: Boolean = true,
     val sleepTimerFadeOut: Boolean = true,
+    val liquidGlass: Boolean = true,
+    val glassPerformance: Boolean = false,
+    val progressiveBlur: Boolean = false,
+    val dontRepeatSuggestions: Boolean = false,
 )
 
 internal data class PlayerAppearanceCallbacks(
@@ -75,6 +80,11 @@ internal data class PlayerAppearanceCallbacks(
     val onSwipeToPlayNextChanged: (Boolean) -> Unit = {},
     val onStopOnTaskRemovedChanged: (Boolean) -> Unit = {},
     val onSleepTimerFadeOutChanged: (Boolean) -> Unit = {},
+    val onLiquidGlassChanged: (Boolean) -> Unit = {},
+    val onGlassPerformanceChanged: (Boolean) -> Unit = {},
+    val onProgressiveBlurChanged: (Boolean) -> Unit = {},
+    val onDontRepeatSuggestionsChanged: (Boolean) -> Unit = {},
+    val onSyncedLyricsChanged: (Boolean) -> Unit = {},
     val onSongTransitionSelected: () -> Unit = {},
     val onVolumeNormalizationSelected: () -> Unit = {},
     val onEqualizerSelected: () -> Unit = {},
@@ -97,7 +107,6 @@ internal fun AppearanceContent(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SettingsSectionSpacing),
     ) {
-        val adaptivePlayer = playerState.playerTheme == PlayerTheme.ADAPTIVE
         Card {
             Selection(
                 labelRes = R.string.appearance_theme_title,
@@ -111,16 +120,6 @@ internal fun AppearanceContent(
             ActionListDivider(style = ActionListDividerStyle.FullWidth)
             ActionList(
                 items = buildList {
-                    add(switchItem(R.string.appearance_reduce_transparency, reduceTransparency, onReduceTransparencyChanged))
-                    if (playerState.fullScreenCoverArtAvailable) {
-                        add(
-                            switchItem(
-                                R.string.bitchord_android_full_screen_cover_art,
-                                playerState.fullScreenCoverArt,
-                                playerCallbacks.onFullScreenCoverArtChanged,
-                            ),
-                        )
-                    }
                     add(
                         switchItem(
                             R.string.bitchord_android_full_screen_detail_cover,
@@ -128,21 +127,7 @@ internal fun AppearanceContent(
                             playerCallbacks.onFullScreenDetailCoverChanged,
                         ),
                     )
-                    add(
-                        switchItem(
-                            R.string.appearance_hide_lyrics_preview,
-                            playerState.lyricsPreviewHidden,
-                            playerCallbacks.onHideLyricsPreviewChanged,
-                            enabled = !adaptivePlayer,
-                        ),
-                    )
-                    add(
-                        switchItem(
-                            R.string.bitchord_android_reduce_animation,
-                            playerState.reduceAnimation,
-                            playerCallbacks.onReduceAnimationChanged,
-                        ),
-                    )
+                    add(switchItem(R.string.appearance_reduce_transparency, reduceTransparency, onReduceTransparencyChanged))
                     add(
                         switchItem(
                             R.string.bitchord_android_reduce_dynamic_blur,
@@ -152,12 +137,28 @@ internal fun AppearanceContent(
                     )
                     add(
                         switchItem(
-                            R.string.bitchord_android_disable_blend_effects,
-                            playerState.disableBlendEffects,
-                            playerCallbacks.onDisableBlendEffectsChanged,
-                            enabled = !adaptivePlayer,
+                            R.string.bitchord_android_liquid_glass,
+                            playerState.liquidGlass,
+                            playerCallbacks.onLiquidGlassChanged,
+                            enabled = isGlassSupported(),
                         ),
                     )
+                    if (playerState.liquidGlass) {
+                        add(
+                            switchItem(
+                                R.string.bitchord_android_glass_performance,
+                                playerState.glassPerformance,
+                                playerCallbacks.onGlassPerformanceChanged,
+                            ),
+                        )
+                        add(
+                            switchItem(
+                                R.string.bitchord_android_progressive_blur,
+                                playerState.progressiveBlur,
+                                playerCallbacks.onProgressiveBlurChanged,
+                            ),
+                        )
+                    }
                 },
                 containerStyle = ActionListContainerStyle.Plain,
                 dividerStyle = ActionListDividerStyle.FullWidth,
@@ -175,178 +176,10 @@ internal fun AppearanceContent(
                 containerStyle = ActionListContainerStyle.Plain,
             )
         }
-        LabeledCard(label = stringResource(R.string.full_screen_player)) {
-            Selection(
-                labelRes = R.string.appearance_player_background,
-                options = PlayerTheme.entries.map { playerTheme ->
-                    SelectionOption(value = playerTheme, labelRes = playerTheme.labelRes)
-                },
-                selectedValue = playerState.playerTheme,
-                onValueSelected = playerCallbacks.onPlayerThemeSelected,
-                hazeState = hazeState,
-            )
-            if (adaptivePlayer) {
-                ActionListDivider(style = ActionListDividerStyle.FullWidth)
-                Selection(
-                    labelRes = R.string.adaptive_lyrics_font,
-                    options = AdaptiveLyricsFont.entries.map { font ->
-                        SelectionOption(value = font, labelRes = font.labelRes)
-                    },
-                    selectedValue = playerState.adaptiveLyricsFont,
-                    onValueSelected = playerCallbacks.onAdaptiveLyricsFontSelected,
-                    hazeState = hazeState,
-                )
-                ActionListDivider(style = ActionListDividerStyle.FullWidth)
-                Selection(
-                    labelRes = R.string.adaptive_background_style,
-                    options = AdaptiveBackgroundStyle.entries.map { style ->
-                        SelectionOption(value = style, labelRes = style.labelRes)
-                    },
-                    selectedValue = playerState.adaptiveBackgroundStyle,
-                    onValueSelected = playerCallbacks.onAdaptiveBackgroundStyleSelected,
-                    hazeState = hazeState,
-                )
-                ActionListDivider(style = ActionListDividerStyle.FullWidth)
-                ActionList(
-                    items = buildList {
-                        add(
-                            switchItem(
-                                R.string.adaptive_detailed_audio_format,
-                                playerState.adaptiveDetailedAudioFormat,
-                                playerCallbacks.onAdaptiveDetailedAudioFormatChanged,
-                            ),
-                        )
-                        add(
-                            switchItem(
-                                R.string.adaptive_sharp_artwork,
-                                playerState.adaptiveSharpArtwork,
-                                playerCallbacks.onAdaptiveSharpArtworkChanged,
-                            ),
-                        )
-                        if (playerState.adaptiveBackgroundStyle == AdaptiveBackgroundStyle.MESH) {
-                            add(
-                                switchItem(
-                                    R.string.adaptive_background_motion,
-                                    playerState.adaptiveBackgroundMotion,
-                                    playerCallbacks.onAdaptiveBackgroundMotionChanged,
-                                ),
-                            )
-                        }
-                        add(
-                            switchItem(
-                                R.string.adaptive_show_queue_history,
-                                playerState.showQueueHistory,
-                                playerCallbacks.onShowQueueHistoryChanged,
-                            ),
-                        )
-                    },
-                    containerStyle = ActionListContainerStyle.Plain,
-                    dividerStyle = ActionListDividerStyle.FullWidth,
-                )
-            }
-            ActionListDivider(style = ActionListDividerStyle.FullWidth)
-            ActionList(
-                items = buildList {
-                    add(
-                        switchItem(
-                            R.string.bitchord_android_show_total_duration,
-                            playerState.showTotalDuration,
-                            playerCallbacks.onShowTotalDurationChanged,
-                        ),
-                    )
-                    add(
-                        switchItem(
-                            R.string.bitchord_android_animated_cover_art,
-                            playerState.animatedCoverArt,
-                            playerCallbacks.onAnimatedCoverArtChanged,
-                        ),
-                    )
-                    if (playerState.animatedCoverArt) {
-                        add(
-                            switchItem(
-                                R.string.bitchord_android_animated_cover_cellular,
-                                playerState.animatedCoverOverCellular,
-                                playerCallbacks.onAnimatedCoverOverCellularChanged,
-                            ),
-                        )
-                    }
-                    if (playerState.syncedLyricsEnabled) {
-                        add(
-                            switchItem(
-                                R.string.bitchord_android_blur_unfocused_lyrics,
-                                playerState.blurUnfocusedLyrics,
-                                playerCallbacks.onBlurUnfocusedLyricsChanged,
-                            ),
-                        )
-                    }
-                    add(
-                        switchItem(
-                            R.string.bitchord_android_hide_volume_bar,
-                            playerState.hideVolumeBar,
-                            playerCallbacks.onHideVolumeBarChanged,
-                            enabled = !adaptivePlayer,
-                        ),
-                    )
-                    add(
-                        switchItem(
-                            R.string.bitchord_android_hide_status_bar_in_player,
-                            playerState.hideStatusBarInPlayer,
-                            playerCallbacks.onHideStatusBarInPlayerChanged,
-                            enabled = !adaptivePlayer,
-                        ),
-                    )
-                    add(
-                        switchItem(
-                            R.string.appearance_hide_song_status,
-                            playerState.hideSongStatus,
-                            playerCallbacks.onHideSongStatusChanged,
-                            enabled = !adaptivePlayer,
-                        ),
-                    )
-                },
-                containerStyle = ActionListContainerStyle.Plain,
-                dividerStyle = ActionListDividerStyle.FullWidth,
-            )
-        }
-        LabeledCard(label = stringResource(R.string.settings_playback)) {
-            ActionList(
-                items = listOf(
-                    ActionListItem(
-                        labelRes = R.string.song_transition_title,
-                        onClick = playerCallbacks.onSongTransitionSelected,
-                    ),
-                    ActionListItem(
-                        labelRes = R.string.playback_volume_normalization,
-                        onClick = playerCallbacks.onVolumeNormalizationSelected,
-                    ),
-                    ActionListItem(
-                        labelRes = R.string.equalizer_title,
-                        onClick = playerCallbacks.onEqualizerSelected,
-                    ),
-                    switchItem(
-                        R.string.bitchord_android_play_next_on_swipe,
-                        playerState.swipeToPlayNext,
-                        playerCallbacks.onSwipeToPlayNextChanged,
-                    ),
-                    switchItem(
-                        R.string.bitchord_android_stop_music_on_close,
-                        playerState.stopOnTaskRemoved,
-                        playerCallbacks.onStopOnTaskRemovedChanged,
-                    ),
-                    switchItem(
-                        R.string.appearance_sleep_timer_fade_out,
-                        playerState.sleepTimerFadeOut,
-                        playerCallbacks.onSleepTimerFadeOutChanged,
-                    ),
-                ),
-                containerStyle = ActionListContainerStyle.Plain,
-                dividerStyle = ActionListDividerStyle.FullWidth,
-            )
-        }
     }
 }
 
-private fun switchItem(
+internal fun switchItem(
     @StringRes labelRes: Int,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
@@ -364,7 +197,7 @@ private fun switchItem(
     enabled = enabled,
 )
 
-private val PlayerTheme.labelRes: Int
+internal val PlayerTheme.labelRes: Int
     @StringRes get() = when (this) {
         PlayerTheme.DEFAULT -> R.string.bitchord_android_player_theme_default
         PlayerTheme.LEGACY -> R.string.bitchord_android_player_theme_legacy
@@ -372,14 +205,14 @@ private val PlayerTheme.labelRes: Int
         PlayerTheme.ADAPTIVE -> R.string.bitchord_android_player_theme_adaptive
     }
 
-private val AdaptiveBackgroundStyle.labelRes: Int
+internal val AdaptiveBackgroundStyle.labelRes: Int
     @StringRes get() = when (this) {
         AdaptiveBackgroundStyle.MESH -> R.string.adaptive_background_mesh
         AdaptiveBackgroundStyle.LINEAR -> R.string.adaptive_background_linear
         AdaptiveBackgroundStyle.SOLID -> R.string.adaptive_background_solid
     }
 
-private val AdaptiveLyricsFont.labelRes: Int
+internal val AdaptiveLyricsFont.labelRes: Int
     @StringRes get() = when (this) {
         AdaptiveLyricsFont.DEFAULT -> R.string.adaptive_lyrics_font_default
         AdaptiveLyricsFont.SERIF -> R.string.adaptive_lyrics_font_serif

@@ -2,12 +2,14 @@ package me.misa198.airmedy.ui.navigation
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -56,9 +58,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.AppDestination
-import me.misa198.airmedy.ui.components.liquidGlassBackground
+import me.misa198.airmedy.ui.components.resolvedGlassBackground
 import me.misa198.airmedy.ui.components.MaterialSymbol
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.isGlassSupported
+import me.misa198.airmedy.bitchord.components.liquidGlass
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 internal val FloatingNavigationHeight = 72.dp
 internal val CompactNavigationHeight = 56.dp
@@ -83,6 +90,8 @@ internal fun FloatingNavigationBar(
 ) {
     val colors = LocalAirmedyColors.current
     val density = LocalDensity.current
+    val useLiquidGlass = LocalLiquidGlassEnabled.current && isGlassSupported()
+    val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val outerPillShape = RoundedCornerShape(OuterPillRadius)
     Box(
         modifier = modifier
@@ -90,18 +99,24 @@ internal fun FloatingNavigationBar(
             .fillMaxWidth()
             .height(height)
             .clip(outerPillShape)
-            .border(1.dp, colors.borderGlass, outerPillShape)
+            .border(0.5.dp, colors.borderGlass, outerPillShape)
     ) {
         Box(
-            modifier = if (stableGlassWidth == null) {
+            modifier = (if (stableGlassWidth == null) {
                 Modifier.fillMaxSize()
             } else {
                 Modifier
                     .align(Alignment.CenterStart)
                     .requiredWidth(stableGlassWidth)
                     .requiredHeight(FloatingNavigationHeight)
-            }
-                .liquidGlassBackground(hazeState, colors),
+            }).let { base ->
+                if (useLiquidGlass) base.resolvedGlassBackground(
+                    hazeState = hazeState,
+                    colors = colors,
+                    shape = outerPillShape,
+                )
+                else base.liquidGlassBackground(hazeState, colors)
+            },
         )
         Box(modifier = Modifier.fillMaxSize().padding(PillGap)) {
             if (fullNavigationContentAlpha < 1f) {
@@ -131,10 +146,10 @@ internal fun FloatingNavigationBar(
             val targetOffset = if (isDragging) dragOffset else itemWidth * selectedIndex
             val indicatorOffset by animateDpAsState(
                 targetValue = targetOffset,
-                animationSpec = if (isDragging) snap() else spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
-                ),
+                animationSpec = when {
+                    isDragging || reduceMotion -> snap()
+                    else -> spring(dampingRatio = 0.78f, stiffness = 420f)
+                },
                 label = "navigation-selection-offset",
             )
             Box(
@@ -175,8 +190,18 @@ internal fun FloatingNavigationBar(
                         .offset(x = indicatorOffset)
                         .width(itemWidth)
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(InnerPillRadius))
-                        .background(colors.navigationActive),
+                        .let { base ->
+                            if (useLiquidGlass) {
+                                base.liquidGlass(
+                                    shape = RoundedCornerShape(InnerPillRadius),
+                                    surfaceTint = colors.navigationActive.copy(alpha = 0.24f),
+                                    fallbackColor = colors.glassOpaque,
+                                    blurRadius = 16f,
+                                )
+                            } else {
+                                base.clip(RoundedCornerShape(InnerPillRadius)).background(colors.navigationActive)
+                            }
+                        },
                 )
                 FloatingNavigationVisuals(
                     destinations = destinations,
@@ -325,16 +350,27 @@ private fun FloatingNavigationTarget(
     modifier: Modifier = Modifier,
 ) {
     val destinationLabel = stringResource(destination.titleRes)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.94f else 1f,
+        animationSpec = spring(dampingRatio = 0.72f, stiffness = 520f),
+        label = "navigation-target-press",
+    )
     Box(
         modifier = modifier
             .fillMaxSize()
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clip(RoundedCornerShape(InnerPillRadius))
             .semantics { contentDescription = destinationLabel }
             .selectable(
                 selected = selected,
                 onClick = onClick,
                 role = Role.Tab,
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = interaction,
                 indication = null,
             ),
     )

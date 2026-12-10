@@ -82,6 +82,13 @@ import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import me.misa198.airmedy.player.PlaybackState
 import me.misa198.airmedy.update.AppUpdate
 import me.misa198.airmedy.bitchord.components.UpdateAvailableDialog
+import me.misa198.airmedy.bitchord.components.LocalAppBackdrop
+import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
+import me.misa198.airmedy.bitchord.components.isGlassSupported
+import me.misa198.airmedy.bitchord.components.backdrop.backdrops.layerBackdrop
+import me.misa198.airmedy.bitchord.components.backdrop.backdrops.rememberLayerBackdrop
+import me.misa198.airmedy.bitchord.settings.AppSettings
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private enum class EqualizerProfileSheet { Menu, Create, DeleteConfirmation }
 
@@ -154,25 +161,14 @@ internal fun App(
     val playbackState = playback.state
     val playbackQueue = playback.queue
     AirmedyTheme(themeMode = uiState.themeMode) {
-        appUpdate?.let { update ->
-            UpdateAvailableDialog(
-                version = update.version,
-                notes = update.notes,
-                hazeState = rememberHazeState(),
-                downloadState = appUpdateDownloadState,
-                onDismiss = onDismissAppUpdate,
-                onDownload = onAppUpdateDownload,
-                onCancelDownload = onDismissAppUpdate,
-                onInstall = onAppUpdateInstall,
-                onOpenReleasePage = { onIntent(AppIntent.OpenExternalUrl(update.releaseUrl)) },
-            )
-        }
         CompositionLocalProvider(
             me.misa198.airmedy.ui.components.LocalMoodRadioMenuActions provides me.misa198.airmedy.ui.components.MoodRadioMenuActions(
                 playback.moodRadioEligibleTrackIds, playback.onStartMoodRadio,
             ),
         ) {
-        val hazeState = if (uiState.reduceTransparency) null else rememberHazeState()
+        val liquidGlassEnabled by AppSettings.liquidGlass.collectAsStateWithLifecycle()
+        val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+        val hazeState = if (uiState.reduceTransparency || reduceDynamicBlur) null else rememberHazeState()
         val currentStackPage = uiState.stackFor(uiState.selectedDestination).currentStackPage(uiState.selectedDestination)
         val navigationDestinations = remember(uiState.showInsights) { visibleAppDestinations(uiState.showInsights) }
         val homeListState = remember(uiState.pageStateGenerationFor(AppDestination.Home, AppStackPage.Root)) { LazyListState() }
@@ -343,11 +339,37 @@ internal fun App(
             previousHeaderWasBlurred = isContentScrolled
             previousStackPage = currentStackPage
         }
+        val liquidGlassActive = liquidGlassEnabled && !uiState.reduceTransparency && !reduceDynamicBlur && isGlassSupported()
+        val appBackdrop = rememberLayerBackdrop()
+        CompositionLocalProvider(
+            LocalLiquidGlassEnabled provides liquidGlassActive,
+            LocalAppBackdrop provides appBackdrop,
+        ) {
+        appUpdate?.let { update ->
+            UpdateAvailableDialog(
+                version = update.version,
+                notes = update.notes,
+                hazeState = hazeState,
+                downloadState = appUpdateDownloadState,
+                onDismiss = onDismissAppUpdate,
+                onDownload = onAppUpdateDownload,
+                onCancelDownload = onDismissAppUpdate,
+                onInstall = onAppUpdateInstall,
+                onOpenReleasePage = { onIntent(AppIntent.OpenExternalUrl(update.releaseUrl)) },
+            )
+        }
         AnchoredPopupMenuHost(
             hazeState = hazeState,
             dismissKey = currentStackPage,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
+            Box(
+                modifier = if (liquidGlassActive && !isFullScreenPlayerVisible) {
+                    Modifier.fillMaxSize().layerBackdrop(appBackdrop)
+                } else {
+                    Modifier.fillMaxSize()
+                },
+            ) {
             AppDestinationContent(
                 stackPage = currentStackPage,
                 themeMode = uiState.themeMode,
@@ -396,6 +418,7 @@ internal fun App(
                     }
                 },
             )
+            }
             AlbumHeroHeaderGradient(
                 color = albumHeroColor,
                 visible = currentPage == AppStackPage.AlbumDetails || currentPage == AppStackPage.PlaylistDetails ||
@@ -716,6 +739,7 @@ internal fun App(
                 )
             }
             }
+        }
         }
         BackHandler(enabled = isFullScreenPlayerVisible) {
             setFullScreenPlayerVisible(false)

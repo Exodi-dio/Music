@@ -5,21 +5,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
-import me.misa198.airmedy.ui.theme.AirmedyColors
-import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import me.misa198.airmedy.R
-import me.misa198.airmedy.bitchord.settings.AdaptiveBackgroundStyle
-import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
-import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
+import me.misa198.airmedy.ui.theme.AirmedyColors
 import me.misa198.airmedy.ui.theme.AirmedyTheme
+import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -60,37 +56,6 @@ class AppearanceContentTest {
     }
 
     @Test
-    fun playerAppearanceTogglesCoverAndLyricsPreview() {
-        var fullScreen = true
-        var lyricsHidden = false
-        composeTestRule.setContent {
-            AirmedyTheme(themeMode = ThemeMode.Dark) {
-                AppearanceContent(
-                    themeMode = ThemeMode.Dark,
-                    onThemeModeSelected = {},
-                    reduceTransparency = false,
-                    onReduceTransparencyChanged = {},
-                    playerState = PlayerAppearanceState(
-                        fullScreenCoverArt = fullScreen,
-                        lyricsPreviewHidden = lyricsHidden,
-                    ),
-                    playerCallbacks = PlayerAppearanceCallbacks(
-                        onFullScreenCoverArtChanged = { fullScreen = it },
-                        onHideLyricsPreviewChanged = { lyricsHidden = it },
-                    ),
-                )
-            }
-        }
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).performClick()
-        composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).performClick()
-
-        assertEquals(false, fullScreen)
-        assertTrue(lyricsHidden)
-    }
-
-    @Test
     fun detailCoverCanBeToggledIndependentlyOfAdaptivePlayer() {
         var enabled = false
         composeTestRule.setContent {
@@ -100,13 +65,8 @@ class AppearanceContentTest {
                     onThemeModeSelected = {},
                     reduceTransparency = false,
                     onReduceTransparencyChanged = {},
-                    playerState = PlayerAppearanceState(
-                        playerTheme = PlayerTheme.ADAPTIVE,
-                        fullScreenDetailCover = enabled,
-                    ),
-                    playerCallbacks = PlayerAppearanceCallbacks(
-                        onFullScreenDetailCoverChanged = { enabled = it },
-                    ),
+                    playerState = PlayerAppearanceState(fullScreenDetailCover = enabled),
+                    playerCallbacks = PlayerAppearanceCallbacks(onFullScreenDetailCoverChanged = { enabled = it }),
                 )
             }
         }
@@ -118,8 +78,9 @@ class AppearanceContentTest {
     }
 
     @Test
-    fun adaptivePlayerStyleIsAvailableInFullScreenPlayerSettings() {
-        var selected: PlayerTheme? = null
+    fun liquidGlassOptionsCanBeChanged() {
+        var performance = false
+        var progressive = false
         composeTestRule.setContent {
             AirmedyTheme(themeMode = ThemeMode.Dark) {
                 AppearanceContent(
@@ -127,90 +88,22 @@ class AppearanceContentTest {
                     onThemeModeSelected = {},
                     reduceTransparency = false,
                     onReduceTransparencyChanged = {},
-                    playerCallbacks = PlayerAppearanceCallbacks(onPlayerThemeSelected = { selected = it }),
+                    playerState = PlayerAppearanceState(liquidGlass = true),
+                    playerCallbacks = PlayerAppearanceCallbacks(
+                        onGlassPerformanceChanged = { performance = it },
+                        onProgressiveBlurChanged = { progressive = it },
+                    ),
                 )
             }
         }
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-        composeTestRule.onNodeWithText(context.getString(R.string.appearance_player_background)).performClick()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_player_theme_adaptive)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_liquid_glass)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_glass_performance)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_progressive_blur)).performClick()
 
-        assertEquals(PlayerTheme.ADAPTIVE, selected)
-    }
-
-    @Test
-    fun adaptiveLyricsFontCanBeSelectedInAppearance() {
-        var selected: AdaptiveLyricsFont? = null
-        composeTestRule.setContent {
-            AirmedyTheme(themeMode = ThemeMode.Dark) {
-                AppearanceContent(
-                    themeMode = ThemeMode.Dark,
-                    onThemeModeSelected = {},
-                    reduceTransparency = false,
-                    onReduceTransparencyChanged = {},
-                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
-                    playerCallbacks = PlayerAppearanceCallbacks(onAdaptiveLyricsFontSelected = { selected = it }),
-                )
-            }
-        }
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font)).performClick()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font_pixel)).performClick()
-
-        assertEquals(AdaptiveLyricsFont.PIXEL, selected)
-    }
-
-    @Test
-    fun adaptiveStyleKeepsPlayerControlsEnabled() {
-        composeTestRule.setContent {
-            AirmedyTheme(themeMode = ThemeMode.Dark) {
-                AppearanceContent(
-                    themeMode = ThemeMode.Dark,
-                    onThemeModeSelected = {},
-                    reduceTransparency = false,
-                    onReduceTransparencyChanged = {},
-                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
-                )
-            }
-        }
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_animation)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_dynamic_blur)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_blur_unfocused_lyrics)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).assertIsNotEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_show_total_duration)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_hide_volume_bar)).assertIsNotEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_style)).assertIsDisplayed()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_detailed_audio_format)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_sharp_artwork)).assertIsEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_show_queue_history)).assertIsEnabled()
-    }
-
-    @Test
-    fun adaptiveBackgroundStyleCanBeSelectedInAppearance() {
-        var selected: AdaptiveBackgroundStyle? = null
-        composeTestRule.setContent {
-            AirmedyTheme(themeMode = ThemeMode.Dark) {
-                AppearanceContent(
-                    themeMode = ThemeMode.Dark,
-                    onThemeModeSelected = {},
-                    reduceTransparency = false,
-                    onReduceTransparencyChanged = {},
-                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
-                    playerCallbacks = PlayerAppearanceCallbacks(onAdaptiveBackgroundStyleSelected = { selected = it }),
-                )
-            }
-        }
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_style)).performClick()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_linear)).performClick()
-
-        assertEquals(AdaptiveBackgroundStyle.LINEAR, selected)
+        assertTrue(performance)
+        assertTrue(progressive)
     }
 
     @Test
@@ -253,7 +146,6 @@ class AppearanceContentTest {
         }
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-
         composeTestRule.onNodeWithText(context.getString(R.string.appearance_theme_title)).assertIsDisplayed()
         composeTestRule.onNodeWithText(context.getString(R.string.appearance_reduce_transparency)).assertIsDisplayed().performClick()
 

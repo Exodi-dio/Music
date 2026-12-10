@@ -14,6 +14,10 @@ internal val SettingsSectionSpacing = 20.dp
 
 @Composable
 internal fun SettingsContent(
+    onNowPlayingSelected: () -> Unit,
+    onLyricsSelected: () -> Unit,
+    onQueueSelected: () -> Unit,
+    onAudioSelected: () -> Unit,
     onAppearanceSelected: () -> Unit,
     onLibrarySelected: () -> Unit,
     onIntegrationSelected: () -> Unit,
@@ -23,6 +27,26 @@ internal fun SettingsContent(
     Column(modifier = modifier) {
         ActionList(
             items = listOf(
+                ActionListItem(
+                    R.string.settings_now_playing,
+                    leadingSymbol = MaterialSymbols.PlayCircle,
+                    onClick = onNowPlayingSelected,
+                ),
+                ActionListItem(
+                    R.string.lyrics_title,
+                    leadingSymbol = MaterialSymbols.Mic,
+                    onClick = onLyricsSelected,
+                ),
+                ActionListItem(
+                    R.string.settings_queue,
+                    leadingSymbol = MaterialSymbols.QueueMusic,
+                    onClick = onQueueSelected,
+                ),
+                ActionListItem(
+                    R.string.settings_audio,
+                    leadingSymbol = MaterialSymbols.GraphicEq,
+                    onClick = onAudioSelected,
+                ),
                 ActionListItem(
                     R.string.settings_appearance,
                     leadingSymbol = MaterialSymbols.Palette,
