@@ -17,7 +17,9 @@ import dev.chrisbanes.haze.hazeEffect
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled
 import me.misa198.airmedy.bitchord.components.isGlassSupported
 import me.misa198.airmedy.bitchord.components.liquidGlass
+import me.misa198.airmedy.bitchord.components.optimizedHazeEffect
 import me.misa198.airmedy.ui.theme.AirmedyColors
+import dev.chrisbanes.haze.blur.HazeBlurStyle
 
 /** Original Haze material. Kept non-composable for shared layout code and host tests. */
 fun Modifier.liquidGlassBackground(
@@ -28,12 +30,22 @@ fun Modifier.liquidGlassBackground(
     progressive: Boolean = false,
 ): Modifier = if (hazeState == null) {
     background(glassTint ?: colors.glassOpaque)
+} else if (progressive) {
+    optimizedHazeEffect(
+        state = hazeState,
+        style = HazeBlurStyle(
+            backgroundColor = glassTint ?: colors.glass,
+            colorEffects = listOf(HazeColorEffect.tint(glassTint ?: colors.glass)),
+            blurRadius = hazeBlurRadius,
+            noiseFactor = 0f,
+        ),
+    ) {
+        inputScale = HazeInputScale.Fixed(0.33f)
+        mask = Brush.verticalGradient(0f to Color.Black, 1f to Color.Transparent)
+    }.background(glassTint ?: colors.glass)
 } else {
     hazeEffect(hazeState) {
-        inputScale = if (progressive) HazeInputScale.Fixed(0.33f) else HazeInputScale.None
-        if (progressive) {
-            mask = Brush.verticalGradient(0f to Color.Black, 1f to Color.Transparent)
-        }
+        inputScale = HazeInputScale.None
         blurEffect {
             blurRadius = hazeBlurRadius
             colorEffects = listOf(HazeColorEffect.tint(glassTint ?: colors.glass))
@@ -56,7 +68,7 @@ fun Modifier.resolvedGlassBackground(
             shape = shape,
             surfaceTint = glassTint ?: colors.glass,
             fallbackColor = colors.glassOpaque,
-            blurRadiusDp = hazeBlurRadius.value,
+            blurRadius = hazeBlurRadius.value,
         )
     }
     return liquidGlassBackground(

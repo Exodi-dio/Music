@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.AppDestination
 import me.misa198.airmedy.ui.components.resolvedGlassBackground
+import me.misa198.airmedy.ui.components.liquidGlassBackground
 import me.misa198.airmedy.ui.components.MaterialSymbol
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import me.misa198.airmedy.bitchord.components.LocalLiquidGlassEnabled

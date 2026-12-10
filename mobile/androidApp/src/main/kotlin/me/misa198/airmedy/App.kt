@@ -168,7 +168,8 @@ internal fun App(
         ) {
         val liquidGlassEnabled by AppSettings.liquidGlass.collectAsStateWithLifecycle()
         val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-        val hazeState = if (uiState.reduceTransparency || reduceDynamicBlur) null else rememberHazeState()
+        val appHazeState = rememberHazeState()
+        val hazeState = if (uiState.reduceTransparency || reduceDynamicBlur) null else appHazeState
         val currentStackPage = uiState.stackFor(uiState.selectedDestination).currentStackPage(uiState.selectedDestination)
         val navigationDestinations = remember(uiState.showInsights) { visibleAppDestinations(uiState.showInsights) }
         val homeListState = remember(uiState.pageStateGenerationFor(AppDestination.Home, AppStackPage.Root)) { LazyListState() }
@@ -349,7 +350,7 @@ internal fun App(
             UpdateAvailableDialog(
                 version = update.version,
                 notes = update.notes,
-                hazeState = hazeState,
+                hazeState = appHazeState,
                 downloadState = appUpdateDownloadState,
                 onDismiss = onDismissAppUpdate,
                 onDownload = onAppUpdateDownload,
