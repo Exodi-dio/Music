@@ -78,3 +78,6 @@ __pycache__/
 
 # Local immutable upstream audit sources and API responses
 .upstream/
+
+# Owner-supplied reference archive stays outside source control
+/Joi.app.zip
