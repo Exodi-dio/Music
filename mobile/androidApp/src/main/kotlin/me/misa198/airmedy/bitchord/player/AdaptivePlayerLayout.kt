@@ -44,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -71,6 +72,7 @@ import me.misa198.airmedy.bitchord.haptics.Haptic
 import me.misa198.airmedy.bitchord.haptics.rememberHaptics
 import me.misa198.airmedy.bitchord.icons.BitChordIcons
 import me.misa198.airmedy.bitchord.resources.Res
+import me.misa198.airmedy.bitchord.settings.AdaptiveBackgroundStyle
 import me.misa198.airmedy.bitchord.theme.ArtworkPalette
 import me.misa198.airmedy.bitchord.theme.StatusBarIcons
 import me.misa198.airmedy.bitchord.theme.stableStatusBarInsets
@@ -86,7 +88,6 @@ internal fun adaptivePlayerPane(lyricsOpen: Boolean, queueOpen: Boolean): Adapti
 internal fun adaptivePaneDirection(from: AdaptivePlayerPane, to: AdaptivePlayerPane): Int =
     if (to.ordinal >= from.ordinal) 1 else -1
 
-/** Joi Tunes presentation over Tune's existing playback, lyrics, queue, output, and menu ownership. */
 @Composable
 internal fun AdaptivePlayerLayout(
     palette: ArtworkPalette,
@@ -116,6 +117,12 @@ internal fun AdaptivePlayerLayout(
     lyricsPanel: @Composable (Modifier) -> Unit,
     queuePanel: @Composable (Modifier) -> Unit,
     panelAccessory: @Composable BoxScope.() -> Unit = {},
+    outputLabel: String = "",
+    backgroundStyle: AdaptiveBackgroundStyle = AdaptiveBackgroundStyle.MESH,
+    backgroundMotion: Boolean = true,
+    sharpArtwork: Boolean = false,
+    meshPalette: MeshPalette? = null,
+    trackKey: Any? = null,
     modifier: Modifier = Modifier,
 ) {
     val fullBleedMain = fullBleedArtwork && pane == AdaptivePlayerPane.MAIN
@@ -125,27 +132,60 @@ internal fun AdaptivePlayerLayout(
         palette.background.luminance() >= 0.48f
     }
     StatusBarIcons(dark = darkStatusIcons)
-    CompositionLocalProvider(LocalAdaptiveAccent provides palette.accent) {
+    val resolvedMesh = remember(meshPalette, palette) {
+        meshPalette ?: MeshPalette(listOf(palette.wash, palette.accent, palette.background, palette.onBackgroundVariant))
+    }
+    CompositionLocalProvider(
+        LocalAdaptiveAccent provides palette.accent,
+        LocalAdaptiveOnAccent provides palette.background,
+    ) {
         Box(
             modifier = modifier
                 .fillMaxSize()
                 .background(palette.background)
                 .testTag("adaptive_player"),
         ) {
-            // Lyrics/Queue keep the shared blur. Main uses the cover's exact
-            // lower-edge colour so the hero can finish in the same RGB value.
-            if (!fullBleedMain) background(Modifier.fillMaxSize())
+            when (backgroundStyle) {
+                AdaptiveBackgroundStyle.MESH -> MeshGradientBackground(
+                    palette = resolvedMesh,
+                    trackKey = trackKey,
+                    continuous = backgroundMotion && !reduceMotion,
+                    animated = !reduceMotion,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                AdaptiveBackgroundStyle.LINEAR -> Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    palette.wash,
+                                    palette.background,
+                                    palette.background.copy(alpha = 0.96f),
+                                ),
+                            ),
+                        ),
+                )
+                AdaptiveBackgroundStyle.SOLID -> Unit
+            }
             val heroAlpha by animateFloatAsState(
                 targetValue = if (fullBleedMain && hasArtwork) 1f else 0f,
                 animationSpec = if (reduceMotion) tween(0) else tween(280, easing = FastOutSlowInEasing),
                 label = "adaptiveHeroVisibility",
             )
-            val cardScrim = Brush.verticalGradient(
-                0f to palette.wash.copy(alpha = 0.38f),
-                0.52f to palette.background.copy(alpha = 0.60f),
-                1f to palette.background.copy(alpha = 0.86f),
-            )
-            Box(Modifier.matchParentSize().background(cardScrim).graphicsLayer { alpha = 1f - heroAlpha })
+            if (!fullBleedMain) {
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.verticalGradient(
+                                0f to palette.wash.copy(alpha = 0.30f),
+                                0.58f to palette.background.copy(alpha = 0.54f),
+                                1f to palette.background.copy(alpha = 0.82f),
+                            ),
+                        ),
+                )
+            }
             if (heroAlpha > 0f) {
                 Box(
                     Modifier
@@ -165,7 +205,6 @@ internal fun AdaptivePlayerLayout(
                     .navigationBarsPadding(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                AdaptiveDismissHandle()
                 AnimatedContent(
                     targetState = pane,
                     transitionSpec = {
@@ -174,14 +213,14 @@ internal fun AdaptivePlayerLayout(
                         } else {
                             val direction = adaptivePaneDirection(initialState, targetState)
                             (
-                                fadeIn(tween(220, delayMillis = 40)) +
-                                    slideInHorizontally(tween(280, easing = FastOutSlowInEasing)) { width ->
-                                        direction * width / 10
+                                fadeIn(tween(220, delayMillis = 30)) +
+                                    slideInHorizontally(tween(320, easing = FastOutSlowInEasing)) { width ->
+                                        direction * width / 7
                                     }
                                 ).togetherWith(
-                                fadeOut(tween(160)) +
-                                    slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { width ->
-                                        -direction * width / 10
+                                fadeOut(tween(150)) +
+                                    slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { width ->
+                                        -direction * width / 9
                                     },
                             )
                         }.using(SizeTransform(clip = false))
@@ -195,6 +234,7 @@ internal fun AdaptivePlayerLayout(
                             fullBleedArtwork = fullBleedArtwork,
                             hasArtwork = hasArtwork,
                             artworkScale = artworkScale,
+                            sharpArtwork = sharpArtwork,
                             artwork = artwork,
                         )
                         else -> AdaptivePanelContent(
@@ -204,6 +244,7 @@ internal fun AdaptivePlayerLayout(
                             artist = artist,
                             favorite = favorite,
                             hasArtwork = hasArtwork,
+                            sharpArtwork = sharpArtwork,
                             onToggleFavorite = onToggleFavorite,
                             onOpenMenu = onOpenMenu,
                             onShowMain = onShowMain,
@@ -235,13 +276,14 @@ internal fun AdaptivePlayerLayout(
                         onToggleLyrics = onToggleLyrics,
                         onToggleQueue = onToggleQueue,
                         onOpenOutput = onOpenOutput,
+                        outputLabel = outputLabel,
                         scrubber = scrubber,
                         transport = transport,
                         lyricsOpen = pane == AdaptivePlayerPane.LYRICS,
                         queueOpen = pane == AdaptivePlayerPane.QUEUE,
                         showMetadata = pane == AdaptivePlayerPane.MAIN,
                         reduceMotion = reduceMotion,
-                        modifier = Modifier.padding(bottom = 16.dp),
+                        modifier = Modifier.padding(bottom = 12.dp),
                     )
                 }
             }
@@ -255,20 +297,18 @@ private fun AdaptiveMainArtwork(
     fullBleedArtwork: Boolean,
     hasArtwork: Boolean,
     artworkScale: Float,
+    sharpArtwork: Boolean,
     artwork: @Composable (Modifier) -> Unit,
 ) {
     if (fullBleedArtwork) return
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 30.dp),
+            .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        // Match the regular player's 30dp gutter and reserve its 20dp title gap
-        // plus 60dp metadata row. Centring the whole group keeps the cover high
-        // enough instead of centring the image alone in the remaining space.
         val side = adaptiveCardArtworkSide(maxWidth, maxHeight)
-        val shape = RoundedCornerShape(22.dp)
+        val shape = RoundedCornerShape(if (sharpArtwork) 0.dp else 20.dp)
         Box(
             modifier = Modifier
                 .padding(bottom = 80.dp)
@@ -299,6 +339,7 @@ private fun AdaptivePanelContent(
     artist: String,
     favorite: Boolean,
     hasArtwork: Boolean,
+    sharpArtwork: Boolean,
     onToggleFavorite: () -> Unit,
     onOpenMenu: () -> Unit,
     onShowMain: () -> Unit,
@@ -308,18 +349,18 @@ private fun AdaptivePanelContent(
     panelAccessory: @Composable BoxScope.() -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(60.dp)
-                .padding(horizontal = 30.dp),
+                .height(64.dp)
+                .padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
-                    .size(54.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .size(64.dp)
+                    .clip(RoundedCornerShape(if (sharpArtwork) 0.dp else 12.dp))
                     .background(palette.elevated)
                     .clickable(onClick = onShowMain)
                     .testTag("adaptive_panel_artwork"),
@@ -356,7 +397,7 @@ private fun AdaptivePanelContent(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = 30.dp)
+                .padding(horizontal = 20.dp)
                 .testTag(if (pane == AdaptivePlayerPane.LYRICS) "adaptive_lyrics_panel" else "adaptive_queue_panel"),
         ) {
             if (pane == AdaptivePlayerPane.LYRICS) lyricsPanel(Modifier.fillMaxSize())
@@ -379,6 +420,7 @@ private fun AdaptiveControlDeck(
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
     onOpenOutput: () -> Unit,
+    outputLabel: String,
     scrubber: @Composable () -> Unit,
     transport: @Composable () -> Unit,
     lyricsOpen: Boolean,
@@ -438,6 +480,7 @@ private fun AdaptiveControlDeck(
         AdaptiveFooter(
             lyricsOpen = lyricsOpen,
             queueOpen = queueOpen,
+            outputLabel = outputLabel,
             onToggleLyrics = onToggleLyrics,
             onToggleQueue = onToggleQueue,
             onOpenOutput = onOpenOutput,
@@ -460,21 +503,21 @@ private fun AdaptiveMetadata(
         Text(
             text = title,
             style = if (compact) {
-                MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp)
+                MaterialTheme.typography.titleLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             } else {
                 MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp)
             },
-            fontWeight = if (compact) FontWeight.Normal else FontWeight.W700,
+            fontWeight = if (compact) FontWeight.SemiBold else FontWeight.W700,
             color = palette.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = onOpenAlbum?.let { Modifier.clickable(onClick = it) } ?: Modifier,
         )
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(if (compact) 1.dp else 2.dp))
         Text(
             text = artist,
             style = if (compact) {
-                MaterialTheme.typography.titleLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.W500)
+                MaterialTheme.typography.titleLarge.copy(fontSize = 13.sp, fontWeight = FontWeight.W500)
             } else {
                 MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp)
             },
@@ -490,6 +533,7 @@ private fun AdaptiveMetadata(
 private fun AdaptiveFooter(
     lyricsOpen: Boolean,
     queueOpen: Boolean,
+    outputLabel: String,
     onToggleLyrics: () -> Unit,
     onToggleQueue: () -> Unit,
     onOpenOutput: () -> Unit,
@@ -500,13 +544,36 @@ private fun AdaptiveFooter(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AdaptivePlainAction(
-            icon = BitChordIcons.AirPlay,
-            contentDescription = stringResource(Res.string.audio_output),
-            onClick = onOpenOutput,
-            compact = true,
-            modifier = Modifier.testTag("adaptive_output"),
-        )
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(18.dp))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onOpenOutput,
+                )
+                .padding(horizontal = 4.dp, vertical = 8.dp)
+                .testTag("adaptive_output"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = BitChordIcons.AirPlay,
+                contentDescription = stringResource(Res.string.audio_output),
+                tint = playerInk(alpha = 0.72f),
+                modifier = Modifier.size(24.dp),
+            )
+            if (outputLabel.isNotBlank()) {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = outputLabel,
+                    color = playerInk(alpha = 0.66f),
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             AdaptivePlainAction(
                 icon = BitChordIcons.LyricsQuote,
@@ -514,6 +581,7 @@ private fun AdaptiveFooter(
                 onClick = onToggleLyrics,
                 active = lyricsOpen,
                 compact = true,
+                filled = true,
             )
             AdaptivePlainAction(
                 icon = BitChordIcons.Queue,
@@ -521,6 +589,7 @@ private fun AdaptiveFooter(
                 onClick = onToggleQueue,
                 active = queueOpen,
                 compact = true,
+                filled = true,
             )
             AdaptivePlainAction(
                 icon = Icons.Rounded.MoreHoriz,
@@ -541,14 +610,23 @@ internal fun AdaptivePlainAction(
     active: Boolean = false,
     trailingLabel: String? = null,
     compact: Boolean = false,
+    filled: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
+    val activeFill = if (filled) LocalAdaptiveAccent.current else LocalAdaptiveAccent.current.copy(alpha = 0.24f)
+    val contentColor = if (active && filled) {
+        LocalAdaptiveOnAccent.current
+    } else if (active) {
+        LocalAdaptiveAccent.current
+    } else {
+        playerInk(alpha = 0.86f)
+    }
     Row(
         modifier = modifier
-            .size(if (compact) 48.dp else 52.dp)
+            .size(if (compact) 44.dp else 52.dp)
             .clip(CircleShape)
-            .background(if (active) LocalAdaptiveAccent.current.copy(alpha = 0.24f) else Color.Transparent)
+            .background(if (active) activeFill else Color.Transparent)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -563,11 +641,11 @@ internal fun AdaptivePlainAction(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = if (active) LocalAdaptiveAccent.current else playerInk(alpha = 0.86f),
+            tint = contentColor,
             modifier = Modifier.size(if (compact) 22.dp else 25.dp),
         )
         trailingLabel?.let {
-            Text(text = it, color = LocalAdaptiveAccent.current, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(text = it, color = contentColor, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -575,8 +653,6 @@ internal fun AdaptivePlainAction(
 @Composable
 private fun AdaptiveHeroArtwork(artwork: @Composable (Modifier) -> Unit) {
     Box(Modifier.fillMaxSize()) {
-        // The blur is made from the exact same crop as the sharp cover, rather
-        // than fading into a separately scaled and visibly flat backdrop.
         artwork(
             Modifier
                 .fillMaxSize()
@@ -621,7 +697,6 @@ private fun Modifier.adaptiveHeroBlurReveal(): Modifier = this
         )
     }
 
-/** Keeps the upper artwork clear and fades only the short lower edge into the backdrop. */
 private fun Modifier.adaptiveHeroFade(): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithContent {
@@ -640,23 +715,6 @@ private fun Modifier.adaptiveHeroFade(): Modifier = this
     }
 
 @Composable
-private fun AdaptiveDismissHandle() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(32.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .size(width = 38.dp, height = 5.dp)
-                .clip(RoundedCornerShape(3.dp))
-                .background(playerInk(alpha = 0.45f)),
-        )
-    }
-}
-
-@Composable
 private fun AdaptiveArtworkFallback(palette: ArtworkPalette) {
     Icon(
         imageVector = BitChordIcons.MusicNote,
@@ -666,4 +724,5 @@ private fun AdaptiveArtworkFallback(palette: ArtworkPalette) {
     )
 }
 
-internal val LocalAdaptiveAccent = androidx.compose.runtime.compositionLocalOf { Color.White }
+internal val LocalAdaptiveAccent = compositionLocalOf { Color.White }
+private val LocalAdaptiveOnAccent = compositionLocalOf { Color.Black }

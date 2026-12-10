@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.AdaptiveBackgroundStyle
 import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
@@ -156,13 +157,13 @@ class AppearanceContentTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
         composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font)).performClick()
-        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font_typewriter)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_lyrics_font_pixel)).performClick()
 
-        assertEquals(AdaptiveLyricsFont.TYPEWRITER, selected)
+        assertEquals(AdaptiveLyricsFont.PIXEL, selected)
     }
 
     @Test
-    fun adaptiveStyleDisablesCoverLayoutAndKeepsBlurSwitchesEnabled() {
+    fun adaptiveStyleKeepsPlayerControlsEnabled() {
         composeTestRule.setContent {
             AirmedyTheme(themeMode = ThemeMode.Dark) {
                 AppearanceContent(
@@ -176,12 +177,40 @@ class AppearanceContentTest {
         }
         val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_full_screen_cover_art)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_animation)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_reduce_dynamic_blur)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_blur_unfocused_lyrics)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.appearance_hide_lyrics_preview)).assertIsNotEnabled()
-        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_show_total_duration)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_show_total_duration)).assertIsEnabled()
         composeTestRule.onNodeWithText(context.getString(R.string.bitchord_android_hide_volume_bar)).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_style)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_detailed_audio_format)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_sharp_artwork)).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_show_queue_history)).assertIsEnabled()
+    }
+
+    @Test
+    fun adaptiveBackgroundStyleCanBeSelectedInAppearance() {
+        var selected: AdaptiveBackgroundStyle? = null
+        composeTestRule.setContent {
+            AirmedyTheme(themeMode = ThemeMode.Dark) {
+                AppearanceContent(
+                    themeMode = ThemeMode.Dark,
+                    onThemeModeSelected = {},
+                    reduceTransparency = false,
+                    onReduceTransparencyChanged = {},
+                    playerState = PlayerAppearanceState(playerTheme = PlayerTheme.ADAPTIVE),
+                    playerCallbacks = PlayerAppearanceCallbacks(onAdaptiveBackgroundStyleSelected = { selected = it }),
+                )
+            }
+        }
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_style)).performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.adaptive_background_linear)).performClick()
+
+        assertEquals(AdaptiveBackgroundStyle.LINEAR, selected)
     }
 
     @Test

@@ -1,6 +1,9 @@
 package me.misa198.airmedy.ui.components
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,13 +17,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
 enum class AirmedyDialogActionLayout {
@@ -42,17 +50,37 @@ fun AirmedyDialog(
     content: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalAirmedyColors.current
+    val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        progress.animateTo(
+            targetValue = 1f,
+            animationSpec = if (reduceMotion) tween(100) else spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = 420f,
+            ),
+        )
+    }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
     ) {
+        GlassDialogWindowEffect()
         Column(
             modifier = Modifier
                 .widthIn(max = 420.dp)
                 .fillMaxWidth()
                 .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.85f)
-                .clip(RoundedCornerShape(36.dp))
-                .background(colors.card),
+                .graphicsLayer {
+                    alpha = progress.value
+                    scaleX = 0.94f + progress.value * 0.06f
+                    scaleY = 0.94f + progress.value * 0.06f
+                }
+                .glassWindowBackground(
+                    hazeState = null,
+                    colors = colors,
+                    shape = RoundedCornerShape(GlassWindowCorner),
+                ),
         ) {
             Column(
                 modifier = Modifier

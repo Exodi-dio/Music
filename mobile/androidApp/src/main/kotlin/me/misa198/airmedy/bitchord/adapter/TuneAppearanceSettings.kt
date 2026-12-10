@@ -9,7 +9,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import me.misa198.airmedy.bitchord.player.fullBleedArtworkAvailable
 import me.misa198.airmedy.bitchord.settings.AppSettings
-import me.misa198.airmedy.bitchord.settings.PlayerTheme
 import me.misa198.airmedy.settings.ThemeMode
 import me.misa198.airmedy.ui.screens.AppearanceContent
 import me.misa198.airmedy.ui.screens.PlayerAppearanceCallbacks
@@ -37,6 +36,11 @@ internal fun TuneAppearanceSettings(
     val showTotalDuration by AppSettings.showTotalDuration.collectAsStateWithLifecycle()
     val playerTheme by AppSettings.playerTheme.collectAsStateWithLifecycle()
     val adaptiveLyricsFont by AppSettings.adaptiveLyricsFont.collectAsStateWithLifecycle()
+    val adaptiveBackgroundStyle by AppSettings.adaptiveBackgroundStyle.collectAsStateWithLifecycle()
+    val adaptiveBackgroundMotion by AppSettings.adaptiveBackgroundMotion.collectAsStateWithLifecycle()
+    val adaptiveDetailedAudioFormat by AppSettings.adaptiveDetailedAudioFormat.collectAsStateWithLifecycle()
+    val adaptiveSharpArtwork by AppSettings.adaptiveSharpArtwork.collectAsStateWithLifecycle()
+    val showQueueHistory by AppSettings.showQueueHistory.collectAsStateWithLifecycle()
     val animatedCoverArt by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
     val animatedCoverOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val blurUnfocusedLyrics by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
@@ -59,13 +63,18 @@ internal fun TuneAppearanceSettings(
         onShowInsightsChanged = onShowInsightsChanged,
         playerState = PlayerAppearanceState(
             fullScreenCoverArtAvailable = fullBleedArtworkAvailable(LocalConfiguration.current.screenWidthDp.dp),
-            fullScreenCoverArt = if (playerTheme == PlayerTheme.ADAPTIVE) true else fullScreenCoverArt,
+            fullScreenCoverArt = fullScreenCoverArt,
             fullScreenDetailCover = fullScreenDetailCover,
             lyricsPreviewHidden = lyricsPreviewHidden,
             syncedLyricsEnabled = syncedLyricsEnabled,
             showTotalDuration = showTotalDuration,
             playerTheme = playerTheme,
             adaptiveLyricsFont = adaptiveLyricsFont,
+            adaptiveBackgroundStyle = adaptiveBackgroundStyle,
+            adaptiveBackgroundMotion = adaptiveBackgroundMotion,
+            adaptiveDetailedAudioFormat = adaptiveDetailedAudioFormat,
+            adaptiveSharpArtwork = adaptiveSharpArtwork,
+            showQueueHistory = showQueueHistory,
             animatedCoverArt = animatedCoverArt,
             animatedCoverOverCellular = animatedCoverOverCellular,
             blurUnfocusedLyrics = blurUnfocusedLyrics,
@@ -86,6 +95,11 @@ internal fun TuneAppearanceSettings(
             onShowTotalDurationChanged = AppSettings::setShowTotalDuration,
             onPlayerThemeSelected = AppSettings::setPlayerTheme,
             onAdaptiveLyricsFontSelected = AppSettings::setAdaptiveLyricsFont,
+            onAdaptiveBackgroundStyleSelected = AppSettings::setAdaptiveBackgroundStyle,
+            onAdaptiveBackgroundMotionChanged = AppSettings::setAdaptiveBackgroundMotion,
+            onAdaptiveDetailedAudioFormatChanged = AppSettings::setAdaptiveDetailedAudioFormat,
+            onAdaptiveSharpArtworkChanged = AppSettings::setAdaptiveSharpArtwork,
+            onShowQueueHistoryChanged = AppSettings::setShowQueueHistory,
             onAnimatedCoverArtChanged = AppSettings::setAnimatedCanvas,
             onAnimatedCoverOverCellularChanged = AppSettings::setCanvasOverCellular,
             onBlurUnfocusedLyricsChanged = AppSettings::setLyricsBlur,

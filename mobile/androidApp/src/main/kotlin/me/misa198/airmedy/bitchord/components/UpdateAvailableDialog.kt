@@ -1,5 +1,9 @@
 package me.misa198.airmedy.bitchord.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -20,12 +24,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -38,12 +44,13 @@ import com.halilibo.richtext.ui.material3.RichText
 import me.misa198.airmedy.R
 import me.misa198.airmedy.update.AppUpdateDownloadState
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.ui.components.glassWindowBackground
+import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.materials.HazeMaterials
 
 /** UIAlertController's own metrics: fixed narrow width, 14pt corner, 44pt rows. */
 internal val ALERT_WIDTH = 270.dp
-internal val ALERT_CORNER = 14.dp
+internal val ALERT_CORNER = 28.dp
 internal val ACTION_HEIGHT = 44.dp
 
 /**
@@ -91,12 +98,24 @@ fun UpdateAvailableDialog(
     modifier: Modifier = Modifier,
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val colors = LocalAirmedyColors.current
     val shape = RoundedCornerShape(ALERT_CORNER)
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        progress.animateTo(
+            targetValue = 1f,
+            animationSpec = if (reduceAnimation) tween(100) else spring(
+                dampingRatio = Spring.DampingRatioNoBouncy,
+                stiffness = 420f,
+            ),
+        )
+    }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(SCRIM_COLOR)
+            .background(SCRIM_COLOR.copy(alpha = SCRIM_COLOR.alpha * progress.value))
             // Tapping the scrim reads the same as Remind Me Later — nothing
             // about this update is mandatory, so backing out of it should be as
             // easy as getting into it. Mid-download it only closes the sheet;
@@ -111,16 +130,15 @@ fun UpdateAvailableDialog(
         Column(
             modifier = Modifier
                 .width(ALERT_WIDTH)
-                .clip(shape)
-                .then(
-                    if (reduceDynamicBlur) {
-                        Modifier.background(MaterialTheme.colorScheme.surface)
-                    } else {
-                        Modifier.optimizedHazeEffect(
-                            state = hazeState,
-                            style = HazeMaterials.regular(MaterialTheme.colorScheme.surface),
-                        )
-                    },
+                .graphicsLayer {
+                    alpha = progress.value
+                    scaleX = 0.94f + progress.value * 0.06f
+                    scaleY = 0.94f + progress.value * 0.06f
+                }
+                .glassWindowBackground(
+                    hazeState = if (reduceDynamicBlur) null else hazeState,
+                    colors = colors,
+                    shape = shape,
                 )
                 // Swallows the tap before it reaches the scrim behind, so
                 // touching the card itself never dismisses it.

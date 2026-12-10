@@ -102,7 +102,7 @@ class AdaptivePlayerLayoutTest {
     @Test
     fun adaptiveLyricsFontDefaultsToSfAndOffersReferenceVariants() {
         assertEquals(AdaptiveLyricsFont.DEFAULT, AdaptiveLyricsFont.entries.first())
-        assertEquals(12, AdaptiveLyricsFont.entries.size)
+        assertEquals(13, AdaptiveLyricsFont.entries.size)
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.TYPEWRITER))
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.BLACKLETTER))
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.INSTRUMENT_SERIF))
@@ -113,6 +113,15 @@ class AdaptivePlayerLayoutTest {
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.COMFORTAA))
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.CAVEAT))
         assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.DANCING_SCRIPT))
+        assertTrue(AdaptiveLyricsFont.entries.contains(AdaptiveLyricsFont.PIXEL))
+    }
+
+    @Test
+    fun cutoutGeometryIsDeterministicAndBounded() {
+        repeat(40) { index ->
+            assertEquals(adaptiveCutoutAngle(123, index), adaptiveCutoutAngle(123, index))
+            assertTrue(adaptiveCutoutAngle(123, index) in -9f..9f)
+        }
     }
 
     @Test

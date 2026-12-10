@@ -2059,6 +2059,11 @@ fun NowPlayingScreen(
         val adaptivePalette = rememberAdaptiveArtworkPalette(remoteArt, ART_PX)
         val adaptiveReduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
         val adaptiveLyricsFont by PlayerSettings.adaptiveLyricsFont.collectAsStateWithLifecycle()
+        val adaptiveBackgroundStyle by PlayerSettings.adaptiveBackgroundStyle.collectAsStateWithLifecycle()
+        val adaptiveBackgroundMotion by PlayerSettings.adaptiveBackgroundMotion.collectAsStateWithLifecycle()
+        val adaptiveDetailedAudioFormat by PlayerSettings.adaptiveDetailedAudioFormat.collectAsStateWithLifecycle()
+        val adaptiveSharpArtwork by PlayerSettings.adaptiveSharpArtwork.collectAsStateWithLifecycle()
+        val adaptiveMeshPalette = rememberArtworkColors(remoteArt)
         val adaptiveVersionAligning by PlayerSettings.versionAlignmentInProgress.collectAsStateWithLifecycle()
         val adaptiveTransitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()
         val adaptivePane = adaptivePlayerPane(lyricsOpen, queueOpen)
@@ -2085,7 +2090,7 @@ fun NowPlayingScreen(
                 AdaptivePlayerLayout(
                     palette = adaptivePalette,
                     pane = adaptivePane,
-                    fullBleedArtwork = playerFillsWindow(windowWidth),
+                    fullBleedArtwork = fullBleedArt && playerFillsWindow(windowWidth),
                     hasArtwork = remoteArt != null,
                     topArtworkLuminance = artTopLuminance,
                     title = song.title,
@@ -2147,6 +2152,7 @@ fun NowPlayingScreen(
                             PlaybackQualityLabel(
                                 song = song,
                                 isLoading = isLoading,
+                                detailed = adaptiveDetailedAudioFormat,
                                 modifier = Modifier.align(Alignment.Center).padding(horizontal = 8.dp),
                             )
                         }
@@ -2213,6 +2219,8 @@ fun NowPlayingScreen(
                                 picked = lyricPicker.picks,
                                 onPickLine = lyricPicker.pick,
                                 onTogglePick = lyricPicker.toggle,
+                                centerFocus = true,
+                                adaptivePresentation = true,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }
@@ -2280,6 +2288,12 @@ fun NowPlayingScreen(
                             }
                         }
                     },
+                    outputLabel = accountName ?: stringResource(Res.string.audio_output),
+                    backgroundStyle = adaptiveBackgroundStyle,
+                    backgroundMotion = adaptiveBackgroundMotion,
+                    sharpArtwork = adaptiveSharpArtwork,
+                    meshPalette = adaptiveMeshPalette,
+                    trackKey = song.videoId,
                     modifier = Modifier
                         .recordBackdrop(backdropLayer)
                         .hazeSource(playerHaze),

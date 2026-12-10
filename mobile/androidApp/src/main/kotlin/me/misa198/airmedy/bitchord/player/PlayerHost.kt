@@ -279,6 +279,10 @@ interface PlayerSettingsSource {
     val lastPlayerScreen: StateFlow<LastPlayerScreen>
     val playerTheme: StateFlow<PlayerTheme>
     val adaptiveLyricsFont: StateFlow<AdaptiveLyricsFont>
+    val adaptiveBackgroundStyle: StateFlow<AdaptiveBackgroundStyle>
+    val adaptiveBackgroundMotion: StateFlow<Boolean>
+    val adaptiveDetailedAudioFormat: StateFlow<Boolean>
+    val adaptiveSharpArtwork: StateFlow<Boolean>
     val lyricsBlur: StateFlow<Boolean>
     val lyricsOffsetMs: StateFlow<Int>
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>

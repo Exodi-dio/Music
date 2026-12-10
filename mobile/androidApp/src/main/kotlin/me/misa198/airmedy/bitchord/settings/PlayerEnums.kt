@@ -56,6 +56,14 @@ enum class AdaptiveLyricsFont {
     COMFORTAA,
     CAVEAT,
     DANCING_SCRIPT,
+    PIXEL,
+}
+
+/** Artwork-derived background treatments available to the Adaptive player. */
+enum class AdaptiveBackgroundStyle {
+    MESH,
+    LINEAR,
+    SOLID,
 }
 
 /** The surface that was last open inside the expanded player. */

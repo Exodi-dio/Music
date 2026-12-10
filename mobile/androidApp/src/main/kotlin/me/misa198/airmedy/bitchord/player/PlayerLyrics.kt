@@ -380,6 +380,7 @@ private val GAP_ROW_SPACING = 16.dp
  */
 private val LINE_FALLOFF_ALPHA = floatArrayOf(1f, 0.8f, 0.7f, 0.58f, 0.46f)
 private val LINE_FALLOFF_BLUR = arrayOf(0.dp, 1.dp, 1.dp, 1.7.dp, 2.4.dp)
+private val ADAPTIVE_LINE_FALLOFF_BLUR = arrayOf(0.dp, 1.5.dp, 2.5.dp, 3.5.dp, 4.5.dp)
 
 /**
  * The same falloff for a phone, where the sung line is read from the top and
@@ -444,6 +445,9 @@ private const val GAP_REST_SCALE = 0.76f
 /** How long the panel takes to settle on a new line, and how far ahead it starts. */
 private const val SCROLL_LEAD_MIN_MS = 350L
 private const val SCROLL_LEAD_MAX_MS = 500L
+private const val ADAPTIVE_SCROLL_LEAD_MIN_MS = 650L
+private const val ADAPTIVE_SCROLL_LEAD_MAX_MS = 900L
+private const val ADAPTIVE_LYRIC_SETTLE_MS = 700
 
 /**
  * The curve every handover runs on: away quickly, in slowly and softly.
@@ -487,7 +491,9 @@ private class ScrollRun(val id: Int, val delta: Float, val durationMs: Int) {
  * held breath in one song and half a verse in another, and neither the snap
  * nor the drift is what you want to be reading against.
  */
-private fun scrollLead(lines: List<LyricLine>, positionMs: Long): Long {
+private fun scrollLead(lines: List<LyricLine>, positionMs: Long, adaptive: Boolean = false): Long {
+    val minimum = if (adaptive) ADAPTIVE_SCROLL_LEAD_MIN_MS else SCROLL_LEAD_MIN_MS
+    val maximum = if (adaptive) ADAPTIVE_SCROLL_LEAD_MAX_MS else SCROLL_LEAD_MAX_MS
     val current = lines.indexOfLast { it.timeMs <= positionMs }
     // Before the first line's own timestamp there is no current line to
     // measure a run-up from. [indexOfLast] answers -1 there, and the guard
@@ -497,10 +503,10 @@ private fun scrollLead(lines: List<LyricLine>, positionMs: Long): Long {
     // Only reachable while the playhead is genuinely before the first lyric —
     // a track paused at 0:00 whose words start a few seconds in, which is
     // every track that opens on an intro.
-    if (current < 0) return SCROLL_LEAD_MIN_MS
-    val next = lines.getOrNull(current + 1) ?: return SCROLL_LEAD_MIN_MS
+    if (current < 0) return minimum
+    val next = lines.getOrNull(current + 1) ?: return minimum
     val gap = next.timeMs - lines[current].endMs
-    return gap.coerceIn(SCROLL_LEAD_MIN_MS, SCROLL_LEAD_MAX_MS)
+    return gap.coerceIn(minimum, maximum)
 }
 
 /**
@@ -1827,9 +1833,11 @@ internal fun LyricsPanel(
      * read from its top edge leaves most of the screen below the words.
      */
     centerFocus: Boolean = false,
+    adaptivePresentation: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val panelPlaying = isPlaying && active
+    val lyricSettleMs = if (adaptivePresentation) ADAPTIVE_LYRIC_SETTLE_MS else LYRIC_SETTLE_MS
     val clock = rememberLyricClock(trackKey, playhead, isPlaying, active)
     val subReveal = rememberSubLyricsReveal(subLines, trackKey)
 
@@ -1860,7 +1868,7 @@ internal fun LyricsPanel(
                 -1
             } else {
                 val now = clock.longValue
-                activeLyricRows(lines, now + scrollLead(lines, now)).firstOrNull() ?: -1
+                activeLyricRows(lines, now + scrollLead(lines, now, adaptivePresentation)).firstOrNull() ?: -1
             }
         }
     }
@@ -1954,7 +1962,7 @@ internal fun LyricsPanel(
     // behind it should be running. Held as a plain value plus a frame clock
     // rather than an animation per row: sixty rows each with their own
     // Animatable is sixty animations to start and stop on every handover.
-    var run by remember(lines) { mutableStateOf(ScrollRun(0, 0f, LYRIC_SETTLE_MS)) }
+    var run by remember(lines) { mutableStateOf(ScrollRun(0, 0f, lyricSettleMs)) }
     val since = remember(lines) { mutableFloatStateOf(0f) }
     LaunchedEffect(run.id) {
         if (run.id == 0) return@LaunchedEffect
@@ -2019,7 +2027,7 @@ internal fun LyricsPanel(
                 // given the run-up's own duration and curve instead of the
                 // list's default spring.
                 visible != null -> {
-                    val span = scrollLead(lines, clock.longValue).toInt()
+                    val span = scrollLead(lines, clock.longValue, adaptivePresentation).toInt()
                     val distance = (visible.offset - focusOffset(visible.size)).toFloat()
                     run = ScrollRun(run.id + 1, distance, span)
                     // The same curve the rows catch up on. Two different
@@ -2044,7 +2052,7 @@ internal fun LyricsPanel(
                             ?.let {
                                 listState.animateScrollBy(
                                     value = (it.offset - focusOffset(it.size)).toFloat(),
-                                    animationSpec = tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING),
+                                    animationSpec = tween(lyricSettleMs, easing = LYRIC_EASING),
                                 )
                             }
                     }
@@ -2151,9 +2159,10 @@ internal fun LyricsPanel(
             val blur by animateDpAsState(
                 targetValue = when {
                     !isSynced || reduceDynamicBlur || !lyricsBlur || browsing || isActive -> 0.dp
+                    adaptivePresentation -> ADAPTIVE_LINE_FALLOFF_BLUR[step.coerceAtMost(ADAPTIVE_LINE_FALLOFF_BLUR.lastIndex)]
                     else -> LINE_FALLOFF_BLUR[step.coerceAtMost(LINE_FALLOFF_BLUR.lastIndex)]
                 },
-                animationSpec = tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING),
+                animationSpec = tween(lyricSettleMs, easing = LYRIC_EASING),
                 label = "lyricBlur",
             )
             val lineAlpha by animateFloatAsState(
@@ -2165,7 +2174,7 @@ internal fun LyricsPanel(
                     browsing -> BROWSING_ALPHA
                     else -> falloff[step]
                 },
-                animationSpec = tween(LYRIC_SETTLE_MS, easing = LYRIC_EASING),
+                animationSpec = tween(lyricSettleMs, easing = LYRIC_EASING),
                 label = "lyricAlpha",
             )
             if (line.isGap) {
@@ -2258,8 +2267,8 @@ internal fun LyricsPanel(
                 val alignEnd = duet && line.alignment == LyricAlignment.End
                 val style = if (isSynced) {
                     MaterialTheme.typography.headlineLarge.copy(
-                        fontSize = 34.sp,
-                        lineHeight = 41.sp,
+                        fontSize = if (adaptivePresentation) 30.sp else 34.sp,
+                        lineHeight = if (adaptivePresentation) 38.sp else 41.sp,
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
                     )
@@ -2297,7 +2306,7 @@ internal fun LyricsPanel(
                         else -> INACTIVE_SCALE
                     },
                     animationSpec = tween(
-                        durationMillis = if (pressed) 120 else LYRIC_SETTLE_MS,
+                        durationMillis = if (pressed) 120 else lyricSettleMs,
                         easing = LYRIC_EASING,
                     ),
                     label = "lyricScale",
@@ -2617,6 +2626,20 @@ private fun PanelVoice(
         }
         adaptiveFont != null -> remember(style, adaptiveFont) { style.copy(fontFamily = adaptiveFont) }
         else -> style
+    }
+    if (LocalAdaptiveLyricsFont.current == AdaptiveLyricsFont.BLACKLETTER && !arabicScript) {
+        AdaptiveCutoutLyricLine(
+            line = line,
+            clock = clock,
+            style = lyricStyle,
+            isActive = isActive,
+            sung = sung,
+            synced = synced,
+            browsing = browsing,
+            room = room,
+            modifier = modifier,
+        )
+        return
     }
     if (line.isWordSynced && !browsing) {
         // Every word-synced line goes through the sweep, not just the playing

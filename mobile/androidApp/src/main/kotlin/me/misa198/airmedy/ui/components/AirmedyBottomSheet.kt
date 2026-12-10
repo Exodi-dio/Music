@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -45,8 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.misa198.airmedy.R
+import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
 private val BottomSheetExitEasing = CubicBezierEasing(0.8f, 0f, 0.6f, 1f)
@@ -72,6 +70,8 @@ fun AirmedyBottomSheet(
     content: @Composable () -> Unit,
 ) {
     val colors = LocalAirmedyColors.current
+    val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val motionDuration = if (reduceMotion) 100 else 220
     val dismissLabel = stringResource(R.string.bottom_sheet_dismiss)
     val backdropInteraction = remember { MutableInteractionSource() }
     var entered by remember { mutableStateOf(false) }
@@ -98,15 +98,15 @@ fun AirmedyBottomSheet(
         }
     }
     val motionEasing = if (entered) FastOutSlowInEasing else BottomSheetExitEasing
-    val sheetAlpha by animateFloatAsState(if (entered) 1f else 0f, tween(220, easing = motionEasing), label = "sheet-alpha")
+    val sheetAlpha by animateFloatAsState(if (entered) 1f else 0f, tween(motionDuration, easing = motionEasing), label = "sheet-alpha")
     val sheetTranslation by animateFloatAsState(
         targetValue = if (entered) 0f else hiddenOffset,
-        animationSpec = tween(220, easing = motionEasing),
+        animationSpec = tween(motionDuration, easing = motionEasing),
         label = "sheet-translation",
     )
     val dragTranslation by animateFloatAsState(
         targetValue = if (isDragging || dismissing) dragOffset else 0f,
-        animationSpec = if (isDragging) snap() else tween(220, easing = FastOutSlowInEasing),
+        animationSpec = if (isDragging) snap() else tween(motionDuration, easing = FastOutSlowInEasing),
         label = "sheet-drag-translation",
     )
     Dialog(
@@ -118,8 +118,7 @@ fun AirmedyBottomSheet(
             decorFitsSystemWindows = false,
         ),
     ) {
-        val dialogWindow = (LocalView.current.parent as DialogWindowProvider).window
-        SideEffect { dialogWindow.setDimAmount(0f) }
+        GlassDialogWindowEffect(dimAmount = 0f)
         Box(Modifier.fillMaxSize()) {
             Box(
                 Modifier.fillMaxSize()
@@ -138,9 +137,11 @@ fun AirmedyBottomSheet(
                         awaitPointerEventScope { while (true) awaitPointerEvent() }
                     }
                     .graphicsLayer { alpha = sheetAlpha; translationY = sheetTranslation + dragTranslation }
-                    .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
-                    .background(colors.glassOpaque)
-                    .border(1.dp, colors.borderGlass, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
+                    .glassWindowBackground(
+                        hazeState = null,
+                        colors = colors,
+                        shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp),
+                    )
                     .navigationBarsPadding()
                     .imePadding(),
             ) {

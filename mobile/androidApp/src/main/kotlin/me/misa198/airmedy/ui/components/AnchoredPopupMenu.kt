@@ -1,8 +1,13 @@
 package me.misa198.airmedy.ui.components
 
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -25,7 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -34,11 +40,14 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.misa198.airmedy.bitchord.settings.AppSettings
 import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 import kotlin.math.roundToInt
 
@@ -117,23 +126,43 @@ private fun AnchoredPopupMenuOverlay(
     var retainedRequest by remember { mutableStateOf<AnchoredPopupMenuRequest?>(null) }
     var hazeEnabled by remember { mutableStateOf(false) }
     val progress = remember { Animatable(0f) }
+    val context = LocalContext.current
+    val appReduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val systemAnimationsOff = remember(context) {
+        runCatching {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        }.getOrDefault(false)
+    }
+    val reduceMotion = appReduceMotion || systemAnimationsOff
 
     LaunchedEffect(request?.id) {
         if (request == null) {
-            progress.animateTo(0f, animationSpec = tween(durationMillis = 180))
+            progress.animateTo(
+                targetValue = 0f,
+                animationSpec = tween(durationMillis = if (reduceMotion) 100 else 160, easing = FastOutSlowInEasing),
+            )
             retainedRequest = null
         } else {
             retainedRequest = request
             hazeEnabled = true
             progress.snapTo(0f)
-            progress.animateTo(1f, animationSpec = tween(durationMillis = 180))
+            progress.animateTo(
+                targetValue = 1f,
+                animationSpec = if (reduceMotion) {
+                    tween(durationMillis = 100)
+                } else {
+                    spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 420f)
+                },
+            )
         }
     }
     val activeRequest = retainedRequest ?: return
+    BackHandler(enabled = request != null, onBack = activeRequest.onDismissRequest)
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.16f * progress.value))
             .clickable(
                 onClick = activeRequest.onDismissRequest,
                 indication = null,
@@ -171,16 +200,16 @@ private fun AnchoredPopupMenuOverlay(
                 .onSizeChanged { size -> if (menuHeightPx != size.height) menuHeightPx = size.height }
                 .graphicsLayer {
                     alpha = progress.value
-                    scaleX = 0.94f + (0.06f * progress.value)
-                    scaleY = 0.94f + (0.06f * progress.value)
+                    scaleX = 0.90f + (0.10f * progress.value)
+                    scaleY = 0.90f + (0.10f * progress.value)
                     transformOrigin = TransformOrigin(1f, if (renderAbove) 1f else 0f)
                 }
-                .clip(activeRequest.shape)
-                .liquidGlassBackground(
+                .shadow(24.dp, activeRequest.shape)
+                .glassWindowBackground(
                     hazeState = if (hazeEnabled) activeRequest.hazeState ?: defaultHazeState else null,
                     colors = colors,
-                )
-                .border(1.dp, colors.borderGlass, activeRequest.shape),
+                    shape = activeRequest.shape,
+                ),
         ) {
             activeRequest.menu()
         }

@@ -53,6 +53,19 @@ private val AdaptiveDancingScript = adaptiveFont(
     R.font.adaptive_dancing_script_regular,
     R.font.adaptive_dancing_script_bold,
 )
+private val AdaptivePixel = adaptiveFont(R.font.adaptive_dotgothic16_regular)
+
+private val CutoutFamilies = listOf(
+    FontFamily.Serif,
+    AdaptiveSpaceGrotesk,
+    AdaptivePlayfairDisplay,
+    AdaptiveTypewriter,
+    AdaptiveCormorantGaramond,
+    AdaptiveComfortaa,
+)
+
+internal fun adaptiveCutoutFont(index: Int): FontFamily =
+    CutoutFamilies[(index % CutoutFamilies.size).let { if (it < 0) it + CutoutFamilies.size else it }]
 
 /** Null keeps the player's existing SF Pro typography and Arabic-script fallback. */
 @Composable
@@ -69,4 +82,5 @@ internal fun adaptiveLyricsFontFamily(): FontFamily? = when (LocalAdaptiveLyrics
     AdaptiveLyricsFont.COMFORTAA -> AdaptiveComfortaa
     AdaptiveLyricsFont.CAVEAT -> AdaptiveCaveat
     AdaptiveLyricsFont.DANCING_SCRIPT -> AdaptiveDancingScript
+    AdaptiveLyricsFont.PIXEL -> AdaptivePixel
 }

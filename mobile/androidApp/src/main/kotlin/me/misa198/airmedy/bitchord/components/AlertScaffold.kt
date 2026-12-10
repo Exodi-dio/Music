@@ -9,18 +9,17 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.blur.materials.HazeMaterials
 import me.misa198.airmedy.bitchord.settings.AppSettings
+import me.misa198.airmedy.ui.components.glassWindowBackground
+import me.misa198.airmedy.ui.theme.LocalAirmedyColors
 
 private val ALERT_SCRIM_COLOR = Color(0x66000000)
 
@@ -48,16 +47,10 @@ internal fun AlertScaffold(
         Column(
             modifier = Modifier
                 .width(ALERT_WIDTH)
-                .clip(shape)
-                .then(
-                    if (reduceDynamicBlur || !frosted) {
-                        Modifier.background(MaterialTheme.colorScheme.surface)
-                    } else {
-                        Modifier.optimizedHazeEffect(
-                            state = hazeState,
-                            style = HazeMaterials.regular(MaterialTheme.colorScheme.surface),
-                        )
-                    },
+                .glassWindowBackground(
+                    hazeState = if (reduceDynamicBlur || !frosted) null else hazeState,
+                    colors = LocalAirmedyColors.current,
+                    shape = shape,
                 )
                 .clickable(
                     indication = null,

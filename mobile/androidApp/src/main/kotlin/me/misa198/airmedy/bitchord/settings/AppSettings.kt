@@ -79,6 +79,10 @@ object AppSettings {
     val fullBleedDetailArtwork get() = store.fullBleedDetailArtwork
     val appFont get() = store.appFont
     val adaptiveLyricsFont get() = player().adaptiveLyricsFont
+    val adaptiveBackgroundStyle get() = player().adaptiveBackgroundStyle
+    val adaptiveBackgroundMotion get() = player().adaptiveBackgroundMotion
+    val adaptiveDetailedAudioFormat get() = player().adaptiveDetailedAudioFormat
+    val adaptiveSharpArtwork get() = player().adaptiveSharpArtwork
     val themeMode get() = store.themeMode
     val audioQualityWifi get() = player().audioQualityWifi
     val audioQualityCellular get() = player().audioQualityCellular
@@ -246,6 +250,10 @@ object AppSettings {
     fun setFullBleedDetailArtwork(value: Boolean) { store.fullBleedDetailArtwork.value = value }
     fun setPlayerTheme(value: PlayerTheme) { mutable(player().playerTheme).value = value }
     fun setAdaptiveLyricsFont(value: AdaptiveLyricsFont) { mutable(player().adaptiveLyricsFont).value = value }
+    fun setAdaptiveBackgroundStyle(value: AdaptiveBackgroundStyle) { mutable(player().adaptiveBackgroundStyle).value = value }
+    fun setAdaptiveBackgroundMotion(value: Boolean) { mutable(player().adaptiveBackgroundMotion).value = value }
+    fun setAdaptiveDetailedAudioFormat(value: Boolean) { mutable(player().adaptiveDetailedAudioFormat).value = value }
+    fun setAdaptiveSharpArtwork(value: Boolean) { mutable(player().adaptiveSharpArtwork).value = value }
     fun setLyricsBlur(value: Boolean) { mutable(player().lyricsBlur).value = value }
     fun setSyncedLyrics(value: Boolean) { mutable(player().syncedLyrics).value = value }
     fun setTranslationLanguage(value: String) { mutable(player().translationLanguage).value = value }

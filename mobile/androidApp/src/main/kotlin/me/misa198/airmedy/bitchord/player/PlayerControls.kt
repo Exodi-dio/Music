@@ -359,6 +359,7 @@ private const val BADGE_SIZE_BUMP = 0.5f
 internal fun PlaybackQualityLabel(
     song: Song,
     isLoading: Boolean,
+    detailed: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val wifiQuality by PlayerSettings.audioQualityWifi.collectAsStateWithLifecycle()
@@ -386,6 +387,7 @@ internal fun PlaybackQualityLabel(
         stillRacing = song.videoId in racingLossless,
         losslessRequested = effectiveQuality == AudioQuality.LOSSLESS,
         nerdStats = nerdStats,
+        detailed = detailed,
         modifier = modifier,
     )
 }
@@ -2146,9 +2148,18 @@ private fun LosslessOrStats(
     stillRacing: Boolean,
     losslessRequested: Boolean,
     nerdStats: NerdStats.Snapshot?,
+    detailed: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val detailedLabel = if (detailed) nerdStats?.describe() else null
     when {
+        detailedLabel != null -> LosslessLabel(
+            text = detailedLabel,
+            iconPainter = painterResource(Res.drawable.ic_lossless),
+            animated = false,
+            modifier = modifier,
+        )
+        // Still resolving — either the player itself is buffering, or a
         // Still resolving — either the player itself is buffering, or a
         // module is still racing YouTube for this track in the background
         // (see [NerdStats.racingLossless]) even though YouTube already won
