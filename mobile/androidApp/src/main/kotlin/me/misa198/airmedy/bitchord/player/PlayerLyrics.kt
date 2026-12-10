@@ -142,6 +142,7 @@ import me.misa198.airmedy.bitchord.haptics.Haptics
 import me.misa198.airmedy.bitchord.haptics.rememberHaptics
 import me.misa198.airmedy.bitchord.icons.BitChordIcons
 import me.misa198.airmedy.bitchord.rememberIsForeground
+import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs

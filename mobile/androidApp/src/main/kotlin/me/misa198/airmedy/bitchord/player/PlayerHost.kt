@@ -10,6 +10,7 @@ import me.misa198.airmedy.bitchord.party.PartyMember
 import me.misa198.airmedy.bitchord.lyrics.LyricLine
 import me.misa198.airmedy.bitchord.lyrics.LyricsSource
 import me.misa198.airmedy.bitchord.model.Song
+import me.misa198.airmedy.bitchord.settings.AdaptiveBackgroundStyle
 import me.misa198.airmedy.bitchord.settings.AudioQuality
 import me.misa198.airmedy.bitchord.settings.LastPlayerScreen
 import me.misa198.airmedy.bitchord.settings.AdaptiveLyricsFont
